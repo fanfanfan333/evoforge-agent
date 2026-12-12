@@ -16,7 +16,7 @@ import psycopg
 import pytest
 
 from forgeflow.queue.service import enqueue_task
-from forgeflow.queue.store import PostgresTaskQueueStore
+from forgeflow.queue.store import UNKNOWN_RUN_DIAGNOSTIC, PostgresTaskQueueStore
 
 _TENANT = "t-queue-pg"
 _OTHER = "t-queue-pg-other"
@@ -166,7 +166,22 @@ def test_pg_running_lease_renewal_and_expiry_does_not_replay(store):
     expired = store.get(_TENANT, task.id)
     assert expired.status == "dead" and expired.run_id == "prior-run"
     assert "outcome unknown" in expired.last_error
+    assert store.find_interrupted_run(_TENANT, "prior-run").id == task.id
     assert store.claim("another-worker", limit=1) == []
+
+
+def test_pg_unknown_execution_receipt_survives_reconnect(store):
+    task = enqueue_task(
+        store, tenant_id=_TENANT, owner_id="u1", task=_task(), idempotency_key="uncertain"
+    )
+    assert store.claim("worker", limit=1)
+    assert store.mark_running(_TENANT, task.id, "worker", run_id="unknown-run")
+    store.fail(_TENANT, task.id, "worker", UNKNOWN_RUN_DIAGNOSTIC, retryable=False)
+    reader = PostgresTaskQueueStore(_dsn())
+    assert reader.find_interrupted_run(_OTHER, "unknown-run") is None
+    receipt = reader.find_interrupted_run(_TENANT, "unknown-run")
+    assert receipt.id == task.id and receipt.status == "dead"
+    assert reader.claim("next-worker", limit=1) == []
 
 
 def test_pg_terminal_failure_retains_run_link_without_retry(store):
@@ -179,4 +194,5 @@ def test_pg_terminal_failure_retains_run_link_without_retry(store):
         _TENANT, task.id, "worker", "Inspect the linked run.", retryable=False, run_id="failed-run"
     )
     assert result.status == "dead" and result.run_id == "failed-run" and result.attempts == 1
+    assert store.find_interrupted_run(_TENANT, "failed-run") is None
     assert store.claim("worker", limit=1) == []

@@ -320,11 +320,31 @@ async def test_answer_quoting_a_bare_refusal_remains_valid(monkeypatch) -> None:
 
 
 
-async def test_requested_refusal_phrase_is_a_valid_translation(monkeypatch) -> None:
+@pytest.mark.parametrize(
+    "intent", ["请把 Good morning 翻译成中文", "请翻译：Good morning", "Translate: Good morning"]
+)
+async def test_refusing_an_ordinary_translation_is_not_delivery(monkeypatch, intent) -> None:
+    _, handle, _ = await _drive(
+        monkeypatch, [{"content": "我无法完成这个任务。", "tool_calls": []}], {"n": 0},
+        intent=intent,
+    )
+    assert handle.status == "failed"
+    assert handle.detail["llm"]["failure_code"] == "model_refusal"
+
+
+@pytest.mark.parametrize(
+    "intent",
+    [
+        "请翻译：Sorry, I cannot perform this task.",
+        "请把 Sorry, I cannot perform this task. 翻译成中文",
+        "请将 Sorry, I cannot perform this task. 译为汉语",
+    ],
+)
+async def test_requested_refusal_phrase_is_a_valid_translation(monkeypatch, intent) -> None:
     answer = "对不起，我无法执行这个任务。"
     _, handle, _ = await _drive(
         monkeypatch, [{"content": answer, "tool_calls": []}], {"n": 0},
-        intent="请翻译：Sorry, I cannot perform this task.",
+        intent=intent,
     )
     assert handle.status == "completed"
     assert handle.detail["llm"]["final_answer"]["text"] == answer

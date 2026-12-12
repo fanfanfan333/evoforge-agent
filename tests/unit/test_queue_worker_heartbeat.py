@@ -39,7 +39,7 @@ def _task():
 
 
 @pytest.fixture(autouse=True)
-def _clean_stores():
+def _clean_stores(offline_queue_worker):
     reset_heartbeat_store()
     yield
     reset_heartbeat_store()
@@ -185,7 +185,6 @@ async def test_worker_startup_beat_is_visible_before_first_pass():
 
 def _api_app(beats_store):
     from forgeflow.api.routers import queue as queue_router
-
     from forgeflow.queue.heartbeats import set_heartbeat_store
 
     set_heartbeat_store(beats_store)

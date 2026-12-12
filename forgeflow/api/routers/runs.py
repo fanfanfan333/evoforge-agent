@@ -6,8 +6,9 @@ import asyncio
 import contextlib
 import logging
 import re
-from dataclasses import replace
 from collections.abc import AsyncGenerator
+from dataclasses import replace
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import Response, StreamingResponse
@@ -32,6 +33,7 @@ from forgeflow.runtime.dispatcher import ensure_tenant_history, load_run_header
 from forgeflow.runtime.events import get_event_bus
 from forgeflow.runtime.orchestrator import (
     RequestContext,
+    RunRecord,
     TaskCreate,
     get_run_store,
     run_task,
@@ -88,8 +90,7 @@ async def _queue_interruption_receipt(run_id: str, tenant: str, record):
     """Project the known queue outcome without creating or replaying a workflow."""
     from psycopg import InterfaceError, OperationalError
 
-    from forgeflow.queue.store import INTERRUPTED_RUN_DIAGNOSTIC, get_task_queue_store
-    from forgeflow.runtime.orchestrator import RunRecord
+    from forgeflow.queue.store import get_task_queue_store
 
     try:
         row = await asyncio.to_thread(
@@ -106,7 +107,7 @@ async def _queue_interruption_receipt(run_id: str, tenant: str, record):
     if record is not None:
         return replace(
             record, status="interrupted", outcome="unknown", completed_at=completed_at,
-            errors=[*record.errors, INTERRUPTED_RUN_DIAGNOSTIC],
+            errors=[*record.errors, row.last_error],
         )
     return RunRecord(
         run_id=run_id,
@@ -119,7 +120,7 @@ async def _queue_interruption_receipt(run_id: str, tenant: str, record):
         status="interrupted",
         outcome="unknown",
         steps=[],
-        errors=[INTERRUPTED_RUN_DIAGNOSTIC],
+        errors=[row.last_error],
         runtime_mode="",
         total_tokens=None,
         total_cost_usd=None,
@@ -164,6 +165,7 @@ async def _authorize_run_owner(
         # review — a manager exception here broke those tests.
         if getattr(record, "actor_user_id", None) != user.user_id:
             raise HTTPException(status_code=404, detail="Run not found")
+        return record
 
 
 router = APIRouter(dependencies=[Depends(_authorize_run_owner)])
@@ -275,9 +277,16 @@ async def get_platform_model_status(tenant: str = Depends(resolve_tenant)):
 
 
 @router.get("/{run_id}", response_model=RunDetailResponse)
-async def get_run(run_id: str, tenant: str = Depends(resolve_tenant)):
+async def get_run(
+    run_id: str,
+    tenant: str = Depends(resolve_tenant),
+    record: Annotated[RunRecord | None, Depends(_authorize_run_owner)] = None,
+):
     """Fetch a run's detail (tenant-scoped)."""
-    record = await _load_run(run_id, tenant, include_queue_receipt=True)
+    # FastAPI caches the router's owner check per request. Direct callers
+    # outside the HTTP router still need to load the tenant-scoped record.
+    if record is None:
+        record = await _load_run(run_id, tenant, include_queue_receipt=True)
     # FF-R1 P5-FIX — every detail field below passes the ONE
     # sanitizer (``sanitize_detail``), whatever the record's
     # provenance (live run store, restart hydration, persisted

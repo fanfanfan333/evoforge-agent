@@ -40,6 +40,7 @@ import threading
 import uuid
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
+from itertools import islice
 from typing import Any, Protocol
 
 logger = logging.getLogger(__name__)
@@ -71,6 +72,9 @@ DEFAULT_BACKOFF_BASE_SECONDS = 30
 DEFAULT_BACKOFF_CAP_SECONDS = 3600
 INTERRUPTED_RUN_DIAGNOSTIC = (
     "Queue lease expired during execution; outcome unknown. Inspect the run before retrying."
+)
+UNKNOWN_RUN_DIAGNOSTIC = (
+    "Queue execution raised an exception; outcome unknown. Inspect the run before retrying."
 )
 
 
@@ -296,7 +300,7 @@ class InMemoryTaskQueueStore:
                     if row.tenant_id == tenant_id
                     and row.run_id == run_id
                     and row.status == "dead"
-                    and row.last_error == INTERRUPTED_RUN_DIAGNOSTIC
+                    and row.last_error in (INTERRUPTED_RUN_DIAGNOSTIC, UNKNOWN_RUN_DIAGNOSTIC)
                 ),
                 None,
             )
@@ -311,11 +315,13 @@ class InMemoryTaskQueueStore:
         if not tenant_id:
             return []
         with self._lock:
-            rows = [r for r in self._rows.values() if r.tenant_id == tenant_id]
-            if status is not None:
-                rows = [r for r in rows if r.status == status]
-            rows.sort(key=lambda r: r.created_at or _utcnow(), reverse=True)
-            return rows[: max(1, int(limit))]
+            # Reverse insertion order also resolves ties on coarse system clocks.
+            rows = (
+                r
+                for r in reversed(self._rows.values())
+                if r.tenant_id == tenant_id and (status is None or r.status == status)
+            )
+            return list(islice(rows, max(1, int(limit))))
 
     def claim(
         self,
@@ -542,8 +548,9 @@ class PostgresTaskQueueStore:
         with self._connect() as conn, conn.cursor() as cur:
             cur.execute(
                 f"SELECT {_COLUMNS} FROM task_queue "
-                "WHERE tenant_id = %s AND run_id = %s AND status = 'dead' AND last_error = %s",
-                (tenant_id, run_id, INTERRUPTED_RUN_DIAGNOSTIC),
+                "WHERE tenant_id = %s AND run_id = %s AND status = 'dead' "
+                "AND last_error IN (%s, %s)",
+                (tenant_id, run_id, INTERRUPTED_RUN_DIAGNOSTIC, UNKNOWN_RUN_DIAGNOSTIC),
             )
             row = cur.fetchone()
         return _row_to_task(dict(zip(_COLUMN_NAMES, row, strict=True))) if row else None

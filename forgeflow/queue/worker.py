@@ -32,6 +32,7 @@ from forgeflow.queue.schedules import (
 )
 from forgeflow.queue.store import (
     DEFAULT_LEASE_SECONDS,
+    UNKNOWN_RUN_DIAGNOSTIC,
     QueuedTask,
     get_task_queue_store,
 )
@@ -44,6 +45,10 @@ __all__ = ["QueueWorker", "SchedulerPassReport", "WorkerPassReport"]
 #: The role a queued run executes under — server-resolved, never
 #: taken from the queued payload (see module docstring).
 WORKER_ROLE = "service"
+
+
+class _UnknownRunOutcome(Exception):
+    """The runner may have performed writes before raising."""
 
 
 @dataclass
@@ -251,14 +256,18 @@ class QueueWorker:
                 return
             try:
                 handle = execution.result()
-            except Exception as exc:  # noqa: BLE001 — preserve dispatcher exception retry policy
+            except Exception as exc:
+                # Only preparation failures are known to precede execution.
+                uncertain = isinstance(exc, _UnknownRunOutcome)
                 logger.warning("queue task %s raised (attempt %d)", row.id, row.attempts + 1)
                 failed = await asyncio.to_thread(
                     store.fail,
                     row.tenant_id,
                     row.id,
                     self.worker_id,
-                    str(exc) or type(exc).__name__,
+                    UNKNOWN_RUN_DIAGNOSTIC if uncertain else str(exc) or type(exc).__name__,
+                    retryable=not uncertain,
+                    run_id=run_id,
                 )
             else:
                 # An approval-gated run exists and is resumed via its own workflow;
@@ -329,9 +338,12 @@ class QueueWorker:
             context=strip_reserved_context(task.get("context")),
         )
         with tenant_scope(row.tenant_id):
-            if self._run_task_fn is not None:
-                return await self._run_task_fn(declared, ctx)
-            return await run_task(declared, ctx, run_id=run_id)
+            try:
+                if self._run_task_fn is not None:
+                    return await self._run_task_fn(declared, ctx)
+                return await run_task(declared, ctx, run_id=run_id)
+            except Exception as exc:
+                raise _UnknownRunOutcome from exc
 
     async def _loop(self) -> None:
         # Startup beat so the worker is visible in GET /queue/workers

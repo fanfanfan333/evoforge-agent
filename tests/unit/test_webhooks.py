@@ -231,6 +231,16 @@ def test_verify_rejects_expired_missing_and_empty_signature(webhook):
 # --- store: secret once, fingerprint only, tenant scoping ------------------- #
 
 
+def test_webhook_list_breaks_timestamp_ties_by_creation_order(webhook_store, monkeypatch):
+    now = _now()
+    monkeypatch.setattr("forgeflow.queue.webhooks._utcnow", lambda: now)
+    for name in ("old", "new"):
+        create_webhook(
+            webhook_store, tenant_id=_TENANT, owner_id="u", name=name, task_template=_template()
+        )
+    assert webhook_store.list_webhooks(_TENANT, limit=1)[0].name == "new"
+
+
 def test_create_returns_secret_once_and_views_hide_it(webhook_store):
     row, secret = create_webhook(
         webhook_store,

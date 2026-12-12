@@ -55,6 +55,7 @@ import threading
 import uuid
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
+from itertools import islice
 from typing import Any, Protocol
 
 from forgeflow.queue.service import enqueue_task, normalise_task_payload
@@ -346,11 +347,13 @@ class InMemoryWebhookStore:
         if not tenant_id:
             return []
         with self._lock:
-            rows = [r for r in self._rows.values() if r.tenant_id == tenant_id]
-            if enabled is not None:
-                rows = [r for r in rows if r.enabled is bool(enabled)]
-            rows.sort(key=lambda r: r.created_at or _utcnow(), reverse=True)
-            return rows[: max(1, int(limit))]
+            # Reverse insertion order also resolves ties on coarse system clocks.
+            rows = (
+                r
+                for r in reversed(self._rows.values())
+                if r.tenant_id == tenant_id and (enabled is None or r.enabled is bool(enabled))
+            )
+            return list(islice(rows, max(1, int(limit))))
 
     def delete(self, tenant_id: str, webhook_id: str) -> bool:
         with self._lock:

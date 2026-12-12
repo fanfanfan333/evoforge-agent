@@ -311,6 +311,17 @@ def _isolate_degrade_state():
 
 
 @pytest.fixture
+def offline_queue_worker(monkeypatch):
+    """Keep worker unit tests off the PostgreSQL DSN configured for integration tests."""
+    from forgeflow.queue import worker
+    from forgeflow.queue.heartbeats import InMemoryHeartbeatStore
+    from forgeflow.queue.schedules import InMemoryScheduleStore
+
+    monkeypatch.setattr(worker, "get_heartbeat_store", InMemoryHeartbeatStore)
+    monkeypatch.setattr(worker, "get_schedule_store", InMemoryScheduleStore)
+
+
+@pytest.fixture
 def force_memory_backend(monkeypatch):
     """Pin the active storage/metrics backend to ``memory`` for one test.
 

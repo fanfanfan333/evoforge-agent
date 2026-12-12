@@ -1,5 +1,7 @@
 """A reaped queue lease must leave an honest, owner-only linked receipt."""
 
+from __future__ import annotations
+
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
@@ -12,7 +14,7 @@ from fastapi import FastAPI, HTTPException
 from forgeflow.api.dependencies import get_current_user
 from forgeflow.api.hub_deps import resolve_tenant
 from forgeflow.api.routers import runs
-from forgeflow.queue.store import InMemoryTaskQueueStore
+from forgeflow.queue.store import UNKNOWN_RUN_DIAGNOSTIC, InMemoryTaskQueueStore
 from forgeflow.rbac.models import UserContext
 
 
@@ -45,8 +47,12 @@ async def test_interrupted_queue_run_link_only_serves_owner_and_never_invents_ev
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app), base_url="http://test"
     ) as client:
+        find_receipt = queue.find_interrupted_run
+        lookup = Mock(side_effect=[task, psycopg.OperationalError("connection lost")])
+        monkeypatch.setattr(queue, "find_interrupted_run", lookup)
         response = await client.get(f"/runs/{run_id}")
         assert response.status_code == 200, response.text
+        lookup.assert_called_once_with("fixture-tenant", run_id)
         receipt = response.json()
         assert receipt["run_id"] == run_id
         assert receipt["status"] == "interrupted"
@@ -57,7 +63,7 @@ async def test_interrupted_queue_run_link_only_serves_owner_and_never_invents_ev
             and not receipt["steps"]
             and not receipt["tool_invocations"]
         )
-        lookup = Mock(wraps=queue.find_interrupted_run)
+        lookup = Mock(wraps=find_receipt)
         monkeypatch.setattr(queue, "find_interrupted_run", lookup)
         assert (await client.get(f"/runs/{run_id}/recovery")).status_code == 404
         assert (await client.post(f"/runs/{run_id}/abort")).status_code == 404
@@ -68,6 +74,37 @@ async def test_interrupted_queue_run_link_only_serves_owner_and_never_invents_ev
         assert (await client.get(f"/runs/{run_id}")).status_code == 404
         identity.update(user="fixture-owner", tenant="other-tenant")
         assert (await client.get(f"/runs/{run_id}")).status_code == 404
+
+
+async def test_interruption_keeps_recorded_evidence_and_does_not_replace_terminal_runs(monkeypatch):
+    current = runs.RunRecord(
+        run_id="r",
+        thread_id="t",
+        tenant_id="tenant",
+        agent_id=None,
+        actor_user_id="owner",
+        intent="sample",
+        status="running",
+        outcome="pending",
+        steps=[{"status": "ok"}],
+        errors=["prior"],
+        total_tokens=23,
+        created_at="2026-12-12T00:00:00Z",
+    )
+    monkeypatch.setattr(runs, "load_run_header", AsyncMock(return_value=current))
+    lookup = Mock(return_value=SimpleNamespace(last_error=UNKNOWN_RUN_DIAGNOSTIC, updated_at=None))
+    queue = SimpleNamespace(find_interrupted_run=lookup)
+    monkeypatch.setattr("forgeflow.queue.store.get_task_queue_store", lambda: queue)
+
+    receipt = await runs._load_run("r", "tenant", include_queue_receipt=True)
+    assert receipt.status == "interrupted" and receipt.outcome == "unknown"
+    assert receipt.total_tokens == 23 and receipt.steps == current.steps
+    assert receipt.errors == ["prior", UNKNOWN_RUN_DIAGNOSTIC]
+    assert current.status == "running" and current.errors == ["prior"]
+
+    current.status = "completed"
+    assert await runs._load_run("r", "tenant", include_queue_receipt=True) is current
+    lookup.assert_called_once_with("tenant", "r")
 
 
 async def test_supplemental_queue_connection_failure_keeps_known_run_and_hides_unknown(

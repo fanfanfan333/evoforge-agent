@@ -24,6 +24,7 @@ from forgeflow.queue.store import (
     set_task_queue_store,
 )
 from forgeflow.queue.worker import QueueWorker
+from forgeflow.runtime.execution_budget import BudgetExceeded
 from tests.business_auth import authenticate_business_app
 
 _TENANT = "t-queue-unit"
@@ -43,7 +44,7 @@ def _task(**overrides):
 
 
 @pytest.fixture(autouse=True)
-def _clean_store():
+def _clean_store(offline_queue_worker):
     reset_task_queue_store()
     yield
     reset_task_queue_store()
@@ -102,11 +103,14 @@ def test_get_is_tenant_scoped(store):
     assert store.get(_TENANT, "nope") is None
 
 
-def test_list_newest_first_and_status_filter(store):
+def test_list_newest_first_and_status_filter(store, monkeypatch):
+    now = _now()
+    monkeypatch.setattr("forgeflow.queue.store._utcnow", lambda: now)
     a = enqueue_task(store, tenant_id=_TENANT, owner_id="u1", task=_task(), idempotency_key="k1")
     b = enqueue_task(store, tenant_id=_TENANT, owner_id="u1", task=_task(), idempotency_key="k2")
     ids = [row.id for row in store.list_tasks(_TENANT)]
     assert ids == [b.id, a.id]
+    assert store.list_tasks(_TENANT, limit=1) == [b]
     store.claim("w1", limit=1, lease_seconds=120, now=_now())
     assert [row.id for row in store.list_tasks(_TENANT, status="claimed")] != []
     assert store.list_tasks(_TENANT, status="done") == []
@@ -200,8 +204,21 @@ async def _ok_run(task, ctx):
     return _FakeHandle("run-ok")
 
 
-async def _boom_run(task, ctx):
-    raise RuntimeError("model exploded")
+@pytest.mark.parametrize("failure", [RuntimeError, TimeoutError, BudgetExceeded])
+async def test_worker_does_not_replay_a_write_after_dispatch(store, failure):
+    task = enqueue_task(store, tenant_id=_TENANT, owner_id="u1", task=_task(), idempotency_key="k1")
+    writes = []
+
+    async def write_then_fail(declared, ctx):
+        writes.append(task.run_id)
+        raise failure("private tool diagnostic")
+
+    report = await QueueWorker(store=store, run_task_fn=write_then_fail).run_once()
+    assert report.dead == 1 and report.failed == 0
+    assert task.run_id and writes == [task.run_id]
+    assert "private tool diagnostic" not in task.last_error
+    assert store.find_interrupted_run(_TENANT, task.run_id) == task
+    assert store.claim("next-worker", now=_now() + timedelta(days=1)) == []
 
 
 async def test_worker_runs_claimed_task_to_done(store):
@@ -220,15 +237,20 @@ async def test_worker_runs_claimed_task_to_done(store):
     assert rows[0].status == "done" and rows[0].run_id == "run-ok"
 
 
-async def test_worker_failure_retries_then_dies(store):
+async def test_worker_pre_dispatch_failure_retries_then_dies(store, monkeypatch):
     enqueue_task(
         store, tenant_id=_TENANT, owner_id="u1", task=_task(), idempotency_key="k1", max_attempts=2
     )
-    worker = QueueWorker(store=store, run_task_fn=_boom_run)
+
+    def unavailable(context):
+        raise RuntimeError("task preparation failed")
+
+    monkeypatch.setattr("forgeflow.runtime.orchestrator.strip_reserved_context", unavailable)
+    worker = QueueWorker(store=store, run_task_fn=_ok_run)
     report = await worker.run_once()
     assert report.failed == 1 and report.dead == 0
     row = store.list_tasks(_TENANT)[0]
-    assert row.status == "failed" and row.last_error == "model exploded"
+    assert row.status == "failed" and row.last_error == "task preparation failed"
     # Second pass while the backoff has not elapsed claims nothing.
     report = await worker.run_once()
     assert report.claimed == 0

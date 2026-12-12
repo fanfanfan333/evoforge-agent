@@ -9,7 +9,6 @@ against a stubbed ``run_task`` so no model or graph is involved.
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
-from zoneinfo import ZoneInfo
 
 import pytest
 from fastapi import FastAPI
@@ -53,7 +52,7 @@ def _task(**overrides):
 
 
 @pytest.fixture(autouse=True)
-def _clean_stores():
+def _clean_stores(offline_queue_worker):
     reset_task_queue_store()
     reset_schedule_store()
     yield
@@ -241,7 +240,9 @@ def test_delete_is_tenant_scoped(schedules):
     assert schedules.delete(_TENANT, row.id) is False
 
 
-def test_list_enabled_filter(schedules):
+def test_list_enabled_filter(schedules, monkeypatch):
+    now = datetime.now(UTC)
+    monkeypatch.setattr("forgeflow.queue.schedules._utcnow", lambda: now)
     a = create_schedule(
         schedules, tenant_id=_TENANT, owner_id="u1", name="a", cron_expr="0 9 * * *", task=_task()
     )
@@ -255,7 +256,7 @@ def test_list_enabled_filter(schedules):
         enabled=False,
     )
     assert [r.id for r in schedules.list_schedules(_TENANT, enabled=True)] == [a.id]
-    assert len(schedules.list_schedules(_TENANT)) == 2
+    assert [r.name for r in schedules.list_schedules(_TENANT)] == ["b", "a"]
     assert schedules.list_schedules(_OTHER) == []
 
 

@@ -12,7 +12,7 @@
  * We do NOT invent a Chinese vocabulary for tool ids — an unknown tool is shown
  * verbatim rather than dressed up in a label nobody can trace back.
  */
-import type { Experience, RunArtifact, RunDetail } from '../../api/client'
+import type { Experience, RunArtifact, RunDetail, RunPlanStep } from '../../api/client'
 import { isModelDriven, roleForTool, stageNameForTool } from './roles'
 import type {
   CodeApproval,
@@ -107,6 +107,19 @@ export function measuredMs(value: unknown): number | null {
   return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null
 }
 
+// Replans reuse step indices. Legacy steps without an ID need a unique match.
+function invocationForStep(
+  step: RunDetail['steps'][number],
+  index: number,
+  invocations: NonNullable<RunDetail['tool_invocations']>,
+) {
+  if (step.step_id) return invocations.find((v) => v.step_id === step.step_id)
+  const matches = invocations.filter(
+    (v) => typeof v.step_id === 'string' && v.step_id.endsWith(`:${index}`),
+  )
+  return matches.length === 1 ? matches[0] : undefined
+}
+
 /**
  * Turn a real run into renderable stages. One stage per recorded step, in the
  * order the runtime recorded them.
@@ -120,15 +133,7 @@ export function detailToStages(detail: RunDetail): RunStage[] {
 
   return steps.map((step, i) => {
     const index = typeof step.index === 'number' ? step.index : i
-    // The index is reused on every replan. Only the full ID can associate a
-    // step with its own attempt's tool evidence. For old steps without IDs,
-    // show invocation evidence only if the index has exactly one candidate.
-    const match = step.step_id
-      ? invocations.find((v) => v.step_id === step.step_id)
-      : invocations.filter(
-          (v) => typeof v.step_id === 'string' && v.step_id.endsWith(`:${index}`),
-        )
-    const inv = Array.isArray(match) ? (match.length === 1 ? match[0] : undefined) : match
+    const inv = invocationForStep(step, index, invocations)
 
     const tool = step.tool ?? (typeof inv?.tool === 'string' ? inv.tool : '')
     const status = step.status ?? (typeof inv?.status === 'string' ? inv.status : undefined)
@@ -598,23 +603,26 @@ export function deriveUnrunSteps(detail: RunDetail): string[] {
  * （后者**仍含**受阻步骤，是 verdict 同源口径，勿改）。
  */
 /**
- * 一个运行步骤在 `detail.plan?.steps` 里的匹配项（按 `index` 优先、`tool` 回落）。
+ * 优先匹配完整步骤 ID。旧计划只能采用唯一匹配的步骤。
  *
  * 抽为共享实现，供 `deriveUnrunStepLabels`（未完成步骤业务名）与
  * `deriveMissingInputs`（受阻步骤清单）**同一口径**取数，避免两处漂移。
  */
 function matchPlanStep(
   step: RunDetail['steps'][number],
-  planSteps: { index?: number; tool?: string; note?: string; blocked_reason?: string }[],
+  planSteps: RunPlanStep[],
   i: number,
-): { index?: number; tool?: string; note?: string; blocked_reason?: string } | undefined {
-  const stepIndex = typeof step.index === 'number' ? step.index : i
-  let matched = planSteps.find((p) => typeof p.index === 'number' && p.index === stepIndex)
-  if (!matched) {
-    const tool = (step.tool ?? '').trim()
-    if (tool) matched = planSteps.find((p) => (p.tool ?? '').trim() === tool)
+): RunPlanStep | undefined {
+  if (step.step_id && planSteps.some((p) => p.step_id)) {
+    return planSteps.find((p) => p.step_id === step.step_id)
   }
-  return matched
+  const stepIndex = typeof step.index === 'number' ? step.index : i
+  const indexed = planSteps.filter((p) => p.index === stepIndex)
+  if (indexed.length) return indexed.length === 1 ? indexed[0] : undefined
+  const tool = (step.tool ?? '').trim()
+  if (!tool) return undefined
+  const byTool = planSteps.filter((p) => (p.tool ?? '').trim() === tool)
+  return byTool.length === 1 ? byTool[0] : undefined
 }
 
 /**
@@ -626,7 +634,7 @@ function matchPlanStep(
  */
 function businessStepLabel(
   step: RunDetail['steps'][number],
-  planSteps: { index?: number; tool?: string; note?: string; blocked_reason?: string }[],
+  planSteps: RunPlanStep[],
   i: number,
 ): string {
   const note = (matchPlanStep(step, planSteps, i)?.note ?? '').trim()
@@ -702,14 +710,8 @@ export function deriveMissingInputs(detail: RunDetail): RunMissingInput[] {
     const matched = matchPlanStep(step, planSteps, i)
     const fromPlan = (matched?.blocked_reason ?? '').trim()
     const fromStep = typeof step.blocked_reason === 'string' ? step.blocked_reason.trim() : ''
-    // 该步骤对应的调用记录（`step_id` 形如 `"{run_id}:{attempt}:{index}"`，按尾段 `:index` 匹配，
-    // 与 `detailToStages` 同法；工具相同进一步收窄，避免跨步骤错配）。
-    const inv = invocations.find(
-      (v) =>
-        typeof v.step_id === 'string' &&
-        v.step_id.endsWith(`:${stepIndex}`) &&
-        (!tool || v.tool === tool),
-    )
+    const candidate = invocationForStep(step, stepIndex, invocations)
+    const inv = !tool || candidate?.tool === tool ? candidate : undefined
     const payload = inv?.payload
     const fromInv =
       payload && typeof payload === 'object' && typeof (payload as Record<string, unknown>).reason === 'string'

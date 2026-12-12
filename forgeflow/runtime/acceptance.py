@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-
 MODEL_REFUSAL_UNDELIVERED = "模型未完成任务：只返回了拒绝说明，未给出实质答复。"
 _BARE_REFUSAL = re.compile(
     r"(?:(?:对不起|抱歉)[，,]?\s*)?(?:我)?(?:无法|不能)(?:执行|完成|处理)"
@@ -23,9 +22,17 @@ def is_bare_model_refusal(text: str, *, intent: str) -> bool:
     statement = cleaned.rstrip("。.!！").casefold()
     if not 0 < len(cleaned) <= 160 or statement in intent.casefold():
         return False
-    if re.match(r"^\s*(?:请)?\s*(?:翻译|逐字复述|原样输出)|^\s*(?:please\s+)?translate\b", intent, re.I):
+    if re.match(r"^\s*请?\s*(?:逐字复述|原样输出)", intent):
         return False
-    return _BARE_REFUSAL.fullmatch(cleaned) is not None
+    if not _BARE_REFUSAL.fullmatch(cleaned):
+        return False
+    # A translation can itself be a refusal only when the source contains one.
+    translation = re.match(
+        r"^\s*(?:请?\s*(?:帮我)?(?:翻译|[把将].+?翻?译[成为])|(?:please\s+)?translate\b)",
+        intent,
+        re.I | re.S,
+    )
+    return translation is None or _BARE_REFUSAL.search(intent) is None
 
 
 def pending_batch_cleanup(intent: str, requirements: list[dict], records: list[dict], tools: Any) -> list[dict]:
