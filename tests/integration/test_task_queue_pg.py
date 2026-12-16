@@ -196,3 +196,16 @@ def test_pg_terminal_failure_retains_run_link_without_retry(store):
     assert result.status == "dead" and result.run_id == "failed-run" and result.attempts == 1
     assert store.find_interrupted_run(_TENANT, "failed-run") is None
     assert store.claim("worker", limit=1) == []
+
+
+def test_pg_conflicting_task_rejected(store):
+    enqueue_task(store, tenant_id=_TENANT, owner_id="u1", task=_task(), idempotency_key="same")
+    with pytest.raises(ValueError, match="Idempotency key"):
+        enqueue_task(
+            store,
+            tenant_id=_TENANT,
+            owner_id="u1",
+            task={"intent": "different"},
+            idempotency_key="same",
+        )
+    assert len(store.list_tasks(_TENANT)) == 1

@@ -231,9 +231,11 @@ export function chatTraceView(
 ): ChatTraceView {
   const settled = isTraceSettled(detail, done)
   const emptyAnswer = detail?.status === 'completed' && detail.llm?.final_answer?.text === ''
-  const terminalEvent = [...events].reverse().find((event) => ['run.failed', 'run.aborted', 'run.completed'].includes(event.type))
+  const terminalEvent = [...events].reverse().find((event) => ['run.failed', 'run.aborted', 'run.completed', 'run.awaiting_approval'].includes(event.type))
   const terminalLabel = terminalEvent?.type === 'run.failed' ? runStatusMeta('failed').label
-    : terminalEvent?.type === 'run.aborted' ? runStatusMeta('aborted').label : '已完成'
+    : terminalEvent?.type === 'run.aborted' ? runStatusMeta('aborted').label
+    : terminalEvent?.type === 'run.awaiting_approval' ? '等待审批'
+    : terminalEvent?.type === 'run.completed' ? '已完成' : '正在确认结果'
   return {
     state: settled ? 'done' : 'running',
     open: !settled,

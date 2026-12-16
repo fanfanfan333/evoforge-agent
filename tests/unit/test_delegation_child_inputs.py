@@ -43,7 +43,7 @@ def test_repeated_successful_delegation_returns_cache_without_cap():
     d._store_delegation(
         parent_task,
         "research",
-        ["res1"],
+        d._delegation_cache_key("research", ["res1"], "reworded brief", [], parent_task),
         {"ok": True, "summary": "add confirmed", "delegation_run_id": "r1"},
     )
     budget = ExecutionBudget()
@@ -69,8 +69,8 @@ def test_failed_delegation_is_not_cached():
     from forgeflow.runtime import delegation as d
 
     parent_task = SimpleNamespace(context={})
-    d._store_delegation(parent_task, "research", ["res1"], {"ok": False, "summary": "x"})
-    assert d._cached_delegation(parent_task, "research", ["res1"]) is None
+    d._store_delegation(parent_task, "research", "key", {"ok": False, "summary": "x"})
+    assert d._cached_delegation(parent_task, "key") is None
 
 
 def test_child_sees_no_skills_when_brief_names_none():
@@ -137,3 +137,20 @@ def test_keyword_matching_ignores_non_list_and_empty_keywords():
     assert _brief_skills(catalogue, "请分析客户流失原因") == [
         {"id": "sk3", "name": "C", "keywords": ["客户流失"]}
     ]
+
+def test_cache_separates_questions_requirements_and_input_versions(tmp_path):
+    from forgeflow.runtime.delegation import _delegation_cache_key
+
+    source = tmp_path / "report.txt"
+    source.write_text("first")
+    task = SimpleNamespace(context={"text_paths": [str(source)]})
+
+    def key(brief, wanted):
+        return _delegation_cache_key("research", ["res1"], brief, [wanted], task)
+
+    first = key("price", "a")
+    assert first == key(" price ", "a")
+    assert first != key("date", "a")
+    assert first != key("price", "b")
+    source.write_text("second")
+    assert first != key("price", "a")

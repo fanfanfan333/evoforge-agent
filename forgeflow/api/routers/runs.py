@@ -29,13 +29,12 @@ from forgeflow.api.hub_schemas import (
     RunSummaryResponse,
 )
 from forgeflow.rbac.models import UserContext
-from forgeflow.runtime.dispatcher import ensure_tenant_history, load_run_header
+from forgeflow.runtime.dispatcher import load_run_header, recent_owner_runs
 from forgeflow.runtime.events import get_event_bus
 from forgeflow.runtime.orchestrator import (
     RequestContext,
     RunRecord,
     TaskCreate,
-    get_run_store,
     run_task,
 )
 from forgeflow.runtime.token_stream import get_token_registry
@@ -211,9 +210,7 @@ async def list_runs(
     user: UserContext = Depends(get_current_user),
 ):
     """List the tenant's recent runs (newest first) for the home page."""
-    await ensure_tenant_history(tenant)
-    store = get_run_store()
-    rows = store.list(tenant, limit=limit, actor_user_id=user.user_id)
+    rows, total = await recent_owner_runs(tenant, user.user_id, limit)
     items = [
         RunSummaryResponse(
             run_id=r.run_id,
@@ -233,10 +230,7 @@ async def list_runs(
         )
         for r in rows
     ]
-    # INC-AUDIT — ``total`` is the tenant's **whole** run count. It used to be
-    # ``len(items)``, i.e. the page size (the store slices to ``limit``), so the
-    # home KPI read "0" (or ``limit``) while the list beside it showed real runs.
-    return RunListResponse(total=store.count(tenant, actor_user_id=user.user_id), items=items)
+    return RunListResponse(total=total, items=items)
 
 
 @router.get("/model-status", response_model=PlatformModelResponse)

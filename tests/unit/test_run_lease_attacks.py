@@ -517,7 +517,7 @@ def _mp_lease_attempt(result_queue) -> None:  # noqa: ANN001
 
 
 def test_two_processes_cannot_both_mint_token_one():
-    ctx = mp.get_context("fork")
+    ctx = mp.get_context("fork" if "fork" in mp.get_all_start_methods() else "spawn")
     queue = ctx.Queue()
     procs = [ctx.Process(target=_mp_lease_attempt, args=(queue,)) for _ in range(2)]
     for proc in procs:

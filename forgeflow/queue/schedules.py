@@ -41,7 +41,7 @@ from itertools import islice
 from typing import Any, Protocol
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from forgeflow.queue.service import enqueue_task, normalise_task_payload
+from forgeflow.queue.service import QueueIdempotencyConflict, enqueue_task, normalise_task_payload
 
 logger = logging.getLogger(__name__)
 
@@ -661,7 +661,9 @@ def update_schedule(
         validate_timezone(timezone)
     payload = normalise_task_payload(task) if task is not None else None
     new_next: datetime | None = None
-    if cron_expr is not None or timezone is not None:
+    # Intentional downtime is not a missed scheduler tick.
+    resumed = enabled is True and not current.enabled
+    if resumed or cron_expr is not None or timezone is not None:
         new_next = next_fire(new_cron, new_tz, now or _utcnow())
     return store.update(
         tenant_id,
@@ -700,13 +702,19 @@ def fire_due_schedules(
         last: datetime | None = sched.last_fire_at
         count = 0
         while fire is not None and fire <= at and count < MAX_CATCHUP_FIRES:
-            enqueue_task(
-                queue_store,
-                tenant_id=sched.tenant_id,
-                owner_id=sched.owner_id,
-                task=dict(sched.task or {}),
-                idempotency_key=f"schedule:{sched.id}:{fire.isoformat()}",
-            )
+            try:
+                enqueue_task(
+                    queue_store,
+                    tenant_id=sched.tenant_id,
+                    owner_id=sched.owner_id,
+                    task=dict(sched.task or {}),
+                    idempotency_key=f"schedule:{sched.id}:{fire.isoformat()}",
+                )
+            except QueueIdempotencyConflict:
+                # Keep the conflicting occurrence due for reconciliation without
+                # preventing unrelated schedules from running in this pass.
+                logger.error("Conflicting queue task for schedule %s at %s", sched.id, fire)
+                break
             last = fire
             count += 1
             fire = next_fire(sched.cron_expr, sched.timezone, fire)

@@ -551,3 +551,17 @@ def test_trigger_route_is_open_and_management_routes_are_mapped():
     # The trigger route deliberately has no map entry: a JWT must not
     # be required — the HMAC is the credential.
     assert ("POST", "/webhooks") not in ROUTE_PERMISSION_MAP
+
+
+def test_trigger_conflicting_queue_key_returns_conflict(
+    webhook, webhook_store, queue_store, processed_store
+):
+    row, secret = webhook
+    client = TestClient(_trigger_app(webhook_store, queue_store, processed_store))
+    body = _signed(row, secret, task={"title": "changed"}, event_id="evt-conflict")
+    queue_store.enqueue(
+        _TENANT, owner_id=row.owner_id, task={"intent": "earlier version"},
+        idempotency_key=f"webhook:{row.id}:evt-conflict",
+    )
+    assert client.post(f"/webhooks/{row.id}/trigger", json=body).status_code == 409
+    assert len(queue_store.list_tasks(_TENANT)) == 1

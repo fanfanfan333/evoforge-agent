@@ -26,15 +26,11 @@ Q    问题                                           test node id
                                                    ``test_q3_denied_tool_never_executes``
 4    它实际拿到了什么？                             ``test_q4_what_it_actually_got_back``
 5    它为什么得出这个答案？                         ``test_q5_evidence_and_answer_traceable_both_ways``
-                                                   ``test_q5_observation_carries_parent_pointer`` *
+                                                   ``test_q5_observation_carries_parent_pointer``
 6    花了多少钱/出了什么错/能不能恢复？             ``test_q6_cost_errors_and_recovery``
                                                    ``test_q6_failed_run_is_still_fully_auditable``
                                                    ``test_q6_replan_recovery_is_attributed``
 ===  ============================================  ==========================================
-
-``*`` marks a test that is **xfail because production cannot answer the question
-yet** — a real, declared GAP, not a pass. See ``docs`` evidence file
-``9823331k-anti-vacuity-evidence.md`` for the red output that proves it.
 
 Anti-vacuity discipline baked into the assertions
 -------------------------------------------------
@@ -118,7 +114,7 @@ class _RecordingBus:
 
 
 class _FakeBound:
-    def __init__(self, model: "_FakeModel") -> None:
+    def __init__(self, model: _FakeModel) -> None:
         self._model = model
 
     async def ainvoke(self, messages, **kwargs):  # noqa: ANN001, ANN003
@@ -617,26 +613,8 @@ async def test_q5_evidence_and_answer_traceable_both_ways(monkeypatch, force_mem
     assert inv_by_index[render_index]["payload"]["observation_count"] == len(prior)
 
 
-@pytest.mark.xfail(
-    strict=False,
-    reason=(
-        "INC12 GAP-Q5: ToolInvocation has no stable identity (no invocation_id) "
-        "and steps[].observation is a full COPY of the invocation "
-        "(orchestrator.py::_llm_executor 中把 invocation 拷贝进 steps[].observation 处) with no parent pointer back to the "
-        "tool_invocations entry, so an exported observation cannot be joined to "
-        "its source record except by re-deriving step_id."
-    ),
-)
 async def test_q5_observation_carries_parent_pointer(monkeypatch, force_memory_backend):
-    """Q5 (GAP): an observation must point at the invocation it came from.
-
-    Today ``payload["observation"] = observation`` stores a *copy* of the
-    invocation dict. Once a run is exported, archived or replayed there is no
-    key on the observation that names the ``tool_invocations`` entry it was
-    copied from — and no ``invocation_id`` on that entry to be pointed at. A
-    copy with no identity makes tamper-evidence impossible: you cannot tell a
-    rewritten observation from the original.
-    """
+    """Exported observations point directly to the recorded invocation."""
     _handle, _record, body = await _drive_llm_run(monkeypatch)
     invocations = _invocations(body)
 
@@ -644,11 +622,13 @@ async def test_q5_observation_carries_parent_pointer(monkeypatch, force_memory_b
     assert all(isinstance(i, str) and i for i in ids), "invocations have no stable identity"
     assert len(set(ids)) == len(ids), "invocation ids are not unique"
 
+    by_id = {item["invocation_id"]: item for item in invocations}
     for step in body["steps"]:
         pointer = step["observation"].get("parent_invocation_id") or step["observation"].get(
             "invocation_id"
         )
         assert pointer in ids, "an observation does not point back at its invocation"
+        assert by_id[pointer]["step_id"] == step["observation"]["step_id"]
 
 
 # =========================================================================== #

@@ -3,8 +3,8 @@
  *
  * Uses `fetch` + `ReadableStream` (not `EventSource`) because the RBAC
  * middleware requires an `Authorization: Bearer` header, which `EventSource`
- * cannot send. Falls back gracefully: on any non-OK / network error the caller
- * is told it finished, and the view degrades to polling (see useRunEvents).
+ * cannot send. Falls back gracefully: on any non-OK / network error the view
+ * switches to polling (see useRunEvents).
  */
 
 import { getToken } from './client'
@@ -69,7 +69,6 @@ export function subscribeRunEvents(
       })
       if (!res.ok || !res.body) {
         handlers.onError?.(new Error(`SSE request failed: ${res.status}`))
-        handlers.onDone?.()
         return
       }
 
@@ -77,6 +76,7 @@ export function subscribeRunEvents(
       try {
       const decoder = new TextDecoder()
       let buffer = ''
+      let terminal = false
 
       for (;;) {
         const { value, done } = await reader.read()
@@ -92,24 +92,32 @@ export function subscribeRunEvents(
             if (!trimmed.startsWith('data:')) continue
             const payload = trimmed.slice(5).trim()
             if (payload === '[DONE]') {
+              if (!terminal) throw new Error('Stream ended before a final run event')
               handlers.onDone?.()
               return
             }
+            let event: RunEventPayload & { reason?: string; event?: string }
             try {
-              handlers.onEvent?.(JSON.parse(payload) as RunEventPayload)
+              event = JSON.parse(payload)
             } catch {
-              // Malformed frame — skip it rather than killing the stream.
+              continue
             }
+            if (event?.event === 'error') throw new Error(event.reason || 'Stream error')
+            if (!event || typeof event.type !== 'string') continue
+            if (['run.completed', 'run.failed', 'run.aborted'].includes(event.type)) {
+              terminal = true
+            }
+            handlers.onEvent?.(event)
           }
           boundary = buffer.indexOf('\n\n')
         }
       }
+      if (!terminal) throw new Error("Stream closed before a final run event")
       handlers.onDone?.()
       } finally { await reader.cancel(); reader.releaseLock() }
     } catch (error) {
       if ((error as { name?: string }).name === 'AbortError') return
       handlers.onError?.(error)
-      handlers.onDone?.()
     }
   })()
 

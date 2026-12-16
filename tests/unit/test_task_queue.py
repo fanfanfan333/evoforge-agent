@@ -334,6 +334,10 @@ def test_api_enqueue_list_get_and_replay(store):
         json={"intent": "分析销售数据", "idempotency_key": "api-k1"},
     )
     assert replay.status_code == 200 and replay.json()["id"] == task_id
+    conflict = client.post(
+        "/queue/tasks", json={"intent": "different", "idempotency_key": "api-k1"}
+    )
+    assert conflict.status_code == 409
 
     listed = client.get("/queue/tasks")
     assert listed.status_code == 200 and [row["id"] for row in listed.json()] == [task_id]

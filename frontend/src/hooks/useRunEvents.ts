@@ -73,6 +73,7 @@ export type RunEventsState = {
 }
 
 const POLL_INTERVAL_MS = 2000
+const APPROVAL_STATUSES = new Set(['awaiting_approval', 'pending_approval', 'paused'])
 // FD-2 —— 后端**全部**终态都算「已收尾」，否则 aborted/interrupted/rejected 的 run
 // 走轮询兜底时**永不收尾**（面板会拿到一个假的「completed」）。
 const TERMINAL = new Set(['completed', 'failed', 'aborted', 'interrupted', 'rejected'])
@@ -106,7 +107,7 @@ const EMPTY: RunEventsState = { events: [], deltas: EMPTY_DELTAS, done: false, e
 const MAX_TRACKED_RUNS = 8
 
 /** Reconstruct a timeline from the persisted run (polling fallback). */
-function synthEvents(detail: RunDetail): RunEventPayload[] {
+export function synthEvents(detail: RunDetail): RunEventPayload[] {
   const ts = detail.created_at ?? new Date().toISOString()
   const out: RunEventPayload[] = [
     { run_id: detail.run_id, type: 'run.started', data: { intent: detail.intent }, seq: 0, ts },
@@ -120,6 +121,7 @@ function synthEvents(detail: RunDetail): RunEventPayload[] {
       ts,
     })
   })
+  if (!TERMINAL.has(detail.status)) return out
   out.push({
     run_id: detail.run_id,
     type: terminalEventType(detail.status),
@@ -271,7 +273,8 @@ export function useRunEvents(runId: string | null | undefined): RunEventsState {
     if (!runId) return
 
     let cancelled = false
-    let failed = false
+    let polling = false
+    let settled = false
     let pollTimer: ReturnType<typeof setInterval> | null = null
 
     /** Patch this run's bucket. Only ever called from async callbacks. */
@@ -287,7 +290,8 @@ export function useRunEvents(runId: string | null | undefined): RunEventsState {
     }
 
     const finalize = () => {
-      if (cancelled) return
+      if (cancelled || settled) return
+      settled = true
       // 终态：收起 `streaming`（token 通道活动期结束），但**保留**已累积的 `deltas`。
       update((cur) => ({ ...cur, done: true, deltas: { ...cur.deltas, streaming: false } }))
       stopPolling()
@@ -298,20 +302,31 @@ export function useRunEvents(runId: string | null | undefined): RunEventsState {
     }
 
     const poll = async () => {
+      if (polling || cancelled || settled) return
+      polling = true
       try {
         const detail = await hubApi.runDetail(runId)
         if (cancelled) return
         const synth = synthEvents(detail)
         // F3-3a —— 轮询只**替换**事件时间线；`deltas` **原样保留**（不随 events 被清空/伪造）。
         update((cur) => ({ ...cur, events: synth }))
-        if (TERMINAL.has(detail.status)) finalize()
+        if (TERMINAL.has(detail.status) || APPROVAL_STATUSES.has(detail.status)) {
+          queryClient.setQueryData(runKeys.detail(runId), detail)
+          finalize()
+        }
       } catch {
-        // Transient (network blip / run not visible yet) — keep polling.
+        // Retry transient errors on the next interval.
+      } finally {
+        polling = false
       }
     }
 
     const unsubscribe = subscribeRunEvents(runId, {
       onEvent: (event) => {
+        if (cancelled || settled) return
+        if (APPROVAL_STATUSES.has(String(event.data?.status)) && TERMINAL_EVENTS.has(event.type)) {
+          event = { ...event, type: 'run.awaiting_approval' }
+        }
         update((cur) => {
           if (TOKEN_EVENTS.has(event.type)) {
             // C5 —— token 增量**绝不**进 `events[]`。
@@ -331,14 +346,9 @@ export function useRunEvents(runId: string | null | undefined): RunEventsState {
           return { ...cur, events, deltas }
         })
       },
-      onDone: () => {
-        // subscribeRunEvents fires onDone right after onError; ignore that
-        // spurious "done" so the polling fallback can take over.
-        if (failed) return
-        finalize()
-      },
+      onDone: finalize,
       onError: (err) => {
-        failed = true
+        if (cancelled || settled) return
         // F3-3a —— 记下错误但**不清空** `deltas`（已累积的 token 文本必须原样保留）。
         update((cur) => ({ ...cur, error: err }))
         if (!pollTimer) {

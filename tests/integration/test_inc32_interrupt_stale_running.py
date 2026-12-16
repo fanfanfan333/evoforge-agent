@@ -63,14 +63,11 @@ def _postgres_reachable() -> bool:
     """True when the configured dev Postgres answers a trivial query."""
     import psycopg
 
-    dsn = get_settings().postgres_sync_url.replace(
-        "postgresql+psycopg://", "postgresql://"
-    )
+    dsn = get_settings().postgres_sync_url.replace("postgresql+psycopg://", "postgresql://")
     try:
-        with psycopg.connect(dsn, connect_timeout=4) as conn:
-            with conn.cursor() as cur:
-                cur.execute("SELECT 1")
-                cur.fetchone()
+        with psycopg.connect(dsn, connect_timeout=4) as conn, conn.cursor() as cur:
+            cur.execute("SELECT 1")
+            cur.fetchone()
         return True
     except Exception:  # noqa: BLE001 — any failure means "not usable here"
         return False
@@ -178,11 +175,47 @@ async def test_interrupt_stale_running_rewrites_only_non_terminal_rows(active_ba
         )
     )
 
+    approval_id = f"approval-{suffix}"
+    await store.save(
+        WorkspaceRunRecord(
+            run_id=approval_id,
+            tenant_id=tenant,
+            session_id=approval_id,
+            actor_user_id="alice",
+            status="awaiting_approval",
+            outcome="awaiting_approval",
+        )
+    )
+    page, total = await store.recent_runs(tenant, "alice", 1)
+    assert total == 1 and page[0].run_id == approval_id
+    assert await store.count_sessions(tenant, actor_user_id="alice") == 1
+    sessions = await store.list_sessions(tenant, actor_user_id="alice")
+    assert sessions[0]["session_id"] == approval_id
+
     # Sanity: the stale row really starts non-terminal.
     seeded = await store.get(tenant, stale_id)
     assert seeded is not None and seeded.status == "running"
 
-    count = await store.interrupt_stale_running()
+    if active_backend == "postgres":
+        from forgeflow.runtime.run_lease import PostgresRunLeaseStore
+
+        live_id = f"live-{suffix}"
+        await store.save(
+            WorkspaceRunRecord(
+                run_id=live_id, tenant_id=tenant, session_id=live_id, status="running"
+            )
+        )
+        leases = PostgresRunLeaseStore(get_settings().postgres_sync_url)
+        lease = leases.acquire(tenant, live_id, "active-worker", 60)
+        assert lease is not None
+        try:
+            count = await store.interrupt_stale_running()
+            running = await store.get(tenant, live_id)
+            assert running is not None and running.status == "running"
+        finally:
+            leases.release(lease)
+    else:
+        count = await store.interrupt_stale_running()
 
     # 1. the reconciliation reports real work (effect, not merely "no raise").
     assert count >= 1
@@ -194,3 +227,31 @@ async def test_interrupt_stale_running_rewrites_only_non_terminal_rows(active_ba
     done = await store.get(tenant, done_id)
     assert done is not None
     assert done.status == "completed"
+    assert after.outcome == "interrupted"
+    pending = await store.get(tenant, approval_id)
+    assert pending is not None and pending.status == pending.outcome == "awaiting_approval"
+
+
+@pytest.mark.parametrize("active_backend", ["postgres"], indirect=True)
+async def test_owner_page_counts_past_the_hydration_limit_and_after_deletion(active_backend):
+    store = get_workspace_store()
+    tenant = f"history-{_suffix()}"
+    for i in range(206):
+        run_id = f"{tenant}-{i:03d}"
+        await store.save(
+            WorkspaceRunRecord(
+                run_id=run_id,
+                tenant_id=tenant,
+                session_id=run_id,
+                actor_user_id="alice" if i else "bob",
+                status="completed",
+            )
+        )
+    page, total = await store.recent_runs(tenant, "alice", 5)
+    assert total == 205 and len(page) == 5
+    assert await store.count_sessions(tenant, actor_user_id="alice") == 205
+    assert len(await store.list_sessions(tenant, actor_user_id="alice", limit=5)) == 5
+    bob, total = await store.recent_runs(tenant, "bob", 5)
+    assert total == 1 and bob[0].run_id == f"{tenant}-000"
+    assert await store.soft_delete_session(tenant, bob[0].session_id, actor_user_id="bob") == 1
+    assert await store.recent_runs(tenant, "bob", 5) == ([], 0)

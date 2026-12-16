@@ -82,24 +82,27 @@ def _mode(path: Path) -> int:
 def test_container_user_is_the_host_uid_on_a_non_root_posix_host(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr(os, "getuid", lambda: 1001)
-    monkeypatch.setattr(os, "getgid", lambda: 1001)
+    monkeypatch.setattr(
+        docker_backend, "os", SimpleNamespace(name="posix", getuid=lambda: 1001, getgid=lambda: 1001)
+    )
     assert docker_backend.resolve_container_user() == "1001:1001"
 
 
 def test_container_user_falls_back_to_nobody_for_a_root_host(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr(os, "getuid", lambda: 0)
-    monkeypatch.setattr(os, "getgid", lambda: 0)
+    monkeypatch.setattr(
+        docker_backend, "os", SimpleNamespace(name="posix", getuid=lambda: 0, getgid=lambda: 0)
+    )
     assert docker_backend.resolve_container_user() == DEFAULT_CONTAINER_USER == "65534:65534"
 
 
 def test_docker_backend_default_user_comes_from_the_resolution(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(os, "getuid", lambda: 1001)
-    monkeypatch.setattr(os, "getgid", lambda: 1002)
+    monkeypatch.setattr(
+        docker_backend, "os", SimpleNamespace(name="posix", getuid=lambda: 1001, getgid=lambda: 1002)
+    )
     backend = DockerBackend(workspace_manager=WorkspaceManager(tmp_path / "sbx"))
     assert backend._user == "1001:1002"
     argv = docker_backend.build_docker_argv(
@@ -117,6 +120,7 @@ def test_docker_backend_default_user_comes_from_the_resolution(
     assert argv[argv.index("--user") + 1] == "1001:1002"
 
 
+@pytest.mark.skipif(os.name != "posix", reason="Unix permission bits require POSIX")
 def test_workspace_chain_directories_are_0700(tmp_path: Path) -> None:
     root = tmp_path / "sbx-root"
     wm = WorkspaceManager(root)
@@ -130,6 +134,25 @@ def test_workspace_chain_directories_are_0700(tmp_path: Path) -> None:
 # --------------------------------------------------------------------------- #
 # Item 6 — no ancestor symlink escape                                           #
 # --------------------------------------------------------------------------- #
+def _directory_link(link: Path, target: Path) -> None:
+    if sys.platform == "win32":
+        import _winapi
+
+        _winapi.CreateJunction(str(target), str(link))
+    else:
+        link.symlink_to(target, target_is_directory=True)
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows directory attributes")
+def test_windows_workspace_chain_is_writable_and_not_redirected(tmp_path: Path) -> None:
+    root = tmp_path / "sandbox"
+    ws = WorkspaceManager(root).prepare("tenant-a", "run-1")
+    assert ws.root.resolve().parent == (root / "tenant-a" / "run-1").resolve()
+    for path in (root, root / "tenant-a", ws.root.parent, ws.root):
+        assert path.is_dir() and os.access(path, os.W_OK)
+        assert not getattr(path.lstat(), "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+
+
 def test_symlink_at_the_tenant_level_is_refused_and_writes_nothing(
     tmp_path: Path,
 ) -> None:
@@ -137,7 +160,7 @@ def test_symlink_at_the_tenant_level_is_refused_and_writes_nothing(
     root.mkdir()
     outside = tmp_path / "outside"
     outside.mkdir()
-    (root / "tenant-x").symlink_to(outside, target_is_directory=True)
+    _directory_link((root / "tenant-x"), outside)
     wm = WorkspaceManager(root)
     with pytest.raises(SandboxConfigurationError):
         wm.prepare("tenant-x", "run-1")
@@ -149,7 +172,7 @@ def test_symlink_at_the_run_level_is_refused(tmp_path: Path) -> None:
     ws = wm.prepare("tenant-a", "run-1")
     outside = tmp_path / "outside"
     outside.mkdir()
-    (ws.root.parent.parent / "run-evil").symlink_to(outside, target_is_directory=True)
+    _directory_link((ws.root.parent.parent / "run-evil"), outside)
     with pytest.raises(SandboxConfigurationError):
         wm.prepare("tenant-a", "run-evil")
     assert list(outside.iterdir()) == []
@@ -159,7 +182,7 @@ def test_symlinked_sandbox_root_is_refused(tmp_path: Path) -> None:
     real = tmp_path / "real-root"
     real.mkdir()
     link = tmp_path / "link-root"
-    link.symlink_to(real, target_is_directory=True)
+    _directory_link(link, real)
     wm = WorkspaceManager(link)
     with pytest.raises(SandboxConfigurationError):
         wm.prepare("tenant-a", "run-1")

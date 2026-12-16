@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import asyncio
 import copy
+import hashlib
+import json
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
@@ -415,21 +418,38 @@ def _child_inputs(ctx: Any) -> dict[str, Any]:
     return out
 
 
-def _delegation_cache_key(role: str, resources: list[str]) -> str:
-    """Key for a completed delegation: role + sorted kept resources.
+def _delegation_cache_key(
+    role: str, resources: list[str], instruction: str, requirements: list[str], parent_task: Any
+) -> str:
+    """Reuse only the same brief on the same input snapshot."""
+    from forgeflow.runtime.input_scope import current_input_scope
 
-    Instruction wording is deliberately NOT part of the key. The
-    2026-10-31 cee5814 round showed why: a model that already got a
-    successful research + code_review pair re-issued the same pair
-    (same roles, same files, slightly reworded briefs), burned all 4
-    delegation slots, then hit the cap and failed the parent — even
-    though the first pair was already aggregatable. A repeat of the
-    same role on the same evidence in the same run is a loop, not a
-    new question; the parent can aggregate the first conclusion.
-    Only successes are cached — a failed child must be retryable
-    with a corrected brief.
-    """
-    return f"{role}|{','.join(sorted(resources))}"
+    scope = current_input_scope.get()
+    context = parent_task.context
+    versions: dict[str, Any] = {}
+    for rid in resources:
+        resource = getattr(scope, "resources", {}).get(rid)
+        if resource is not None:
+            locator = getattr(resource, "locator", {})
+            versions[f"resource:{rid}"] = (
+                getattr(resource, "created_at", ""),
+                locator.get("sha256") if isinstance(locator, dict) else getattr(locator, "sha256", None),
+            )
+    for inputs in (context, getattr(scope, "inherited_inputs", {})):
+        for key, paths in inputs.items():
+            if key in {"paths", "document_paths", "text_paths"} and isinstance(paths, list):
+                for path in paths:
+                    if isinstance(path, str) and path not in versions:
+                        try:
+                            stat = Path(path).stat()
+                            versions[path] = (stat.st_mtime_ns, stat.st_size)
+                        except (OSError, ValueError):
+                            versions[path] = None
+    source = getattr(scope, "handoff_source", None)
+    refs = [a.get("content_ref") for a in getattr(source, "artifacts", []) if isinstance(a, dict)]
+    payload = [role, sorted(resources), instruction.strip(), sorted(requirements),
+               versions, refs, context.get("handoff_results"), context.get("repo_path")]
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
 
 
 def _delegation_cache(parent_task: Any) -> dict[str, Any]:
@@ -443,8 +463,8 @@ def _delegation_cache(parent_task: Any) -> dict[str, Any]:
     return cache
 
 
-def _cached_delegation(parent_task: Any, role: str, resources: list[str]) -> dict[str, Any] | None:
-    cached = _delegation_cache(parent_task).get(_delegation_cache_key(role, resources))
+def _cached_delegation(parent_task: Any, key: str) -> dict[str, Any] | None:
+    cached = _delegation_cache(parent_task).get(key)
     if not isinstance(cached, dict) or not cached.get("ok"):
         return None
     return {
@@ -454,9 +474,9 @@ def _cached_delegation(parent_task: Any, role: str, resources: list[str]) -> dic
     }
 
 
-def _store_delegation(parent_task: Any, role: str, resources: list[str], result: dict[str, Any]) -> None:
+def _store_delegation(parent_task: Any, role: str, key: str, result: dict[str, Any]) -> None:
     if result.get("ok"):
-        _delegation_cache(parent_task)[_delegation_cache_key(role, resources)] = {
+        _delegation_cache(parent_task)[key] = {
             "ok": True,
             "delegation_run_id": result.get("delegation_run_id"),
             "role": role,
@@ -569,7 +589,10 @@ async def delegate_parallel(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
                 "error": str(exc),
             }
             continue
-        cached = _cached_delegation(ctx.task_context, brief["role"], brief["resources"])
+        key = _delegation_cache_key(
+            brief["role"], brief["resources"], brief["instruction"], brief["requirement_ids"], ctx.task_context
+        )
+        cached = _cached_delegation(ctx.task_context, key)
         if cached is not None:
             # Repeat of a completed delegation: return the first
             # conclusion, do not start a child or consume a cap slot.
@@ -637,6 +660,9 @@ async def delegate_parallel(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
         *(delegate(brief, ctx) for _, brief in to_run), return_exceptions=True
     )
     for (idx, brief), result in zip(to_run, raw, strict=True):
+        if isinstance(result, BaseException) and not isinstance(result, Exception):
+            # Cancellation must propagate instead of being parsed as a child reply.
+            raise result
         if isinstance(result, Exception):
             results[idx] = {
                 "role": brief["role"],
@@ -667,7 +693,7 @@ async def delegate_parallel(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
                 "delegations": result.get("delegations", []),
                 "error": result.get("error"),
             }
-            _store_delegation(ctx.task_context, brief["role"], brief["resources"], results[idx])
+
     merged: list[dict[str, Any]] = [r for r in results if r is not None]
     ok_count = sum(1 for r in merged if r["ok"])
     # 2026-10-31 upgrade round: the parallel return had no ``summary``,
@@ -746,7 +772,8 @@ async def delegate(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
     budget = current_budget.get()
     if budget is None:
         raise PermissionError("Delegation requires the parent's server-owned budget")
-    cached = _cached_delegation(parent_task, role, resources)
+    cache_key = _delegation_cache_key(role, resources, instruction, requirements, parent_task)
+    cached = _cached_delegation(parent_task, cache_key)
     if cached is not None:
         return cached
     # Delegation oscillation guard (beyond the identical-args guard):
@@ -1034,7 +1061,7 @@ async def delegate(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
         meta["status"] = record.status
         meta["delegations"] = child_delegations
         result["delegations"] = child_delegations
-        _store_delegation(parent_task, role, resources, result)
+        _store_delegation(parent_task, role, cache_key, result)
         return result
     except Exception as exc:
         record.status = "failed"

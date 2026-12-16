@@ -142,6 +142,8 @@ services:
       dockerfile: Dockerfile
       target: api
     command: ["python", "scripts/run_worker.py"]
+    healthcheck:
+      disable: true
     environment:
       LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}

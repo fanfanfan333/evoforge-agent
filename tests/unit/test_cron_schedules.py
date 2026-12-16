@@ -89,7 +89,7 @@ def test_validate_cron_expr_rejects():
         "0 9 * * 8",  # bad weekday
         "31 2 31 2 *",  # can never fire (Feb 31)
         "0 0 30 2 *",  # can never fire (Feb 30)
-        123,  # type: ignore[arg-type] — not a string
+        123,  # not a string
     ):
         with pytest.raises(ValueError):
             validate_cron_expr(bad)
@@ -282,8 +282,10 @@ def test_fire_due_enqueues_once_and_advances(schedules, queue):
     assert report.fired == 3 and report.schedules == 1
     assert len(queue.list_tasks(_TENANT)) == 3
     assert len({r.idempotency_key for r in queue.list_tasks(_TENANT)}) == 3
-    assert all(k.startswith(f"schedule:{row.id}:") for k in
-               [r.idempotency_key for r in queue.list_tasks(_TENANT)])
+    assert all(
+        k.startswith(f"schedule:{row.id}:")
+        for k in [r.idempotency_key for r in queue.list_tasks(_TENANT)]
+    )
     updated = schedules.get(_TENANT, row.id)
     assert updated.next_fire_at == datetime(2026, 11, 17, 8, 1, tzinfo=UTC)
     assert updated.last_fire_at == now
@@ -439,9 +441,7 @@ async def test_worker_scheduler_failure_does_not_kill_queue_pass(schedules, queu
         def list_due(self, *args, **kwargs):
             raise RuntimeError("schedule store down")
 
-    worker = QueueWorker(
-        store=queue, schedule_store=_BrokenScheduleStore(), run_task_fn=_ok_run
-    )
+    worker = QueueWorker(store=queue, schedule_store=_BrokenScheduleStore(), run_task_fn=_ok_run)
     report = await worker.run_once()
     assert worker.scheduler_passes[-1].to_dict() == {"fired": 0, "schedules": 0}
     assert report.claimed == 1 and report.done == 1
@@ -547,7 +547,9 @@ def test_api_schedule_is_tenant_scoped(schedules, queue):
     other = TestClient(_api_app(schedules, queue, tenant_override=_OTHER))
     assert other.get(f"/queue/schedules/{schedule_id}").status_code == 404
     assert other.get("/queue/schedules").json() == []
-    assert other.patch(f"/queue/schedules/{schedule_id}", json={"enabled": False}).status_code == 404
+    assert (
+        other.patch(f"/queue/schedules/{schedule_id}", json={"enabled": False}).status_code == 404
+    )
     assert other.delete(f"/queue/schedules/{schedule_id}").status_code == 404
 
 
@@ -581,3 +583,47 @@ def test_get_schedule_store_selector(monkeypatch):
     monkeypatch.setenv("POSTGRES_SYNC_URL", "postgresql+psycopg://u:p@localhost:5432/db")
     reset_schedule_store()
     assert get_schedule_store().durability == "durable"
+
+
+def test_resume_excludes_disabled_interval(schedules, queue):
+    start = datetime(2026, 11, 17, 8, 0, tzinfo=UTC)
+    row = create_schedule(
+        schedules,
+        tenant_id=_TENANT,
+        owner_id="u1",
+        name="minute",
+        cron_expr="* * * * *",
+        timezone="UTC",
+        task=_task(),
+        now=start,
+        enabled=False,
+    )
+    resumed = start + timedelta(minutes=10)
+    update_schedule(schedules, tenant_id=_TENANT, schedule_id=row.id, enabled=True, now=resumed)
+    assert fire_due_schedules(schedules, queue, now=resumed).fired == 0
+    assert fire_due_schedules(schedules, queue, now=resumed + timedelta(minutes=1)).fired == 1
+
+
+def test_conflicting_occurrence_cannot_block_other_schedules(schedules, queue):
+    now = datetime(2026, 11, 17, 8, 0, tzinfo=UTC)
+    rows = [
+        create_schedule(
+            schedules,
+            tenant_id=_TENANT,
+            owner_id="u1",
+            name=name,
+            cron_expr="* * * * *",
+            task=_task(),
+            now=now - timedelta(minutes=1),
+        )
+        for name in ("conflict", "other")
+    ]
+    queue.enqueue(
+        _TENANT,
+        owner_id="u1",
+        task={"intent": "earlier version"},
+        idempotency_key=f"schedule:{rows[0].id}:{now.isoformat()}",
+    )
+    assert fire_due_schedules(schedules, queue, now=now).fired == 1
+    assert schedules.get(_TENANT, rows[0].id).next_fire_at == now
+    assert schedules.get(_TENANT, rows[1].id).next_fire_at > now

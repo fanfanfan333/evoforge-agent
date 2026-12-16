@@ -231,3 +231,29 @@ def test_get_heartbeat_store_selector(monkeypatch):
     monkeypatch.setenv("POSTGRES_SYNC_URL", "postgresql+psycopg://u:p@localhost:5432/db")
     reset_heartbeat_store()
     assert get_heartbeat_store().durability == "durable"
+
+
+async def test_slow_pass_keeps_beating_and_stops_after_cancellation(monkeypatch):
+    worker = QueueWorker()
+    worker.poll_seconds = 0.02
+    beats = []
+    busy = asyncio.Event()
+
+    async def capture(report=None):
+        beats.append(report)
+        if report and report.get("busy"):
+            busy.set()
+
+    async def slow_scheduler():
+        await asyncio.Event().wait()
+
+    monkeypatch.setattr(worker, "_beat", capture)
+    monkeypatch.setattr(worker, "run_scheduler_pass", slow_scheduler)
+    worker.start()
+    try:
+        await asyncio.wait_for(busy.wait(), 2)
+    finally:
+        await worker.stop()
+    count = len(beats)
+    await asyncio.sleep(0.05)
+    assert len(beats) == count

@@ -1159,7 +1159,11 @@ export function deliveryState(detail: RunDetail): {
   )
   const unrun = deriveUnrunSteps(detail)
 
-  if (!TERMINAL_STATUSES.has(status) && !detail.completed_at) {
+  // A persisted checkpoint can carry completed_at while approval is still outstanding.
+  if (['awaiting_approval', 'pending_approval', 'paused'].includes(status)) {
+    return { state: 'need_approval', label: '待审批', tone: 'amber' }
+  }
+  if (!TERMINAL_STATUSES.has(status) && (status || !detail.completed_at)) {
     return { state: 'waiting', label: '进行中', tone: 'blue' }
   }
   // INC32 修复 —— abort 是一个**真实终态**（`POST /runs/{id}/abort`，T02 起可达）。
@@ -1180,7 +1184,7 @@ export function deliveryState(detail: RunDetail): {
   if (status.includes('reject') || outcome === 'rejected') {
     return { state: 'rejected', label: '已拒绝', tone: 'amber' }
   }
-  if (errors.length > 0 || outcome === 'failure') {
+  if (status === 'failed' || errors.length > 0 || outcome === 'failure') {
     return { state: 'failed', label: '失败', tone: 'red' }
   }
   if (needsApproval) return { state: 'need_approval', label: '待审批', tone: 'amber' }

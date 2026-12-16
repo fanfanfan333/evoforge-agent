@@ -10,7 +10,11 @@ top-level text files fill ``_textfile_args`` when nothing else was
 declared.
 """
 
+from __future__ import annotations
+
 from types import SimpleNamespace
+
+import pytest
 
 from forgeflow.runtime import orchestrator as orch
 
@@ -61,54 +65,48 @@ def test_textfile_args_declared_files_keep_priority(tmp_path):
     assert out["text_paths"] == ["/tmp/declared.py"]
 
 
-def test_handoff_document_paths_derived_from_source_run(monkeypatch, tmp_path):
-    """Derived handoff (handoff_from_run_id) must resolve document paths
-    from the source run's artifacts, not from the derived items (which
-    carry no content_ref — the validator forbids it). The old code
-    always returned [] here, so a parent/child could never
-    document.inspect the derived DOCX."""
-    from types import SimpleNamespace
+async def test_handoff_document_paths_derived_from_source_run(monkeypatch, tmp_path):
+    from io import BytesIO
 
-    from forgeflow.runtime import orchestrator as orch
+    from docx import Document
 
-    doc = tmp_path / "spec.docx"
-    doc.write_text("fake")
-
-    class _FakeStore:
-        def resolve(self, ref):
-            assert ref == "ref-spec"
-            return doc
-
-    monkeypatch.setattr("forgeflow.documents.store.DocArtifactStore", _FakeStore)
-
-    class _FakeWorkspaceStore:
-        def get(self, run_id):
-            assert run_id == "source-run"
-            return SimpleNamespace(
-                run_id="source-run",
-                tenant_id="t",
-                actor_user_id="u",
-                artifacts=[
-                    {
-                        "title": "规范.docx",
-                        "content_ref": "ref-spec",
-                        "content": "",
-                        "format": "docx",
-                    }
-                ],
-                llm={},
-                codeplane={},
-                errors=[],
-            )
-
-    monkeypatch.setattr(
-        "forgeflow.workspace.store.get_workspace_store", lambda: _FakeWorkspaceStore()
+    from forgeflow.config import get_settings
+    from forgeflow.documents.store import DocArtifactStore
+    from forgeflow.runtime.delegation import _child_inputs
+    from forgeflow.runtime.input_scope import (
+        InputReferenceError,
+        current_input_scope,
+        prepare_input_scope,
     )
-    paths, names = orch._handoff_document_paths(
-        {"handoff_from_run_id": "source-run"}, tenant_id="t", user_id="u"
-    )
-    assert str(doc) in paths
-    assert "规范.docx" in names
+    from forgeflow.workspace.models import WorkspaceRunRecord
+    from forgeflow.workspace.store import get_workspace_store
+
+    monkeypatch.setattr(get_settings(), "resource_store_root", str(tmp_path))
+    doc = Document()
+    doc.add_paragraph("handoff-418")
+    data = BytesIO()
+    doc.save(data)
+    store = DocArtifactStore()
+    ref = store.put(data.getvalue())
+    await get_workspace_store().save(WorkspaceRunRecord(
+        run_id="handoff-418", tenant_id="t", actor_user_id="u", session_id="s",
+        artifacts=[{"title": "spec.docx", "format": "docx", "content_ref": ref}],
+        status="completed",
+    ))
+    orch.get_run_store().discard("handoff-418")
+    task = orch.TaskCreate(intent="inspect", context={"handoff_from_run_id": "handoff-418"})
+    ctx = SimpleNamespace(tenant_id="t", user_id="u", task_context=task)
+    token = current_input_scope.set(await prepare_input_scope(task, ctx))
+    try:
+        assert orch._scoped_parent("handoff-418").actor_user_id == "u"
+        for inputs in (orch._document_args(task, _cap({})), _child_inputs(ctx)):
+            assert inputs["document_paths"] == [str(store.resolve(ref))]
+            assert inputs["document_names"] == ["spec.docx"]
+    finally:
+        current_input_scope.reset(token)
+    for tenant, user in (("t", "other"), ("other", "u")):
+        with pytest.raises(InputReferenceError):
+            await prepare_input_scope(task, SimpleNamespace(tenant_id=tenant, user_id=user))
 
 
 def test_handoff_document_paths_without_title_never_shows_a_hash_filename(monkeypatch, tmp_path):
@@ -132,28 +130,3 @@ def test_handoff_document_paths_without_title_never_shows_a_hash_filename(monkey
     )
     assert paths == [str(doc)]
     assert names == [""]
-
-
-def test_scoped_parent_falls_back_to_workspace_store_after_restart(monkeypatch):
-    """A handoff/continued parent from before an API restart must still
-    resolve: the in-process run store is empty after a restart, but the
-    workspace store (Postgres) still holds the run."""
-    from types import SimpleNamespace
-
-    from forgeflow.runtime import orchestrator as orch
-
-    class _EmptyRunStore:
-        def get(self, run_id):
-            return None
-
-    class _FakeWorkspaceStore:
-        def get(self, run_id):
-            return SimpleNamespace(run_id=run_id, tenant_id="t", artifacts=[])
-
-    monkeypatch.setattr(orch, "get_run_store", lambda: _EmptyRunStore())
-    monkeypatch.setattr(
-        "forgeflow.workspace.store.get_workspace_store", lambda: _FakeWorkspaceStore()
-    )
-    parent = orch._scoped_parent("old-run")
-    assert parent is not None
-    assert parent.run_id == "old-run"

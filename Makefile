@@ -186,7 +186,7 @@ typecheck-gate: __check-interpreter
 # Whole-repo source roots. Expected RED (legacy debt); informational, not a
 # gate. Do not use `mypy .` — scratch dirs degrade the result.
 typecheck-all: __check-interpreter
-	$(PY) -m mypy $(SRC_ROOTS) --platform linux --ignore-missing-imports
+	$(PY) -m mypy $(SRC_ROOTS) --explicit-package-bases --platform linux --ignore-missing-imports
 
 # ── Tests ────────────────────────────────────────────────────────────
 # Managed test tree. No external service is started: the realstack package

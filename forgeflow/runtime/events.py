@@ -24,6 +24,7 @@ import asyncio
 import itertools
 import json
 import logging
+from collections import OrderedDict
 from collections.abc import AsyncGenerator
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
@@ -88,11 +89,14 @@ def _run_event_from_row(row: dict[str, Any]) -> RunEvent:
 class RunEventBus:
     """Async broadcaster for run events."""
 
-    def __init__(self, log: RunEventLog | None = None, *, queue_max: int | None = None) -> None:
+    def __init__(self, log: RunEventLog | None = None, *, queue_max: int | None = None, retained_runs: int = 256) -> None:
         self._subscribers: dict[str, list[asyncio.Queue]] = {}
         self._history: dict[str, list[RunEvent]] = {}
         self._counter = itertools.count(1)
         self._seq: dict[str, int] = {}
+        self._retained_runs = max(1, retained_runs)
+        self._finished: OrderedDict[str, None] = OrderedDict()
+        self._unpersisted: set[str] = set()
         self._lock = asyncio.Lock()
         #: Optional durable log. ``None`` ⇒ today's in-memory-only behaviour.
         self._log = log
@@ -139,6 +143,7 @@ class RunEventBus:
         failure is swallowed with a warning and can never fail the run.
         """
         async with self._lock:
+            self._finished.pop(run_id, None)
             seq = self._ensure_seq(run_id)
             event = RunEvent(run_id=run_id, type=event_type, data=data or {}, seq=seq)
             history = self._history.setdefault(run_id, [])
@@ -178,13 +183,30 @@ class RunEventBus:
             try:
                 self._log.append(run_id, event.seq, event.type, event.data)
             except Exception as exc:  # noqa: BLE001 — logging must not fail the run
+                self._unpersisted.add(run_id)
                 logger.warning(
                     "event log append failed for run %s seq %s: %s",
                     run_id,
                     event.seq,
                     exc,
                 )
+            if event.terminal and run_id not in self._unpersisted:
+                self._finished[run_id] = None
+                self._trim_finished()
         return event
+
+    def _trim_finished(self) -> None:
+        """Only evict replayable streams that have no active subscriber."""
+        if len(self._finished) <= self._retained_runs:
+            return
+        for key in list(self._finished):
+            if not self._subscribers.get(key):
+                self._finished.pop(key)
+                self._history.pop(key, None)
+                self._seq.pop(key, None)
+                self._subscribers.pop(key, None)
+                if len(self._finished) <= self._retained_runs:
+                    return
 
     async def subscribe(self, run_id: str) -> asyncio.Queue:
         """Register a subscriber, pre-seeded with the run's history.
@@ -222,6 +244,7 @@ class RunEventBus:
                 subs.remove(queue)
             if not subs:
                 self._subscribers.pop(run_id, None)
+                self._trim_finished()
 
     def history(self, run_id: str) -> list[RunEvent]:
         return list(self._history.get(run_id, []))
@@ -231,15 +254,17 @@ class RunEventBus:
     ) -> AsyncGenerator[str, None]:
         """Yield SSE frames for a run, ending with ``data: [DONE]``.
 
-        * ``log is None`` or ``last_event_id is None`` ⇒ the pre-change path
-          (subscribe + pre-seeded in-memory history), byte-for-byte unchanged.
+        * No log or warm history without a cursor: use the in-process ring.
         * otherwise: register a live subscriber first (so events emitted after
           this point land in the queue), then replay ``seq > last_event_id`` from
           the durable log, then drain the queue **skipping any seq already sent**
           ⇒ union covers everything, de-duplicated by ``seq`` (no gap, no dup).
         """
         cursor: int | None = None
-        if self._log is not None and last_event_id is not None:
+        if self._log is not None and last_event_id is None and run_id not in self._history:
+            # Cold connection after restart or eviction.
+            cursor = 0
+        elif self._log is not None and last_event_id is not None:
             try:
                 cursor = int(last_event_id)
             except (TypeError, ValueError):

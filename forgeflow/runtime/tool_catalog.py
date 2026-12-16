@@ -6,7 +6,6 @@ import json
 import re
 from typing import Any
 
-from forgeflow.config import get_settings
 from forgeflow.experience.token_budget import estimate_tokens
 
 SEARCH_SCHEMA = {
@@ -28,12 +27,15 @@ SEARCH_SCHEMA = {
 
 
 def deferred(schemas: list[dict]) -> bool:
-    mode = get_settings().agent_tool_loading
+    from forgeflow.config import get_settings
+
+    settings = get_settings()
+    mode = settings.agent_tool_loading
     return mode == "deferred" or (
         mode == "auto"
         and (
             estimate_tokens(json.dumps(schemas, ensure_ascii=False))
-            > get_settings().ollama_num_ctx // 2
+            > settings.ollama_num_ctx // 2
             or sum(item["function"]["name"].startswith("mcp.") for item in schemas) >= 8
         )
     )

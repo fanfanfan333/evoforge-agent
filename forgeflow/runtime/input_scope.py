@@ -26,6 +26,7 @@ class InputScope:
     # 1cec8c4 gate). _run_task reads it to fail, not partial, a run
     # that delivered nothing on withheld inputs.
     fingerprint_missing: bool = False
+    handoff_source: Any | None = None
 
 
 current_input_scope: ContextVar[InputScope | None] = ContextVar(
@@ -87,7 +88,18 @@ async def prepare_input_scope(task: Any, ctx: Any) -> InputScope:
     ):
         raise InputReferenceError("resources must be a list of non-empty resource IDs", 400)
     ids = list(dict.fromkeys(raw_ids))
-    parents = []
+    handoff_source = None
+    handoff_id = context.get("handoff_from_run_id")
+    if handoff_id and not isinstance(context.get("handoff_results"), list):
+        from forgeflow.runtime.dispatcher import load_run_header
+
+        if not isinstance(handoff_id, str) or not handoff_id.strip():
+            raise InputReferenceError("Invalid handoff source", 400)
+        handoff_source = await load_run_header(ctx.tenant_id, handoff_id.strip())
+        if (handoff_source is None or handoff_source.tenant_id != ctx.tenant_id
+                or handoff_source.actor_user_id != ctx.user_id):
+            raise InputReferenceError("Handoff source run not found")
+    parents: list[Any] = []
     # Both aliases must be checked, even when only one is selected by the planner.
     for key in ("parent_run_id", "continued_from_run_id"):
         parent_id = context.get(key)
@@ -217,4 +229,5 @@ async def prepare_input_scope(task: Any, ctx: Any) -> InputScope:
         parents,
         inherited_inputs,
         fingerprint_missing=fingerprint_missing,
+        handoff_source=handoff_source,
     )

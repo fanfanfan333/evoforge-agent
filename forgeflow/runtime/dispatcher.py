@@ -253,9 +253,14 @@ class RunDispatcher:
             get_run_store().discard(run_id)
             raise RunStorageError("workspace storage unavailable") from exc
 
+        get_run_store().mark_persisted(record)
         atask = asyncio.create_task(self._run_and_finalize(task, ctx, run_id, thread_id))
         self._tasks[run_id] = atask
-        atask.add_done_callback(lambda _t, rid=run_id: self._tasks.pop(rid, None))
+        def forget_finished(finished: asyncio.Task) -> None:
+            if self._tasks.get(run_id) is finished:
+                self._tasks.pop(run_id, None)
+
+        atask.add_done_callback(forget_finished)
         return RunHandle(
             run_id=run_id,
             thread_id=thread_id,
@@ -316,8 +321,11 @@ class RunDispatcher:
 
     async def _persist_workspace(self, record: Any) -> None:
         """Persist the run header projection (best-effort housekeeping)."""
+        from forgeflow.runtime.orchestrator import get_run_store
+
         try:
             await get_workspace_store().save(WorkspaceRunRecord.from_run_record(record))
+            get_run_store().mark_persisted(record)
         except Exception as exc:  # noqa: BLE001 — persistence must never break a run
             logger.warning("workspace persistence skipped for %s: %s", record.run_id, exc)
 
@@ -373,19 +381,7 @@ class RunDispatcher:
 
     # -- lifecycle ---------------------------------------------------------- #
     async def reconcile_on_start(self) -> int:
-        """Honest startup收尾: mark stale ``running`` rows ``interrupted``.
-
-        The in-process task references are necessarily gone after a restart, so a
-        run left ``running`` did **not** complete — marking it ``interrupted`` is
-        honest; fabricating a completion is not. Best-effort (never blocks
-        startup).
-
-        INC40 — history hydration no longer happens here. It moved to the **read
-        side, per tenant** (:func:`ensure_tenant_history`), so a tenant's history
-        can never be pushed out of a global startup window by other tenants'
-        newer rows. ``GET /runs`` / ``GET /runs/{id}`` still recover after a
-        restart — but on first read of that tenant, not at boot.
-        """
+        """Reconcile abandoned running rows, preserving live workers and approvals."""
         try:
             count = await get_workspace_store().interrupt_stale_running()
         except Exception as exc:  # noqa: BLE001 — housekeeping must never block startup
@@ -459,16 +455,65 @@ def _record_from_header(header: WorkspaceRunRecord) -> Any:
 async def load_run_header(tenant_id: str | None, run_id: str) -> Any | None:
     """Load one tenant-owned run, including history older than the list window."""
     from forgeflow.runtime.orchestrator import get_run_store
+    from forgeflow.workspace.store import TERMINAL_STATUSES
 
-    record = get_run_store().get(run_id)
+    cache = get_run_store()
+    record = cache.get(run_id)
     if record is not None:
-        return record if record.tenant_id == tenant_id else None
-    header = await get_workspace_store().get(tenant_id, run_id)
-    if header is None or header.tenant_id != tenant_id:
+        if record.tenant_id != tenant_id:
+            return None
+        if (_DISPATCHER is not None and run_id in _DISPATCHER._tasks) or (
+            record.status in TERMINAL_STATUSES and cache.local_only(run_id)
+        ):
+            return record
+    try:
+        header = await get_workspace_store().get(tenant_id, run_id)
+    except Exception:
+        if record is None:
+            raise
+        logger.warning("Keeping cached run while storage is unavailable")
+        return record
+    if header is None:
+        if record is not None and not cache.local_only(run_id):
+            cache.discard(run_id)
+            return None
+        return record
+    if header.tenant_id != tenant_id:
         return None
-    record = _record_from_header(header)
-    get_run_store().save(record)
-    return record
+    if (record is not None and record.status == header.status
+            and record.actor_user_id == (header.actor_user_id or "anonymous")):
+        return record
+    return cache.mark_persisted(cache.save(_record_from_header(header)))
+
+
+async def recent_owner_runs(tenant_id: str, actor: str, limit: int) -> tuple[list[Any], int]:
+    """Read a fresh owner page. Preserve richer process-local evidence for matching runs."""
+    from forgeflow.runtime.orchestrator import get_run_store
+
+    store = get_run_store()
+    try:
+        headers, total = await get_workspace_store().recent_runs(tenant_id, actor, limit)
+    except Exception:
+        logger.warning("Workspace history unavailable; retrying on next request")
+        return store.list(tenant_id, limit=limit, actor_user_id=actor), store.count(
+            tenant_id, actor_user_id=actor
+        )
+    if not headers:
+        # Empty storage is authoritative for persisted rows, including remote deletes.
+        offline = [
+            row for row in store.list(tenant_id, limit=store.count(tenant_id), actor_user_id=actor)
+            if store.local_only(row.run_id)
+        ]
+        return offline[:limit], len(offline)
+    page = []
+    for header in headers:
+        local = store.get(header.run_id)
+        if (local is not None and local.tenant_id == tenant_id and local.actor_user_id == actor
+                and local.status == header.status):
+            page.append(local)
+        else:
+            page.append(_record_from_header(header))
+    return page, total
 
 
 async def hydrate_run_store(tenant_id: str, limit: int = 200) -> int:
@@ -500,7 +545,7 @@ async def hydrate_run_store(tenant_id: str, limit: int = 200) -> int:
     for header in headers:
         if not header.run_id or store.get(header.run_id) is not None:
             continue
-        store.save(_record_from_header(header))
+        store.mark_persisted(store.save(_record_from_header(header)))
         hydrated += 1
     if hydrated:
         logger.info(
@@ -528,8 +573,8 @@ async def ensure_tenant_history(tenant_id: str) -> None:
     """
     if tenant_id in _HYDRATED_TENANTS:
         return
-    await hydrate_run_store(tenant_id)
-    _HYDRATED_TENANTS.add(tenant_id)
+    if await hydrate_run_store(tenant_id):
+        _HYDRATED_TENANTS.add(tenant_id)
 
 
 _DISPATCHER: RunDispatcher | None = None

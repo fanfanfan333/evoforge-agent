@@ -37,12 +37,12 @@ from forgeflow.sandbox.runtime import (
     SandboxRequest,
     SandboxUnavailable,
     WorkspaceManager,
+    _netns_prefix,
     build_sandbox_runtime,
     get_sandbox_runtime,
     reset_sandbox_runtime,
     sanitize_path_component,
     validate_requested_env,
-    _netns_prefix,
 )
 
 
@@ -180,6 +180,19 @@ def test_resolve_within_accepts_inside_and_rejects_escapes(tmp_path: Path) -> No
 def test_resolve_within_rejects_symlink_escape(tmp_path: Path) -> None:
     wm = WorkspaceManager(tmp_path)
     ws = wm.prepare("t1", "r1")
+    if sys.platform == "win32":
+        import _winapi
+
+        outside_dir = tmp_path / "outside"
+        outside_dir.mkdir()
+        _winapi.CreateJunction(str(outside_dir), str(ws.root / "outside-link"))
+        with pytest.raises(PolicyDenied):
+            wm.resolve_within(ws, "outside-link/file.txt")
+        inside_dir = ws.root / "inside"
+        inside_dir.mkdir()
+        _winapi.CreateJunction(str(inside_dir), str(ws.root / "inside-link"))
+        assert wm.resolve_within(ws, "inside-link") == inside_dir.resolve()
+        return
     outside = tmp_path / "outside-secret.txt"
     outside.write_text("secret", encoding="utf-8")
     link = ws.root / "innocent-link"
@@ -269,11 +282,11 @@ def test_factory_local_refused_without_single_process_dev(
 
 
 def test_factory_local_constructs_under_the_full_opt_in(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
 ) -> None:
     monkeypatch.setenv("FORGEFLOW_SANDBOX_ALLOW_LOCAL", "1")
     monkeypatch.setenv("FORGEFLOW_SINGLE_PROCESS_DEV", "1")
-    runtime = build_sandbox_runtime(_settings(sandbox_backend="local"))
+    runtime = build_sandbox_runtime(_settings(sandbox_backend="local", sandbox_root=str(tmp_path)))
     assert isinstance(runtime, LocalProcessBackend)
     assert runtime.available() is True
 
@@ -327,8 +340,8 @@ def test_local_timeout_kills_the_whole_process_group(
     local_backend: LocalProcessBackend,
 ) -> None:
     src = (
-        "import subprocess, time\n"
-        "child = subprocess.Popen(['sleep', '25'])\n"
+        "import subprocess, sys, time\n"
+        "child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(25)'])\n"
         "open('gpid.txt', 'w').write(str(child.pid))\n"
         "time.sleep(25)\n"
     )

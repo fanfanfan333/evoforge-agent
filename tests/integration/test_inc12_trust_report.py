@@ -2,8 +2,7 @@
 
 与 ``tests/integration/test_inc12_trust_loop.py`` 的分工
 -------------------------------------------------------
-那个文件是"六问**断言**套件"（13 用例，另一名 QA 落地，我已独立复跑：
-11 passed / 2 xfailed）。本文件是"六问**取证**套件"：每一问都把答案连同
+本文件每一问都把答案连同
 **真值来源（符号锚点，非行号）**写进一份机器可读 witness，落盘到
 ``qa_tmp/inc12_a6_trust_report.json`` 与 ``.md``，供审计/复盘直接引用，
 而不是靠人去读测试代码。
@@ -11,9 +10,7 @@
 硬约束：本文件的每个断言只读 ``GET /runs/{run_id}`` 真实响应，不读测试自己
 造的 Python 对象；每问都带反空转下限（非空、非占位、与"放进去的值"相等）。
 
-Q5 的诚实口径：本仓没有 ``invocation_id``，``steps[].observation`` 是
-invocation 的**拷贝**（orchestrator.py 中把 invocation 拷贝进 steps[].observation 处）。因此"证据⇄答案双向追溯"
-只能靠重新推导 ``step_id`` 完成 —— 不是 GAP，但也不是防篡改，故记 PARTIAL。
+Q5 同时验证调用编号和步骤编号，检查导出后能否逐条关联执行证据。
 """
 
 from __future__ import annotations
@@ -80,7 +77,7 @@ class _RecordingBus:
 
 
 class _FakeBound:
-    def __init__(self, model: "_FakeModel") -> None:
+    def __init__(self, model: _FakeModel) -> None:
         self._model = model
 
     async def ainvoke(self, messages, **kwargs):  # noqa: ANN001, ANN003
@@ -365,21 +362,20 @@ async def test_q5_why_this_answer_is_answerable(monkeypatch, force_memory_backen
 
     assert body["status"] == "completed" and body["outcome"]
 
+    ids = [inv["invocation_id"] for inv in invocations]
+    assert all(ids) and len(set(ids)) == len(invocations)
     _emit(
         "q5",
-        "PARTIAL",
-        "orchestrator.py::_llm_executor 中 payload 的 observation = invocation 拷贝（steps[].observation）；"
-        "step_id 约定 ``{run_id}:{attempt}:{index}`` 在 planning.py::PlanStep 构建处",
+        "PASS",
+        "orchestrator.py::_record_invocation 为每条调用分配编号，步骤观测保留同一编号。",
         {
             "steps": len(steps),
             "invocations": len(invocations),
-            "join_by": "step_id 重新推导（{run_id}:{attempt}:{index}）",
-            "has_invocation_id": False,
+            "join_by": "invocation_id",
+            "has_invocation_id": True,
             "observation_is_copy": True,
         },
-        "可双向追溯，但靠重新推导 step_id，不是靠稳定身份：导出的 observation 无 "
-        "invocation_id / parent_invocation_id，防篡改无从谈起。与兄弟文件的 "
-        "GAP-Q5 xfail 口径一致，等 INC13 的 Claim Verification。",
+        "调用编号支持导出后的关联查询。此检查不验证记录是否遭到篡改。",
     )
 
 

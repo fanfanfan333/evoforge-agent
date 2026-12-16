@@ -202,7 +202,22 @@ class QueueWorker:
         rows, execute them. The scheduler runs first so a schedule
         fired in this pass can be claimed in the same pass. The pass
         ends with a heartbeat upsert (best-effort, never fatal)."""
-        sched = await self.run_scheduler_pass()
+        pulse = asyncio.create_task(self._heartbeat_during_pass())
+        try:
+            sched = await self.run_scheduler_pass()
+            report = await self._process_batch()
+        finally:
+            pulse.cancel()
+            await asyncio.gather(pulse, return_exceptions=True)
+        await self._beat({**report.to_dict(), **sched.to_dict()})
+        return report
+
+    async def _heartbeat_during_pass(self) -> None:
+        while True:
+            await asyncio.sleep(self.poll_seconds)
+            await self._beat({"busy": True})
+
+    async def _process_batch(self) -> WorkerPassReport:
         report = WorkerPassReport()
         store = self.store
         report.reaped = await asyncio.to_thread(store.reap_expired_leases)
@@ -217,7 +232,6 @@ class QueueWorker:
             report.claimed += 1
             await self._execute_one(claimed[0], report)
         self.passes.append(report)
-        await self._beat({**report.to_dict(), **sched.to_dict()})
         return report
 
     async def _renew_while_running(self, row: QueuedTask) -> None:

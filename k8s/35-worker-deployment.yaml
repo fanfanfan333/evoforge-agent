@@ -30,8 +30,18 @@ spec:
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
+      # The API's ReadWriteOnce claim can only be mounted on the same node.
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: forgeflow
+                  app.kubernetes.io/component: api
+              topologyKey: kubernetes.io/hostname
       containers:
         - name: worker
           # Same image as the API (the api target ships
@@ -48,6 +58,11 @@ spec:
                 name: forgeflow-config
             - secretRef:
                 name: forgeflow-secrets
+          volumeMounts:
+            - name: resources
+              mountPath: /var/lib/forgeflow/resources
+            - name: tmp
+              mountPath: /tmp
           resources:
             requests:
               cpu: 200m
@@ -60,3 +75,9 @@ spec:
             readOnlyRootFilesystem: false  # runs write temp files; tighten with emptyDir later
             capabilities:
               drop: ["ALL"]
+      volumes:
+        - name: resources
+          persistentVolumeClaim:
+            claimName: forgeflow-resources
+        - name: tmp
+          emptyDir: {}

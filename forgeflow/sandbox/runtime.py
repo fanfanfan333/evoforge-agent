@@ -565,7 +565,11 @@ class WorkspaceManager:
                     info = path.lstat()
                 else:
                     continue
-            if stat.S_ISLNK(info.st_mode) or not stat.S_ISDIR(info.st_mode):
+            # Windows directory junctions have the directory bit set too.
+            redirected = bool(
+                getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+            )
+            if redirected or stat.S_ISLNK(info.st_mode) or not stat.S_ISDIR(info.st_mode):
                 raise SandboxConfigurationError(
                     f"sandbox workspace component {str(path)!r} is not a trusted "
                     "directory (symlink or non-directory planted in the chain?)"

@@ -35,7 +35,7 @@ from forgeflow.queue.schedules import (
     get_schedule_store,
     update_schedule,
 )
-from forgeflow.queue.service import enqueue_task
+from forgeflow.queue.service import QueueIdempotencyConflict, enqueue_task
 from forgeflow.queue.store import get_task_queue_store
 from forgeflow.rbac.models import UserContext
 from forgeflow.runtime.orchestrator import strip_reserved_context
@@ -87,7 +87,7 @@ async def enqueue_queued_task(
 ):
     """Enqueue a task for a worker. Idempotent: a replay of the same
     ``idempotency_key`` under this tenant returns the existing row
-    (200), it does not enqueue a second run."""
+    (200). Reusing a key with a different task or owner returns 409."""
     store = get_task_queue_store()
     try:
         row = await asyncio.to_thread(
@@ -106,6 +106,8 @@ async def enqueue_queued_task(
             idempotency_key=request.idempotency_key,
             max_attempts=request.max_attempts,
         )
+    except QueueIdempotencyConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     logger.info(

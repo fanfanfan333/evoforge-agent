@@ -411,8 +411,8 @@ def _code_execute_feedback(payload: Any) -> str:
     """
     if not isinstance(payload, dict):
         return _canonical_json(payload)
-    cp = payload.get("codeplane") if isinstance(payload.get("codeplane"), dict) else {}
-    tests = cp.get("tests") if isinstance(cp.get("tests"), dict) else {}
+    cp = payload["codeplane"] if isinstance(payload.get("codeplane"), dict) else {}
+    tests = cp["tests"] if isinstance(cp.get("tests"), dict) else {}
     diff = str(cp.get("diff") or "")
     if payload.get("reused") is True:
         return _canonical_json(
@@ -861,7 +861,7 @@ class ReactExecutor:
             return 0
         from forgeflow.runtime.tool_executor import _canonical, _sha256
 
-        model_args = call.get("args") if isinstance(call.get("args"), dict) else {}
+        model_args = call["args"] if isinstance(call.get("args"), dict) else {}
         eff_args, _injected = ReactExecutor._effective_args(
             str(call.get("name") or ""), model_args, task, ctx, records
         )
@@ -960,6 +960,43 @@ class ReactExecutor:
         return all(s == history[-1] for s in sigs) and history[-1] == history[-2]
 
 
+    @staticmethod
+    def _planner_pair() -> tuple[Any, Any, Any]:
+        from forgeflow.runtime.orchestrator import _build_planner_models
+
+        strong, worker, models_info = _build_planner_models()
+        primary = strong or worker
+        alt = worker if strong is not None else None
+        # Two slots pointing at the same Ollama tag/daemon are not a fallback.
+        if alt is not None and primary is not None:
+            primary_info, alt_info = describe_model(primary), describe_model(alt)
+            if (
+                primary_info.get("llm_type") == alt_info.get("llm_type") == "chat-ollama"
+                and primary_info == alt_info
+            ):
+                alt = None
+        return primary, alt, models_info
+
+    def _model_tools(self, task: Any, ctx: Any) -> list[str]:
+        from forgeflow.runtime.orchestrator import _plan_tool_allowlist
+
+        full_allowlist = _plan_tool_allowlist(ctx.role)
+        from forgeflow.mcp.client.registry import visible_tools
+        full_allowlist = list(full_allowlist) + visible_tools(ctx.tenant_id, ctx.role)
+        # INC17 §11-A — the model-visible set excludes the platform-forced closing
+        # step (``report.render``); the two are carried under **separate keys** so
+        # they can never be conflated.
+        model_tools = [t for t in full_allowlist if t not in {_planning.REPORT_TOOL, "tools.search"}]
+        restricted_tools = getattr(ctx, "allowed_tools", None)
+        if restricted_tools is not None:
+            model_tools = [t for t in model_tools if t in restricted_tools]
+        # GAPFIX-INC47 (F-127) — the resource-type-derived narrowing the user
+        # authorized: when the run has a real declared data file to profile (and
+        # no explicit ``table``), offer ``analysis.profile`` (moved first) instead
+        # of ``data.query``. Keyed on ``explicit_inputs`` — the resource seam's
+        # dereference, a real platform signal — never an intent keyword-match.
+        return self._narrow_tools_for_declared_data(task, ctx, model_tools)
+
     async def _run_loop(
         self,
         task: Any,
@@ -986,41 +1023,14 @@ class ReactExecutor:
         from forgeflow.runtime.dispatcher import is_run_cancelled
         from forgeflow.runtime.gate import check_tool_permission, describe_denial
         from forgeflow.runtime.orchestrator import (
-            _build_planner_models,
             _default_executor,
-            _plan_tool_allowlist,
             _policy_label,
             _record_invocation,
             _simulate_failure,
         )
 
-        strong, worker, models_info = _build_planner_models()
-        primary = strong or worker
-        alt = worker if strong is not None else None
-        # Two slots pointing at the same Ollama tag/daemon are not a fallback.
-        if alt is not None and primary is not None:
-            primary_info, alt_info = describe_model(primary), describe_model(alt)
-            if (
-                primary_info.get("llm_type") == alt_info.get("llm_type") == "chat-ollama"
-                and primary_info == alt_info
-            ):
-                alt = None
-        full_allowlist = _plan_tool_allowlist(ctx.role)
-        from forgeflow.mcp.client.registry import visible_tools
-        full_allowlist = list(full_allowlist) + visible_tools(ctx.tenant_id, ctx.role)
-        # INC17 §11-A — the model-visible set excludes the platform-forced closing
-        # step (``report.render``); the two are carried under **separate keys** so
-        # they can never be conflated.
-        model_tools = [t for t in full_allowlist if t not in {_planning.REPORT_TOOL, "tools.search"}]
-        restricted_tools = getattr(ctx, "allowed_tools", None)
-        if restricted_tools is not None:
-            model_tools = [t for t in model_tools if t in restricted_tools]
-        # GAPFIX-INC47 (F-127) — the resource-type-derived narrowing the user
-        # authorized: when the run has a real declared data file to profile (and
-        # no explicit ``table``), offer ``analysis.profile`` (moved first) instead
-        # of ``data.query``. Keyed on ``explicit_inputs`` — the resource seam's
-        # dereference, a real platform signal — never an intent keyword-match.
-        model_tools = self._narrow_tools_for_declared_data(task, ctx, model_tools)
+        primary, alt, models_info = self._planner_pair()
+        model_tools = self._model_tools(task, ctx)
         platform_forced_tools = [_planning.REPORT_TOOL]
 
         max_iterations = _resolve_max_iterations(task)
@@ -1146,7 +1156,7 @@ class ReactExecutor:
                     "provider": "ollama", "model": model, "retryable": False,
                 })
                 return [], [message]
-            if restricted_tools is not None:
+            if getattr(ctx, "allowed_tools", None) is not None:
                 return [], ["模型不可用，未执行受控子任务"]
             # No model could be built ⇒ honest deterministic degradation.
             logger.warning("ReAct runtime: no model available; using the deterministic executor")
@@ -1481,7 +1491,7 @@ class ReactExecutor:
                     answer = await self._ainvoke(
                         primary,
                         alt if (alt is not None and alt is not primary) else None,
-                        prompt,
+                        list(prompt),
                         run_id=run_id,
                         turn=model_calls,
                     )

@@ -224,3 +224,32 @@ test('checkpoint recovery uses the displayed version and never sends a follow-up
   expect(resumed).toEqual({version:7})
   expect(state.requests.length).toBe(1)
 })
+
+for (const reason of ['early EOF', 'subscriber overflow']) {
+  test('chat recovers from ' + reason + ' without reporting completion', async ({ page }) => {
+    const state = await workspace(page, true)
+    const events = '**/api/runs/*/events'
+    await page.route(events, route => route.fulfill({
+      status: 200,
+      contentType: 'text/event-stream',
+      body: reason === 'early EOF' ? '' : 'data: {"event":"error","reason":"subscriber_overflow"}\n\ndata: [DONE]\n\n',
+    }))
+    const stream = page.waitForResponse(response => response.url().endsWith('/events'))
+    const input = page.getByTestId('chat-composer-input')
+    await input.fill('检查执行状态')
+    await input.press('Enter')
+    await stream
+    const summary = page.getByTestId('chat-exec-trace-summary')
+    await expect(summary).toContainText('正在处理')
+    await expect(page.getByTestId('chat-exec-live')).toBeVisible()
+    if (reason === 'early EOF') {
+      state.runs[0].status = 'completed'
+      await expect(page.getByTestId('chat-agent-reply')).toContainText('检查完成')
+    } else {
+      state.runs[0].status = 'awaiting_approval'
+      await expect(summary).toContainText('待审批')
+      await expect(summary).not.toContainText('已完成')
+    }
+    await expect(page.getByTestId('chat-exec-live')).toHaveCount(0)
+  })
+}

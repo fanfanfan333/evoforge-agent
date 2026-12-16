@@ -9,14 +9,14 @@ function load(filename) {
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText
   const exports = {}
   new Function('require', 'exports', code)(
-    (name) => name.startsWith('.') ? load(path.join(path.dirname(filename), `${name}.ts`)) : require(name),
+    (name) => name.endsWith('/client') ? { getToken: () => null } : name.startsWith('.') ? load(path.join(path.dirname(filename), `${name}.ts`)) : require(name),
     exports,
   )
   return exports
 }
 
 const root = process.env.FORGEFLOW_FRONTEND_ROOT || path.join(__dirname, '..')
-const { detailToStages, deriveMissingInputs } = load(path.join(root, 'src/views/runs/realRun.ts'))
+const { detailToStages, deriveMissingInputs, deliveryState } = load(path.join(root, 'src/views/runs/realRun.ts'))
 const invocations = [
   { step_id: 'run:0:0', tool: 'docs.parse', summary: '旧尝试', latency_ms: 8, executed: true },
   { step_id: 'run:1:0', tool: 'docs.parse', summary: '实际结果', latency_ms: 31, executed: true },
@@ -74,4 +74,40 @@ test('a legacy step without an ID never guesses between attempts', () => {
   assert.equal(ambiguous.summary, '仅显示记录的步骤描述')
   assert.equal(ambiguous.durationMs, null)
   assert.equal(unique.summary, '实际结果')
+})
+
+test('polling never invents a completion while running or awaiting approval', () => {
+  const { synthEvents } = load(path.join(root, 'src/hooks/useRunEvents.ts'))
+  for (const status of ['running', 'queued', 'awaiting_approval']) {
+    assert.deepEqual(synthEvents({ run_id: 'r', status }).map(e => e.type), ['run.started'])
+  }
+  assert.equal(synthEvents({ run_id: 'r', status: 'completed' }).at(-1).type, 'run.completed')
+})
+
+test('SSE overflow and early EOF trigger recovery, only a terminal event finishes', async (t) => {
+  const { subscribeRunEvents } = load(path.join(root, 'src/api/sse.ts'))
+  const fetch = global.fetch
+  t.after(() => { global.fetch = fetch })
+  for (const [body, expected] of [
+    ['data: {"event":"error","reason":"subscriber_overflow"}\n\ndata: [DONE]\n\n', 'error'],
+    ['data: {"type":"run.started"}\n\n', 'error'],
+    ['data: [DONE]\n\n', 'error'],
+    ['data: {"type":"run.completed"}\n\ndata: [DONE]\n\n', 'done'],
+  ]) {
+    global.fetch = async () => new Response(body)
+    const result = await new Promise(resolve => subscribeRunEvents('r', {
+      onDone: () => resolve('done'), onError: () => resolve('error'),
+    }))
+    assert.equal(result, expected)
+  }
+})
+
+test('approval and active statuses take precedence over a stale completion timestamp', () => {
+  for (const completed_at of [null, '2026-10-07T08:00:05Z']) {
+    for (const status of ['awaiting_approval', 'pending_approval', 'paused']) {
+      assert.equal(deliveryState({ status, completed_at }).state, 'need_approval')
+    }
+    assert.equal(deliveryState({ status: 'running', completed_at }).state, 'waiting')
+    assert.equal(deliveryState({ status: 'failed', completed_at }).state, 'failed')
+  }
 })

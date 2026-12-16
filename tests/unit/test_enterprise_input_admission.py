@@ -198,7 +198,7 @@ def test_owned_persisted_run_is_readable_when_not_in_history_cache(monkeypatch):
     asyncio.run(get_workspace_store().save(WorkspaceRunRecord(
         run_id="older-run", session_id="older-run", tenant_id="tenant-a",
         actor_user_id="user-a", intent="older")))
-    monkeypatch.setattr(runs, "ensure_tenant_history", AsyncMock())
+    monkeypatch.setattr(runs, "recent_owner_runs", AsyncMock(side_effect=AssertionError))
     with client_for() as client:
         assert client.get("/runs/older-run").status_code == 200
 
@@ -503,7 +503,7 @@ async def test_continuation_keeps_multiple_delivered_files_and_other_input_types
         run_id="multiple-files", tenant_id="tenant-a", session_id="multiple-files",
         declared_inputs={"resources": [original.id, other.id]},
         artifacts=[{"format": "text", "content_ref": ref, "title": name}
-                   for ref, name in zip(refs, ("one.txt", "two.txt"))],
+                   for ref, name in zip(refs, ("one.txt", "two.txt"), strict=True)],
     ))
     scope = await prepare_input_scope(
         TaskCreate(context={"continued_from_run_id": "multiple-files"}),

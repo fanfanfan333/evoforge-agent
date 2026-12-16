@@ -9,12 +9,17 @@ cron/webhook slices cannot drift apart.
 
 from __future__ import annotations
 
+import json
 import uuid
 from typing import Any
 
 from forgeflow.queue.store import DEFAULT_MAX_ATTEMPTS, QueuedTask, TaskQueueStore
 
-__all__ = ["enqueue_task", "normalise_task_payload"]
+__all__ = ["QueueIdempotencyConflict", "enqueue_task", "normalise_task_payload"]
+
+
+class QueueIdempotencyConflict(ValueError):
+    """An existing key belongs to a different owner or task."""
 
 
 def normalise_task_payload(task: dict[str, Any]) -> dict[str, Any]:
@@ -59,10 +64,17 @@ def enqueue_task(
     """
     payload = normalise_task_payload(task)
     key = (idempotency_key or "").strip() or uuid.uuid4().hex
-    return store.enqueue(
+    row = store.enqueue(
         tenant_id,
         owner_id=owner_id,
         task=payload,
         idempotency_key=key,
         max_attempts=max(1, int(max_attempts)),
     )
+    # Both stores atomically return the original normalized request on conflict.
+    # Compare that persisted value directly, including JSON boolean vs number types.
+    if row.owner_id != owner_id or json.dumps(row.task, sort_keys=True) != json.dumps(
+        payload, sort_keys=True
+    ):
+        raise QueueIdempotencyConflict("Idempotency key already used for a different task")
+    return row

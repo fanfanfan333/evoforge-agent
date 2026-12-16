@@ -31,6 +31,7 @@ from pydantic import BaseModel, Field
 from forgeflow.api.dependencies import get_current_user
 from forgeflow.api.hub_deps import resolve_tenant
 from forgeflow.events.processed_events import get_processed_event_store
+from forgeflow.queue.service import QueueIdempotencyConflict
 from forgeflow.queue.store import get_task_queue_store
 from forgeflow.queue.webhooks import (
     WebhookAuthError,
@@ -216,7 +217,7 @@ async def trigger_queued_webhook(webhook_id: str, request: TriggerRequest):
         raise HTTPException(
             status_code=403, detail="Trigger signature invalid or expired"
         ) from None
-    except WebhookReplayError:
+    except (WebhookReplayError, QueueIdempotencyConflict):
         raise HTTPException(status_code=409, detail="Trigger event already processed") from None
     except WebhookUnavailableError:
         raise HTTPException(

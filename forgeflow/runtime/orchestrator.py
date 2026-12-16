@@ -30,9 +30,10 @@ import copy
 import logging
 import os
 import time
+from collections import OrderedDict
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from forgeflow.config import get_settings
 from forgeflow.experience.extractor import ExperienceExtractor
@@ -200,32 +201,13 @@ def _declared_inputs(task: TaskCreate) -> dict[str, Any]:
 def _scoped_parent(parent_id: str) -> Any | None:
     from forgeflow.runtime.input_scope import current_input_scope
 
-    parent = get_run_store().get(parent_id)
     scope = current_input_scope.get()
-    if parent is not None and scope is not None and parent.tenant_id != scope.tenant_id:
+    if scope is not None:
+        for parent in [getattr(scope, "handoff_source", None), *scope.parents]:
+            if parent is not None and parent.run_id == parent_id:
+                return parent if parent.tenant_id == scope.tenant_id else None
         return None
-    if parent is not None:
-        return parent
-    # 2026-10-30 handoff audit: the old code only looked in the
-    # in-process MemoryRunStore, so a handoff_from_run_id / continued
-    # parent from before an API restart was reported "不存在或无权访问"
-    # even though the source run is persisted in the workspace store
-    # (Postgres). A cross-project handoff must survive a restart —
-    # that is the whole point of naming a run by id. Fall back to the
-    # workspace store, with the same tenant check; the caller's
-    # tenant/user checks in build_handoff_results / build_handoff_payload
-    # still apply on top, and any store failure degrades to None.
-    try:
-        from forgeflow.workspace.store import get_workspace_store
-
-        stored = get_workspace_store().get(parent_id)
-    except Exception:  # noqa: BLE001 — store failure ⇒ no parent, never guessed
-        return None
-    if stored is None:
-        return None
-    if scope is not None and getattr(stored, "tenant_id", None) not in (None, scope.tenant_id):
-        return None
-    return stored
+    return get_run_store().get(parent_id)
 
 
 def _resolve_resource_inputs(context: dict[str, Any]) -> dict[str, Any]:
@@ -1738,23 +1720,14 @@ def _handoff_document_paths(
         if isinstance(explicit, list):
             items = [i for i in explicit if isinstance(i, dict)]
         elif isinstance((context or {}).get("handoff_from_run_id"), str):
-            from forgeflow.runtime.result_handoff import build_handoff_results
-            from forgeflow.workspace.store import get_workspace_store
+            from forgeflow.runtime.input_scope import current_input_scope
 
-            source = get_workspace_store().get((context or {})["handoff_from_run_id"])
-            # Tenant/user fail-closed check first (raises on foreign run).
-            build_handoff_results(source, tenant_id=tenant_id, user_id=user_id)
-            # 2026-10-30 handoff audit: the old code then iterated the
-            # *derived items* for content_ref/title — but
-            # build_handoff_results items are {kind, source, content,
-            # truncated} only (the validator forbids content_ref), so
-            # every derived item was skipped and this function ALWAYS
-            # returned [] for handoff_from_run_id. The parent and the
-            # delegation child could therefore never document.inspect
-            # the derived DOCX; only the code engine (which reads the
-            # inline content) worked, masking the break. Derived paths
-            # must come from the source run's own artifacts, whose
-            # content_refs are the audit identity, not from the items.
+            scope = current_input_scope.get()
+            source = getattr(scope, "handoff_source", None)
+            if (source is None or source.run_id != context["handoff_from_run_id"].strip()
+                    or (tenant_id is not None and source.tenant_id != tenant_id)
+                    or (user_id is not None and source.actor_user_id != user_id)):
+                return [], []
             artifacts = [a for a in (getattr(source, "artifacts", None) or []) if isinstance(a, dict)]
             items = [
                 {"content_ref": a.get("content_ref"), "title": a.get("title") or a.get("kind") or "artifact"}
@@ -2049,6 +2022,9 @@ def _record_invocation(
     view for input resolution without re-reading the cumulative trail.
     """
     payload = invocation.to_dict()
+    # Mint once at admission to the cumulative run trail. Exported observations
+    # carry the same ID, including when a replan reuses a step index.
+    payload["invocation_id"] = new_id()
     task.context.setdefault("tool_invocations", []).append(payload)
     if records is not None:
         records.append(payload)
@@ -2078,6 +2054,11 @@ class RequestContext:
     retrieval_trace: dict[str, Any] | None = None
     injected_memory: list[dict[str, Any]] = field(default_factory=list)
 
+    # Process-local execution state, excluded from dataclass serialization.
+    if TYPE_CHECKING:
+        _skill_read_versions: dict[str, tuple[Any, ...]] = field(init=False)
+        _functional_skill_version: Any = field(init=False)
+
 
 def strip_reserved_context(context: dict[str, Any] | None) -> dict[str, Any]:
     """Drop ``_``-prefixed keys from caller-supplied task context.
@@ -2103,6 +2084,13 @@ class TaskCreate:
     title: str = ""
     workflow_type: str = "generic"
     context: dict[str, Any] = field(default_factory=dict)
+
+    if TYPE_CHECKING:
+        _enable_recovery: bool = field(init=False)
+        _functional_eval: bool = field(init=False)
+        _recovery_state: dict[str, Any] = field(init=False)
+        _recovery_source: str = field(init=False)
+        _recovery_session: tuple[Any, dict[str, Any]] = field(init=False)
 
 
 @dataclass
@@ -2289,10 +2277,32 @@ class RunRecord:
 class MemoryRunStore:
     """In-process run store (offline profile)."""
 
-    def __init__(self) -> None:
+    def __init__(self, retained_runs: int = 256) -> None:
         self._runs: dict[str, RunRecord] = {}
+        self._retained_runs = max(1, retained_runs)
+        self._persisted: OrderedDict[str, None] = OrderedDict()
+        self._local_only: set[str] = set()
+
+    def local_only(self, run_id: str) -> bool:
+        return run_id in self._local_only
+
+    def mark_persisted(self, record: RunRecord) -> RunRecord:
+        """Limit durable terminal records. Offline runs also back the cost ledger."""
+        from forgeflow.workspace.store import TERMINAL_STATUSES
+
+        if self._runs.get(record.run_id) is not record:
+            return record
+        self._local_only.discard(record.run_id)
+        if record.status in TERMINAL_STATUSES and get_settings().storage_backend.lower() == "postgres":
+            self._persisted[record.run_id] = None
+            if len(self._persisted) > self._retained_runs:
+                oldest, _ = self._persisted.popitem(last=False)
+                self._runs.pop(oldest, None)
+        return record
 
     def save(self, record: RunRecord) -> RunRecord:
+        self._persisted.pop(record.run_id, None)
+        self._local_only.add(record.run_id)
         self._runs[record.run_id] = record
         return record
 
@@ -2300,6 +2310,8 @@ class MemoryRunStore:
         return self._runs.get(run_id)
 
     def discard(self, run_id: str) -> None:
+        self._local_only.discard(run_id)
+        self._persisted.pop(run_id, None)
         self._runs.pop(run_id, None)
 
     def list(self, tenant_id: str | None = None, limit: int = 20, *, actor_user_id: str | None = None) -> list[RunRecord]:
@@ -2354,7 +2366,7 @@ class MemoryRunStore:
             and (actor_user_id is None or record.actor_user_id == actor_user_id)
         ]
         for run_id in doomed:
-            del self._runs[run_id]
+            self.discard(run_id)
         return len(doomed)
 
 
@@ -2460,6 +2472,7 @@ async def persist_workspace_record(record: RunRecord) -> None:
         from forgeflow.workspace.store import get_workspace_store
 
         await get_workspace_store().save(WorkspaceRunRecord.from_run_record(record))
+        get_run_store().mark_persisted(record)
     except Exception as exc:  # noqa: BLE001 — persistence must never break a run
         logger.warning("workspace persistence skipped for %s: %s", record.run_id, exc)
 
@@ -3916,7 +3929,7 @@ def _assemble_codeplane(
     # unchanged (INC16 local-only route); the note makes the trade-off
     # visible wherever the codeplane result is read, instead of living
     # only in configuration documentation.
-    engine = merged.get("engine") if isinstance(merged.get("engine"), dict) else {}
+    engine = merged["engine"] if isinstance(merged.get("engine"), dict) else {}
     if engine.get("transport") == "subprocess":
         merged["transport_risk"] = (
             "代码以 subprocess 传输在宿主进程环境中执行，未使用容器隔离；"
@@ -4067,8 +4080,6 @@ async def run_task(task: TaskCreate, ctx: RequestContext, **kwargs: Any) -> RunH
     recovery_token = None
     recovery_store = None
     recovery_id = kwargs.get("run_id")
-    from forgeflow.runtime.lifecycle_hooks import run_lifecycle_hooks
-
     # Run session lease (forgeflow.runtime.run_lease): a run may be
     # executed by exactly one worker at a time. Mint the run id up front
     # (_run_task accepts a pre-minted id) so the lease has a stable key
@@ -4078,6 +4089,7 @@ async def run_task(task: TaskCreate, ctx: RequestContext, **kwargs: Any) -> RunH
     # released (token-checked) in the finally below.
     import contextlib
 
+    from forgeflow.runtime.lifecycle_hooks import run_lifecycle_hooks
     from forgeflow.runtime.run_lease import (
         SYSTEM_LEASE_TENANT,
         RunLeaseHeldError,
@@ -4143,11 +4155,13 @@ async def run_task(task: TaskCreate, ctx: RequestContext, **kwargs: Any) -> RunH
         ctx._skill_read_versions = {key: tuple(value) for key, value in (getattr(task, "_recovery_state", None) or {}).get("skill_versions", {}).items()}
         # Evidence is not retained in recovery checkpoints; an interrupted handoff needs reconciliation.
         if getattr(task, "_enable_recovery", False) and recovery_id and not task.context.get("handoff_results"):
+            if ctx.tenant_id is None:
+                raise RecoveryBlocked("Recovery requires a tenant")
             selected_recovery_store = RecoveryStore()
             versions = input_versions(scope)
             if restored and versions != restored.get("input_versions"):
                 raise RecoveryBlocked("输入文件版本已变化，禁止基于过期检查点继续")
-            initial = {"task": {"intent": task.intent, "title": task.title, "workflow_type": task.workflow_type,
+            initial: dict[str, Any] = {"task": {"intent": task.intent, "title": task.title, "workflow_type": task.workflow_type,
                                 "context": dict(task.context)},
                        "input_versions": versions, "budget": budget.snapshot(), "messages": [],
                        "source_run_id": getattr(task, "_recovery_source", ""), "inflight": False,
@@ -4190,7 +4204,8 @@ async def run_task(task: TaskCreate, ctx: RequestContext, **kwargs: Any) -> RunH
             snapshot = budget.snapshot()
             recovery_error = None
             try:
-                if recovery_store is not None and not lease_session.lost:
+                if (recovery_store is not None and recovery_id and ctx.tenant_id is not None
+                        and not lease_session.lost):
                     saved = recovery_store.get(ctx.tenant_id, ctx.user_id, recovery_id)["state"]
                     saved["budget"] = snapshot
                     record = get_run_store().get(recovery_id)
@@ -4396,6 +4411,46 @@ def _missing_continuation_error(
         + (ref or "（未命名）")
         + " 在链上无任何父任务持有，父派生输入已被扣住且任务未交付，判为失败而非部分完成"
     ]
+
+
+async def _persist_final_record(
+    task: TaskCreate, ctx: RequestContext, record: RunRecord, llm_meta: dict[str, Any] | None
+) -> dict[str, Any] | None:
+    """Snapshot receipts and budget before publishing the terminal event."""
+    get_run_store().save(record)
+    if (record.llm.get("acceptance") or {}).get("requirements"):
+        record.llm["execution_receipts"] = [
+            {key: invocation.get(key) for key in ("step_id", "tool", "status", "executed", "result_ref")}
+            for invocation in record.tool_invocations
+        ]
+    from forgeflow.context.viking_sync import queue_run
+    if not getattr(task, "_functional_eval", False):
+        await queue_run(ctx, record)
+    else:
+        record.llm["evaluation_only"] = True
+
+    # INC32 ADR-02 — persist the header / relationship / artifacts projection.
+    # Best-effort: the in-process record above stays authoritative for
+    # ``GET /runs/{id}``; this is what survives a restart.
+    from forgeflow.runtime.execution_budget import current_budget
+
+    execution_budget = current_budget.get()
+    if execution_budget is not None:
+        record.llm["execution_budget"] = execution_budget.snapshot()
+    await persist_workspace_record(record)
+
+    # Learning cannot change execution success or run another model in the user's budget.
+    from forgeflow.skills.learning import suggest_from_run, verified_run
+
+    if not getattr(task, "_functional_eval", False) and verified_run(record):
+        try:
+            record.llm["learning"] = await asyncio.wait_for(suggest_from_run(record), timeout=5)
+        except Exception as exc:  # noqa: BLE001 — candidate housekeeping never fails the task
+            record.llm["learning"] = {"status": "unavailable", "reason": str(exc)}
+            logger.warning("skill learning unavailable for %s: %s", record.run_id, exc)
+        await persist_workspace_record(record)
+        return record.llm
+    return llm_meta
 
 
 async def _run_task(
@@ -5006,39 +5061,7 @@ async def _run_task(
         # observable ③ proof, carried through to RunDetailResponse.
         verdict_funnel_dropped_errors=list(funnel_dropped),
     )
-    get_run_store().save(record)
-    if (record.llm.get("acceptance") or {}).get("requirements"):
-        record.llm["execution_receipts"] = [
-            {key: invocation.get(key) for key in ("step_id", "tool", "status", "executed", "result_ref")}
-            for invocation in record.tool_invocations
-        ]
-    from forgeflow.context.viking_sync import queue_run
-    if not getattr(task, "_functional_eval", False):
-        await queue_run(ctx, record)
-    else:
-        record.llm["evaluation_only"] = True
-
-    # INC32 ADR-02 — persist the header / relationship / artifacts projection.
-    # Best-effort: the in-process record above stays authoritative for
-    # ``GET /runs/{id}``; this is what survives a restart.
-    from forgeflow.runtime.execution_budget import current_budget
-
-    execution_budget = current_budget.get()
-    if execution_budget is not None:
-        record.llm["execution_budget"] = execution_budget.snapshot()
-    await persist_workspace_record(record)
-
-    # Learning cannot change execution success or run another model in the user's budget.
-    from forgeflow.skills.learning import suggest_from_run, verified_run
-
-    if not getattr(task, "_functional_eval", False) and verified_run(record):
-        try:
-            record.llm["learning"] = await asyncio.wait_for(suggest_from_run(record), timeout=5)
-        except Exception as exc:  # noqa: BLE001 — candidate housekeeping never fails the task
-            record.llm["learning"] = {"status": "unavailable", "reason": str(exc)}
-            logger.warning("skill learning unavailable for %s: %s", record.run_id, exc)
-        llm_meta = record.llm
-        await persist_workspace_record(record)
+    llm_meta = await _persist_final_record(task, ctx, record, llm_meta)
 
     await bus.emit(
         run_id,

@@ -89,6 +89,14 @@ class WorkspaceStore(Protocol):
         """The runs of one session, oldest first (the conversation order)."""
         ...
 
+    async def claim(self, record: WorkspaceRunRecord) -> bool: ...
+
+    async def recent_runs(
+        self, tenant_id: str | None, actor_user_id: str, limit: int
+    ) -> tuple[list[WorkspaceRunRecord], int]:
+        """Return one owner's most recent runs and their unsliced count."""
+        ...
+
     async def list_recent_for_tenant(
         self, tenant_id: str | None, limit: int = 200
     ) -> list[WorkspaceRunRecord]:
@@ -107,12 +115,7 @@ class WorkspaceStore(Protocol):
         ...
 
     async def interrupt_stale_running(self) -> int:
-        """Mark every still-``running`` run ``interrupted``; return the count.
-
-        Used once at startup: the in-process task references are necessarily
-        gone after a restart, so a row left ``running`` is honestly reported as
-        ``interrupted`` rather than pretending it finished.
-        """
+        """Interrupt abandoned running rows without changing approvals or live leases."""
         ...
 
     async def soft_delete_session(
@@ -146,7 +149,7 @@ def _session_groups(records: list[WorkspaceRunRecord], limit: int) -> list[dict[
         by_session.setdefault(sid, []).append(rec)
     groups: list[dict[str, Any]] = []
     for sid, runs in by_session.items():
-        ordered = sorted(runs, key=lambda r: r.created_at or "")
+        ordered = sorted(runs, key=lambda r: (r.created_at or "", r.run_id))
         earliest = ordered[0]
         latest = ordered[-1]
         groups.append(
@@ -159,7 +162,7 @@ def _session_groups(records: list[WorkspaceRunRecord], limit: int) -> list[dict[
                 "_latest_at": latest.created_at,
             }
         )
-    groups.sort(key=lambda g: g["_latest_at"] or "", reverse=True)
+    groups.sort(key=lambda g: (g["_latest_at"] or "", g["session_id"]), reverse=True)
     for group in groups:
         group.pop("_latest_at", None)
     return groups[: max(limit, 0)]
@@ -250,6 +253,16 @@ class MemoryWorkspaceStore(TenantScopedRepository):
         rows.sort(key=lambda r: r.created_at or "")
         return [_clone(r) for r in rows]
 
+    async def recent_runs(
+        self, tenant_id: str | None, actor_user_id: str, limit: int
+    ) -> tuple[list[WorkspaceRunRecord], int]:
+        rows = [
+            r for r in _STORE.get(self.scope_key(tenant_id), {}).values()
+            if r.deleted_at is None and r.actor_user_id == actor_user_id
+        ]
+        rows.sort(key=lambda r: (r.created_at, r.run_id), reverse=True)
+        return [_clone(r) for r in rows[:limit]], len(rows)
+
     async def list_recent_for_tenant(
         self, tenant_id: str | None, limit: int = 200
     ) -> list[WorkspaceRunRecord]:
@@ -265,19 +278,27 @@ class MemoryWorkspaceStore(TenantScopedRepository):
         key = self.scope_key(tenant_id)
         async with _LOCK:
             record = _STORE.get(key, {}).get(run_id)
-            if record is not None and record.status not in TERMINAL_STATUSES:
+            if record is not None and record.status == "running":
                 record.status = INTERRUPTED_STATUS
                 record.updated_at = WorkspaceRunRecord(
                     run_id=record.run_id, tenant_id=record.tenant_id, session_id=record.session_id
                 ).updated_at
 
     async def interrupt_stale_running(self) -> int:
+        from forgeflow.runtime.run_lease import InMemoryRunLeaseStore, get_run_lease_store
+
         count = 0
+        leases = get_run_lease_store()
         async with _LOCK:
-            for bucket in _STORE.values():
+            for tenant, bucket in _STORE.items():
                 for record in bucket.values():
-                    if record.status not in TERMINAL_STATUSES:
-                        record.status = INTERRUPTED_STATUS
+                    if record.status == "running" and record.deleted_at is None:
+                        if isinstance(leases, InMemoryRunLeaseStore):
+                            lease = leases.peek(tenant, record.run_id)
+                            if lease and leases.validate(tenant, record.run_id, lease.owner, lease.fencing_token):
+                                continue
+                        record.status = record.outcome = INTERRUPTED_STATUS
+                        record.updated_at = _now_iso()
                         count += 1
         return count
 
@@ -454,34 +475,40 @@ class PgWorkspaceStore(TenantScopedRepository):
         pool = await self._get_pool()
         async with tenant_connection(pool, tenant_id) as conn:
             rows = await conn.fetch(
-                "SELECT w.* FROM workspace_runs w "
-                "WHERE w.tenant_id IS NOT DISTINCT FROM $1 AND w.deleted_at IS NULL "
-                "AND ($2::text IS NULL OR (w.actor_user_id = $2 AND NOT EXISTS "
-                "(SELECT 1 FROM workspace_runs other WHERE other.tenant_id IS NOT DISTINCT FROM $1 "
-                "AND other.session_id = w.session_id AND other.deleted_at IS NULL "
-                "AND other.actor_user_id IS DISTINCT FROM $2))) "
-                "ORDER BY w.created_at DESC",
-                self.scope_key(tenant_id),
-                actor_user_id,
+                """
+                WITH visible AS (
+                    SELECT COALESCE(NULLIF(session_id,''),run_id) AS sid, run_id,
+                           created_at, title, intent, status, actor_user_id
+                    FROM workspace_runs WHERE tenant_id=$1 AND deleted_at IS NULL
+                ), page AS (
+                    SELECT sid, count(*) AS run_count, max(created_at) AS last_at
+                    FROM visible GROUP BY sid
+                    HAVING $2::text IS NULL OR bool_and(actor_user_id IS NOT DISTINCT FROM $2)
+                    ORDER BY last_at DESC, sid DESC LIMIT $3
+                )
+                SELECT p.sid AS session_id, p.run_count, min(v.created_at) AS created_at,
+                       (array_agg(COALESCE(NULLIF(v.title,''),left(v.intent,60))
+                           ORDER BY v.created_at, v.run_id))[1] AS title,
+                       (array_agg(v.status ORDER BY v.created_at DESC, v.run_id DESC))[1] AS latest_status
+                FROM page p JOIN visible v USING (sid)
+                GROUP BY p.sid, p.run_count, p.last_at ORDER BY p.last_at DESC, p.sid DESC
+                """,
+                self.scope_key(tenant_id), actor_user_id, max(0, limit),
             )
-        return _session_groups([self._to_record(r) for r in rows], limit)
+        return [dict(row) for row in rows]
 
     async def count_sessions(self, tenant_id: str | None, *, actor_user_id: str | None = None) -> int:
-        # Same WHERE as list_sessions above; group without slicing.
         pool = await self._get_pool()
         async with tenant_connection(pool, tenant_id) as conn:
-            rows = await conn.fetch(
-                "SELECT w.* FROM workspace_runs w "
-                "WHERE w.tenant_id IS NOT DISTINCT FROM $1 AND w.deleted_at IS NULL "
-                "AND ($2::text IS NULL OR (w.actor_user_id = $2 AND NOT EXISTS "
-                "(SELECT 1 FROM workspace_runs other WHERE other.tenant_id IS NOT DISTINCT FROM $1 "
-                "AND other.session_id = w.session_id AND other.deleted_at IS NULL "
-                "AND other.actor_user_id IS DISTINCT FROM $2))) "
-                "ORDER BY w.created_at DESC",
-                self.scope_key(tenant_id),
-                actor_user_id,
-            )
-        return len(_session_groups([self._to_record(r) for r in rows], len(rows)))
+            return int(await conn.fetchval(
+                """SELECT count(*) FROM (
+                    SELECT COALESCE(NULLIF(session_id,''),run_id)
+                    FROM workspace_runs WHERE tenant_id=$1 AND deleted_at IS NULL
+                    GROUP BY 1
+                    HAVING $2::text IS NULL OR bool_and(actor_user_id IS NOT DISTINCT FROM $2)
+                ) visible""",
+                self.scope_key(tenant_id), actor_user_id,
+            ))
 
     async def list_session_runs(
         self, tenant_id: str | None, session_id: str
@@ -497,6 +524,19 @@ class PgWorkspaceStore(TenantScopedRepository):
                 session_id,
             )
         return [self._to_record(r) for r in rows]
+
+    async def recent_runs(
+        self, tenant_id: str | None, actor_user_id: str, limit: int
+    ) -> tuple[list[WorkspaceRunRecord], int]:
+        pool = await self._get_pool()
+        async with tenant_connection(pool, tenant_id) as conn:
+            rows = await conn.fetch(
+                "SELECT w.*, count(*) OVER () AS owner_total FROM workspace_runs w "
+                "WHERE tenant_id=$1 AND actor_user_id=$2 AND deleted_at IS NULL "
+                "ORDER BY created_at DESC, run_id DESC LIMIT $3",
+                self.scope_key(tenant_id), actor_user_id, limit,
+            )
+        return [self._to_record(row) for row in rows], int(rows[0]["owner_total"]) if rows else 0
 
     async def list_recent_for_tenant(
         self, tenant_id: str | None, limit: int = 200
@@ -518,7 +558,7 @@ class PgWorkspaceStore(TenantScopedRepository):
             await conn.execute(
                 "UPDATE workspace_runs SET status=$3, updated_at=$4 "
                 "WHERE run_id=$1 AND tenant_id IS NOT DISTINCT FROM $2 "
-                "AND status NOT IN ('completed','failed','aborted','interrupted','rejected')",
+                "AND status='running'",
                 run_id,
                 self.scope_key(tenant_id),
                 INTERRUPTED_STATUS,
@@ -533,13 +573,17 @@ class PgWorkspaceStore(TenantScopedRepository):
             tenants = await conn.fetch("SELECT tenant_id FROM tenant_registry")
         import asyncio
 
-        async def interrupt(tenant) -> int:
+        async def interrupt(tenant: Any) -> int:
             async with tenant_connection(pool, tenant["tenant_id"]) as conn:
                 rows = await conn.fetch(
-                    "UPDATE workspace_runs SET status=$1,updated_at=$2 "
-                    "WHERE status NOT IN ('completed','failed','aborted','interrupted','rejected') RETURNING run_id",
+                    "UPDATE workspace_runs w SET status=$1, outcome=$1, updated_at=$2 "
+                    "WHERE w.status='running' AND w.tenant_id=$3 AND w.deleted_at IS NULL "
+                    "AND NOT EXISTS (SELECT 1 FROM run_leases l WHERE l.tenant_id=w.tenant_id "
+                    "AND l.run_id=w.run_id AND NOT l.released AND l.expires_at > now()) "
+                    "RETURNING w.run_id",
                     INTERRUPTED_STATUS,
                     WorkspaceRunRecord(run_id="_", tenant_id=tenant["tenant_id"], session_id="").updated_at,
+                    tenant["tenant_id"],
                 )
                 return len(rows)
 
