@@ -17,11 +17,17 @@ from docx.shared import Pt, RGBColor
 
 from forgeflow.documents.validation import (
     format as format_layer,
+)
+from forgeflow.documents.validation import (
     render as render_layer,
+)
+from forgeflow.documents.validation import (
     semantic as semantic_layer,
-    structural as structural_layer,
 )
 from forgeflow.documents.validation import stack as stack_mod
+from forgeflow.documents.validation import (
+    structural as structural_layer,
+)
 from forgeflow.documents.validation.verdict import (
     FAIL,
     LAYER_FORMAT,
@@ -59,7 +65,7 @@ def _rpr_target_doc() -> bytes:
     r.font.size = Pt(16)
     r.font.color.rgb = RGBColor(0x11, 0x22, 0x33)
     r.font.name = "Arial"
-    d.add_paragraph(f"区间外正文，金额 2,000.00 元。")
+    d.add_paragraph("区间外正文，金额 2,000.00 元。")
     return _save(d)
 
 

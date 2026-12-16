@@ -20,7 +20,6 @@ from forgeflow.governance.models import PolicyRecord
 from forgeflow.governance.policy_engine import PolicyEngine, _condition_matches
 from forgeflow.repositories.memory.policy_repo import MemoryPolicyRepository
 
-
 # --------------------------------------------------------------------------- #
 # Legacy semantics — must be byte-for-byte identical                           #
 # --------------------------------------------------------------------------- #

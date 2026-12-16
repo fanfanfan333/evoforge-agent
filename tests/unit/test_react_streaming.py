@@ -39,11 +39,11 @@ from forgeflow.runtime.orchestrator import (
     run_task,
 )
 from forgeflow.runtime.react_executor import (
+    _TOOL_SYNTAX_MARKERS,
     ReactExecutor,
     _content_text,
     _is_mock_model,
     _looks_like_tool_syntax,
-    _TOOL_SYNTAX_MARKERS,
 )
 from forgeflow.runtime.token_stream import (
     EVENT_TOKEN,
@@ -72,7 +72,7 @@ class _RecordingBus:
 class _ScriptedStreamBound:
     """A bound model exposing the real ``astream`` streaming surface."""
 
-    def __init__(self, model: "_ScriptedStreamModel") -> None:
+    def __init__(self, model: _ScriptedStreamModel) -> None:
         self._model = model
 
     async def ainvoke(self, messages, **kwargs):  # noqa: ANN001, ANN003

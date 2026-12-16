@@ -57,8 +57,9 @@ import hashlib
 import hmac
 import logging
 import re
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Iterable, Sequence
+from typing import Any
 
 from forgeflow.security import pii_redactor as _pii
 
@@ -366,7 +367,7 @@ def _tenant_salt(secret: str, tenant_id: str) -> bytes:
     The tenant id is opaque and never collapsed, so two tenants never share a
     salt (红线 5) and the same value hashes differently across tenants.
     """
-    return f"{secret}:{tenant_id}".encode("utf-8")
+    return f"{secret}:{tenant_id}".encode()
 
 
 class Scrubber:
@@ -436,14 +437,14 @@ class Scrubber:
         if configured is not None:
             value = (
                 configured.get_secret_value()
-                if hasattr(configured, "get_secret_value")
+                if configured is not None and hasattr(configured, "get_secret_value")
                 else str(configured)
             )
         if not value:
             api_key = getattr(self._settings, "api_secret_key", None)
             value = (
                 api_key.get_secret_value()
-                if hasattr(api_key, "get_secret_value")
+                if api_key is not None and hasattr(api_key, "get_secret_value")
                 else str(api_key or "")
             )
         if not value:

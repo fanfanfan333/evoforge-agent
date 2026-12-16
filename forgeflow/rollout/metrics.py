@@ -26,8 +26,9 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import Any, Iterable, Sequence
+from typing import Any
 
 from forgeflow.outcomes.signals import (
     FAILED_SYSTEM,
@@ -36,6 +37,8 @@ from forgeflow.outcomes.signals import (
     REVISED,
     counts_toward_rate,
     label_distribution,
+)
+from forgeflow.outcomes.signals import (
     success_rate as _success_rate,
 )
 

@@ -25,7 +25,7 @@ from forgeflow.runtime.orchestrator import RunRecord
 
 pytestmark = pytest.mark.asyncio
 
-_UTC = _dt.timezone.utc
+_UTC = _dt.UTC
 _BASE = _dt.datetime(2026, 9, 24, 9, 0, 0, tzinfo=_UTC)
 
 

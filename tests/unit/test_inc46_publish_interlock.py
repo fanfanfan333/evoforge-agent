@@ -19,8 +19,6 @@ Every test drives the real functions (never a re-implementation).
 
 from __future__ import annotations
 
-from tests.business_auth import authenticate_business_app
-
 import sys
 import types
 from types import SimpleNamespace
@@ -29,8 +27,8 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-from forgeflow.api.main import app
 from forgeflow.api.hub_schemas import ApprovePublishRequest
+from forgeflow.api.main import app
 from forgeflow.api.routers.skills import approve_publish_version
 from forgeflow.auth.jwt import create_access_token
 from forgeflow.config import get_settings
@@ -45,6 +43,7 @@ from forgeflow.skills.evolution_loop import (
     reset_evolution_state,
 )
 from forgeflow.skills.models import SkillRecord, SkillVersionRecord
+from tests.business_auth import authenticate_business_app
 
 TENANT = "tenant-interlock-1"
 SKILL_ID = "skill-interlock-1"

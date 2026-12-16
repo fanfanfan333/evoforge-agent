@@ -26,8 +26,9 @@ import asyncio
 import os
 import subprocess
 import uuid
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from starlette.applications import Starlette
 from starlette.datastructures import Headers
@@ -39,7 +40,6 @@ from starlette.websockets import WebSocket, WebSocketDisconnect
 from .conversation import ConversationRuntime, new_conversation_id
 from .models import (
     BashOutput,
-    ConversationPage,
     EventPage,
     ExecuteBashRequest,
     GitDiff,

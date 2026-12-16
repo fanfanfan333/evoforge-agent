@@ -26,6 +26,7 @@ docs/sop/12-INC9-DESIGN.md §2.3.
 
 from __future__ import annotations
 
+import builtins
 import uuid
 from datetime import UTC, datetime
 from typing import Any, Protocol, runtime_checkable
@@ -111,12 +112,12 @@ class ExperienceRepository(Protocol):
     async def find_similar(
         self,
         tenant_id: str | None,
-        embedding: list[float] | None,
+        embedding: builtins.list[float] | None,
         *,
         k: int = 10,
         min_similarity: float = 0.85,
-        tags: list[str] | None = None,
-    ) -> list[tuple[Any, float]]:
+        tags: builtins.list[str] | None = None,
+    ) -> builtins.list[tuple[Any, float]]:
         """Return ``(record, similarity)`` pairs >= ``min_similarity``.
 
         Falls back to tag/keyword overlap when ``embedding`` is ``None``.
@@ -133,7 +134,7 @@ class ExperienceRepository(Protocol):
         """Create the N:M ``experience_memory`` link (idempotent)."""
         ...
 
-    async def list_memories(self, tenant_id: str | None, experience_id: str) -> list[str]:
+    async def list_memories(self, tenant_id: str | None, experience_id: str) -> builtins.list[str]:
         """Memory ids linked to an experience."""
         ...
 

@@ -28,8 +28,8 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
-from typing import Iterable, Sequence
+from collections.abc import Iterable, Sequence
+from datetime import UTC, datetime, timedelta
 
 from forgeflow.outcomes.signals import (
     ABANDONED,
@@ -38,8 +38,8 @@ from forgeflow.outcomes.signals import (
     FAILED_SYSTEM,
     IMPLICIT_WINDOW_HOURS,
     REJECTED,
-    REVISED,
     REVERTED,
+    REVISED,
     UNKNOWN,
 )
 
@@ -110,12 +110,12 @@ def derive_label(
     if hard_pass is True and verified_at is not None:
         if kinds & REWORK_KINDS:
             return UNKNOWN
-        moment = now or datetime.now(timezone.utc)
+        moment = now or datetime.now(UTC)
         due = verified_at + timedelta(hours=window_hours)
         if due.tzinfo is None:
-            due = due.replace(tzinfo=timezone.utc)
+            due = due.replace(tzinfo=UTC)
         if moment.tzinfo is None:
-            moment = moment.replace(tzinfo=timezone.utc)
+            moment = moment.replace(tzinfo=UTC)
         if moment >= due:
             return ACCEPTED_IMPLICIT
         # 窗口未满 ⇒ 结论未定，绝不是「接受」。

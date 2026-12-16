@@ -262,7 +262,7 @@ class PostgresLifecycleStore:
     @staticmethod
     def _event_row(row: Any) -> LifecycleEvent:
         names = ("id", "tenant_id", "skill_id", "from_state", "to_state", "reason", "actor", "created_at")
-        d = dict(zip(names, row))
+        d = dict(zip(names, row, strict=False))
         return LifecycleEvent(
             id=str(d["id"]),
             tenant_id=d["tenant_id"],
@@ -335,7 +335,7 @@ class PostgresLifecycleStore:
             "description_cosine", "tool_jaccard", "status", "created_at", "decided_by",
             "decided_at", "merged_skill_id",
         )
-        d = dict(zip(names, row))
+        d = dict(zip(names, row, strict=False))
         raw = d["source_skill_ids"]
         if isinstance(raw, str):  # JSONB comes back as a python list via psycopg3
             import json

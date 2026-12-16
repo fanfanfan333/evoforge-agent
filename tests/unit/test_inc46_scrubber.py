@@ -211,7 +211,7 @@ async def test_tenant_a_never_observes_tenant_b():
 
     assert await repo.list(_TENANT_B) != []
     pats_a = await mine_eligible_experiences(_TENANT_A, repo=repo, min_support=1)
-    pats_b = await mine_eligible_experiences(_TENANT_B, repo=repo, min_support=1)
+    await mine_eligible_experiences(_TENANT_B, repo=repo, min_support=1)
     # A reads only A (support 1), B reads only B — never each other.
     assert pats_a and pats_a[0].metrics.support == 1
     assert not set(pats_a[0].source_run_ids) & {"r-b"}

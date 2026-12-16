@@ -27,7 +27,7 @@ def _tenant() -> str:
 
 
 async def test_promotable_targets_are_team_and_org():
-    assert PROMOTABLE_TARGETS == {"team", "org"}
+    assert {"team", "org"} == PROMOTABLE_TARGETS
 
 
 async def test_promote_semantic_to_team_recomputes_namespace():

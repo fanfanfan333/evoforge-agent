@@ -63,7 +63,7 @@ class DraftSpec:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any] | None) -> "DraftSpec":
+    def from_dict(cls, data: dict[str, Any] | None) -> DraftSpec:
         data = data or {}
         return cls(
             prompt=str(data.get("prompt", "")),

@@ -27,7 +27,7 @@ inject a deterministic one and still run the *real* threshold/advisory logic.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Callable, Protocol, runtime_checkable
+from typing import Any, Protocol, runtime_checkable
 
 from forgeflow.documents.validation.invariants import paragraph_texts
 from forgeflow.documents.validation.verdict import (

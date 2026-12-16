@@ -363,7 +363,7 @@ async def test_seed_procedure_really_executes_and_persists_run_steps(tmp_path: P
 
     # ④ 真实 ID 链：run_id → skill_id → skill_version（全部来自真实记录）
     assert len(run_ids) == len(installed)
-    for item, run_id in zip(installed, run_ids):
+    for item, run_id in zip(installed, run_ids, strict=False):
         assert any(s.run_id == run_id and s.tenant_id == TENANT_A for s in sink.steps)
         stored = await repo.get_version(TENANT_A, item.skill.id, SEED_VERSION)
         assert stored is not None, "skill_id → skill_version 必须能由仓储回读"

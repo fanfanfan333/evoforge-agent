@@ -34,11 +34,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -127,11 +126,11 @@ def _seed_script(token: str, user: str, role: str) -> str:
     """JS that seeds the SPA session (sessionStorage) before app scripts run."""
     return (
         "(() => { try {"
-        "window.sessionStorage.setItem('forgeflow.jwt', %s);"
-        "window.sessionStorage.setItem('forgeflow.user', %s);"
-        "window.sessionStorage.setItem('forgeflow.role', %s);"
+        f"window.sessionStorage.setItem('forgeflow.jwt', {json.dumps(token)});"
+        f"window.sessionStorage.setItem('forgeflow.user', {json.dumps(user)});"
+        f"window.sessionStorage.setItem('forgeflow.role', {json.dumps(role)});"
         "} catch (e) {} })();"
-    ) % (json.dumps(token), json.dumps(user), json.dumps(role))
+    )
 
 
 def run_viewport(
@@ -291,7 +290,7 @@ def main() -> int:
     viewports = [int(x) for x in args.viewports.split(",") if x.strip()]
 
     result: dict[str, Any] = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "backend": args.backend,
         "frontend": args.frontend,
         "viewports": viewports,
@@ -362,10 +361,11 @@ def main() -> int:
     # --- assertions --------------------------------------------------------
     for w in viewports:
         key = str(w)
-        rec = per_viewport.get(key)
-        if rec is None:
+        measurement = per_viewport.get(key)
+        if measurement is None:
             failures.append(f"[{w}] no measurement captured")
             continue
+        rec = measurement
 
         # page loaded
         if rec.get("status") != 200:
@@ -464,7 +464,7 @@ def main() -> int:
             f"page_err={len(rec.get('pageErrors', []) or [])}"
         )
         if rec.get("nonintersectionVacuous"):
-            print(f"        note: cubes hidden by CSS (<=1180px) — non-intersection VACUOUS")
+            print("        note: cubes hidden by CSS (<=1180px) — non-intersection VACUOUS")
         if rec.get("horizontalGapPx") is not None:
             print(f"        horizontal gap title↔nearest cube = {rec['horizontalGapPx']}px")
     for path, r in (result.get("extra_routes") or {}).items():

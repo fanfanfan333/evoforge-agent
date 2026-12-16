@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import os
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from typing import Any, Literal
 
 import pytest
 
@@ -268,16 +268,13 @@ def test_forked_child_reresolution_fails_closed_instead_of_inherited_cache():
 # the psycopg contract the store relies on (explicit commit() makes
 # staged rows visible; an exception leaving the block rolls back).
 # --------------------------------------------------------------------------- #
-class _RecordingBlobStore:
+class _RecordingBlobStore(DocArtifactStore):
     """Blob-store double: content-addressed refs (the real rule),
     bytes in a dict, every put recorded in the shared event log."""
 
     def __init__(self, events: list) -> None:
         self._events = events
         self._blobs: dict[str, bytes] = {}
-
-    def ref_for(self, data: bytes | bytearray, suffix: str = ".docx") -> str:
-        return DocArtifactStore.ref_for(bytes(data), suffix=suffix)
 
     def put(self, data: bytes | bytearray, suffix: str = ".docx") -> str:
         ref = self.ref_for(data, suffix=suffix)
@@ -318,7 +315,7 @@ class _FakePgCursor:
     def __enter__(self) -> _FakePgCursor:
         return self
 
-    def __exit__(self, *exc: object) -> bool:
+    def __exit__(self, *exc: object) -> Literal[False]:
         return False
 
     def execute(self, sql: str, params: Any = None) -> None:
@@ -337,8 +334,8 @@ class _FakePgCursor:
             db.events.append(("insert-review", params[1]))
             self._conn._staged_reviews[(params[0], params[1])] = tuple(params)
         elif "TENANT_ID = %S AND ARTIFACT_ID = %S AND VERSION = %S" in normalized:
-            row = db.versions.get((params[0], params[1], int(params[2])))
-            self._result = [row] if row is not None else []
+            found = db.versions.get((params[0], params[1], int(params[2])))
+            self._result = [found] if found is not None else []
         elif "ARTIFACT_ID = %S AND VERSION = %S" in normalized:
             match = [
                 r for (_t, a, v), r in db.versions.items() if a == params[0] and v == int(params[1])
@@ -377,7 +374,7 @@ class _FakePgConnection:
     def __enter__(self) -> _FakePgConnection:
         return self
 
-    def __exit__(self, exc_type: object, exc: object, tb: object) -> bool:
+    def __exit__(self, exc_type: object, exc: object, tb: object) -> Literal[False]:
         # psycopg contract the store relies on: leaving the block
         # with an exception rolls the transaction back (staged rows
         # vanish); committed rows were already moved by commit().

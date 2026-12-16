@@ -63,7 +63,7 @@ class _RecordingBus:
 
 
 class _ScriptedBound:
-    def __init__(self, model: "_ScriptedModel") -> None:
+    def __init__(self, model: _ScriptedModel) -> None:
         self._model = model
 
     async def ainvoke(self, messages, **kwargs):  # noqa: ANN001, ANN003

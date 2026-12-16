@@ -15,7 +15,6 @@ import pytest
 from forgeflow.events import dispatcher as disp_mod
 from forgeflow.events.dispatcher import EventDispatcher, WorkflowTrigger
 
-
 # --------------------------------------------------------------------------- #
 # parse_event — new envelope                                                   #
 # --------------------------------------------------------------------------- #

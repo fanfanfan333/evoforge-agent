@@ -224,6 +224,8 @@ def apply_edits(data: bytes, edits: list[Any], *, filename: str = "") -> tuple[b
                 total += joined.count(op.match)
                 lines = joined.replace(op.match, op.replace).split("\n")
         elif op.op == "replace_lines":
+            if op.start is None:
+                raise UnknownEditOpError("replace_lines 需要 start")
             start = max(0, int(op.start))
             end = start if op.end is None else max(start, int(op.end))
             replaced = lines[start:end]

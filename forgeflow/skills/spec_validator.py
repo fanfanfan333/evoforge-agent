@@ -177,12 +177,11 @@ def validate_frontmatter(
             )
 
     metadata = frontmatter.get("metadata")
-    if metadata is not None:
-        if not isinstance(metadata, dict) or any(
-            not isinstance(k, str) or not isinstance(v, str)
-            for k, v in metadata.items()
-        ):
-            errors.append("metadata 必须是字符串键 → 字符串值的映射")
+    if metadata is not None and (not isinstance(metadata, dict) or any(
+        not isinstance(k, str) or not isinstance(v, str)
+        for k, v in metadata.items()
+    )):
+        errors.append("metadata 必须是字符串键 → 字符串值的映射")
 
     license_ = frontmatter.get("license")
     if license_ is not None and not isinstance(license_, str):

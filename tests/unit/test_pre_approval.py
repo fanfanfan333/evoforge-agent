@@ -15,12 +15,14 @@ and the owner binding in :mod:`forgeflow.hitl.pending`:
 """
 
 import asyncio
+from typing import Any
 from unittest.mock import AsyncMock
 
 import pytest
 
 import forgeflow.hitl.pending as P
 from forgeflow.runtime import approval_policy, tool_registry
+from forgeflow.runtime.orchestrator import RequestContext, TaskCreate
 from forgeflow.runtime.tool_executor import ToolCallContext, ToolExecutor
 from forgeflow.runtime.tool_registry import ToolBinding
 
@@ -90,7 +92,7 @@ def _gated_tool():
 
 
 def _ctx(tool_args: dict | None = None, **kw) -> ToolCallContext:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id="run-pre-1",
         step_id="run-pre-1:0:0",
         tenant_id=_TENANT,
@@ -359,7 +361,6 @@ def test_resolve_without_owner_keeps_tenant_only_behaviour(_fresh_store) -> None
 
 
 def test_effective_args_injects_platform_pending_id() -> None:
-    from forgeflow.runtime.orchestrator import RequestContext, TaskCreate
     from forgeflow.runtime.react_executor import ReactExecutor
 
     task = TaskCreate(intent="转一笔钱", context={"_pending_approval": {"mock.transfer": "pa-9"}})
@@ -372,7 +373,6 @@ def test_effective_args_injects_platform_pending_id() -> None:
 
 
 def test_effective_args_pops_model_pending_id_without_grant() -> None:
-    from forgeflow.runtime.orchestrator import RequestContext, TaskCreate
     from forgeflow.runtime.react_executor import ReactExecutor
 
     task = TaskCreate(intent="转一笔钱", context={})
@@ -431,7 +431,7 @@ async def test_resume_endpoint_executes_grant_once_across_runs(_gated_tool, _fre
     )
     outcomes: list = []
 
-    async def _run_task(task: object, ctx: object, **kwargs: object) -> object:
+    async def _run_task(task: TaskCreate, ctx: RequestContext, **kwargs: object) -> object:
         mapping = task.context["_pending_approval"]
         tool, grant = next(iter(mapping.items()))
         run_id = f"resume-{len(outcomes) + 1}"
@@ -492,7 +492,7 @@ async def test_post_tasks_cannot_replay_approval_via_context(_gated_tool, _fresh
     pending_id = blocked.payload["pending_id"]
     _fresh_store.resolve(_TENANT, pending_id, decision="approve", actor=_OWNER)
 
-    async def _run_task(task: object, ctx: object, **kwargs: object) -> object:
+    async def _run_task(task: TaskCreate, ctx: RequestContext, **kwargs: object) -> object:
         mapping = task.context.get("_pending_approval")
         if isinstance(mapping, dict) and _gated_tool in mapping:
             inv = await ToolExecutor().execute(
@@ -728,9 +728,9 @@ async def test_high_risk_edit_resume_runs_the_matching_call_once(monkeypatch, _f
     import forgeflow.runtime.orchestrator as orch
     from forgeflow.config import get_settings
     from forgeflow.governance.policy_engine import PolicyEngine
-    from forgeflow.runtime.orchestrator import RequestContext, TaskCreate, run_task
+    from forgeflow.runtime.orchestrator import run_task
 
-    calls = {"n": 0, "amount": None}
+    calls: dict[str, Any] = {"n": 0, "amount": None}
 
     async def _handler(args: dict, ctx: object) -> dict:
         calls["n"] += 1
@@ -801,7 +801,7 @@ async def test_high_risk_edit_resume_runs_the_matching_call_once(monkeypatch, _f
         task, RequestContext(tenant_id=_TENANT, user_id=_OWNER, role="admin")
     )
     assert calls == {"n": 1, "amount": 200}
-    blocked = await PolicyEngine().evaluate_tool_call(
+    decision = await PolicyEngine().evaluate_tool_call(
         _OWNER,
         "admin",
         "payment.transfer",
@@ -811,7 +811,7 @@ async def test_high_risk_edit_resume_runs_the_matching_call_once(monkeypatch, _f
             "pending_approval": {"payment.transfer": pending_id},
         },
     )
-    assert blocked.requires_approval is True
+    assert decision.requires_approval is True
     other = await PolicyEngine().evaluate_tool_call(
         _OWNER,
         "admin",

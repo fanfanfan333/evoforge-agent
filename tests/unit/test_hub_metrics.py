@@ -8,7 +8,7 @@ cohort that contains failures.
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -17,7 +17,7 @@ from forgeflow.config import get_settings
 from forgeflow.runtime.orchestrator import RunRecord, get_run_store, reset_run_store
 
 _TENANT = get_settings().default_tenant_id
-_BASE = datetime(2026, 1, 1, tzinfo=timezone.utc)
+_BASE = datetime(2026, 1, 1, tzinfo=UTC)
 
 
 def _save(run_id: str, status: str, *, latency_ms: int = 500) -> None:

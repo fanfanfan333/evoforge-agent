@@ -20,13 +20,12 @@ import pytest
 
 from forgeflow.runtime.events import RunEventBus
 from forgeflow.runtime.token_stream import (
-    EVENT_TOKEN,
-    EVENT_TURN,
     CHANNEL_ANSWER,
     CHANNEL_PENDING,
+    EVENT_TOKEN,
+    EVENT_TURN,
     RunTokenStream,
     TokenStreamRegistry,
-    get_token_registry,
     reset_token_registry,
 )
 
@@ -55,7 +54,7 @@ async def test_full_queue_publish_never_blocks_and_coalesces():
     stream = RunTokenStream("r-coalesce", maxsize=8)
     # 1000 token frames into a maxsize=8 queue: must never raise / block, and the
     # internal buffer must stay bounded (memory upper bound, contract ④).
-    for i in range(1000):
+    for _i in range(1000):
         stream.publish(EVENT_TOKEN, {"turn": 0, "channel": CHANNEL_PENDING, "fragment": "x"})
     assert len(stream._queue) <= 8
 

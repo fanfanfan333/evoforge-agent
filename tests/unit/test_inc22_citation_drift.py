@@ -358,15 +358,15 @@ def test_domain_files_exist_and_are_scanned():
     assert len(SCAN_DOMAIN) == 14
     for rel in SCAN_DOMAIN:
         path = REPO_ROOT / rel
-        assert path.is_file(), "SCAN_DOMAIN 成员缺失: %s" % rel
-        assert _units(path), "未取到任何文本（扫描面为空）: %s" % rel
+        assert path.is_file(), f"SCAN_DOMAIN 成员缺失: {rel}"
+        assert _units(path), f"未取到任何文本（扫描面为空）: {rel}"
 
 
 def test_domain_declaration_excludes_docs_and_memory():
     """声明式边界：``docs/sop/`` 与 ``.workbuddy/memory/`` 明确**不在**扫描域。"""
     joined = "|".join(SCAN_DOMAIN)
     for out_of in OUT_OF_DOMAIN:
-        assert out_of.rstrip("/") not in joined, "越界：%s 不应在 SCAN_DOMAIN 内" % out_of
+        assert out_of.rstrip("/") not in joined, f"越界：{out_of} 不应在 SCAN_DOMAIN 内"
 
 
 def test_no_bare_line_refs_in_domain_text():
@@ -375,7 +375,7 @@ def test_no_bare_line_refs_in_domain_text():
     assert not violations, (
         "域内文本仍存在易漂移的裸行号引用，请改成符号锚点"
         "（`file.py::symbol` 或 `file.py` 中的语句片段）：\n"
-        + "\n".join("%s:%d: %s" % (f, ln, text) for f, ln, text in violations)
+        + "\n".join(f"{f}:{ln}: {text}" for f, ln, text in violations)
     )
 
 
@@ -410,7 +410,7 @@ def test_positive_control_ts_scanner_separates_comment_string_and_regex():
     units = _ts_units_from_src(src)
     hits = [t for _, t in units if "orchestrator.py" in t]
     # 只有第 1 行的注释含 ``orchestrator.py``；正则里的不是文本、不被取出。
-    assert len(hits) == 1, "正则字面量被误当文本取出（或注释未被取出）: %r" % (hits,)
+    assert len(hits) == 1, f"正则字面量被误当文本取出（或注释未被取出）: {hits!r}"
     assert "orchestrator.py:515" in hits[0]
     assert any("gate.py:60" in t for _, t in units), "字符串内容未被取出"
 
@@ -423,7 +423,7 @@ def test_symbol_anchor_form_does_not_match():
         "gate.py::PLATFORM_TOOL_CATALOGUE",
         "planning.py::PlanStep 中 step_id 约定 ``{run_id}:{attempt}:{index}``",
     ):
-        assert BARE_LINE_REF.search(ok) is None, "符号锚点被误判为裸行号: %r" % ok
+        assert BARE_LINE_REF.search(ok) is None, f"符号锚点被误判为裸行号: {ok!r}"
 
 
 def test_domain_symbol_anchors_point_at_existing_names():
@@ -437,7 +437,7 @@ def test_domain_symbol_anchors_point_at_existing_names():
     assert checked > 0, "锚点扫描为空（假绿风险）：未取到任何 file.ext::symbol 锚点"
     assert not violations, (
         "域内存在指向**目标文件中不存在符号名**的锚点（疑似臆造）：\n"
-        + "\n".join("%s:%d → %s::%s  %s" % v for v in violations)
+        + "\n".join(f"{f}:{ln} → {name}::{symbol}  {text}" for f, ln, name, symbol, text in violations)
     )
 
 

@@ -19,6 +19,7 @@ the memory and postgres backends behave identically.
 
 from __future__ import annotations
 
+import builtins
 import copy
 import hashlib
 from typing import Any
@@ -405,7 +406,7 @@ class ResourceService:
         self,
         context: dict[str, Any],
         *,
-        records: list[ResourceRecord] | None = None,
+        records: builtins.list[ResourceRecord] | None = None,
     ) -> dict[str, Any]:
         """Dereference declared resource ids into planning inputs (U1).
 

@@ -8,6 +8,7 @@ comma-separated / JSON ``MODEL_FALLBACK_CHAIN`` parsing works.
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from forgeflow.config import Settings, get_settings
 
@@ -33,6 +34,19 @@ NEW_INC2_FIELDS = [
     "multimodal_max_bytes",
     "dlp_rules_file",
 ]
+
+
+def test_reasoning_model_inherits_text_model_unless_overridden(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)  # Isolate from local .env settings.
+    monkeypatch.setenv("OLLAMA_MODEL", "local-tool-model")
+    monkeypatch.setenv("OLLAMA_VISION_MODEL", "local-vision-model")
+    monkeypatch.delenv("OLLAMA_MODEL_STRONG", raising=False)
+    settings = Settings()
+    assert settings.ollama_model_strong == "local-tool-model"
+    assert settings.ollama_vision_model == "local-vision-model"
+
+    monkeypatch.setenv("OLLAMA_MODEL_STRONG", "local-reasoning-model")
+    assert Settings().ollama_model_strong == "local-reasoning-model"
 
 
 def test_inc2_defaults_load():
@@ -109,7 +123,7 @@ def _prod_settings(**overrides) -> Settings:
     Mirrors tests/unit/test_enterprise_hardening.py::_settings so a *clean* prod
     config produces an empty problem list unless a specific flag is toggled.
     """
-    base = dict(
+    base: dict[str, Any] = dict(
         api_secret_key="a-sufficiently-strong-secret",
         dev_login_enabled=False,
         dev_login_password="",

@@ -43,7 +43,7 @@ def _fake_ollama(monkeypatch, *, reachable: bool) -> MagicMock:
     """Install a fake ``langchain_ollama`` module + a deterministic probe."""
     module = types.ModuleType("langchain_ollama")
     instance = MagicMock(name="ChatOllama-instance")
-    module.ChatOllama = MagicMock(name="ChatOllama", return_value=instance)
+    vars(module)["ChatOllama"] = MagicMock(name="ChatOllama", return_value=instance)
     monkeypatch.setitem(sys.modules, "langchain_ollama", module)
     monkeypatch.setattr(provider, "_ollama_available", lambda settings: reachable)
     return instance

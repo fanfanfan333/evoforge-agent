@@ -66,8 +66,9 @@ from __future__ import annotations
 import copy
 import io
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable, Protocol, runtime_checkable
+from typing import Any, Protocol, runtime_checkable
 
 from docx.oxml.ns import qn
 

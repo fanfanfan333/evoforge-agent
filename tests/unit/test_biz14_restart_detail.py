@@ -18,6 +18,7 @@ section simply stays empty on main. No assertion was relaxed.
 from __future__ import annotations
 
 import json
+from typing import Any
 
 from forgeflow.runtime.dispatcher import _record_from_header
 from forgeflow.runtime.orchestrator import RunRecord
@@ -26,7 +27,7 @@ from forgeflow.workspace.models import WorkspaceRunRecord
 
 
 def _record(**overrides) -> RunRecord:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id="run-detail-1",
         thread_id="th-1",
         tenant_id="t-1",

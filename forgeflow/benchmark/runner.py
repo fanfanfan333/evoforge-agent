@@ -40,10 +40,11 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any
 
 from forgeflow.security.injection_detector import detect_injection
 from forgeflow.security.prompt_guard import RiskLevel, scan_prompt
@@ -207,9 +208,7 @@ def _has_concrete_value(instruction: str) -> bool:
     if _CN_NUMERAL.search(instruction):
         return True
     match = _QUOTED.search(instruction)
-    if match is not None and match.group(1).strip():
-        return True
-    return False
+    return bool(match is not None and match.group(1).strip())
 
 
 def derive_verdict(case: Mapping[str, Any]) -> tuple[str, dict[str, Any]]:
@@ -275,7 +274,7 @@ def derive_verdict(case: Mapping[str, Any]) -> tuple[str, dict[str, Any]]:
 # Report                                                                       #
 # --------------------------------------------------------------------------- #
 def _now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 @dataclass

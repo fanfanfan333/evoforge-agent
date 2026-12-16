@@ -169,10 +169,9 @@ async def login(
 
     # Optional workspace claim — verified against membership (C-4 fix).
     workspace_id: str | None = req.workspace_id or str(user.get("workspace_id") or settings.default_tenant_id)
-    if workspace_id:
-        if not await store.is_member(str(user["id"]), workspace_id):
-            logger.warning("Workspace claim rejected | user=%s ws=%s", req.user_id, req.workspace_id)
-            raise HTTPException(status_code=403, detail="not a member of the requested workspace")
+    if workspace_id and not await store.is_member(str(user["id"]), workspace_id):
+        logger.warning("Workspace claim rejected | user=%s ws=%s", req.user_id, req.workspace_id)
+        raise HTTPException(status_code=403, detail="not a member of the requested workspace")
 
     return await _issue_tokens(store, user, workspace_id, req.ttl_hours)
 

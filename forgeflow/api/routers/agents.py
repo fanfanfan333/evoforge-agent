@@ -25,7 +25,7 @@ async def mcp_status(tenant: str = Depends(resolve_tenant), user: UserContext = 
     from forgeflow.mcp.client.registry import schema
     tools = visible_tools(tenant, user.role)
     status["tool_count"] = len(tools)
-    status["tools"] = [{"id": tool, "description": schema(tool)["function"]["description"], "read_only": True} for tool in tools]
+    status["tools"] = [{"id": tool, "description": (schema(tool) or {}).get("function", {}).get("description", ""), "read_only": True} for tool in tools]
     return status
 
 

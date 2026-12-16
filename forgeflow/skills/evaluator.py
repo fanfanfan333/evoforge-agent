@@ -62,7 +62,7 @@ async def evaluate_candidate(
     settings = get_settings()
     draft_spec = dict(getattr(candidate, "draft_spec", {}) or {})
 
-    metrics = {
+    metrics: dict[str, Any] = {
         "completeness": round(_completeness(draft_spec), 4),
         "coverage": round(_coverage(candidate, settings.skill_candidate_min_experiences), 4),
         "tool_diversity": round(_tool_diversity(draft_spec), 4),

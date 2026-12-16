@@ -27,7 +27,7 @@ from forgeflow.runtime.orchestrator import (
     reset_run_store,
     run_task,
 )
-from forgeflow.runtime.react_executor import ReactExecutor, _TOOL_DESCRIPTIONS
+from forgeflow.runtime.react_executor import _TOOL_DESCRIPTIONS, ReactExecutor
 
 pytestmark = pytest.mark.asyncio
 

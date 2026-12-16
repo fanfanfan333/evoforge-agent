@@ -25,6 +25,7 @@ import sys
 import types
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
 
@@ -88,7 +89,7 @@ def _settings(**overrides) -> SimpleNamespace:
 
 
 def _job(**overrides) -> CodeJob:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id="r-d2",
         task_intent="noop",
         workspace_path="",
@@ -191,9 +192,9 @@ class _FakeOpenHands:
             def send_message(self, *args, **kwargs) -> None:  # noqa: ANN002, ANN003  # pragma: no cover
                 pass
 
-        sdk.LLM = _LLM
-        sdk.Agent = _Agent
-        sdk.Conversation = _Conversation
+        vars(sdk)["LLM"] = _LLM
+        vars(sdk)["Agent"] = _Agent
+        vars(sdk)["Conversation"] = _Conversation
         monkeypatch.setitem(sys.modules, "openhands", types.ModuleType("openhands"))
         monkeypatch.setitem(sys.modules, "openhands.sdk", sdk)
         monkeypatch.setitem(sys.modules, "openhands.tools", types.ModuleType("openhands.tools"))

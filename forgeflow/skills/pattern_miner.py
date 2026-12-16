@@ -44,9 +44,10 @@ from __future__ import annotations
 
 import logging
 from collections import Counter
+from collections.abc import Mapping
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
-from typing import Any, Mapping
+from datetime import UTC, datetime, timedelta
+from typing import Any
 
 from forgeflow.config import get_settings
 
@@ -330,10 +331,12 @@ def score_components(components: dict[str, float | None]) -> float | None:
     ``None`` component propagates to a ``None`` score — a missing measurement
     never silently becomes a lenient ``0`` contribution.
     """
-    values = [components.get(name) for name in PATTERN_WEIGHTS]
-    if any(v is None for v in values):
-        return None
-    total = sum(PATTERN_WEIGHTS[name] * float(components[name]) for name in PATTERN_WEIGHTS)
+    total = 0.0
+    for name, weight in PATTERN_WEIGHTS.items():
+        value = components.get(name)
+        if value is None:
+            return None
+        total += weight * float(value)
     return round(total, _ROUND)
 
 
@@ -478,8 +481,8 @@ def _in_window(created_at: Any, window_days: int) -> bool:
     except ValueError:
         return True
     if moment.tzinfo is None:
-        moment = moment.replace(tzinfo=timezone.utc)
-    return moment >= datetime.now(timezone.utc) - timedelta(days=window_days)
+        moment = moment.replace(tzinfo=UTC)
+    return moment >= datetime.now(UTC) - timedelta(days=window_days)
 
 
 async def mine_tenant_patterns(
@@ -508,7 +511,7 @@ async def mine_tenant_patterns(
         by_run.setdefault(run_id_of([step]), []).append(step)
 
     runs: list[list[Any]] = []
-    for run_id, run_steps in by_run.items():
+    for _run_id, run_steps in by_run.items():
         run_steps.sort(key=step_index)
         runs.append(run_steps)
 

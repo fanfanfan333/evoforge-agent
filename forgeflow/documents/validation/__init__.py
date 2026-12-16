@@ -62,9 +62,13 @@ __all__ = [
 # package always yields the legacy surface first. They are re-exported for
 # callers that prefer ``forgeflow.documents.validation.validate_document`` but are
 # NOT part of ``__all__`` (which stays the legacy six).
-from forgeflow.documents.validation.stack import validate_document
+from forgeflow.documents.validation.stack import validate_document as validate_document
 from forgeflow.documents.validation.verdict import (
-    LayerVerdict,
-    ValidationConfig,
-    ValidationVerdict,
+    LayerVerdict as LayerVerdict,
+)
+from forgeflow.documents.validation.verdict import (
+    ValidationConfig as ValidationConfig,
+)
+from forgeflow.documents.validation.verdict import (
+    ValidationVerdict as ValidationVerdict,
 )

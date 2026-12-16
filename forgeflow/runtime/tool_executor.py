@@ -84,9 +84,10 @@ import random
 import re
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from typing import Any, Callable
+from typing import Any
 
 from forgeflow.config import get_settings
 from forgeflow.runtime.tool_registry import resolve
@@ -181,7 +182,7 @@ def sanitize_text(text: Any, *, on_redaction: Callable[[], None] | None = None) 
             if not any(m in lowered for m in ("password", "secret", "token", "api_key")):
                 continue
             value = getattr(settings, name, None)
-            if hasattr(value, "get_secret_value"):
+            if value is not None and hasattr(value, "get_secret_value"):
                 value = value.get_secret_value()
             if isinstance(value, str) and len(value) >= 8:
                 out = out.replace(value, "***")
@@ -895,10 +896,10 @@ class ToolExecutor:
 
     async def _pre_approval_gate(
         self, tool: str, ctx: ToolCallContext, policy_decision: str, approval_id: str | None
-    ) -> tuple[ToolInvocation | None, str | None]:
+    ) -> tuple[ToolInvocation | None, str | None, bool]:
         """Phase 4 B-track: pre-execution approval for risky tools.
 
-        Returns ``(invocation, approval_id)``. ``invocation`` is not None
+        Returns ``(invocation, approval_id, granted)``. ``invocation`` is not None
         when the call must NOT execute yet: either it pauses
         (``awaiting_approval`` — the orchestrator turns any such step
         into a paused run, never a completion) or it is refused

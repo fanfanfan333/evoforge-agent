@@ -30,9 +30,9 @@ def _resolve_make() -> str | None:
             return candidate
     fallback = Path.home() / ".workbuddy" / "binaries" / "make" / "bin"
     for name in ("make.exe", "make"):
-        candidate = fallback / name
-        if candidate.exists():
-            return str(candidate)
+        binary = fallback / name
+        if binary.exists():
+            return str(binary)
     return None
 
 

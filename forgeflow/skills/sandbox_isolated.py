@@ -506,7 +506,12 @@ def _kernel_cpu_backstop_ticks(max_cpu_s: float) -> int:
 # --------------------------------------------------------------------------- #
 # Windows process-tree introspection (ctypes) — real, not simulated            #
 # --------------------------------------------------------------------------- #
-if _IS_WINDOWS:
+def _close_job(job: int) -> None:
+    if sys.platform == "win32":
+        _kernel32.CloseHandle(job)
+
+
+if sys.platform == "win32":
     _kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
     try:
         _psapi = ctypes.WinDLL("psapi")
@@ -1210,8 +1215,7 @@ def run_isolated(
             supervisor.stop()
         if job:
             _terminate_job(job)
-            if _IS_WINDOWS:
-                _kernel32.CloseHandle(job)
+            _close_job(job)
         if proc is not None and proc.poll() is None:
             proc.kill()
         shutil.rmtree(workdir, ignore_errors=True)

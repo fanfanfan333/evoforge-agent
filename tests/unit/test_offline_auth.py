@@ -36,6 +36,7 @@ import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
+from starlette.testclient import httpx
 
 from forgeflow.api.routers import auth as auth_router
 from forgeflow.auth import memory_store, passwords
@@ -72,7 +73,7 @@ def _seed(password: str = _DEV_PASSWORD, workspace: str | None = None) -> None:
     asyncio.run(memory_store.seed_demo_users(password, workspace_id=workspace))
 
 
-def _login(workspace_id: str | None = None, user: str = "admin") -> TestClient.response_class:
+def _login(workspace_id: str | None = None, user: str = "admin") -> httpx.Response:
     _seed()
     body: dict = {"user_id": user, "password": _DEV_PASSWORD}
     if workspace_id is not None:

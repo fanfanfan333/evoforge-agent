@@ -13,7 +13,7 @@ reason — it never fabricates a version.
 from __future__ import annotations
 
 import copy
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -206,7 +206,7 @@ async def test_cooldown_suppresses_a_second_auto_bump(monkeypatch):
 
     monkeypatch.setattr(el, "collect_skill_failures", _many)
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     record_evolution_time(TENANT, SKILL_ID, now - timedelta(hours=1))
 
     out = await maybe_evolve(TENANT, SKILL_ID, actor="u1", now=now, **_repos())
@@ -221,7 +221,7 @@ async def test_cooldown_expired_allows_the_loop_again(monkeypatch):
 
     monkeypatch.setattr(el, "collect_skill_failures", _many)
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     record_evolution_time(TENANT, SKILL_ID, now - timedelta(hours=EVOLVE_COOLDOWN_HOURS + 1))
 
     out = await maybe_evolve(TENANT, SKILL_ID, actor="u1", now=now, **_repos())

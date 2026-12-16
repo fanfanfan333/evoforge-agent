@@ -8,9 +8,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
-
-import pytest
+from datetime import UTC, datetime, timedelta
 
 from forgeflow.skills import evolution
 
@@ -28,7 +26,7 @@ class _Skill:
 
 
 def _fresh(**kw) -> _Skill:
-    return _Skill(id="s-fresh", last_used_at=datetime.now(timezone.utc), usage_count=3, **kw)
+    return _Skill(id="s-fresh", last_used_at=datetime.now(UTC), usage_count=3, **kw)
 
 
 class _Msg:
@@ -83,7 +81,7 @@ def test_rule_pass_is_llm_free(monkeypatch):
 
 def test_idle_unused_skill_is_retirement_candidate():
     evolution.reset_advice_cache()
-    old = datetime.now(timezone.utc) - timedelta(days=evolution.RETIRE_IDLE_DAYS + 1)
+    old = datetime.now(UTC) - timedelta(days=evolution.RETIRE_IDLE_DAYS + 1)
     skills = [_Skill(id="s-idle", name="沉睡技能", usage_count=0, last_used_at=old)]
 
     advice = _run(evolution.advise("t-evo-2", skills=skills, use_llm=False))

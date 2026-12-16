@@ -23,6 +23,7 @@ import logging
 import os
 import time
 import urllib.request
+from collections.abc import Sequence
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -773,7 +774,7 @@ class OpenAICompatibleChatModel(BaseChatModel):
     def _llm_type(self) -> str:
         return "openai_compatible"
 
-    def bind_tools(self, tools: list, **kwargs: Any) -> Any:
+    def bind_tools(self, tools: Sequence[Any], **kwargs: Any) -> Any:
         """Bind tools as OpenAI function definitions (the base class
         leaves this abstract in this langchain_core version)."""
         from langchain_core.utils.function_calling import convert_to_openai_tool

@@ -50,7 +50,7 @@ class DlpGate:
         self,
         enabled: bool | None = None,
         allowed_email_domains: list[str] | None = None,
-        rules: "DlpRuleSet | None" = None,
+        rules: DlpRuleSet | None = None,
     ) -> None:
         settings = get_settings()
         self._enabled = settings.dlp_enabled if enabled is None else enabled
@@ -67,7 +67,7 @@ class DlpGate:
             self._rules = rules
 
     @property
-    def rules(self) -> "DlpRuleSet":
+    def rules(self) -> DlpRuleSet:
         """The active (configurable) DLP rule set."""
         return self._rules
 

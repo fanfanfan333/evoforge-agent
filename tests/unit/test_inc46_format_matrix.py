@@ -27,8 +27,6 @@ No model, no PG: every fixture is synthesised in-process.
 
 from __future__ import annotations
 
-from tests.business_auth import authenticate_business_app
-
 import io
 import xml.etree.ElementTree as ET
 
@@ -41,6 +39,8 @@ from forgeflow.api.main import app as forgeflow_app
 from forgeflow.api.routers import documents as documents_router
 from forgeflow.auth.jwt import create_access_token
 from forgeflow.middleware.auth import RBACMiddleware
+from tests.business_auth import authenticate_business_app
+
 
 # --------------------------------------------------------------------------- #
 # Fixtures / builders                                                         #

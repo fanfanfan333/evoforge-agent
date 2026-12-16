@@ -36,7 +36,8 @@ from typing import Any
 try:  # pragma: no cover - the branch taken depends on how the server is launched
     from ..context_block import render_context_block
 except ImportError:  # pragma: no cover
-    from context_block import render_context_block
+    from context_block import render_context_block as _standalone_render
+    render_context_block = _standalone_render
 
 # The INC28 W1 action-policy guard lives beside this package in ``run_code_task`` —
 # a sibling module that imports neither ``forgeflow`` nor ``openhands`` at module
@@ -45,10 +46,16 @@ except ImportError:  # pragma: no cover
 # (INC29 T04 review D3): without it the Windows "absolute paths start with /"
 # discipline silently disappears when the transport is switched. The symbol is only
 # reused, never moved or duplicated.
+_CallBudget: type
 try:  # pragma: no cover - the branch taken depends on how the server is launched
-    from ..run_code_task import _CallBudget, _install_file_editor_guard
+    from ..run_code_task import _CallBudget as _PackageBudget
+    from ..run_code_task import _install_file_editor_guard
+    _CallBudget = _PackageBudget
 except ImportError:  # pragma: no cover
-    from run_code_task import _CallBudget, _install_file_editor_guard
+    from run_code_task import _CallBudget as _StandaloneBudget
+    from run_code_task import _install_file_editor_guard as _standalone_guard
+    _CallBudget = _StandaloneBudget
+    _install_file_editor_guard = _standalone_guard
 
 #: The code agent's minimal system prompt (self-contained). The server must not
 #: import it from the runner (that would be a second source of truth); a caller
@@ -465,7 +472,7 @@ class ConversationRuntime:
         from openhands.sdk import LLM, Agent, Conversation
 
         spec = self.request.agent if isinstance(getattr(self.request, "agent", None), dict) else {}
-        llm_spec = spec.get("llm") if isinstance(spec.get("llm"), dict) else {}
+        llm_spec = spec["llm"] if isinstance(spec.get("llm"), dict) else {}
         llm_kwargs: dict[str, Any] = {}
         for key in ("model", "base_url", "api_key", "reasoning_effort", "temperature", "litellm_extra_body"):
             if llm_spec.get(key) is not None:

@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import sqlite3
+import sys
 import time
 import uuid
 from contextlib import contextmanager
@@ -36,7 +37,7 @@ def _lock_owner(path: Path, *, retain: bool = False) -> bool:
     handle = path.open("a+b")
     try:
         handle.seek(0)
-        if os.name == "nt":
+        if sys.platform == "win32":
             import msvcrt
 
             if path.stat().st_size == 0:
@@ -423,6 +424,9 @@ def checkpoint(
     from forgeflow.runtime.execution_budget import current_budget
 
     store, initial = session
+    budget = current_budget.get()
+    if budget is None:
+        raise RecoveryBlocked("Checkpoint requires an active execution budget")
     state = {
         **initial,
         "messages": messages_to_dict(messages),
@@ -430,7 +434,7 @@ def checkpoint(
         "model_calls": model_calls,
         "inflight": inflight or initial.get("unknown_effect", False),
         "saved_at": time.time(),
-        "budget": current_budget.get().snapshot(),
+        "budget": budget.snapshot(),
         # FF-R1 P2: the identical-call guard's streak (B4) rides this
         # channel too, in the same shape the checkpoint seed carries —
         # one mechanism, two carriers; the react loop seeds from
@@ -461,7 +465,10 @@ def persist_budget() -> None:
     from forgeflow.runtime.execution_budget import current_budget
 
     store, tenant, actor, run = session
+    budget = current_budget.get()
+    if budget is None:
+        raise RecoveryBlocked("Checkpoint requires an active execution budget")
     current = store.get(tenant, actor, run)
     state = current["state"]
-    state["budget"] = current_budget.get().snapshot()
+    state["budget"] = budget.snapshot()
     store.save(tenant, actor, run, state)

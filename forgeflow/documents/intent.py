@@ -261,14 +261,7 @@ def resolve_intent_document(data: bytes, instruction: str) -> EditIntent | NotRe
         "style_evidence": style_evidence,
     }
 
-    if result.not_found:
-        return EditIntent(
-            not_found=True,
-            resolved=False,
-            notes="文档中不存在该目标（未找到）；已列出现有结构，未编造目标",
-            **common,
-        )
-    if result.ambiguity:
+    if result.ambiguity and not result.not_found:
         return EditIntent(
             resolved=False,
             ambiguity=[c.to_dict() for c in result.ambiguity],
@@ -281,6 +274,13 @@ def resolve_intent_document(data: bytes, instruction: str) -> EditIntent | NotRe
         )
 
     chosen = result.chosen
+    if result.not_found or chosen is None:
+        return EditIntent(
+            not_found=True,
+            resolved=False,
+            notes="文档中不存在该目标（未找到）；已列出现有结构，未编造目标",
+            **common,
+        )
     invariants = extract_invariants(data, start=chosen.index, end=chosen.section_end_index)
     return EditIntent(
         resolved=True,

@@ -146,7 +146,7 @@ async def test_recovery_resume_inherits_the_spent_budget(tmp_path, monkeypatch):
     _patch_react(monkeypatch, fake)
     task = TaskCreate(intent="检索 forgeflow", workflow_type="generic")
     task._recovery_state = claimed
-    handle = await run_task(
+    await run_task(
         task,
         RequestContext(tenant_id="t-p2", user_id="u-p2", role="admin"),
         bus=_Bus(),

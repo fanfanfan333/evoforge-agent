@@ -25,9 +25,10 @@ deterministic whether the suite runs ``STORAGE_BACKEND=memory`` or ``postgres``.
 
 from __future__ import annotations
 
-import pytest
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
-from datetime import datetime, timedelta, timezone
+
+import pytest
 
 from forgeflow.api.routers.cost import build_board_payload, build_savings_payload
 from forgeflow.config import get_settings
@@ -85,7 +86,7 @@ def _save_run(
     age_days: float = 0.0,
 ) -> None:
     """Persist a terminal run directly into the hub run store."""
-    created = datetime.now(timezone.utc) - timedelta(days=age_days)
+    created = datetime.now(UTC) - timedelta(days=age_days)
     get_run_store().save(
         RunRecord(
             run_id=run_id,

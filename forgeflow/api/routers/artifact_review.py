@@ -69,9 +69,11 @@ async def _authorize_artifact_owner(
         body = await request.json()
         if isinstance(body, dict) and (body.get("run_id") or request.url.path.endswith("/versions")):
             run_ids.add(body.get("run_id"))
-    if not run_ids or None in run_ids or "" in run_ids:
+    if not run_ids:
         raise HTTPException(status_code=404, detail="Artifact not found")
     for run_id in run_ids:
+        if not isinstance(run_id, str) or not run_id:
+            raise HTTPException(status_code=404, detail="Artifact not found")
         run = await load_run_header(tenant, run_id)
         if run is None or run.actor_user_id != user.user_id:
             raise HTTPException(status_code=404, detail="Artifact not found")

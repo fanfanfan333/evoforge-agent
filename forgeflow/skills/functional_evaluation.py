@@ -285,13 +285,14 @@ async def evaluate_functionally(
     }
     if training_inputs.intersection(value for values in frozen_inputs.values() for value in values):
         raise GovernanceError("实际评测资源与训练来源重叠，评测被拒绝", status_code=409)
-    variants = {"without_skill": None}
+    variants: dict[str, dict | None] = {"without_skill": None}
     if incumbent_spec is not None:
         variants["incumbent"] = copy.deepcopy(incumbent_spec)
     variants["candidate"] = original
     if include_ablation:
-        variants["instructions_only"] = copy.deepcopy(original)
-        variants["instructions_only"]["procedure"] = [
+        instructions = copy.deepcopy(original)
+        variants["instructions_only"] = instructions
+        instructions["procedure"] = [
             step for step in original.get("procedure", [])
             if not isinstance(step, dict) or step.get("execution") != "prepare"
         ]
@@ -336,10 +337,8 @@ async def evaluate_functionally(
             raise GovernanceError("上轮有结果待核实的试验，禁止自动重放", status_code=409)
         job_id = metrics["job_id"]
     completed = {(row["case_id"], row["variant"]) for row in rows}
-    last = None
 
-    async def save(verdict: str, status: str, extra: dict | None = None):
-        nonlocal last
+    async def save(verdict: str, status: str, extra: dict | None = None) -> SkillEvaluationRecord:
         metrics = {
             "evaluation_kind": "functional",
             "job_id": job_id,
@@ -364,6 +363,7 @@ async def evaluate_functionally(
             verdict=verdict,
         )
         await repo.save_evaluation(last)
+        return last
 
     await save("pending", "running")
     try:
@@ -387,7 +387,7 @@ async def evaluate_functionally(
                         case.case_id: frozen_inputs[case.case_id]
                     }:
                         raise GovernanceError("评测资源发生变化，请创建新的评测集", status_code=409)
-                    row = {
+                    row: dict[str, Any] = {
                         "case_id": case.case_id,
                         "variant": variant,
                         "passed": False,
@@ -455,10 +455,9 @@ async def evaluate_functionally(
             functional_evaluation="passed", candidate_id=candidate_id, evaluation_job_id=job_id
         )
         if not await repo.compare_and_save_candidate(updated, original):
-            await save("fail", "candidate_changed")
-            return last
+            return await save("fail", "candidate_changed")
         digest = candidate_spec_hash(updated.draft_spec)
-    await save(
+    return await save(
         "pass" if passed else "fail",
         "completed",
         {
@@ -468,7 +467,6 @@ async def evaluate_functionally(
             "reason": "" if passed else "未满足全部质量要求或未证明相对基线的额外收益",
         },
     )
-    return last
 
 
 def assess_benefit(rows: list[dict]) -> dict:

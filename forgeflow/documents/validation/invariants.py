@@ -292,7 +292,7 @@ def _table_changes(before: bytes, after: bytes) -> list[str]:
         ]
     return [
         f"table[{index}]"
-        for index, (left, right) in enumerate(zip(before_tables, after_tables))
+        for index, (left, right) in enumerate(zip(before_tables, after_tables, strict=False))
         if left != right
     ]
 

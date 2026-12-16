@@ -35,7 +35,7 @@ import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Protocol, runtime_checkable
+from typing import TYPE_CHECKING, Any, Protocol, runtime_checkable
 from urllib.parse import urlsplit
 
 from forgeflow.codeplane.events import (
@@ -136,6 +136,9 @@ class CodeJob:
     memory_context: list[dict[str, Any]] = field(default_factory=list)
     handoff_results: list[dict[str, Any]] = field(default_factory=list)
     call_limits: dict[str, int] = field(default_factory=dict)
+    if TYPE_CHECKING:
+        _project_checks: dict[str, Any] = field(init=False)
+        _container_image_id: str | None = field(init=False)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -386,7 +389,7 @@ class SubprocessOpenHandsEngine:
             )
         except (FileNotFoundError, OSError, ValueError) as exc:
             if tree_job:
-                process_guard._kernel32.CloseHandle(tree_job)
+                process_guard._close_job(tree_job)
             await self._cleanup(job)
             return self._degraded("engine_unavailable", f"无法启动代码执行引擎：{exc}")
 
@@ -395,7 +398,7 @@ class SubprocessOpenHandsEngine:
                 process_guard._terminate_job(tree_job)
                 proc.kill()
                 proc.wait(5)
-                process_guard._kernel32.CloseHandle(tree_job)
+                process_guard._close_job(tree_job)
                 await self._cleanup(job)
                 return self._degraded("engine_unavailable", "Process-tree guard could not start the runner safely")
             self._process_jobs[proc.pid] = tree_job
@@ -419,7 +422,7 @@ class SubprocessOpenHandsEngine:
             finally:
                 if tree_job:
                     process_guard._terminate_job(tree_job)
-                    process_guard._kernel32.CloseHandle(tree_job)
+                    process_guard._close_job(tree_job)
                     self._process_jobs.pop(proc.pid, None)
                 elif os.name != "nt":
                     try:
@@ -474,7 +477,7 @@ class SubprocessOpenHandsEngine:
         for raw in raw_events:
             if str(raw.get("kind")) != "engine":
                 continue
-            data = raw.get("data") if isinstance(raw.get("data"), dict) else {}
+            data = raw["data"] if isinstance(raw.get("data"), dict) else {}
             value = data.get("degraded")
             if isinstance(value, str) and value.strip():
                 engine_degraded = value.strip()
@@ -487,7 +490,7 @@ class SubprocessOpenHandsEngine:
         for raw in raw_events:
             if str(raw.get("kind")) == "test":
                 test_present = True
-                data = raw.get("data") if isinstance(raw.get("data"), dict) else {}
+                data = raw["data"] if isinstance(raw.get("data"), dict) else {}
                 if isinstance(data.get("raw_stdout"), str):
                     test_stdout = data["raw_stdout"]
                 te = data.get("exit_code")
@@ -505,7 +508,7 @@ class SubprocessOpenHandsEngine:
         diff = ""
         for raw in raw_events:
             if str(raw.get("kind")) == "diff":
-                data = raw.get("data") if isinstance(raw.get("data"), dict) else {}
+                data = raw["data"] if isinstance(raw.get("data"), dict) else {}
                 candidate = data.get("diff")
                 if isinstance(candidate, str) and candidate:
                     diff = strip_generated_files_from_diff(candidate)

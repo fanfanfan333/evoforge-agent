@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import asyncio
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
 from langchain_core.messages import AIMessage
@@ -57,7 +58,7 @@ def _task(context=None):
 
 
 def _ctx(**kw) -> ToolCallContext:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id="run-1",
         step_id="run-1:0:0",
         tenant_id="t-1",
@@ -72,7 +73,7 @@ def _ctx(**kw) -> ToolCallContext:
 
 
 def _tiny_policy(**kw) -> StepPolicy:
-    base = dict(
+    base: dict[str, Any] = dict(
         max_attempts=3,
         initial_backoff_seconds=0.001,
         max_backoff_seconds=0.002,

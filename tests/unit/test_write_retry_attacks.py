@@ -36,6 +36,7 @@ The contract pinned here:
 from __future__ import annotations
 
 import asyncio
+from typing import Any
 
 import pytest
 
@@ -66,7 +67,7 @@ def _clean_registry():
 
 
 def _ctx(**kw) -> ToolCallContext:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id="run-1",
         step_id="run-1:0:0",
         tenant_id="t-1",
@@ -81,7 +82,7 @@ def _ctx(**kw) -> ToolCallContext:
 
 
 def _tiny_policy(**kw) -> StepPolicy:
-    base = dict(
+    base: dict[str, Any] = dict(
         max_attempts=3,
         initial_backoff_seconds=0.001,
         max_backoff_seconds=0.002,
@@ -98,7 +99,7 @@ def _register(tool_id: str, handler, *, idempotent: bool = False) -> None:
     # pre-fix code (which has no such field), the undeclared-tool
     # tests fail on behavior — call counts and statuses — rather
     # than on a TypeError from the registration itself.
-    extra = {"idempotent": True} if idempotent else {}
+    extra: dict[str, Any] = {"idempotent": True} if idempotent else {}
     tool_registry.register(
         ToolBinding(
             tool_id=tool_id,

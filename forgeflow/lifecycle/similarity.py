@@ -24,9 +24,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
-from typing import TYPE_CHECKING, Any, Mapping, Sequence
+from typing import TYPE_CHECKING, Any
 
 from forgeflow.skills.retrieval import dense_scores
 
@@ -158,14 +159,14 @@ def find_merge_candidates(
 
 
 def propose_merges(
-    store: "LifecycleStore",
+    store: LifecycleStore,
     tenant_id: str | None,
     skills: Sequence[Any],
     *,
     specs: Mapping[str, Mapping[str, Any]] | None = None,
     cosine_threshold: float = MERGE_COSINE_THRESHOLD,
     jaccard_threshold: float = MERGE_JACCARD_THRESHOLD,
-) -> list["MergeProposalRecord"]:
+) -> list[MergeProposalRecord]:
     """为每个近重复对**生成提案**（不自动合并；同一对幂等，不重复建）。
 
     Raises:
@@ -200,7 +201,7 @@ def propose_merges(
 
 
 def plan_merged_skill(
-    proposal: "MergeProposalRecord",
+    proposal: MergeProposalRecord,
     primary_skill: Any,
     duplicate_skill: Any,
 ) -> dict[str, Any]:
@@ -250,14 +251,14 @@ def _field_list(obj: Any, name: str) -> list[str]:
 
 
 def approve_proposal(
-    store: "LifecycleStore",
+    store: LifecycleStore,
     tenant_id: str | None,
     proposal_id: str,
     *,
     actor: str | None = None,
     merged_skill_id: str | None = None,
     now: datetime | None = None,
-) -> "MergeProposalRecord":
+) -> MergeProposalRecord:
     """人工 approve 一条提案（记录决策者 / 时间 / 合并产物）。
 
     Raises:

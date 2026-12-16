@@ -18,7 +18,7 @@ from forgeflow.experience.memory_types import default_type_for_scope, is_valid_t
 from forgeflow.experience.scopes import MemoryScope, is_valid_scope, scope_namespace
 from forgeflow.repositories.base import new_id, utcnow
 
-_PER_TENANT: dict[str, list["MemoryEntry"]] = {}
+_PER_TENANT: dict[str, list[MemoryEntry]] = {}
 _LOCK = asyncio.Lock()
 
 

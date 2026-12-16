@@ -705,7 +705,8 @@ class ArtifactReviewStore:
                 resolved_by=actor,
             )
         )
-        self._record_reject_feedback(tenant, version_record, reason, actor)
+        if tenant:
+            self._record_reject_feedback(tenant, version_record, reason, actor)
         logger.info(
             "artifact version rejected | tenant=%s artifact=%s v=%d by=%s",
             tenant, artifact_id, version, actor,
@@ -842,7 +843,7 @@ class InMemoryArtifactReviewStore(ArtifactReviewStore):
         self._versions: dict[tuple[str, str, int], dict[str, Any]] = {}
         self._reviews: dict[tuple[str, str], dict[str, Any]] = {}
 
-    def create_pending_version(self, tenant, **kwargs):
+    def create_pending_version(self, tenant: str | None, **kwargs):
         with self._version_lock:
             return super().create_pending_version(tenant, **kwargs)
 
@@ -933,7 +934,7 @@ class PostgresArtifactReviewStore(ArtifactReviewStore):
             "content_sha256", "format", "diff", "out_of_region", "review_id", "run_id",
             "created_at", "committed_at",
         )
-        data = dict(zip(names, row))
+        data = dict(zip(names, row, strict=False))
         data["diff"] = _coerce_json(data.get("diff"))
         data["out_of_region"] = _coerce_json(data.get("out_of_region"))
         return data
@@ -947,7 +948,7 @@ class PostgresArtifactReviewStore(ArtifactReviewStore):
             "out_of_region", "reason", "override", "override_reason", "expires_at",
             "resolved_at", "resolved_by", "created_at",
         )
-        data = dict(zip(names, row))
+        data = dict(zip(names, row, strict=False))
         data["diff"] = _coerce_json(data.get("diff"))
         data["out_of_region"] = _coerce_json(data.get("out_of_region"))
         return data
@@ -983,7 +984,7 @@ class PostgresArtifactReviewStore(ArtifactReviewStore):
         sql += " ORDER BY artifact_id, version"
         with self._connect(tenant) as conn, conn.cursor() as cur:
             cur.execute(sql, params)
-            return [self._version_row(r) for r in cur.fetchall()]
+            return [record for r in cur.fetchall() if (record := self._version_row(r)) is not None]
 
     # --- orphan-blob report support (cross-tenant enumeration under RLS) --- #
     # ``artifact_versions`` sits under FORCE row-level security

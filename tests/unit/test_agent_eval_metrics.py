@@ -15,7 +15,7 @@ The non-vacuity (inject → must go red) proof lives in a separate pytest plugin
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from forgeflow.evaluation.agent_metrics import (
     COMPUTABILITY_NEEDS_INSTRUMENTATION,
@@ -30,7 +30,7 @@ from forgeflow.evaluation.agent_metrics import (
 from forgeflow.repositories.eval_sample_repo import EvalSample
 from forgeflow.runtime.orchestrator import RunRecord
 
-_BASE = datetime(2026, 9, 24, 10, 0, 0, tzinfo=timezone.utc)
+_BASE = datetime(2026, 9, 24, 10, 0, 0, tzinfo=UTC)
 
 
 def _record(

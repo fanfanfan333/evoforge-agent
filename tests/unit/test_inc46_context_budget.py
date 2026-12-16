@@ -22,7 +22,6 @@ from __future__ import annotations
 import pytest
 
 from forgeflow.context import (
-    BudgetLedger,
     Chunk,
     ContextBudgetError,
     ProtectedContentError,
@@ -47,6 +46,7 @@ from forgeflow.context.compactor import (
     CompactionStrategy,
 )
 from forgeflow.experience.token_budget import estimate_tokens
+
 
 # --------------------------------------------------------------------------- #
 # helpers — real chunks with real tags / priorities                            #
@@ -367,6 +367,7 @@ def test_compaction_snapshot_evidence() -> None:
     chunks = _tagged_chunks()
     declared_protected = [c for c in chunks if c.index in (0, 4)]
     result = compact(chunks, budget_tokens=350)
+    assert result.ledger_before is not None and result.ledger_after is not None
     before = result.ledger_before.snapshot()
     after = result.ledger_after.snapshot()
     print(

@@ -58,7 +58,7 @@ def _uuid_or_none(value: str | None) -> uuid.UUID | None:
     hexadecimal UUID string`` and aborted the *entire* INSERT, silently
     dropping the audit record (QA P1-3).
     """
-    return uuid.UUID(str(value)) if _is_uuid(value) else None
+    return uuid.UUID(str(value)) if value and _is_uuid(value) else None
 
 
 #: ``audit_log.resource_id`` is ``VARCHAR(128)``; a longer value would make the

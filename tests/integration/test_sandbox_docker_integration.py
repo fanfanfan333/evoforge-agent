@@ -17,6 +17,7 @@ from __future__ import annotations
 import shutil
 import subprocess
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -39,7 +40,7 @@ def backend(tmp_path_factory: pytest.TempPathFactory) -> DockerBackend:
     return candidate
 
 
-def _run(backend: DockerBackend, code: str, **kw: object):
+def _run(backend: DockerBackend, code: str, **kw: Any):
     return backend.execute(SandboxRequest(code=code, tenant_id="it-tenant", run_id="it-run", **kw))
 
 

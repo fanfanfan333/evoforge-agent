@@ -60,10 +60,10 @@ import copy
 import json
 import re
 import sys
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, Mapping
+from typing import Any
 
 import pytest
 
@@ -72,8 +72,8 @@ from forgeflow.codeplane.engine import (
     AgentServerOpenHandsEngine,
     CodeJob,
     SubprocessOpenHandsEngine,
-    _EventCursor,
     _build_engine,
+    _EventCursor,
 )
 from forgeflow.codeplane.runner.agent_server.app import (
     create_app,
@@ -175,7 +175,7 @@ def _settings(**overrides: Any) -> SimpleNamespace:
 
 
 def _job(**overrides: Any) -> CodeJob:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id="r-inc30",
         task_intent="noop",
         workspace_path="",
@@ -623,9 +623,9 @@ _PROVENANCE_REQUIRED_KEYS = {
 
 def test_official_fixture_is_complete_and_provenanced():
     """fixture 的键齐备、来源可追溯（静态扫描 ∪ 运行时 OpenAPI 的并集）。"""
-    assert _FIXTURE_REQUIRED_KEYS <= set(_FIXTURE), f"fixture 缺键：{sorted(_FIXTURE_REQUIRED_KEYS - set(_FIXTURE))}"
+    assert set(_FIXTURE) >= _FIXTURE_REQUIRED_KEYS, f"fixture 缺键：{sorted(_FIXTURE_REQUIRED_KEYS - set(_FIXTURE))}"
     provenance = _FIXTURE["_provenance"]
-    assert _PROVENANCE_REQUIRED_KEYS <= set(provenance), (
+    assert set(provenance) >= _PROVENANCE_REQUIRED_KEYS, (
         f"_provenance 缺键：{sorted(_PROVENANCE_REQUIRED_KEYS - set(provenance))}"
     )
     assert provenance["package"] == "openhands-agent-server"

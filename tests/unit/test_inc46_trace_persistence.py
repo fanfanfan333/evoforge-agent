@@ -20,11 +20,11 @@ What is pinned
 from __future__ import annotations
 
 import uuid
+from typing import Any
 
 import pytest
 
-from forgeflow.config import get_settings
-from forgeflow.runtime import tool_registry, trace_store
+from forgeflow.runtime import tool_registry
 from forgeflow.runtime.tool_executor import ToolCallContext, ToolExecutor
 from forgeflow.runtime.trace_store import (
     TraceStep,
@@ -81,7 +81,7 @@ def _run_id() -> str:
 
 
 def _ctx(**kw) -> ToolCallContext:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id=_run_id(),
         step_id="",
         tenant_id="t-inc46",
@@ -162,7 +162,7 @@ async def test_step_index_falls_back_to_arrival_order():
     sink = _RecordingSink()
     set_trace_sink(sink)
     run = _run_id()
-    for i in range(3):
+    for _i in range(3):
         ctx = ToolCallContext(
             run_id=run,
             step_id="not-parsable",  # no ":" ⇒ arrival counter

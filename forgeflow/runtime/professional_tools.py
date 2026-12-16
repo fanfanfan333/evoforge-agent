@@ -10,6 +10,7 @@ from typing import Any
 
 from forgeflow.config import get_settings
 from forgeflow.documents.store import DocArtifactStore
+from forgeflow.skills.models import SkillRecord
 
 
 def evidence_store(ctx: Any) -> DocArtifactStore:
@@ -152,13 +153,14 @@ async def skill_read(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
 
         if trial.tenant_id != ctx.tenant_id or trial.user_id != ctx.user_id:
             raise PermissionError("Skill trial belongs to another identity")
-        skill = SimpleNamespace(id=skill_id, name="功能评测固定版本")
+        skill: SimpleNamespace | SkillRecord = SimpleNamespace(id=skill_id, name="功能评测固定版本")
         version = trial
     else:
         registry = SkillRegistry()
-        skill = await registry.get(ctx.tenant_id, skill_id)
-        if skill is None or skill.status != "published":
+        published = await registry.get(ctx.tenant_id, skill_id)
+        if published is None or published.status != "published":
             raise PermissionError("Skill is unavailable")
+        skill = published
         version = next(
             (
                 v

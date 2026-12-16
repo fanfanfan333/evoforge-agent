@@ -171,9 +171,7 @@ def _strip_volatile_attributes(root: etree._Element) -> None:
     for element in root.iter():
         for attr in list(element.attrib):
             local = etree.QName(attr).localname if "}" in attr else attr
-            if local in VOLATILE_ATTRIBUTES:
-                del element.attrib[attr]
-            elif local.startswith("rsid"):
+            if local in VOLATILE_ATTRIBUTES or local.startswith("rsid"):
                 del element.attrib[attr]
 
 
@@ -203,7 +201,7 @@ def _is_xml_part(name: str, blob: bytes) -> bool:
 
 
 def _first_byte_difference(a: bytes, b: bytes) -> int | None:
-    for index, (x, y) in enumerate(zip(a, b)):
+    for index, (x, y) in enumerate(zip(a, b, strict=False)):
         if x != y:
             return index
     return None

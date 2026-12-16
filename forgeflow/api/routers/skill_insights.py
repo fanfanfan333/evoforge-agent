@@ -398,7 +398,7 @@ async def skill_readiness(
     measured = isinstance(eval_score, (int, float)) and not isinstance(eval_score, bool)
     evaluated = 1 if measured else 0
     # 未测量 ⇒ None（绝不写 0）；已测量 ⇒ 真实的 eval_score。
-    rate: float | None = float(eval_score) if measured else None
+    rate: float | None = float(eval_score) if measured and eval_score is not None else None
 
     rules = await list_rules(tenant, limit=1)
 
@@ -416,8 +416,8 @@ async def skill_readiness(
             name="has_evaluation",
             ok=measured,
             evidence=(
-                f"已录入评估得分 {float(eval_score):.4f}"
-                if measured
+                f"已录入评估得分 {rate:.4f}"
+                if rate is not None
                 else "未测量：当前版本没有评估得分（rate=None，非 0）"
             ),
         ),

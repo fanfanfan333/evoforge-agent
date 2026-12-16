@@ -195,13 +195,13 @@ class ExecutionBudget:
             setattr(budget, name, value)
         for name in ("model_limit", "tool_limit", "seconds_limit"):
             value = snapshot.get(name)
-            if type(value) not in (int, float) or value <= 0 or not math.isfinite(value):
+            if (type(value) is not int and type(value) is not float) or value <= 0 or not math.isfinite(value):
                 raise ValueError("Invalid budget ceiling")
             if name != "seconds_limit" and type(value) is not int:
                 raise ValueError("Call ceilings must be integers")
             setattr(budget, name, min(value, getattr(budget, name)))
         elapsed = snapshot.get("elapsed_seconds")
-        if type(elapsed) not in (int, float) or elapsed < 0 or not math.isfinite(elapsed):
+        if (type(elapsed) is not int and type(elapsed) is not float) or elapsed < 0 or not math.isfinite(elapsed):
             raise ValueError("Checkpoint has no valid measured execution time")
         budget.started = time.monotonic() - elapsed
         return budget

@@ -161,7 +161,7 @@ Windows PowerShell 可用 `Copy-Item .env.example .env` 完成配置复制。
 | `DEV_LOGIN_PASSWORD` | 本地演示登录密码，替换示例值。 |
 | `LLM_PROVIDER` | 真实任务使用 `ollama`；仅验证离线界面与流程时可用 `mock`。 |
 | `OLLAMA_BASE_URL` | 容器可以访问的 Ollama 地址。Docker Desktop 常用 `http://host.docker.internal:11434`。 |
-| `OLLAMA_MODEL` / `OLLAMA_MODEL_STRONG` | 已在 Ollama 中下载、支持任务工具调用的模型名称。 |
+| `OLLAMA_MODEL` / `OLLAMA_MODEL_STRONG` | 已在 Ollama 中下载、支持任务工具调用的模型名称。未设置 `OLLAMA_MODEL_STRONG` 时，推理任务沿用 `OLLAMA_MODEL`。 |
 
 没有配置 LangSmith 时，设置 `LANGCHAIN_TRACING_V2=false`。Linux 上宿主机模型地址需要单独配置网络；容器中的 `localhost` 不指向宿主机。
 

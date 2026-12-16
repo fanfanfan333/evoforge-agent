@@ -30,7 +30,7 @@ def test_freshness_halves_every_half_life():
 
 def test_freshness_is_monotonic_decreasing():
     values = [freshness(a, half_life_days=30.0) for a in range(0, 200, 10)]
-    assert all(b <= a for a, b in zip(values, values[1:]))
+    assert all(b <= a for a, b in zip(values, values[1:], strict=False))
 
 
 def test_freshness_negative_age_is_treated_as_new():

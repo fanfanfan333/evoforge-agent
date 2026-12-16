@@ -53,7 +53,7 @@ class PdfGenerateSpec:
     page_size: str = "A4"
 
     @classmethod
-    def from_dict(cls, data: Any) -> "PdfGenerateSpec":
+    def from_dict(cls, data: Any) -> PdfGenerateSpec:
         """Build a spec from a mapping; tolerant of missing / extra keys."""
         if isinstance(data, PdfGenerateSpec):
             return data

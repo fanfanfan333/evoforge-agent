@@ -207,7 +207,7 @@ async def data_query(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
             "reason": "未提供表名（table 缺失），未执行",
         }
 
-    filters = args.get("filters") if isinstance(args.get("filters"), dict) else None
+    filters = args["filters"] if isinstance(args.get("filters"), dict) else None
     try:
         limit = int(args.get("limit") or 10)
     except (TypeError, ValueError):
@@ -276,7 +276,7 @@ async def git_diff_handler(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
             "reason": "未提供仓库路径（repo_path 缺失），未执行",
         }
 
-    paths = args.get("paths") if isinstance(args.get("paths"), list) else None
+    paths = args["paths"] if isinstance(args.get("paths"), list) else None
     result = await git_diff(
         repo_path,
         base=str(args.get("base") or "HEAD"),
@@ -1384,7 +1384,7 @@ async def code_execute(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
     tenant_id = getattr(ctx, "tenant_id", None)
     approval = str(args.get("approval") or "").strip()
     resume_workspace_id = str(args.get("workspace_id") or "").strip()
-    prior = args.get("prior") if isinstance(args.get("prior"), dict) else {}
+    prior = args["prior"] if isinstance(args.get("prior"), dict) else {}
 
     # --- Idempotent reuse, with one corrected retry. --- #
     # A prior *success* always wins: return it verbatim, never re-run.
@@ -1403,7 +1403,7 @@ async def code_execute(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
     corrected_retry_used = False
     if not approval and not resume_workspace_id and not args.get("force_rerun"):
         task_context = getattr(ctx, "task_context", None)
-        trail = []
+        trail: list[dict[str, Any]] = []
         if task_context is not None:
             trail = (getattr(task_context, "context", None) or {}).get("tool_invocations") or []
             corrected_retry_used = bool(
@@ -1412,24 +1412,24 @@ async def code_execute(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
         for inv in reversed(trail):
             if not isinstance(inv, dict) or inv.get("tool") != "code.execute":
                 continue
-            payload = inv.get("payload")
-            if not isinstance(payload, dict):
+            previous_payload = inv.get("payload")
+            if not isinstance(previous_payload, dict):
                 continue
-            cp = payload.get("codeplane")
-            if not isinstance(cp, dict):
+            previous_cp = previous_payload.get("codeplane")
+            if not isinstance(previous_cp, dict):
                 continue
-            outcome = cp.get("outcome")
+            outcome = previous_cp.get("outcome")
             if outcome not in ("succeeded", "failed", "no_change", "degraded", "unverified"):
                 continue
-            ws_id = payload.get("workspace_id") or (
-                (cp.get("workspace") or {}).get("workspace_id")
-                if isinstance(cp.get("workspace"), dict)
+            ws_id = previous_payload.get("workspace_id") or (
+                (previous_cp.get("workspace") or {}).get("workspace_id")
+                if isinstance(previous_cp.get("workspace"), dict)
                 else ""
             )
             if not ws_id:
                 continue
             if outcome == "succeeded" or corrected_retry_used:
-                reused = dict(payload)
+                reused = dict(previous_payload)
                 reused["reused"] = True
                 if outcome == "succeeded":
                     reused["summary"] = "代码任务已在本次运行中成功执行，复用既有结果，未重新执行引擎"
@@ -1608,7 +1608,7 @@ async def code_execute(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
         ws.state = "recovery_required"
         wm._record(ws, "cleanup_unverified", "代码容器清理未确认，禁止恢复或提交工作区")
         raise
-    if lease is not None:
+    if lease is not None and budget is not None:
         usage = result.raw.get("call_usage")
         if isinstance(usage, dict):
             budget.settle_code(lease, usage)
@@ -2085,7 +2085,7 @@ async def code_commit(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
 
     approval = str(args.get("approval") or "").strip().lower()
     workspace_id = str(args.get("workspace_id") or "").strip()
-    prior = args.get("prior") if isinstance(args.get("prior"), dict) else {}
+    prior = args["prior"] if isinstance(args.get("prior"), dict) else {}
     diff_prior = str(prior.get("diff") or "")
     tests_prior = dict(prior.get("tests") or {}) if isinstance(prior.get("tests"), dict) else {}
 
@@ -2107,7 +2107,7 @@ async def code_commit(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
             return {"ok": False, "committed": False, "reason": violation, "summary": violation}
 
     if approval != "approved":
-        cp = {
+        cp: dict[str, Any] = {
             "approval": {"status": "pending"},
             "workspace": ws_dict,
             "diff": diff_prior,
@@ -3058,6 +3058,7 @@ async def _edit_docx(args: dict[str, Any], target: str, data: bytes, ctx: Any) -
     closed_replacements = bool(requested) and bool(re.search(
         r"保留(?:其余|其他)|只完成[^。]{0,60}替换", user_intent,
     )) and not bool(re.search(r"总结|摘要|新增|增加|删除|清洗|优化", user_intent))
+    ops: list[EditOp] | None
     if closed_replacements:
         # Literal user replacements preserve surrounding text even if the model
         # proposes a destructive paragraph rewrite or a PPTX-only operation.
@@ -3141,7 +3142,7 @@ async def _edit_docx(args: dict[str, Any], target: str, data: bytes, ctx: Any) -
         }
 
     filename = _document_filename(args, target)
-    payload = {
+    payload: dict[str, Any] = {
         "ok": True,
         "provider": "python-docx",
         "file": target,
@@ -3265,7 +3266,7 @@ async def _edit_presentation(
         }
 
     filename = _presentation_filename(args, target)
-    payload = {
+    payload: dict[str, Any] = {
         "ok": True,
         "provider": "python-pptx",
         "file": target,
@@ -3515,7 +3516,7 @@ async def textfile_edit(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
         }
 
     filename = _textfile_filename(args, target)
-    payload = {
+    payload: dict[str, Any] = {
         "ok": True,
         "provider": "stdlib",
         "file": target,
@@ -3779,7 +3780,7 @@ async def sheet_edit(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
         }
 
     filename = _sheet_filename(args, target)
-    payload = {
+    payload: dict[str, Any] = {
         "ok": True,
         "provider": "openpyxl",
         "file": target,

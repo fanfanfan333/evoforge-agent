@@ -17,6 +17,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 from forgeflow.runtime import orchestrator as orch
@@ -37,11 +39,12 @@ from forgeflow.skills.runtime import (
     to_plan_candidates,
 )
 
+
 # --------------------------------------------------------------------------- #
 # helpers                                                                      #
 # --------------------------------------------------------------------------- #
 def _skill(**kw) -> SkillRecord:
-    base = dict(
+    base: dict[str, Any] = dict(
         id="skill-1",
         tenant_id="t-1",
         name="客户流失分析",

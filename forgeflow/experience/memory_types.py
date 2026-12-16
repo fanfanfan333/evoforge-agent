@@ -22,7 +22,7 @@ never as a structural change. Pure module: stdlib only, no I/O.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import Enum, StrEnum
 
 __all__ = [
     "MemoryType",
@@ -34,8 +34,10 @@ __all__ = [
 ]
 
 
-class MemoryType(str, Enum):
+class MemoryType(StrEnum):
     """The type dimension of the two-dimensional memory model."""
+
+    __str__ = Enum.__str__
 
     WORKING = "working"  # short-lived task/session context
     EPISODIC = "episodic"  # a single run's event trace

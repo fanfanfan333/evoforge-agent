@@ -118,7 +118,7 @@ def _recorded_usage(record: Any) -> dict[str, int | float]:
     usage: dict[str, int | float] = {}
     if type(tokens) is int and tokens >= 0:
         usage["total_tokens"] = tokens
-    if type(cost) in (int, float) and cost >= 0 and math.isfinite(cost):
+    if (type(cost) is int or type(cost) is float) and cost >= 0 and math.isfinite(cost):
         usage["total_cost_usd"] = float(cost)
     return usage
 
@@ -223,7 +223,7 @@ def _configured_secret_values() -> tuple[str, ...]:
         if not any(tag in lowered for tag in ("password", "secret", "token", "api_key", "apikey")):
             continue
         value = getattr(settings, name, None)
-        if hasattr(value, "get_secret_value"):
+        if value is not None and hasattr(value, "get_secret_value"):
             value = value.get_secret_value()
         if isinstance(value, str) and len(value) >= 8:
             values.append(value)
@@ -312,7 +312,7 @@ def restore_detail(record: Any, detail: dict[str, Any] | None) -> bool:
             record.total_tokens = tokens
         if (
             record.total_cost_usd is None
-            and type(cost) in (int, float)
+            and (type(cost) is int or type(cost) is float)
             and cost >= 0
             and math.isfinite(cost)
         ):

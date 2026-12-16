@@ -7,8 +7,6 @@ allowed to *start* a run could execute any tool the plan named.
 
 from __future__ import annotations
 
-import pytest
-
 from forgeflow.runtime.gate import check_tool_permission, describe_denial, required_permission
 from forgeflow.runtime.orchestrator import RequestContext, TaskCreate, _default_executor
 

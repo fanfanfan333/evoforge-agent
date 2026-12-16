@@ -57,7 +57,7 @@ async def list_skill_listings(
     listings = await search_listings(
         tenant, q=q, domain=domain, include_cross_tenant=cross_tenant, limit=limit
     )
-    return {"total": len(listings), "items": [l.to_dict() for l in listings]}
+    return {"total": len(listings), "items": [listing.to_dict() for listing in listings]}
 
 
 @router.post("/skills/publish")

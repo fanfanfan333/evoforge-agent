@@ -239,10 +239,13 @@ async def create_workspace_task(
             status_code=403, detail=describe_code_denial(user.role, "code.execute")
         )
 
+    idempotency: dict[str, str] = {}
+    if request.request_key and raw_digest is not None:
+        idempotency = {"request_key": request.request_key, "request_digest": raw_digest}
     try:
         handle = await get_run_dispatcher().dispatch(
             task, ctx, session_id=request.session_id, parent_run_id=request.parent_run_id,
-            **({"request_key": request.request_key, "request_digest": raw_digest} if request.request_key else {}),
+            **idempotency,
         )
     except RunCapacityError as exc:
         raise HTTPException(

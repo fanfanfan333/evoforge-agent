@@ -45,7 +45,7 @@ def capture(workspace: Workspace, store: DocArtifactStore) -> dict:
     root = Path(workspace.path)
     if not root.is_dir() or root.is_symlink():
         raise ValueError("Workspace files are unavailable")
-    files = {}
+    files: dict[str, dict[str, object]] = {}
     total = 0
     for directory, dirs, names in os.walk(root, followlinks=False):
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)

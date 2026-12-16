@@ -16,6 +16,7 @@ bound import — so the injected override is what actually runs.
 from __future__ import annotations
 
 import uuid
+from typing import Any
 
 import pytest
 
@@ -67,7 +68,7 @@ def _clean_store():
 
 
 def _contract(**overrides) -> contracts_mod.SkillContract:
-    base = dict(
+    base: dict[str, Any] = dict(
         goal="分析客户流失",
         procedure=["拉取数据", "计算概率", "生成建议"],
         tools=list(_WHITELISTED_TOOLS),

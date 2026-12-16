@@ -222,21 +222,22 @@ def test_ws_auth_failure_closes_the_socket():
         cid = _create_conversation(client)
         from starlette.websockets import WebSocketDisconnect
 
-        with pytest.raises(WebSocketDisconnect):
-            with client.websocket_connect(f"/sockets/events/{cid}"):
-                pass
+        with (
+            pytest.raises(WebSocketDisconnect),
+            client.websocket_connect(f"/sockets/events/{cid}"),
+        ):
+            pass
 
 
 def test_ws_unknown_conversation_closes_4004():
     from starlette.websockets import WebSocketDisconnect
 
     with _client() as client:
-        with pytest.raises(WebSocketDisconnect) as exc:
-            with client.websocket_connect(
-                "/sockets/events/00000000-0000-0000-0000-000000000000"
-                f"?session_api_key={_TOKEN}"
-            ):
-                pass
+        with pytest.raises(WebSocketDisconnect) as exc, client.websocket_connect(
+            "/sockets/events/00000000-0000-0000-0000-000000000000"
+            f"?session_api_key={_TOKEN}"
+        ):
+            pass
         assert exc.value.code == 4004
 
 
@@ -386,12 +387,12 @@ class _FakeResolvedTool:
         self.executor: object | None = object()  # a live tool always carries one
         self.seated: list[object] = []
 
-    def set_executor(self, executor: object) -> "_FakeResolvedTool":
+    def set_executor(self, executor: object) -> _FakeResolvedTool:
         self.seated.append(executor)
         self.executor = executor
         return self
 
-    def model_copy(self, update: dict | None = None) -> "_FakeResolvedTool":
+    def model_copy(self, update: dict | None = None) -> _FakeResolvedTool:
         clone = _FakeResolvedTool(self.name, self.description)
         clone.executor = self.executor
         clone.seated = self.seated  # shared, so the seated executor stays observable
@@ -462,24 +463,24 @@ class _FakeGuardSDK:
             def send_message(self, *args, **kwargs) -> None:  # noqa: ANN002, ANN003  # pragma: no cover
                 pass
 
-        sdk.LLM = _LLM
-        sdk.Agent = _Agent
-        sdk.Conversation = _Conversation
-        sdk.Tool = _Tool
+        vars(sdk)["LLM"] = _LLM
+        vars(sdk)["Agent"] = _Agent
+        vars(sdk)["Conversation"] = _Conversation
+        vars(sdk)["Tool"] = _Tool
 
         terminal = types.ModuleType("openhands.tools.terminal")
 
         class _TerminalTool:
             name = "terminal"
 
-        terminal.TerminalTool = _TerminalTool
+        vars(terminal)["TerminalTool"] = _TerminalTool
 
         file_editor = types.ModuleType("openhands.tools.file_editor")
 
         class _FileEditorTool:
             name = "file_editor"
 
-        file_editor.FileEditorTool = _FileEditorTool
+        vars(file_editor)["FileEditorTool"] = _FileEditorTool
 
         tool_tool = types.ModuleType("openhands.sdk.tool.tool")
 
@@ -487,7 +488,7 @@ class _FakeGuardSDK:
             def __call__(self, action, conversation=None):  # noqa: ANN001, ANN002  # pragma: no cover
                 raise NotImplementedError
 
-        tool_tool.ToolExecutor = _ToolExecutor
+        vars(tool_tool)["ToolExecutor"] = _ToolExecutor
 
         fe_definition = types.ModuleType("openhands.tools.file_editor.definition")
 
@@ -496,7 +497,7 @@ class _FakeGuardSDK:
             def from_text(*args, **kwargs):  # noqa: ANN002, ANN003  # pragma: no cover
                 return None
 
-        fe_definition.FileEditorObservation = _FileEditorObservation
+        vars(fe_definition)["FileEditorObservation"] = _FileEditorObservation
 
         monkeypatch.setitem(sys.modules, "openhands", types.ModuleType("openhands"))
         monkeypatch.setitem(sys.modules, "openhands.sdk", sdk)

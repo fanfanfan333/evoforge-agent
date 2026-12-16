@@ -133,7 +133,8 @@ async def test_events_roundtrip_append_only_and_tenant_scoped(pool) -> None:
     assert len(events) == 2  # 追加而非覆盖（红线 6）
     assert [e.to_state for e in events] == ["deprecated", "published"]
     assert events[0].from_state == "published" and events[0].reason == "闲置 90 天"
-    assert fresh.latest_event(_TENANT_A, _SKILL).to_state == "published"
+    event = fresh.latest_event(_TENANT_A, _SKILL)
+    assert event is not None and event.to_state == "published"
     # Tenant fail-closed: another tenant sees nothing.
     assert fresh.list_events(_TENANT_B, _SKILL) == []
     assert fresh.latest_event(_TENANT_B, _SKILL) is None
@@ -186,6 +187,7 @@ async def test_proposal_decision_persists(pool) -> None:
     store.update_proposal(rec)
     fresh = PostgresLifecycleStore(_sync_dsn())
     back = fresh.get_proposal(_TENANT_A, rec.id)
+    assert back is not None
     assert back.status == "approved"
     assert back.decided_by == "alice" and back.merged_skill_id == "m1"
     assert sorted(back.source_skill_ids) == ["d1", "p1"]

@@ -201,17 +201,16 @@ def _soft_deleted_flags(
             "postgresql+psycopg://", "postgresql://"
         )
         placeholders = ", ".join(["%s"] * len(run_ids))
-        with psycopg.connect(dsn) as conn:
-            with conn.cursor() as cur:
-                cur.execute(
-                    "SELECT run_id, deleted_at FROM workspace_runs "
-                    f"WHERE tenant_id = %s AND run_id IN ({placeholders})",
-                    (_store().scope_key(tenant), *run_ids),
-                )
-                rows = {
-                    str(rid): (deleted is not None)
-                    for rid, deleted in cur.fetchall()
-                }
+        with psycopg.connect(dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT run_id, deleted_at FROM workspace_runs "
+                f"WHERE tenant_id = %s AND run_id IN ({placeholders})",
+                (_store().scope_key(tenant), *run_ids),
+            )
+            rows = {
+                str(rid): (deleted is not None)
+                for rid, deleted in cur.fetchall()
+            }
         return {rid: rows[rid] for rid in run_ids}
 
     bucket = ws_store._STORE[_store().scope_key(tenant)]
@@ -509,7 +508,7 @@ def _region(src: str, startswith: str) -> str:
     try:
         start = next(i for i, line in enumerate(lines) if line.startswith(startswith))
     except StopIteration:  # pragma: no cover — only if the function is renamed
-        raise AssertionError(f"{startswith!r} not found in source")
+        raise AssertionError(f"{startswith!r} not found in source") from None
     for i in range(start + 1, len(lines)):
         if lines[i] == "}":  # a top-level (unindented) closing brace
             return "\n".join(lines[start : i + 1])

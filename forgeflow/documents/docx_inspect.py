@@ -336,7 +336,8 @@ def compute_numbering_labels(document: Any, paragraphs: list[Any]) -> list[str |
             labels.append(None)
             continue
         num_id, ilvl = ids
-        levels = abs_map.get(num_map.get(num_id), {})
+        abstract_id = num_map.get(num_id)
+        levels = abs_map.get(abstract_id, {}) if abstract_id is not None else {}
         counter = counters.setdefault(num_id, {})
         start = levels.get(ilvl, {}).get("start", 1)
         counter[ilvl] = counter.get(ilvl, start - 1) + 1
@@ -347,7 +348,11 @@ def compute_numbering_labels(document: Any, paragraphs: list[Any]) -> list[str |
             labels.append(None)
             continue
 
-        def _substitute(match: re.Match[str]) -> str:
+        def _substitute(
+            match: re.Match[str],
+            counter: dict[int, int] = counter,
+            levels: dict[int, dict[str, Any]] = levels,
+        ) -> str:
             idx = int(match.group(1)) - 1
             value = counter.get(idx, levels.get(idx, {}).get("start", 1))
             return _format_label_number(value, levels.get(idx, {}).get("fmt"))

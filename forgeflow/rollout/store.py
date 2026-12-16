@@ -297,7 +297,7 @@ class PostgresRolloutStore:
             "id", "tenant_id", "skill_id", "candidate_version", "incumbent_version",
             "stage_pct", "state", "created_at", "updated_at",
         )
-        data = dict(zip(names, row))
+        data = dict(zip(names, row, strict=False))
         return RolloutRecord(
             id=str(data["id"]),
             tenant_id=data["tenant_id"],
@@ -377,7 +377,7 @@ class PostgresRolloutStore:
         sql += " ORDER BY created_at, id"
         with self._connect(tenant_id) as conn, conn.cursor() as cur:
             cur.execute(sql, params)
-            return [self._rollout_row(r) for r in cur.fetchall()]
+            return [record for r in cur.fetchall() if (record := self._rollout_row(r)) is not None]
 
     # -- metrics ----------------------------------------------------------- #
     @staticmethod
@@ -387,7 +387,7 @@ class PostgresRolloutStore:
             "success_rate", "success_rate_lb", "validate_fail_rate", "rework_rate",
             "p95_latency_ms", "cost", "window_hours", "measured_at",
         )
-        d = dict(zip(names, row))
+        d = dict(zip(names, row, strict=False))
         return MetricsRecord(
             id=str(d["id"]),
             tenant_id=d["tenant_id"],
@@ -457,7 +457,7 @@ class PostgresRolloutStore:
             "id", "tenant_id", "rollout_id", "from_version", "to_version",
             "trigger", "reason", "created_at",
         )
-        d = dict(zip(names, row))
+        d = dict(zip(names, row, strict=False))
         return RollbackRecord(
             id=str(d["id"]),
             tenant_id=d["tenant_id"],

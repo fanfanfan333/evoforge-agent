@@ -77,7 +77,7 @@ class BudgetService:
             scope_id=scope_id,
             limit_amount=float(limit_amount),
             warn_ratio=float(warn_ratio if warn_ratio is not None else self._default_warn_ratio()),
-            currency=currency or getattr(settings, "cost_currency", "CNY"),
+            currency=currency or getattr(settings, "cost_currency", "CNY") or "CNY",
             on_exceed=list(on_exceed or DEFAULT_EXCEED_ACTIONS),
             id=existing.id if existing else CostBudgetRecord().id,
             created_at=existing.created_at if existing else CostBudgetRecord().created_at,

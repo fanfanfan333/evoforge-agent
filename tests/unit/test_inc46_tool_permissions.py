@@ -10,6 +10,8 @@ Runs on the memory profile — no PostgreSQL, no network, no LLM.
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 from forgeflow.runtime import gate
@@ -22,7 +24,7 @@ _ALL_DECLARED_TOOLS = frozenset(PLATFORM_PLAN_TOOLS) | frozenset(TOOL_PERMISSION
 
 
 def _contract(**overrides) -> SkillContract:
-    base = dict(
+    base: dict[str, Any] = dict(
         goal="分析客户流失",
         procedure=["拉取数据", "计算概率", "生成建议"],
         tools=["data.query", "analysis.score", "report.render"],

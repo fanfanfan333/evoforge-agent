@@ -145,6 +145,27 @@ async def test_missing_checkpoint_and_revoked_input_are_conflicts_not_server_err
     assert error.value.status_code == 409
 
 
+def test_missing_budget_cannot_overwrite_recovery_state(tmp_path):
+    from forgeflow.runtime.execution_budget import current_budget
+    from forgeflow.runtime.recovery import checkpoint, current_recovery, persist_budget
+
+    store = RecoveryStore(tmp_path / "budget.sqlite3")
+    store.save("one", "alice", "run", state())
+    task = SimpleNamespace(_recovery_session=(store, state()), context={})
+    ctx = SimpleNamespace(tenant_id="one", user_id="alice")
+    budget_token = current_budget.set(None)
+    recovery_token = current_recovery.set((store, "one", "alice", "run"))
+    try:
+        with pytest.raises(RecoveryBlocked, match="active execution budget"):
+            checkpoint(task, ctx, "run", [], [], 0)
+        with pytest.raises(RecoveryBlocked, match="active execution budget"):
+            persist_budget()
+        assert store.get("one", "alice", "run")["version"] == 1
+    finally:
+        current_recovery.reset(recovery_token)
+        current_budget.reset(budget_token)
+
+
 def test_every_budget_mutation_is_persisted_before_an_operation(tmp_path):
     from forgeflow.runtime.execution_budget import ExecutionBudget, current_budget
     from forgeflow.runtime.recovery import current_recovery

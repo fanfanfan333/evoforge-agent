@@ -150,7 +150,7 @@ async def test_flag_off_uses_inline_path_zero_regression():
     assert S.graph_run_count() == before  # 图从未被进入
     # 与直接内联路径逐字节一致
     inline = await S.execute_skill_run(clone, runner=_ok_runner([]), use_graph=False)
-    assert S.PATH_INLINE == inline.path
+    assert inline.path == S.PATH_INLINE
     assert _canon(main) == _canon(clone)
     assert result.final_projection == inline.final_projection
 

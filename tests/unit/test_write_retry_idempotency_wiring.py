@@ -24,6 +24,8 @@ Read-only tools keep the defaults (no key, flag unset).
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 from forgeflow.runtime import tool_registry
@@ -67,7 +69,7 @@ def working_store():
 
 
 def _register_write(handler, *, idempotent: bool = False) -> None:
-    extra = {"idempotent": True} if idempotent else {}
+    extra: dict[str, Any] = {"idempotent": True} if idempotent else {}
     tool_registry.register(
         ToolBinding(
             tool_id="data.query",

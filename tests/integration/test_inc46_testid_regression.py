@@ -86,7 +86,7 @@ def test_t06_and_appendix_a_testids_zero_removed():
         f"scan={inc43.SCAN_DOMAIN} total={len(found)} added={len(added)}"
     )
     # The T06 surface ids specifically must be present.
-    assert T06_TESTIDS <= found, sorted(T06_TESTIDS - found)
+    assert found >= T06_TESTIDS, sorted(T06_TESTIDS - found)
 
 
 # --------------------------------------------------------------------------- #

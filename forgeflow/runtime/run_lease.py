@@ -144,6 +144,7 @@ import contextlib
 import logging
 import os
 import socket
+import sys
 import tempfile
 import threading
 import uuid
@@ -832,7 +833,7 @@ def _try_lock_path(path: Path) -> tuple[bool, Any]:
     except OSError:
         return (False, None)
     try:
-        if os.name == "nt":
+        if sys.platform == "win32":
             import msvcrt
 
             if handle.seek(0, os.SEEK_END) == 0:
@@ -957,8 +958,8 @@ def get_run_lease_store() -> Any:
     # fail-closed ladder below, whose error names the missing
     # backend — the pair never runs split, because the checkpoint
     # store raises its own clear error for that configuration.)
-    if select_store_backend() == "postgres" and postgres_sync_dsn():
-        _STORE = PostgresRunLeaseStore(postgres_sync_dsn())
+    if select_store_backend() == "postgres" and (dsn := postgres_sync_dsn()):
+        _STORE = PostgresRunLeaseStore(dsn)
     elif process_local_stores_allowed():
         _STORE = InMemoryRunLeaseStore()
         _log_process_local_store_notice()

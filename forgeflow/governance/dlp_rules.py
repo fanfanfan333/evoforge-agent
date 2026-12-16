@@ -32,9 +32,10 @@ from __future__ import annotations
 import json
 import logging
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Any, Iterable
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -114,14 +115,14 @@ class DlpRuleSet:
 
     # -- constructors --------------------------------------------------------
     @classmethod
-    def default(cls) -> "DlpRuleSet":
+    def default(cls) -> DlpRuleSet:
         """The built-in rule set (includes ``cn_id`` + Luhn ``credit_card``)."""
         return cls(DEFAULT_RULES)
 
     @classmethod
     def from_file(
-        cls, path: str, *, base: "DlpRuleSet | None" = None
-    ) -> "DlpRuleSet":
+        cls, path: str, *, base: DlpRuleSet | None = None
+    ) -> DlpRuleSet:
         """Load a JSON override, merged onto ``base`` (default: built-ins).
 
         Each entry in the file's ``rules`` array either *adds* a new category or
@@ -130,7 +131,7 @@ class DlpRuleSet:
         """
         base_set = base if base is not None else cls.default()
         try:
-            with open(path, "r", encoding="utf-8") as handle:
+            with open(path, encoding="utf-8") as handle:
                 payload = json.load(handle)
         except FileNotFoundError:
             logger.warning("DLP rules file not found: %s — using defaults", path)

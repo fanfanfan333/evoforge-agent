@@ -140,7 +140,7 @@ async def test_pg_branch_truncates_resource_id_to_the_column_width():
     )
 
     sql, args = pool.calls[0]
-    values = dict(zip(_insert_columns(sql), args))
+    values = dict(zip(_insert_columns(sql), args, strict=False))
     assert values["resource_id"] == long_name[:128]
     assert len(values["resource_id"]) == 128
 
@@ -169,7 +169,7 @@ async def test_release_decision_lands_resource_id_in_the_pg_args(monkeypatch):
 
     assert len(pool.calls) == 1
     sql, args = pool.calls[0]
-    values = dict(zip(_insert_columns(sql), args))
+    values = dict(zip(_insert_columns(sql), args, strict=False))
     assert values["resource_id"] == "分析客户流失技能"
     assert values["action"] == "skill.release"
     assert values["resource"] == "skills"

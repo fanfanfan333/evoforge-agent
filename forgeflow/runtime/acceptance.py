@@ -270,7 +270,7 @@ def requirement_list(
         items.append(("edit", "按原始要求修改并校验文件"))
     if re.search(r"研究|调研|搜索|查找.*资料|research|search", intent, re.I):
         items.append(("research", "读取实际来源并提供可核对的研究证据"))
-    rows = [
+    rows: list[dict[str, Any]] = [
         {
             "id": key,
             "description": description,
@@ -281,7 +281,7 @@ def requirement_list(
         for key, description in items
     ]
 
-    targets = []
+    targets: list[tuple[str, int, str, str]] = []
     for plane in ("text", "document", "sheet", "pdf"):
         paths = (inputs or {}).get(plane + "_paths") or []
         names = (inputs or {}).get(plane + "_names") or []

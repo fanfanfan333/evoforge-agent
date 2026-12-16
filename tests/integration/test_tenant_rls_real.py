@@ -38,7 +38,9 @@ async def db():
     runs, tokens, users = [], [], []
     for tenant in tenants:
         run, token, uid = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
-        users.append(uid); runs.append(run); tokens.append(token)
+        users.append(uid)
+        runs.append(run)
+        tokens.append(token)
         await admin.execute("INSERT INTO auth_users(id,username,password_hash,role) VALUES($1,$2,'test-only','manager')", uid, str(uid))
         await admin.execute("INSERT INTO tenant_memberships(tenant_id,user_id) VALUES($1,$2)", tenant, uid)
         await admin.execute("INSERT INTO workflow_runs(id,thread_id,tenant_id,workspace_id) VALUES($1,$2,$3,$4)", run, uuid.uuid4(), tenant, uuid.UUID(tenant))
@@ -49,7 +51,8 @@ async def db():
         await admin.execute("DELETE FROM approval_requests WHERE run_id=ANY($1::uuid[])", runs)
         await admin.execute("DELETE FROM workflow_runs WHERE id=ANY($1::uuid[])", runs)
         await admin.execute("DELETE FROM auth_users WHERE id=ANY($1::uuid[])", users)
-        await admin.close(); await pool.close()
+        await admin.close()
+        await pool.close()
 
 
 async def test_rls_omitted_where_and_pool_reuse(db):
@@ -73,7 +76,9 @@ async def test_rls_omitted_where_and_pool_reuse(db):
 
 async def test_approval_http_cross_tenant_and_concurrent_decision(db, monkeypatch):
     pool, _, tenants, _, tokens, users = db
-    app = FastAPI(); app.state.pool = pool; app.state.graph = object()
+    app = FastAPI()
+    app.state.pool = pool
+    app.state.graph = object()
     app.add_middleware(RBACMiddleware)
     app.include_router(approvals.router, prefix="/approvals")
     resume = AsyncMock(return_value={"current_stage": "done", "errors": []})
@@ -102,7 +107,8 @@ async def test_refresh_scope_rotation_and_membership_revocation(db):
         await rotate(pool, first)
     with pytest.raises(RefreshError, match="reuse"):
         await rotate(pool, result["refresh_token"])
-    app = FastAPI(); app.state.pool = pool
+    app = FastAPI()
+    app.state.pool = pool
     app.include_router(auth.router, prefix="/auth")
     bound = await issue_refresh_token(pool, users[0], workspace_id=tenants[0])
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test") as client:

@@ -141,7 +141,9 @@ def parse_plan(text: str) -> tuple[list[str], str]:
 
 def plans_equal(a: list[str], b: list[str]) -> bool:
     """Step-list equality after whitespace normalisation."""
-    norm = lambda steps: [step.strip() for step in steps if step.strip()]
+    def norm(steps: list[str]) -> list[str]:
+        return [step.strip() for step in steps if step.strip()]
+
     return norm(a) == norm(b)
 
 
@@ -164,7 +166,7 @@ def build_planning_prompt(
     for record in recent_records[-6:]:
         if not isinstance(record, dict):
             continue
-        payload = record.get("payload") if isinstance(record.get("payload"), dict) else {}
+        payload = record["payload"] if isinstance(record.get("payload"), dict) else {}
         summary = (
             payload.get("summary")
             or str(payload.get("results", ""))[:200]
@@ -181,7 +183,7 @@ def build_planning_prompt(
         f"{PLANNING_MARKER}当前任务已连续多轮无进展，请给出修订后的执行计划。\n"
         f"任务：{intent}\n"
         f"需求行：\n" + "\n".join(row_lines) + "\n"
-        f"最近工具结果：\n" + "\n".join(record_lines) + "\n"
+        "最近工具结果：\n" + "\n".join(record_lines) + "\n"
         f"当前错误：\n{error_lines}\n"
         f"上一版计划：\n{previous}\n"
         "只输出计划本身：编号步骤列表，每步一句话，末尾另起一行写"

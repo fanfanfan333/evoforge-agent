@@ -33,7 +33,8 @@ FALSE — no new scanner is introduced here.
 
 from __future__ import annotations
 
-from typing import Any, Iterable
+from collections.abc import Iterable
+from typing import Any
 
 from forgeflow.config import get_settings
 from forgeflow.governance.context import get_current_tenant

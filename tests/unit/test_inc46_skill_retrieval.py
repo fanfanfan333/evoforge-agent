@@ -17,7 +17,7 @@ Every test drives the real functions in ``forgeflow.skills.retrieval``
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 from typing import Any
 
 import pytest
@@ -35,6 +35,7 @@ from forgeflow.skills.retrieval import (
     rrf_fuse,
     top_k,
 )
+
 
 # --------------------------------------------------------------------------- #
 # Stubs — shaped exactly like the real records the chain reads via getattr     #
@@ -305,7 +306,7 @@ def test_measured_similarity_is_real_float() -> None:
     """对照：能算出来时必须是真实 float（不是硬编码常量）。"""
     scores = dense_scores("合同风险审查", ["合同审查 法务", "客户流失 数据分析"])
     assert len(scores) == 2
-    assert all(isinstance(s, float) for s in scores)
+    assert isinstance(scores[0], float) and isinstance(scores[1], float)
     assert scores[0] > scores[1]  # 与 query 更相关的那个更高
 
 

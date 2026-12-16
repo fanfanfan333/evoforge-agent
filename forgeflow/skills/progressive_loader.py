@@ -42,8 +42,9 @@ Skill **不再一次性全量注入**。把一个 skill 的注入拆成三层，
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any
 
 from forgeflow.skills.segments import normalise_segment_key, normalize_reference
 from forgeflow.skills.skill_md import SkillBundle, materialize_skill

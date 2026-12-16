@@ -103,7 +103,7 @@ def extract_pdf_text(
                 logger.warning("PDF page %d extraction failed: %s", i, exc)
                 pages.append("")
 
-        meta = reader.metadata or {}
+        meta = reader.metadata
         metadata = {
             "title":    str(meta.get("/Title", "")) if meta else "",
             "author":   str(meta.get("/Author", "")) if meta else "",

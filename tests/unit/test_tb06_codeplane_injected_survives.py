@@ -79,7 +79,7 @@ class _FakeEngine:
 
     def __init__(self, result: CodeRunResult) -> None:
         self._result = result
-        self.last_job = None
+        self.last_job: object = None
 
     def available(self) -> bool:
         return True
@@ -240,7 +240,7 @@ def test_counterfactual_transmission_is_load_bearing(monkeypatch, engine_boundar
     assert "injected" in orch._assemble_codeplane(records, [])
 
     # 复现 T-B06 之前的行为：重建后的 dict 里没有 injected。
-    def _pre_fix(records: object, steps: object) -> dict:
+    def _pre_fix(records: list[dict] | None, steps: list[dict] | None) -> dict:
         out = orch._assemble_codeplane(records, steps)
         out.pop("injected", None)  # 旧固定键列表从不含该键 ⇒ 静默丢失
         return out

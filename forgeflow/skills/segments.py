@@ -33,7 +33,8 @@ Relationship to the existing contract layer
 from __future__ import annotations
 
 import re
-from typing import Any, Iterable, Mapping
+from collections.abc import Iterable, Mapping
+from typing import Any
 
 from forgeflow.skills.spec_mapping import SEVEN_SECTIONS
 from forgeflow.skills.spec_validator import (

@@ -23,16 +23,12 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 from forgeflow.outcomes.signals import (
     ACCEPTED_EXPLICIT,
-    REVERTED,
-    REVISED,
-    UNKNOWN,
     counts_toward_rate,
-    success_rate,
 )
 from forgeflow.rollout.metrics import percentile
 

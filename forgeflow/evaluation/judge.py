@@ -74,7 +74,7 @@ class LLMJudge:
         )
 
         try:
-            score: JudgeScore = await self._model.ainvoke(prompt)
+            score = JudgeScore.model_validate(await self._model.ainvoke(prompt))
             logger.debug(
                 "Judge score: faithful=%.2f rel=%.2f coh=%.2f hallucination=%s",
                 score.faithfulness,

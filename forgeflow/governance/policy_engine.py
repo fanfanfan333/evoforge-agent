@@ -83,7 +83,7 @@ def _intent_is_sensitive(intent: str) -> bool:
     # only the matched deletion verb; other dangerous actions in the same
     # request still go through the entry gate and tools keep their own gates.
     document = r"(?:文件|文档|文本|word文档|word文件)(?:中|内|里)(?:的)?"
-    spans = []
+    spans: list[tuple[int, int]] = []
     for pattern in (
         r"(?P<verb>删除)\s*" + document,
         document + r"\s*[“\"'‘]?\s*[,，;；]\s*[”\"'’]?\s*(?P<verb>删除)",

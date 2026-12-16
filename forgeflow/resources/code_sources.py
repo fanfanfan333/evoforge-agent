@@ -25,8 +25,9 @@ import io
 import logging
 import os
 import zipfile
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from forgeflow.config import get_settings
 from forgeflow.resources.models import CodeLocator
@@ -38,7 +39,6 @@ __all__ = [
     "EXTENSION_LANGUAGE",
     "summarize_local_path",
     "summarize_zip",
-    "summarize_repository",
     "register_code_source",
 ]
 

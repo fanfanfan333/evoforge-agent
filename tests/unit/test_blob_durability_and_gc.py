@@ -29,7 +29,7 @@ import importlib.util
 import os
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import pytest
 
@@ -372,7 +372,7 @@ class _FakeEnumCursor:
     def __enter__(self) -> _FakeEnumCursor:
         return self
 
-    def __exit__(self, *exc: object) -> bool:
+    def __exit__(self, *exc: object) -> Literal[False]:
         return False
 
     def execute(self, sql: str, params: Any = None) -> None:
@@ -406,7 +406,7 @@ class _FakeEnumConnection:
     def __enter__(self) -> _FakeEnumConnection:
         return self
 
-    def __exit__(self, *exc: object) -> bool:
+    def __exit__(self, *exc: object) -> Literal[False]:
         return False
 
     def cursor(self) -> _FakeEnumCursor:

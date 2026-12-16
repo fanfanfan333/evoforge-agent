@@ -17,6 +17,8 @@ Runs on the memory profile — no PostgreSQL, no network, no LLM.
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 from forgeflow.runtime import tool_registry
@@ -37,7 +39,7 @@ def _clean_registry():
 
 
 def _contract(**overrides) -> SkillContract:
-    base = dict(
+    base: dict[str, Any] = dict(
         goal="分析客户流失",
         procedure=["拉取数据", "计算概率", "生成建议"],
         tools=["data.query", "analysis.score", "report.render"],
@@ -188,9 +190,12 @@ def test_restricted_does_not_leak_mock_providers():
     """
 
     def _providers() -> dict:
-        return {
-            tid: tool_registry.resolve(tid).provider for tid in tool_registry.known_ids()
-        }
+        providers = {}
+        for tid in tool_registry.known_ids():
+            binding = tool_registry.resolve(tid)
+            assert binding is not None
+            providers[tid] = binding.provider
+        return providers
 
     before = _providers()
     assert before, "反空转：注册表为空"
@@ -282,4 +287,4 @@ def test_restricted_sandbox_preserves_the_orphan_guard():
 def test_sandbox_mode_constants():
     assert SandboxMode.DECLARATIVE == "declarative"
     assert SandboxMode.RESTRICTED == "restricted"
-    assert tester_mod.RESTRICTED_ALLOWED_CLASSES == frozenset({"READ", "WRITE", "EXTERNAL"})
+    assert frozenset({"READ", "WRITE", "EXTERNAL"}) == tester_mod.RESTRICTED_ALLOWED_CLASSES

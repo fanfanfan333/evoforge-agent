@@ -16,9 +16,10 @@ _MAX_BODY = 32 * 1024 * 1024
 
 def make_proxy(host: str, port: int, upstream: str, secret: str) -> ThreadingHTTPServer:
     target = urlsplit(upstream)
+    hostname = target.hostname or ""
     if (
         target.scheme not in {"http", "https"}
-        or not target.hostname
+        or not hostname
         or target.username
         or target.password
         or target.query
@@ -55,7 +56,7 @@ def make_proxy(host: str, port: int, upstream: str, secret: str) -> ThreadingHTT
                     if target.scheme == "https"
                     else http.client.HTTPConnection
                 )
-                connection = cls(target.hostname, target.port, timeout=120)
+                connection = cls(hostname, target.port, timeout=120)
                 headers = {
                     key: self.headers[key]
                     for key in ("Content-Type", "Authorization")
@@ -67,8 +68,8 @@ def make_proxy(host: str, port: int, upstream: str, secret: str) -> ThreadingHTT
                 response = connection.getresponse()
                 self.send_response(response.status)
                 for key in ("Content-Type", "Content-Length"):
-                    if response.getheader(key):
-                        self.send_header(key, response.getheader(key))
+                    if header := response.getheader(key):
+                        self.send_header(key, header)
                 self.send_header("Connection", "close")
                 self.end_headers()
                 while chunk := response.read1(8192):

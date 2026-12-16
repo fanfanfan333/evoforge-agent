@@ -220,7 +220,7 @@ async def test_mcp_tool_args_do_not_receive_idempotency_key():
     a real MCP call with ``unexpected_keyword_argument``)."""
     seen: dict = {}
 
-    async def _handler(args: dict, ctx: object) -> dict:
+    async def _handler(args: dict, ctx: ToolCallContext) -> dict:
         seen.update(args)
         seen["ctx_key"] = ctx.idempotency_key
         return {"ok": True}

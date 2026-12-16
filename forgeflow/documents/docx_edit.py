@@ -251,7 +251,7 @@ def _replace_in_paragraph(paragraph: Any, match: str, replace: str) -> int:
 
     # Write back only the runs whose text actually changed — an untouched run's
     # ``w:r`` (and therefore its ``rPr``) is never rewritten.
-    for run, before, after in zip(runs, original, updated):
+    for run, before, after in zip(runs, original, updated, strict=False):
         if after != before:
             run.text = after
     return len(occurrences)

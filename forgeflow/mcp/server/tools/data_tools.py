@@ -7,14 +7,14 @@ import random
 
 from fastmcp import FastMCP
 
-from forgeflow.config import get_settings
+from forgeflow.config import Settings, get_settings
 
 logger = logging.getLogger(__name__)
 
 router = FastMCP("data-tools")
 
 
-def _allows_development_tools(settings) -> bool:
+def _allows_development_tools(settings: Settings) -> bool:
     """Whether the current deployment may return development-stub results.
 
     Reads ``Settings.allows_development_tools()`` (INC12 A3); a ``Settings`` that

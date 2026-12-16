@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -12,7 +13,7 @@ def api_instance_lock(root: Path):
     root.mkdir(parents=True, exist_ok=True)
     handle = (root / ".api-instance.lock").open("a+b")
     try:
-        if os.name == "nt":
+        if sys.platform == "win32":
             import msvcrt
 
             if handle.seek(0, os.SEEK_END) == 0:

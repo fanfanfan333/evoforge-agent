@@ -13,12 +13,14 @@ the Memory Hub page and the extractor agree on where a fact belongs.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import Enum, StrEnum
 from typing import Any
 
 
-class MemoryScope(str, Enum):
+class MemoryScope(StrEnum):
     """The five memory layers."""
+
+    __str__ = Enum.__str__
 
     USER = "user"
     TEAM = "team"

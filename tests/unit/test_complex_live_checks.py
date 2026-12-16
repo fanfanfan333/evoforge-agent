@@ -10,6 +10,7 @@ from openpyxl import load_workbook
 spec = importlib.util.spec_from_file_location(
     "complex_live_checks", Path(__file__).parents[2] / "scripts/verify_complex_tasks_live.py"
 )
+assert spec is not None and spec.loader is not None
 checks = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checks)
 

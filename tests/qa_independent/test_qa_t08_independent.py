@@ -30,13 +30,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from forgeflow.skills import publish_interlock as pi
 from forgeflow.skills import evolution_loop as el
-from forgeflow.skills.evolution_loop import EVOLVE_TRIGGER_MIN_FAILURES
-from forgeflow.skills.evolution_loop import maybe_evolve
-from forgeflow.skills.evolution_loop import reset_evolution_state
-from forgeflow.skills.models import SkillRecord, SkillVersionRecord
+from forgeflow.skills import publish_interlock as pi
 from forgeflow.skills.contracts import SkillContract
+from forgeflow.skills.evolution_loop import (
+    EVOLVE_TRIGGER_MIN_FAILURES,
+    maybe_evolve,
+    reset_evolution_state,
+)
+from forgeflow.skills.models import SkillRecord, SkillVersionRecord
 
 TENANT = "qa-tenant-t08"
 SKILL_ID = "qa-skill-t08"

@@ -23,7 +23,7 @@ import hashlib
 import json
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from forgeflow.config import get_settings
@@ -116,7 +116,7 @@ def _age_days(value: Any, now: datetime) -> float | None:
         except (TypeError, ValueError):
             return None
     if moment.tzinfo is None:
-        moment = moment.replace(tzinfo=timezone.utc)
+        moment = moment.replace(tzinfo=UTC)
     return max(0.0, (now - moment).total_seconds() / 86400.0)
 
 
@@ -270,7 +270,7 @@ async def advise(
     ``skills`` may be supplied directly (tests, callers that already loaded
     them); otherwise they are read from the skill repository.
     """
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     if skills is None:
         repo = skill_repo
         if repo is None:

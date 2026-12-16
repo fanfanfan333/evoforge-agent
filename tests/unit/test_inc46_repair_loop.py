@@ -27,6 +27,7 @@ import zipfile
 
 import pytest
 from docx import Document
+from docx.document import Document as DocxDocument
 from docx.oxml.ns import qn
 
 from forgeflow.documents.repair import (
@@ -62,7 +63,7 @@ _REPLACEMENT = "已编辑::repair"
 # --------------------------------------------------------------------------- #
 # builders (real DOCX)                                                         #
 # --------------------------------------------------------------------------- #
-def _save(document: Document) -> bytes:
+def _save(document: DocxDocument) -> bytes:
     buffer = io.BytesIO()
     document.save(buffer)
     return buffer.getvalue()
@@ -277,7 +278,7 @@ def test_positive_format_loss_is_repaired_within_budget_real_stack():
     assert rows[0]["failure_count"] == 0  # repaired ⇒ no measured failures
     # 失败项数单调不增
     counts = [a.failure_count for a in outcome.attempts]
-    assert all(b <= a for a, b in zip(counts, counts[1:]))
+    assert all(b <= a for a, b in zip(counts, counts[1:], strict=False))
 
 
 def test_positive_out_of_range_change_is_rolled_back_real_stack():

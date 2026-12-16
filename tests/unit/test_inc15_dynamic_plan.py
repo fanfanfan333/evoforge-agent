@@ -27,6 +27,8 @@ pure, but the tier must never be inherited).
 
 from __future__ import annotations
 
+from typing import Any
+
 from forgeflow.runtime.planning import (
     REPORT_TOOL,
     CapabilityContext,
@@ -40,7 +42,7 @@ from forgeflow.runtime.planning import (
 
 
 def _ctx(**kw) -> CapabilityContext:
-    base = dict(intent="为 Acme 整理销售线索分析摘要", workflow_type="generic")
+    base: dict[str, Any] = dict(intent="为 Acme 整理销售线索分析摘要", workflow_type="generic")
     base.update(kw)
     return CapabilityContext(**base)
 

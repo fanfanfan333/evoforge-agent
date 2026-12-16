@@ -27,13 +27,15 @@ pure, but the tier must never be inherited from the environment).
 
 from __future__ import annotations
 
+from typing import Any
+
 from forgeflow.runtime import tool_executor as te
 from forgeflow.runtime.tool_executor import ToolCallContext, ToolExecutor
 from forgeflow.runtime.tool_handlers import _NO_DATA, _format_latency_ms
 
 
 def _ctx(**kw) -> ToolCallContext:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id="run-inc15",
         step_id="run-inc15:0:0",
         tenant_id="t-inc15",

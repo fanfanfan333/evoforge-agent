@@ -58,8 +58,8 @@ from forgeflow.skills.engineering import (
     run_engineering_loop,
 )
 from forgeflow.skills.errors import GovernanceError
-from forgeflow.skills.tester import generate_tests, run_tests
 from forgeflow.skills.tenant_scope import require_tenant
+from forgeflow.skills.tester import generate_tests, run_tests
 
 logger = logging.getLogger(__name__)
 

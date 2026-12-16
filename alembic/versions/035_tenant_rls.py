@@ -3,8 +3,9 @@
 Identity/membership tables are global authentication metadata, not tenant
 content. Legacy NULL content remains quarantined (no guessed ownership).
 """
-from alembic import op
 import sqlalchemy as sa
+
+from alembic import op
 
 revision = "035"
 down_revision = "034"

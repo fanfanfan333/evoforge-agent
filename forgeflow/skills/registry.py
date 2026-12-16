@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping, Sequence
 from dataclasses import replace
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 from forgeflow.config import get_settings
 from forgeflow.repositories import get_skill_repository
@@ -203,7 +204,7 @@ class SkillRegistry:
             tenant_id, [hit.skill for hit in hits], seed=seed if seed is not None else intent
         )
         # 灰度分流只换「指向的版本」，不改变召回与分值（T34 在此接入，T09 不实现分流）。
-        return [replace(hit, skill=skill) for hit, skill in zip(hits, exposed)]
+        return [replace(hit, skill=skill) for hit, skill in zip(hits, exposed, strict=False)]
 
     async def _permission_map(self, tenant_id: str | None) -> Mapping[str, Sequence[Any]] | None:
         """``skill_id -> [SkillPermission]``，或 ``None``（仓储不可用 ⇒ 降级放行）。

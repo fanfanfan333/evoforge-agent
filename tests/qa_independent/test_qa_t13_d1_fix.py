@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from forgeflow.skills.sandbox_isolated import IsolationLimits, run_isolated
+from forgeflow.skills.sandbox_isolated import run_isolated
 
 ESCAPE_DIR = Path(__file__).resolve().parents[2] / "qa_tmp" / "escape_targets"
 ESCAPE_DIR.mkdir(parents=True, exist_ok=True)

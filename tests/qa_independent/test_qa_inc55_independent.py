@@ -50,7 +50,6 @@ from forgeflow.runtime.react_executor import (
     ReactExecutor,
 )
 from forgeflow.security.prompt_guard import RiskLevel, scan_prompt
-from forgeflow.security.tool_output_guard import sanitize_tool_output
 
 pytestmark = pytest.mark.asyncio
 
@@ -68,6 +67,7 @@ def _ctx() -> RequestContext:
 
 def _human(task: TaskCreate, tools: list[str] | None = None) -> str:
     msgs = ReactExecutor()._messages(task, _ctx(), tools or ["textfile.inspect"])
+    assert isinstance(msgs[1].content, str)
     return msgs[1].content  # [0]=System, [1]=Human
 
 

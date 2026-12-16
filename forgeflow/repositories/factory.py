@@ -8,7 +8,8 @@ Concrete backends are imported lazily (inside ``_construct``) so that
 from __future__ import annotations
 
 import logging
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from forgeflow.config import get_settings
 

@@ -183,7 +183,7 @@ class ResourceSummary:
         return data
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any] | None) -> "ResourceSummary":
+    def from_dict(cls, data: dict[str, Any] | None) -> ResourceSummary:
         """Rebuild a summary from its wire form (round-trip for the PG backend)."""
         d = dict(data or {})
         raw_keywords = d.get("keywords")

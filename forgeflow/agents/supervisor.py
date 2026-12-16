@@ -271,7 +271,7 @@ class SupervisorAgent(BaseAgent):
 
         # Deterministic correction: documented stage wins over the
         # model's decision, whatever it was.
-        next_route = decision.next
+        next_route: str = decision.next
         if _deterministic is not None and decision.next != _deterministic:
             logger.info(
                 "Supervisor routing corrected: %s → %s (model said %s) | reason: %s",

@@ -62,7 +62,7 @@ with fc3:
 
 since = (datetime.utcnow() - timedelta(days=days_back)).isoformat()
 
-params = {
+params: dict[str, str | int] = {
     "since": since,
     "limit": 200,
 }

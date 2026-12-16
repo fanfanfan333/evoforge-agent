@@ -8,9 +8,9 @@ from forgeflow.api.routers.metrics import get_slo_summary
 from forgeflow.cost.degrade import clear_degrade_callbacks, register_degrade_callback
 from forgeflow.observability.slo import (
     SLO_TIERS,
+    TIER_DEGRADE_ACTIONS,
     SloRegistry,
     SloTier,
-    TIER_DEGRADE_ACTIONS,
     tiers_from_settings,
 )
 

@@ -14,6 +14,7 @@ tenant, never silently collapsed into a shared ``NULL`` bucket.
 
 from __future__ import annotations
 
+import builtins
 import uuid
 from typing import Any
 
@@ -217,12 +218,12 @@ class PgExperienceRepository(TenantScopedRepository):
     async def find_similar(
         self,
         tenant_id: str | None,
-        embedding: list[float] | None,
+        embedding: builtins.list[float] | None,
         *,
         k: int = 10,
         min_similarity: float = 0.85,
-        tags: list[str] | None = None,
-    ) -> list[tuple[ExperienceRecord, float]]:
+        tags: builtins.list[str] | None = None,
+    ) -> builtins.list[tuple[ExperienceRecord, float]]:
         if not tenant_id:  # BE-5 fail-closed
             return []
         pool = await self._get_pool()
@@ -285,7 +286,7 @@ class PgExperienceRepository(TenantScopedRepository):
                 relation,
             )
 
-    async def list_memories(self, tenant_id: str | None, experience_id: str) -> list[str]:
+    async def list_memories(self, tenant_id: str | None, experience_id: str) -> builtins.list[str]:
         if not tenant_id:  # BE-5 fail-closed
             return []
         pool = await self._get_pool()

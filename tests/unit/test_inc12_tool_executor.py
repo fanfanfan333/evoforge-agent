@@ -18,6 +18,8 @@ tests pin the honest contract of :class:`forgeflow.runtime.tool_executor.ToolExe
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 from forgeflow.config import get_settings
@@ -43,7 +45,7 @@ def _clean_registry():
 
 
 def _ctx(**kw) -> ToolCallContext:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id="run-1",
         step_id="run-1:0:0",
         tenant_id="t-1",

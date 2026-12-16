@@ -26,7 +26,7 @@ from forgeflow.runtime.delegation import (
 from forgeflow.runtime.execution_budget import ExecutionBudget, current_budget
 
 
-def _ctx(depth: int | None = None):
+def _ctx(depth: int | str | None = None):
     context: dict = {"resources": [], "llm_runtime": {}}
     if depth is not None:
         context["_delegation_depth"] = depth

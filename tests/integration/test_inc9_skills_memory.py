@@ -26,7 +26,7 @@ import socket
 import subprocess
 import sys
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import asyncpg
 import pytest
@@ -159,7 +159,7 @@ async def _seed_skill_with_canary(pool):
 
     tenant = str(uuid.uuid4())
     repo = PgSkillRepository(pool=pool)
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     skill = SkillRecord(
         tenant_id=tenant,
         name=f"canary-pg-{uuid.uuid4().hex[:8]}",
@@ -250,8 +250,8 @@ async def test_pg_resolve_canary_rollback_keeps_the_incumbent(pool):
 async def test_memory_lifecycle_sweep_archives_and_excludes(monkeypatch):
     from forgeflow.experience.memory_store import (
         clear_memory_entries,
-        list_memories,
         lifecycle_sweep,
+        list_memories,
         save_memory,
         search,
     )
@@ -280,7 +280,16 @@ async def test_memory_lifecycle_sweep_archives_and_excludes(monkeypatch):
 # ASGI RBAC gate for the new routes                                             #
 # --------------------------------------------------------------------------- #
 
-def _mini_app() -> TestClient:
+@pytest.fixture
+async def rbac_client(force_memory_backend, monkeypatch) -> TestClient:
+    from forgeflow.auth import memory_store
+
+    # Isolate membership from demo users left by unrelated app lifespans.
+    store = memory_store.MemoryAuthStore()
+    monkeypatch.setattr(memory_store, "_STORE", store)
+    for role in ("manager", "viewer", "sales_rep"):
+        await store.upsert_local_user(f"{role}-1", "", role)
+
     from forgeflow.api.routers import memory as memory_router
     from forgeflow.api.routers import skills as skills_router
 
@@ -295,15 +304,15 @@ def _token(role: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {create_access_token(user_id=f'{role}-1', role=role)}"}
 
 
-def test_memory_lifecycle_route_requires_read_memory(force_memory_backend):
-    client = _mini_app()
+def test_memory_lifecycle_route_requires_read_memory(rbac_client):
+    client = rbac_client
     assert client.get("/memory/lifecycle").status_code == 401
     assert client.get("/memory/lifecycle", headers=_token("viewer")).status_code == 403
     assert client.get("/memory/lifecycle", headers=_token("manager")).status_code == 200
 
 
-def test_canary_resolve_route_requires_write_and_approve(force_memory_backend):
-    client = _mini_app()
+def test_canary_resolve_route_requires_write_and_approve(rbac_client):
+    client = rbac_client
     missing = str(uuid.uuid4())
     # No token ⇒ 401; sales_rep lacks write:skills ⇒ 403 at the middleware.
     assert client.post(f"/skills/{missing}/canary/resolve", json={}).status_code == 401

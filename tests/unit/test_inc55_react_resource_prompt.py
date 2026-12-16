@@ -43,6 +43,7 @@ def _executor() -> ReactExecutor:
 def _human(task: TaskCreate) -> str:
     msgs = _executor()._messages(task, _ctx(), ["textfile.inspect"])
     # [0] 是 SystemMessage；[1] 是 HumanMessage。
+    assert isinstance(msgs[1].content, str)
     return msgs[1].content
 
 

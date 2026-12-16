@@ -10,7 +10,11 @@ from __future__ import annotations
 import pytest
 
 from forgeflow.experience.context_builder import ContextBundle, build_context
-from forgeflow.observability.context_stats import get_build_stats, record_context_build, reset_build_stats
+from forgeflow.observability.context_stats import (
+    get_build_stats,
+    record_context_build,
+    reset_build_stats,
+)
 from forgeflow.runtime.orchestrator import RequestContext, TaskCreate, run_task
 
 pytestmark = pytest.mark.asyncio

@@ -108,9 +108,7 @@ def _gate_imports(tree: ast.Module) -> list[str]:
             for alias in node.names:
                 name = alias.name
                 if (
-                    name == _TOOL_GATE_MODULE
-                    or name.startswith(_TOOL_GATE_MODULE + ".")
-                    or name == _TOOL_GATE_PACKAGE
+                    name in (_TOOL_GATE_MODULE, _TOOL_GATE_PACKAGE) or name.startswith(_TOOL_GATE_MODULE + ".")
                 ):
                     offenders.append(f"import {name}")
         elif isinstance(node, ast.ImportFrom):
@@ -144,8 +142,8 @@ def _tool_mapping_offences(tree: ast.Module) -> list[str]:
     offenders: list[str] = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Dict):
-            for key, value in zip(node.keys, node.values):
-                if key is not None and _is_dotted_str(key) and _is_permission_pair(value):
+            for key, value in zip(node.keys, node.values, strict=False):
+                if isinstance(key, ast.Constant) and _is_dotted_str(key) and _is_permission_pair(value):
                     offenders.append(f"tool→permission dict entry keyed {key.value!r}")
                     break
         if (

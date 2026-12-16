@@ -34,7 +34,6 @@ Each test pins one round-2 finding against the round-1 head
 
 from __future__ import annotations
 
-import asyncio
 import importlib.util
 import pathlib
 import threading

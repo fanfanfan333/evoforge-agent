@@ -42,8 +42,6 @@ Round 2 修订说明（QA 自改，非源码）：Round 1 的 ``test_p8a2`` 是*
 
 from __future__ import annotations
 
-from tests.business_auth import authenticate_business_app
-
 import sys
 import types
 from types import SimpleNamespace
@@ -56,8 +54,8 @@ from forgeflow.auth.jwt import create_access_token
 from forgeflow.config import get_settings
 from forgeflow.repositories import get_skill_repository
 from forgeflow.repositories.memory.skill_repo import clear_skill_store
-from forgeflow.skills import publish_interlock as pi
 from forgeflow.skills import evolution_loop as el
+from forgeflow.skills import publish_interlock as pi
 from forgeflow.skills.errors import GovernanceError
 from forgeflow.skills.evolution_loop import (
     EVOLVE_TRIGGER_MIN_FAILURES,
@@ -65,6 +63,7 @@ from forgeflow.skills.evolution_loop import (
     reset_evolution_state,
 )
 from forgeflow.skills.models import SkillRecord, SkillVersionRecord
+from tests.business_auth import authenticate_business_app
 
 #: A second tenant that owns nothing — the cross-tenant attacker's workspace.
 TENANT_B = "tenant-qa-b"

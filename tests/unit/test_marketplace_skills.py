@@ -86,7 +86,7 @@ async def test_publish_succeeds_and_defaults_to_private():
     assert listing.name == "销售分析技能"
 
     found = await search_listings(tenant)
-    assert [l.skill_id for l in found] == [skill_id]
+    assert [listing.skill_id for listing in found] == [skill_id]
 
 
 async def test_publish_rejected_by_dlp():
@@ -165,7 +165,7 @@ async def test_cross_tenant_search_only_returns_shared():
 
     # Another tenant sees only the shared one.
     visible = await search_listings(other, include_cross_tenant=True)
-    assert [l.skill_id for l in visible] == [shared_id]
+    assert [listing.skill_id for listing in visible] == [shared_id]
 
     # ...and sees nothing when not asking for cross-tenant.
     assert await search_listings(other) == []

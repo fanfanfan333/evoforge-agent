@@ -198,7 +198,7 @@ def _install_fake_ollama(monkeypatch, *, reachable: bool = True) -> list[dict]:
         captured.append(kwargs)
         return MagicMock(name="ChatOllama-instance")
 
-    module.ChatOllama = _ctor
+    vars(module)["ChatOllama"] = _ctor
     monkeypatch.setitem(sys.modules, "langchain_ollama", module)
     monkeypatch.setattr(provider, "_ollama_available", lambda settings: reachable)
     return captured

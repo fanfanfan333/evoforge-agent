@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import asyncio
 import time
+from typing import Any
 
 import pytest
 from pydantic import ValidationError
@@ -51,7 +52,7 @@ def _instant_backoff(monkeypatch):
 
 
 def _ctx(**kw) -> ToolCallContext:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id="run-b2-timeout",
         step_id="run-b2-timeout:0:0",
         tenant_id="t-1",

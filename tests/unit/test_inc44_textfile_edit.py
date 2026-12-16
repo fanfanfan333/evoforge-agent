@@ -54,7 +54,7 @@ def no_model(monkeypatch):
 # 1. Layering                                                                  #
 # --------------------------------------------------------------------------- #
 async def test_apply_edits_really_changes_bytes():
-    src = "第一行\n第二行\n".encode("utf-8")
+    src = "第一行\n第二行\n".encode()
     new, changes = apply_textfile_edits(
         src, [{"op": "replace_text", "match": "第二行", "replace": "改动行"}]
     )
@@ -111,7 +111,7 @@ async def test_unknown_edit_op_is_refused():
 # 2. Byte conventions preserved + all four ops                                 #
 # --------------------------------------------------------------------------- #
 async def test_crlf_eol_is_preserved():
-    src = "第一行\r\n第二行\r\n".encode("utf-8")
+    src = "第一行\r\n第二行\r\n".encode()
     new, _ = apply_textfile_edits(
         src, [{"op": "replace_text", "match": "第二行", "replace": "改动行"}]
     )
@@ -121,17 +121,17 @@ async def test_crlf_eol_is_preserved():
 
 
 async def test_cr_and_lf_eol_are_preserved():
-    cr = "a\rb\r".encode("utf-8")
+    cr = b"a\rb\r"
     new_cr, _ = apply_textfile_edits(cr, [{"op": "replace_text", "match": "b", "replace": "B"}])
-    assert new_cr == "a\rB\r".encode("utf-8")
+    assert new_cr == b"a\rB\r"
 
-    lf = "a\nb\n".encode("utf-8")
+    lf = b"a\nb\n"
     new_lf, _ = apply_textfile_edits(lf, [{"op": "replace_text", "match": "b", "replace": "B"}])
-    assert new_lf == "a\nB\n".encode("utf-8")
+    assert new_lf == b"a\nB\n"
 
 
 async def test_utf8_bom_is_preserved():
-    src = b"\xef\xbb\xbf" + "行一\n行二\n".encode("utf-8")
+    src = b"\xef\xbb\xbf" + "行一\n行二\n".encode()
     new, _ = apply_textfile_edits(
         src, [{"op": "replace_text", "match": "行二", "replace": "行三"}]
     )
@@ -149,7 +149,7 @@ async def test_gb18030_encoding_is_preserved():
 
 
 async def test_replace_lines_insert_after_and_delete_match():
-    src = "a\nb\nc\n".encode("utf-8")
+    src = b"a\nb\nc\n"
 
     rep, n_rep = apply_textfile_edits(
         src, [{"op": "replace_lines", "start": 1, "end": 2, "lines": ["B"]}]
@@ -169,7 +169,7 @@ async def test_replace_lines_insert_after_and_delete_match():
 
 
 async def test_no_op_edit_changes_nothing():
-    src = "a\nb\n".encode("utf-8")
+    src = b"a\nb\n"
     new, changes = apply_textfile_edits(src, [{"op": "delete_match", "match": "zzz"}])
     assert changes == 0
     assert new == src
@@ -179,7 +179,7 @@ async def test_no_op_edit_changes_nothing():
 # 3. Diff is recomputable                                                      #
 # --------------------------------------------------------------------------- #
 async def test_compute_diff_counts_modified_added_removed():
-    old = "a\nb\nc\n".encode("utf-8")
+    old = b"a\nb\nc\n"
     rep, _ = apply_textfile_edits(
         old, [{"op": "replace_lines", "start": 1, "end": 2, "lines": ["B"]}]
     )
@@ -196,7 +196,7 @@ async def test_compute_diff_counts_modified_added_removed():
 
 
 async def test_compute_diff_is_eol_agnostic_and_empty_for_identical():
-    data = "a\r\nb\r\n".encode("utf-8")
+    data = b"a\r\nb\r\n"
     assert compute_textfile_diff(data, data).to_dict() == {
         "modified": 0,
         "added": 0,
@@ -205,13 +205,13 @@ async def test_compute_diff_is_eol_agnostic_and_empty_for_identical():
     }
     # Re-encoding the same text with a different EOL is byte-different but
     # semantically identical ⇒ zero changed lines.
-    crlf = "a\r\nb\r\n".encode("utf-8")
-    lf = "a\nb\n".encode("utf-8")
+    crlf = b"a\r\nb\r\n"
+    lf = b"a\nb\n"
     assert compute_textfile_diff(crlf, lf).modified == 0
 
 
 async def test_compute_diff_numeric_only_change():
-    old = "value = 40\n".encode("utf-8")
+    old = b"value = 40\n"
     new, _ = apply_textfile_edits(old, [{"op": "replace_text", "match": "40", "replace": "38"}])
     report = compute_textfile_diff(old, new)
     assert report.modified == 1 and report.numeric_changes == 1

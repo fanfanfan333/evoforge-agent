@@ -153,11 +153,15 @@ def _build_capabilities() -> dict[str, FormatCapability]:
     from forgeflow.documents.pdf_policy import PDF_STRATEGIES as _PDF_STRATEGIES
     from forgeflow.documents.pptx_edit import (
         SUPPORTED_OPS as _PPTX_OPS,
+    )
+    from forgeflow.documents.pptx_edit import (
         UNSUPPORTED_CAPABILITIES as _PPTX_UNSUPPORTED,
     )
     from forgeflow.documents.sheet_edit import SUPPORTED_OPS as _XLSX_OPS
     from forgeflow.documents.xlsx_edit import (
         PRESERVED_FEATURES as _XLSX_PRESERVED,
+    )
+    from forgeflow.documents.xlsx_edit import (
         PROTECTED_FEATURES as _XLSX_PROTECTED,
     )
 

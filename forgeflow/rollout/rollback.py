@@ -106,9 +106,8 @@ def evaluate_rollback(
             triggered=False,
             trigger=None,
             reason=(
-                "样本不足（未达 ≥%d 个有标签 run 且 ≥%sh 窗口）——"
+                "样本不足（未达 ≥30 个有标签 run 且 ≥24h 窗口）——"
                 "不推进、也不判通过（insufficient_data）"
-                % (30, 24)
             ),
             insufficient_data=True,
             evidence={
@@ -127,8 +126,7 @@ def evaluate_rollback(
                 triggered=True,
                 trigger=TRIGGER_SUCCESS_DROP,
                 reason=(
-                    "成功率置信下界 %.4f 低于旧版成功率 %.4f − %.1fpp 的下限 %.4f"
-                    % (candidate.success_rate_lb, incumbent.success_rate, SUCCESS_DROP_PP, floor)
+                    f"成功率置信下界 {candidate.success_rate_lb:.4f} 低于旧版成功率 {incumbent.success_rate:.4f} − {SUCCESS_DROP_PP:.1f}pp 的下限 {floor:.4f}"
                 ),
                 evidence={
                     "candidate_success_rate_lb": candidate.success_rate_lb,
@@ -138,42 +136,40 @@ def evaluate_rollback(
             )
 
     # 4) 验证失败率上升 > 3pp。
-    if candidate.validate_fail_rate is not None and incumbent.validate_fail_rate is not None:
-        if candidate.validate_fail_rate > incumbent.validate_fail_rate + VALIDATE_FAIL_RISE_PP / 100.0:
-            return RollbackDecision(
-                triggered=True,
-                trigger=TRIGGER_VALIDATE_FAIL_RISE,
-                reason=(
-                    "验证失败率 %.4f 高于旧版 %.4f + %.1fpp"
-                    % (
-                        candidate.validate_fail_rate,
-                        incumbent.validate_fail_rate,
-                        VALIDATE_FAIL_RISE_PP,
-                    )
-                ),
-                evidence={
-                    "candidate_validate_fail_rate": candidate.validate_fail_rate,
-                    "incumbent_validate_fail_rate": incumbent.validate_fail_rate,
-                    "threshold_pp": VALIDATE_FAIL_RISE_PP,
-                },
-            )
+    if (
+        candidate.validate_fail_rate is not None and incumbent.validate_fail_rate is not None
+        and candidate.validate_fail_rate > incumbent.validate_fail_rate + VALIDATE_FAIL_RISE_PP / 100.0
+    ):
+        return RollbackDecision(
+            triggered=True,
+            trigger=TRIGGER_VALIDATE_FAIL_RISE,
+            reason=(
+                f"验证失败率 {candidate.validate_fail_rate:.4f} 高于旧版 {incumbent.validate_fail_rate:.4f} + {VALIDATE_FAIL_RISE_PP:.1f}pp"
+            ),
+            evidence={
+                "candidate_validate_fail_rate": candidate.validate_fail_rate,
+                "incumbent_validate_fail_rate": incumbent.validate_fail_rate,
+                "threshold_pp": VALIDATE_FAIL_RISE_PP,
+            },
+        )
 
     # 5) P95 延迟 > 1.5×。
-    if candidate.p95_latency_ms is not None and incumbent.p95_latency_ms:
-        if candidate.p95_latency_ms > incumbent.p95_latency_ms * P95_LATENCY_RATIO:
-            return RollbackDecision(
-                triggered=True,
-                trigger=TRIGGER_P95_LATENCY,
-                reason=(
-                    "P95 延迟 %.3f > 旧版 %.3f × %.2f"
-                    % (candidate.p95_latency_ms, incumbent.p95_latency_ms, P95_LATENCY_RATIO)
-                ),
-                evidence={
-                    "candidate_p95_latency_ms": candidate.p95_latency_ms,
-                    "incumbent_p95_latency_ms": incumbent.p95_latency_ms,
-                    "threshold_ratio": P95_LATENCY_RATIO,
-                },
-            )
+    if (
+        candidate.p95_latency_ms is not None and incumbent.p95_latency_ms
+        and candidate.p95_latency_ms > incumbent.p95_latency_ms * P95_LATENCY_RATIO
+    ):
+        return RollbackDecision(
+            triggered=True,
+            trigger=TRIGGER_P95_LATENCY,
+            reason=(
+                f"P95 延迟 {candidate.p95_latency_ms:.3f} > 旧版 {incumbent.p95_latency_ms:.3f} × {P95_LATENCY_RATIO:.2f}"
+            ),
+            evidence={
+                "candidate_p95_latency_ms": candidate.p95_latency_ms,
+                "incumbent_p95_latency_ms": incumbent.p95_latency_ms,
+                "threshold_ratio": P95_LATENCY_RATIO,
+            },
+        )
 
     return RollbackDecision(
         triggered=False,

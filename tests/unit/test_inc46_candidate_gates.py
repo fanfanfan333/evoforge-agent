@@ -19,9 +19,7 @@ from __future__ import annotations
 
 import json
 
-from forgeflow.skills import candidate_gates
-from forgeflow.skills import critic
-from forgeflow.skills import risk_escalation
+from forgeflow.skills import candidate_gates, critic, risk_escalation
 from forgeflow.skills.candidate_gates import (
     CONFLICT_CODES,
     GATE_BLOCKING_CODES,
@@ -155,7 +153,7 @@ def test_negative_runaway_procedure_without_termination_is_blocked_not_passed():
 
 
 def test_negative_gate_blocking_codes_are_exactly_the_two_safety_invariants():
-    assert GATE_BLOCKING_CODES == frozenset({"missing_failure_path", "no_termination"})
+    assert frozenset({"missing_failure_path", "no_termination"}) == GATE_BLOCKING_CODES
 
 
 # --------------------------------------------------------------------------- #

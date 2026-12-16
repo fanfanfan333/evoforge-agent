@@ -24,6 +24,24 @@ planes' three-layer split and are additive — no existing entry point changes.
 
 from __future__ import annotations
 
+from forgeflow.documents.capabilities import (
+    CAPABILITIES,
+    FORMAT_DOCX,
+    FORMAT_OTHER,
+    FORMAT_PDF,
+    FORMAT_PPTX,
+    FORMAT_XLSX,
+    FORMATS,
+    FormatCapability,
+    capability_matrix,
+    format_capability,
+    render_capability_text,
+    sniff_format,
+    unsupported_reason,
+)
+from forgeflow.documents.capabilities import (
+    supports as format_supports,
+)
 from forgeflow.documents.docx_edit import (
     SUPPORTED_OPS,
     DiffReport,
@@ -45,6 +63,7 @@ from forgeflow.documents.docx_inspect import (
     paragraph_numbering_ids,
     text_marker,
 )
+
 # INC46 T20 — document intent plane: deterministic locate + invariant extraction +
 # structured intent (additive; the LLM layer ``resolve_intent`` above is unchanged).
 from forgeflow.documents.intent import (
@@ -64,57 +83,20 @@ from forgeflow.documents.locator import (
     locate,
     parse_selector,
 )
-from forgeflow.documents.pptx_edit import (
-    SUPPORTED_OPS as PPTX_SUPPORTED_OPS,
-    UNSUPPORTED_CAPABILITIES as PPTX_UNSUPPORTED_CAPABILITIES,
-    EditOp as PptxEditOp,
-    apply_edits as apply_pptx_edits,
-    compute_diff as compute_pptx_diff,
-    detect_unsupported_operation as detect_pptx_unsupported,
-    resolve_intent as resolve_pptx_intent,
-    unsupported_result as pptx_unsupported_result,
-)
-from forgeflow.documents.pptx_inspect import (
-    PptxInspectionError,
-    PptxStructure,
-    inspect_pptx,
-    open_pptx,
-)
 from forgeflow.documents.pdf_generate import (
     PdfGenerateSpec,
     PdfGenerationError,
+)
+from forgeflow.documents.pdf_generate import (
     apply_spec as apply_pdf_spec,
+)
+from forgeflow.documents.pdf_generate import (
     resolve_spec as resolve_pdf_spec,
 )
 from forgeflow.documents.pdf_inspect import (
     PdfFacts,
     PdfInspectionError,
     inspect_pdf,
-)
-from forgeflow.documents.sheet_edit import (
-    SUPPORTED_OPS as SHEET_SUPPORTED_OPS,
-    SheetEditOp,
-    apply_edits as apply_sheet_edits,
-    compute_diff as compute_sheet_diff,
-    numbers_removable_by_edits as sheet_numbers_removable_by_edits,
-    resolve_intent as resolve_sheet_intent,
-)
-from forgeflow.documents.sheet_inspect import (
-    SheetInspectionError,
-    SheetStructure,
-    inspect_sheet,
-    open_workbook,
-    sheet_numbers,
-)
-# INC46 T27 — guarded XLSX plane (formula protection) + PDF policy + capability
-# matrix. All additive: the writers stay ``sheet_edit`` / ``pdf_generate``.
-from forgeflow.documents.xlsx_edit import (
-    FormulaProtectionError,
-    PRESERVED_FEATURES as XLSX_PRESERVED_FEATURES,
-    PROTECTED_FEATURES as XLSX_PROTECTED_FEATURES,
-    apply_edits as apply_xlsx_edits,
-    formula_cells,
-    is_formula,
 )
 from forgeflow.documents.pdf_policy import (
     PDF_INPLACE_UNSUPPORTED,
@@ -126,21 +108,60 @@ from forgeflow.documents.pdf_policy import (
     evaluate_pdf_request,
     rebuild_from_pdf,
 )
-from forgeflow.documents.capabilities import (
-    CAPABILITIES,
-    FORMATS,
-    FORMAT_DOCX,
-    FORMAT_OTHER,
-    FORMAT_PDF,
-    FORMAT_PPTX,
-    FORMAT_XLSX,
-    FormatCapability,
-    capability_matrix,
-    format_capability,
-    render_capability_text,
-    sniff_format,
-    supports as format_supports,
-    unsupported_reason,
+from forgeflow.documents.pptx_edit import (
+    SUPPORTED_OPS as PPTX_SUPPORTED_OPS,
+)
+from forgeflow.documents.pptx_edit import (
+    UNSUPPORTED_CAPABILITIES as PPTX_UNSUPPORTED_CAPABILITIES,
+)
+from forgeflow.documents.pptx_edit import (
+    EditOp as PptxEditOp,
+)
+from forgeflow.documents.pptx_edit import (
+    apply_edits as apply_pptx_edits,
+)
+from forgeflow.documents.pptx_edit import (
+    compute_diff as compute_pptx_diff,
+)
+from forgeflow.documents.pptx_edit import (
+    detect_unsupported_operation as detect_pptx_unsupported,
+)
+from forgeflow.documents.pptx_edit import (
+    resolve_intent as resolve_pptx_intent,
+)
+from forgeflow.documents.pptx_edit import (
+    unsupported_result as pptx_unsupported_result,
+)
+from forgeflow.documents.pptx_inspect import (
+    PptxInspectionError,
+    PptxStructure,
+    inspect_pptx,
+    open_pptx,
+)
+from forgeflow.documents.sheet_edit import (
+    SUPPORTED_OPS as SHEET_SUPPORTED_OPS,
+)
+from forgeflow.documents.sheet_edit import (
+    SheetEditOp,
+)
+from forgeflow.documents.sheet_edit import (
+    apply_edits as apply_sheet_edits,
+)
+from forgeflow.documents.sheet_edit import (
+    compute_diff as compute_sheet_diff,
+)
+from forgeflow.documents.sheet_edit import (
+    numbers_removable_by_edits as sheet_numbers_removable_by_edits,
+)
+from forgeflow.documents.sheet_edit import (
+    resolve_intent as resolve_sheet_intent,
+)
+from forgeflow.documents.sheet_inspect import (
+    SheetInspectionError,
+    SheetStructure,
+    inspect_sheet,
+    open_workbook,
+    sheet_numbers,
 )
 from forgeflow.documents.store import DocArtifactStore, DocStorePathError
 from forgeflow.documents.textdiff import (
@@ -149,9 +170,17 @@ from forgeflow.documents.textdiff import (
 )
 from forgeflow.documents.textfile_edit import (
     SUPPORTED_OPS as TEXTFILE_SUPPORTED_OPS,
+)
+from forgeflow.documents.textfile_edit import (
     TextEditOp,
+)
+from forgeflow.documents.textfile_edit import (
     apply_edits as apply_textfile_edits,
+)
+from forgeflow.documents.textfile_edit import (
     compute_diff as compute_textfile_diff,
+)
+from forgeflow.documents.textfile_edit import (
     resolve_intent as resolve_textfile_intent,
 )
 from forgeflow.documents.textfile_inspect import (
@@ -166,6 +195,23 @@ from forgeflow.documents.validation import (
     verify_pptx,
     verify_sheet,
     verify_textfile,
+)
+from forgeflow.documents.xlsx_edit import (
+    PRESERVED_FEATURES as XLSX_PRESERVED_FEATURES,
+)
+from forgeflow.documents.xlsx_edit import (
+    PROTECTED_FEATURES as XLSX_PROTECTED_FEATURES,
+)
+
+# INC46 T27 — guarded XLSX plane (formula protection) + PDF policy + capability
+# matrix. All additive: the writers stay ``sheet_edit`` / ``pdf_generate``.
+from forgeflow.documents.xlsx_edit import (
+    FormulaProtectionError,
+    formula_cells,
+    is_formula,
+)
+from forgeflow.documents.xlsx_edit import (
+    apply_edits as apply_xlsx_edits,
 )
 
 __all__ = [

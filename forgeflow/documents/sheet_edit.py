@@ -30,7 +30,7 @@ documented field set is a subset.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 from forgeflow.documents.docx_edit import UnknownEditOpError
@@ -104,7 +104,7 @@ class SheetEditOp:
             raise UnknownEditOpError("replace_text 需要非空的 match")
 
     @classmethod
-    def from_dict(cls, data: Any) -> "SheetEditOp":
+    def from_dict(cls, data: Any) -> SheetEditOp:
         """Build an op from a mapping; raise :class:`UnknownEditOpError` on junk."""
         if isinstance(data, SheetEditOp):
             return data

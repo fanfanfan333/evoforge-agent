@@ -27,7 +27,6 @@ from pydantic import BaseModel, Field
 from forgeflow.api.dependencies import get_current_user
 from forgeflow.api.hub_deps import resolve_tenant
 from forgeflow.evaluation.golden_registry import (
-    ALLOWED_PROVENANCE,
     GoldenCase,
     GoldenSet,
     ProvenanceError,

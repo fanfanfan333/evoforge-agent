@@ -10,6 +10,7 @@ keep their structural trim and are never paged.
 from __future__ import annotations
 
 import math
+from typing import Any
 
 import pytest
 
@@ -32,7 +33,7 @@ def _clean_registry():
 
 
 def _ctx(**kw) -> ToolCallContext:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id="run-1",
         step_id="run-1:0:0",
         tenant_id="t-1",

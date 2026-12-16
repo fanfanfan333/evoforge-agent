@@ -22,7 +22,6 @@ Coverage map (team-lead task A–I):
 """
 
 from __future__ import annotations
-from tests.business_auth import authenticate_business_app
 
 import io
 import json
@@ -31,6 +30,7 @@ from pathlib import Path
 
 import pytest
 from docx import Document
+from docx.document import Document as DocxDocument
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from fastapi import FastAPI
@@ -53,6 +53,7 @@ from forgeflow.rbac.enforcer import RBACEnforcer
 from forgeflow.rbac.policies import ROUTE_PERMISSION_MAP
 from forgeflow.repositories.memory.resource_repo import clear_resource_store
 from forgeflow.resources.service import ResourceService, reset_resource_index
+from tests.business_auth import authenticate_business_app
 
 _INSTRUCTION = "把第三部分改得更正式，保持金额日期表格不变"
 _TENANT = "t-t20-qa"
@@ -61,7 +62,7 @@ _TENANT = "t-t20-qa"
 # --------------------------------------------------------------------------- #
 # Synthetic fixtures (own construction; no real client data — 红线 16)         #
 # --------------------------------------------------------------------------- #
-def _add_chinese_numbering(document: Document) -> int:
+def _add_chinese_numbering(document: DocxDocument) -> int:
     """Add an abstract numbering yielding ``一、二、三、`` and return its numId."""
     numbering = document.part.numbering_part.element
     abs_ids = [int(a.get(qn("w:abstractNumId"))) for a in numbering.findall(qn("w:abstractNum"))]
@@ -73,15 +74,23 @@ def _add_chinese_numbering(document: Document) -> int:
     abstract.set(qn("w:abstractNumId"), str(new_abs))
     level = OxmlElement("w:lvl")
     level.set(qn("w:ilvl"), "0")
-    start = OxmlElement("w:start"); start.set(qn("w:val"), "1"); level.append(start)
-    fmt = OxmlElement("w:numFmt"); fmt.set(qn("w:val"), "chineseCounting"); level.append(fmt)
-    text = OxmlElement("w:lvlText"); text.set(qn("w:val"), "%1、"); level.append(text)
+    start = OxmlElement("w:start")
+    start.set(qn("w:val"), "1")
+    level.append(start)
+    fmt = OxmlElement("w:numFmt")
+    fmt.set(qn("w:val"), "chineseCounting")
+    level.append(fmt)
+    text = OxmlElement("w:lvlText")
+    text.set(qn("w:val"), "%1、")
+    level.append(text)
     abstract.append(level)
     numbering.append(abstract)
 
     num = OxmlElement("w:num")
     num.set(qn("w:numId"), str(new_num))
-    aid = OxmlElement("w:abstractNumId"); aid.set(qn("w:val"), str(new_abs)); num.append(aid)
+    aid = OxmlElement("w:abstractNumId")
+    aid.set(qn("w:val"), str(new_abs))
+    num.append(aid)
     numbering.append(num)
     return new_num
 
@@ -89,12 +98,16 @@ def _add_chinese_numbering(document: Document) -> int:
 def _apply_numpr(paragraph, num_id: int, ilvl: int = 0) -> None:
     pPr = paragraph._p.get_or_add_pPr()
     numPr = OxmlElement("w:numPr")
-    il = OxmlElement("w:ilvl"); il.set(qn("w:val"), str(ilvl)); numPr.append(il)
-    ni = OxmlElement("w:numId"); ni.set(qn("w:val"), str(num_id)); numPr.append(ni)
+    il = OxmlElement("w:ilvl")
+    il.set(qn("w:val"), str(ilvl))
+    numPr.append(il)
+    ni = OxmlElement("w:numId")
+    ni.set(qn("w:val"), str(num_id))
+    numPr.append(ni)
     pPr.append(numPr)
 
 
-def _save(document: Document) -> bytes:
+def _save(document: DocxDocument) -> bytes:
     buffer = io.BytesIO()
     document.save(buffer)
     return buffer.getvalue()
@@ -230,7 +243,7 @@ def test_A_implicit_baseline_is_present_unconditionally():
     data = _positive_doc()
     idx = _third_part_heading_index(data)
     heading = next(h for h in inspect_docx(data).headings if int(h["index"]) == idx)
-    for instruction_independent in (True,):
+    for _instruction_independent in (True,):
         inv = extract_invariants(data, start=idx, end=int(heading["section_end_index"]))
         baseline = {i.value for i in inv.items if i.kind == "baseline"}
         assert {"目标区间外内容零变化", "章节数不变", "不新增数字"} <= baseline, baseline

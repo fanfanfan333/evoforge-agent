@@ -153,7 +153,7 @@ def test_no_repair_rounds_without_a_failing_run():
 # 4. 单一状态词表 —— 不引入第二套                                          #
 # --------------------------------------------------------------------------- #
 def test_executed_test_statuses_stay_inside_the_shared_vocabulary():
-    assert ev._EXECUTED_TEST_STATUSES <= set(STEP_STATUSES)
+    assert set(STEP_STATUSES) >= ev._EXECUTED_TEST_STATUSES
     assert ev._EXECUTED_TEST_STATUSES, "词表交集为空 —— 分类将永远不命中"
 
 

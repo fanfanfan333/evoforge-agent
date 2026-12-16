@@ -9,8 +9,6 @@ trap the design calls out).
 
 from __future__ import annotations
 
-from tests.business_auth import authenticate_business_app
-
 import uuid
 
 import pytest
@@ -22,15 +20,20 @@ from forgeflow.experience.memory_store import (
     archive_memory,
     clear_memory_entries,
     get_memory,
-    lifecycle_sweep,
     lifecycle_summary,
+    lifecycle_sweep,
     list_memories,
     mark_reused,
     save_memory,
     search,
 )
-from forgeflow.experience.promotion import clear_promotion_audit, list_promotion_audit, promote_memory
+from forgeflow.experience.promotion import (
+    clear_promotion_audit,
+    list_promotion_audit,
+    promote_memory,
+)
 from forgeflow.experience.scopes import list_scopes
+from tests.business_auth import authenticate_business_app
 
 pytestmark = pytest.mark.asyncio
 

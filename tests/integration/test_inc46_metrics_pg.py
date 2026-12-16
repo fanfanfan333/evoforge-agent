@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import socket
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -32,7 +32,7 @@ from forgeflow.metrics.store import (
 
 _TENANT_A = f"t-t36-pg-a-{uuid.uuid4().hex[:8]}"
 _TENANT_B = f"t-t36-pg-b-{uuid.uuid4().hex[:8]}"
-_T0 = datetime(2026, 10, 4, 8, 0, 0, tzinfo=timezone.utc)
+_T0 = datetime(2026, 10, 4, 8, 0, 0, tzinfo=UTC)
 
 
 def _sync_dsn() -> str:
@@ -165,6 +165,7 @@ async def test_latest_snapshot_is_chosen_by_generated_at(pool) -> None:
         )
     )
     latest = PostgresMetricsStore(_sync_dsn()).latest_snapshot(_TENANT_A)
+    assert latest is not None
     assert latest.metrics["first_pass_success"] == pytest.approx(0.9)
 
 

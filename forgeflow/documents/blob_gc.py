@@ -160,6 +160,8 @@ def _snapshot_refs(
         return refs_fn
     if callable(refs):
         return refs
+    if not isinstance(refs, Iterable):
+        raise TypeError("Expected a reference provider or an iterable of references")
     frozen = set(refs)
     return lambda: set(frozen)
 

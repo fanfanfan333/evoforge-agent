@@ -33,7 +33,6 @@ Run::
 """
 
 from __future__ import annotations
-from tests.business_auth import authenticate_business_app
 
 import hashlib
 import uuid
@@ -59,6 +58,7 @@ from forgeflow.runtime.orchestrator import (
 )
 from forgeflow.runtime.tool_executor import ToolExecutor
 from forgeflow.skills.registry import SkillRegistry
+from tests.business_auth import authenticate_business_app
 
 pytestmark = pytest.mark.asyncio
 

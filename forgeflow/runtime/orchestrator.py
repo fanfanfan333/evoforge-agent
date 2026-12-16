@@ -2058,6 +2058,7 @@ class RequestContext:
     if TYPE_CHECKING:
         _skill_read_versions: dict[str, tuple[Any, ...]] = field(init=False)
         _functional_skill_version: Any = field(init=False)
+        allowed_tools: list[str] = field(init=False)
 
 
 def strip_reserved_context(context: dict[str, Any] | None) -> dict[str, Any]:
@@ -2086,6 +2087,10 @@ class TaskCreate:
     context: dict[str, Any] = field(default_factory=dict)
 
     if TYPE_CHECKING:
+        _checkpoint_resume: dict[str, Any] = field(init=False)
+        _lineage_budget: dict[str, Any] = field(init=False)
+        _functional_skill_spec: dict[str, Any] | None = field(init=False)
+        _responded_tool: dict[str, Any] = field(init=False)
         _enable_recovery: bool = field(init=False)
         _functional_eval: bool = field(init=False)
         _recovery_state: dict[str, Any] = field(init=False)

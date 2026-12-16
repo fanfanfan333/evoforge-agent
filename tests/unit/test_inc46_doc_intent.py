@@ -32,6 +32,7 @@ from pathlib import Path
 
 import pytest
 from docx import Document
+from docx.document import Document as DocxDocument
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from fastapi import FastAPI
@@ -59,7 +60,7 @@ _THIRD_PART_INSTRUCTION = "把第三部分改得更正式，保持金额日期�
 # --------------------------------------------------------------------------- #
 # Synthetic fixtures (python-docx; see "Corpus deviation" note above)          #
 # --------------------------------------------------------------------------- #
-def _add_chinese_numbering(document: Document) -> int:
+def _add_chinese_numbering(document: DocxDocument) -> int:
     """Add an abstract numbering yielding ``一、二、三、`` and return its numId."""
     numbering = document.part.numbering_part.element
     abs_ids = [int(a.get(qn("w:abstractNumId"))) for a in numbering.findall(qn("w:abstractNum"))]
@@ -71,15 +72,23 @@ def _add_chinese_numbering(document: Document) -> int:
     abstract.set(qn("w:abstractNumId"), str(new_abs))
     level = OxmlElement("w:lvl")
     level.set(qn("w:ilvl"), "0")
-    start = OxmlElement("w:start"); start.set(qn("w:val"), "1"); level.append(start)
-    fmt = OxmlElement("w:numFmt"); fmt.set(qn("w:val"), "chineseCounting"); level.append(fmt)
-    text = OxmlElement("w:lvlText"); text.set(qn("w:val"), "%1、"); level.append(text)
+    start = OxmlElement("w:start")
+    start.set(qn("w:val"), "1")
+    level.append(start)
+    fmt = OxmlElement("w:numFmt")
+    fmt.set(qn("w:val"), "chineseCounting")
+    level.append(fmt)
+    text = OxmlElement("w:lvlText")
+    text.set(qn("w:val"), "%1、")
+    level.append(text)
     abstract.append(level)
     numbering.append(abstract)
 
     num = OxmlElement("w:num")
     num.set(qn("w:numId"), str(new_num))
-    aid = OxmlElement("w:abstractNumId"); aid.set(qn("w:val"), str(new_abs)); num.append(aid)
+    aid = OxmlElement("w:abstractNumId")
+    aid.set(qn("w:val"), str(new_abs))
+    num.append(aid)
     numbering.append(num)
     return new_num
 
@@ -88,12 +97,16 @@ def _apply_numpr(paragraph, num_id: int, ilvl: int = 0) -> None:
     """Attach ``w:numPr`` (auto numbering) to ``paragraph``."""
     pPr = paragraph._p.get_or_add_pPr()
     numPr = OxmlElement("w:numPr")
-    il = OxmlElement("w:ilvl"); il.set(qn("w:val"), str(ilvl)); numPr.append(il)
-    ni = OxmlElement("w:numId"); ni.set(qn("w:val"), str(num_id)); numPr.append(ni)
+    il = OxmlElement("w:ilvl")
+    il.set(qn("w:val"), str(ilvl))
+    numPr.append(il)
+    ni = OxmlElement("w:numId")
+    ni.set(qn("w:val"), str(num_id))
+    numPr.append(ni)
     pPr.append(numPr)
 
 
-def _save(document: Document) -> bytes:
+def _save(document: DocxDocument) -> bytes:
     buffer = io.BytesIO()
     document.save(buffer)
     return buffer.getvalue()

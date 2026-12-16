@@ -745,7 +745,7 @@ class InMemoryPendingActionStore(PendingActionStore):
                 return False
             if str(row.get("status")) != RESOLVED or row.get("resolution") not in CLAIMABLE_RESOLUTIONS:
                 return False
-            payload = row.get("payload") if isinstance(row.get("payload"), dict) else {}
+            payload = row["payload"] if isinstance(row.get("payload"), dict) else {}
             if payload.get("consumed"):
                 return False
             updated = dict(row)
@@ -790,9 +790,9 @@ class InMemoryPendingActionStore(PendingActionStore):
             merged = dict(row)
             # A grant claim must survive a later full-row save of a stale copy.
             if isinstance(current, dict):
-                current_payload = current.get("payload") if isinstance(current.get("payload"), dict) else {}
+                current_payload = current["payload"] if isinstance(current.get("payload"), dict) else {}
                 if current_payload.get("consumed"):
-                    payload = merged.get("payload") if isinstance(merged.get("payload"), dict) else {}
+                    payload = merged["payload"] if isinstance(merged.get("payload"), dict) else {}
                     merged["payload"] = {
                         **payload,
                         "consumed": True,
@@ -945,7 +945,7 @@ class PostgresPendingActionStore(PendingActionStore):
             return None
         names = ("tenant_id", "pending_id", "run_id", "kind", "payload", "status",
                  "resolution", "expires_at", "resolved_at", "resolved_by", "created_at")
-        data = dict(zip(names, row))
+        data = dict(zip(names, row, strict=False))
         data["payload"] = _coerce_payload(data.get("payload"))
         return data
 
@@ -974,7 +974,7 @@ class PostgresPendingActionStore(PendingActionStore):
         with self._connect(tenant) as conn, conn.cursor() as cur:
             cur.execute(sql, params)
             rows = cur.fetchall()
-        return [self._row(r) for r in rows]
+        return [record for r in rows if (record := self._row(r)) is not None]
 
     def _save(self, row: dict[str, Any]) -> None:
         with self._connect(row.get("tenant_id")) as conn, conn.cursor() as cur:

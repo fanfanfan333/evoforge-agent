@@ -266,7 +266,7 @@ def _verify_task_event_signature(
     signature = raw.get(_EVENT_SIGNATURE_FIELD)
     if not secret or not isinstance(signature, str) or not signature:
         return False
-    if not event_id:
+    if not event_id or not expires_at:
         return False
     expiry = _parse_event_expiry(expires_at)
     if expiry is None:

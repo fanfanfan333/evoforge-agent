@@ -118,7 +118,7 @@ class PgSkillSchemaRepository(TenantScopedRepository):
             id=str(d["id"]), tenant_id=self._opt(d.get("tenant_id")),
             skill_id=self._s(d.get("skill_id")), version=self._s(d.get("version")),
             step_index=int(d.get("step_index") or 0), text=self._s(d.get("text")),
-            created_at=d.get("created_at"),
+            created_at=d["created_at"],
         )
 
     def _to_tool(self, row: Any) -> SkillTool:
@@ -127,7 +127,7 @@ class PgSkillSchemaRepository(TenantScopedRepository):
             id=str(d["id"]), tenant_id=self._opt(d.get("tenant_id")),
             skill_id=self._s(d.get("skill_id")), version=self._s(d.get("version")),
             kind=self._s(d.get("kind")) or "tool", ref=self._s(d.get("ref")),
-            created_at=d.get("created_at"),
+            created_at=d["created_at"],
         )
 
     def _to_policy(self, row: Any) -> SkillPolicy:
@@ -136,7 +136,7 @@ class PgSkillSchemaRepository(TenantScopedRepository):
             id=str(d["id"]), tenant_id=self._opt(d.get("tenant_id")),
             skill_id=self._s(d.get("skill_id")), version=self._s(d.get("version")),
             kind=self._s(d.get("kind")) or "constraint", text=self._s(d.get("text")),
-            created_at=d.get("created_at"),
+            created_at=d["created_at"],
         )
 
     def _to_evaluation(self, row: Any) -> SkillEvaluationEntry:
@@ -149,7 +149,7 @@ class PgSkillSchemaRepository(TenantScopedRepository):
             segment_note=self._opt(d.get("segment_note")),
             dataset=self._opt(d.get("dataset")),
             metrics=dict(d.get("metrics") or {}), verdict=self._s(d.get("verdict")) or "pending",
-            created_at=d.get("created_at"),
+            created_at=d["created_at"],
         )
 
     def _to_test_case(self, row: Any) -> SkillTestCase:
@@ -160,7 +160,7 @@ class PgSkillSchemaRepository(TenantScopedRepository):
             ordinal=int(d.get("ordinal") or 0), name=self._s(d.get("name")),
             case_input=dict(d.get("input") or {}),
             expected=dict(d["expected"]) if d.get("expected") is not None else None,
-            created_at=d.get("created_at"),
+            created_at=d["created_at"],
         )
 
     def _to_test_run(self, row: Any) -> SkillTestRun:
@@ -171,7 +171,7 @@ class PgSkillSchemaRepository(TenantScopedRepository):
             case_id=self._opt(d.get("case_id")), run_id=self._opt(d.get("run_id")),
             status=self._s(d.get("status")) or "pass", passed=bool(d.get("passed")),
             duration_ms=self._f(d.get("duration_ms")), score=self._f(d.get("score")),
-            detail=dict(d.get("detail") or {}), created_at=d.get("created_at"),
+            detail=dict(d.get("detail") or {}), created_at=d["created_at"],
         )
 
     def _to_experience(self, row: Any) -> SkillExperience:
@@ -180,7 +180,7 @@ class PgSkillSchemaRepository(TenantScopedRepository):
             id=str(d["id"]), tenant_id=self._opt(d.get("tenant_id")),
             skill_id=self._s(d.get("skill_id")), version=self._s(d.get("version")),
             experience_id=self._s(d.get("experience_id")), relation=self._opt(d.get("relation")),
-            similarity=self._f(d.get("similarity")), created_at=d.get("created_at"),
+            similarity=self._f(d.get("similarity")), created_at=d["created_at"],
         )
 
     def _to_feedback(self, row: Any) -> SkillFeedback:
@@ -190,7 +190,7 @@ class PgSkillSchemaRepository(TenantScopedRepository):
             skill_id=self._s(d.get("skill_id")), version=self._s(d.get("version")),
             rating=self._f(d.get("rating")), signal=self._opt(d.get("signal")),
             comment=self._opt(d.get("comment")), actor_id=self._opt(d.get("actor_id")),
-            created_at=d.get("created_at"),
+            created_at=d["created_at"],
         )
 
     def _to_permission(self, row: Any) -> SkillPermission:
@@ -200,7 +200,7 @@ class PgSkillSchemaRepository(TenantScopedRepository):
             skill_id=self._s(d.get("skill_id")), version=self._s(d.get("version")),
             tool=self._s(d.get("tool")), level=self._s(d.get("level")) or "read",
             granted=bool(d.get("granted")), note=self._opt(d.get("note")),
-            created_at=d.get("created_at"),
+            created_at=d["created_at"],
         )
 
     def _to_knowledge_ref(self, row: Any) -> SkillKnowledgeRef:
@@ -209,7 +209,7 @@ class PgSkillSchemaRepository(TenantScopedRepository):
             id=str(d["id"]), tenant_id=self._opt(d.get("tenant_id")),
             skill_id=self._s(d.get("skill_id")), version=self._s(d.get("version")),
             ordinal=int(d.get("ordinal") or 0), file=self._s(d.get("file")),
-            summary=self._opt(d.get("summary")), created_at=d.get("created_at"),
+            summary=self._opt(d.get("summary")), created_at=d["created_at"],
         )
 
     def _to_example(self, row: Any) -> SkillExample:
@@ -218,7 +218,7 @@ class PgSkillSchemaRepository(TenantScopedRepository):
             id=str(d["id"]), tenant_id=self._opt(d.get("tenant_id")),
             skill_id=self._s(d.get("skill_id")), version=self._s(d.get("version")),
             ordinal=int(d.get("ordinal") or 0), text=self._s(d.get("text")),
-            created_at=d.get("created_at"),
+            created_at=d["created_at"],
         )
 
     # ------------------------------------------------------------------ #

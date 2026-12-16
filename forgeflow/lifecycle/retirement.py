@@ -19,9 +19,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from typing import TYPE_CHECKING, Any, Iterable, Sequence
+from typing import TYPE_CHECKING, Any
 
 from forgeflow.outcomes.signals import counts_toward_rate, success_rate
 
@@ -142,7 +143,7 @@ def grace_deadline(started_at: datetime, *, grace_days: int = GRACE_DAYS) -> dat
 
 
 def grace_started_at(
-    store: "LifecycleStore", tenant_id: str | None, skill_id: str
+    store: LifecycleStore, tenant_id: str | None, skill_id: str
 ) -> datetime | None:
     """最近一次进入 ``deprecated`` 的时刻（即宽限期起点）；从未进入 ⇒ ``None``。"""
     latest: datetime | None = None
@@ -153,7 +154,7 @@ def grace_started_at(
 
 
 def within_grace(
-    store: "LifecycleStore",
+    store: LifecycleStore,
     tenant_id: str | None,
     skill_id: str,
     *,
@@ -199,7 +200,7 @@ def build_notice(
 
 
 def start_grace(
-    store: "LifecycleStore",
+    store: LifecycleStore,
     tenant_id: str | None,
     skill_id: str,
     *,
@@ -233,7 +234,7 @@ def start_grace(
 
 
 def revoke_grace(
-    store: "LifecycleStore",
+    store: LifecycleStore,
     tenant_id: str | None,
     skill_id: str,
     *,
@@ -250,7 +251,7 @@ def revoke_grace(
 
 
 def finalize_grace(
-    store: "LifecycleStore",
+    store: LifecycleStore,
     tenant_id: str | None,
     skill_id: str,
     *,

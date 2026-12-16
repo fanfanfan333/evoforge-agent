@@ -133,7 +133,7 @@ class EditOp:
             raise UnknownEditOpError("set_shape_text 需要 index 与非空 shape")
 
     @classmethod
-    def from_dict(cls, data: Any) -> "EditOp":
+    def from_dict(cls, data: Any) -> EditOp:
         """Build an op from a mapping; raise :class:`UnknownEditOpError` on junk."""
         if isinstance(data, EditOp):
             return data

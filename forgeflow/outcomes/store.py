@@ -272,7 +272,7 @@ class PostgresOutcomeStore:
         )
 
     @staticmethod
-    def _claim_run(cur, tenant: str, run_id: str) -> None:
+    def _claim_run(cur: Any, tenant: str, run_id: str) -> None:
         cur.execute(
             "INSERT INTO feedback_run_owners(run_id, tenant_id) VALUES (%s, %s) "
             "ON CONFLICT (run_id) DO NOTHING", (run_id, tenant),

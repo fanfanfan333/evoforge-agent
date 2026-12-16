@@ -15,8 +15,9 @@ Design constraints:
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Any, Iterable
+from typing import Any
 
 from forgeflow.governance.dlp import DlpGate
 
@@ -80,7 +81,7 @@ def _declared(spec: dict[str, Any], keys: Iterable[str]) -> list[str]:
         if isinstance(value, (list, tuple, set)):
             return [str(v) for v in value]
         if isinstance(value, dict):
-            return [str(v) for v in value.keys()]
+            return [str(v) for v in value]
     return []
 
 

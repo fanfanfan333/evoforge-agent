@@ -105,9 +105,11 @@ def test_postgres_profile_fails_fast_with_unreachable_postgres(monkeypatch):
     with patch("forgeflow.api.main.get_mcp_tools", new_callable=AsyncMock, return_value=[]):
         from forgeflow.api.main import app
 
-        with pytest.raises(Exception) as excinfo:  # noqa: PT011 — connection error type varies
-            with TestClient(app):
-                pass
+        with (
+            pytest.raises(Exception) as excinfo,
+            TestClient(app),
+        ):
+            pass
 
         # A refused TCP connection surfaces as ConnectionRefusedError (an OSError
         # subclass). The OS message is locale-dependent (e.g. Chinese on this

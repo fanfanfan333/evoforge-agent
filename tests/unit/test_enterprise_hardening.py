@@ -7,6 +7,7 @@ wired into the real app), and concurrent object-level authorization.
 from __future__ import annotations
 
 import asyncio
+from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -22,7 +23,7 @@ from forgeflow.rbac.models import UserContext
 def _settings(**overrides) -> Settings:
     """A baseline-secure Settings, overridable per test. Explicit kwargs take
     precedence over env/.env in pydantic-settings."""
-    base = dict(
+    base: dict[str, Any] = dict(
         api_secret_key="a-sufficiently-strong-secret",
         dev_login_enabled=False,
         dev_login_password="",

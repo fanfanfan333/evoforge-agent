@@ -24,6 +24,8 @@ security-relevant and easy to regress:
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -120,7 +122,7 @@ def _force_memory_audit_profile(force_memory_backend):
 
 
 @pytest.fixture
-def client(monkeypatch) -> TestClient:
+def client(monkeypatch) -> Iterator[TestClient]:
     _skip_audit_reads(monkeypatch)
     clear_audit_ring()
     # Entering the context manager keeps ONE event loop (anyio portal) alive for
@@ -134,7 +136,7 @@ def client(monkeypatch) -> TestClient:
 
 
 @pytest.fixture
-def full_client(monkeypatch) -> TestClient:
+def full_client(monkeypatch) -> Iterator[TestClient]:
     _skip_audit_reads(monkeypatch)
     clear_audit_ring()
     with TestClient(_build_full_app()) as test_client:

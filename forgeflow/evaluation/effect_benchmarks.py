@@ -35,14 +35,15 @@
 
 from __future__ import annotations
 
-from typing import Any, Mapping, Sequence
+from collections.abc import Mapping, Sequence
+from typing import Any
 
 from forgeflow.benchmark.runner import (
     CORPUS_PATH,
     FROZEN_CORPUS_SHA256,
     BenchmarkReport,
-    CorpusIntegrityError,
     CaseResult,
+    CorpusIntegrityError,
     corpus_stats,
     derive_verdict,
     load_corpus,

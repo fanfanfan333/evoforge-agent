@@ -202,7 +202,7 @@ def adapt_openhands_event(raw: dict[str, Any], *, seq: int | None = None) -> Cod
 
     tool = str(r.get("tool") or r.get("tool_name") or "").strip()
     label = str(r.get("label") or "").strip() or _label_for(kind, status, tool)
-    data = r.get("data") if isinstance(r.get("data"), dict) else {}
+    data = r["data"] if isinstance(r.get("data"), dict) else {}
 
     return CodeEvent(
         seq=seq_value,

@@ -8,6 +8,8 @@ execution. Both are confirm_permission-only and fail closed otherwise.
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 import forgeflow.hitl.pending as P
@@ -59,7 +61,7 @@ def _gated_tool():
 
 
 def _ctx(tool_args: dict | None = None, **kw) -> ToolCallContext:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id="run-edit-1",
         step_id="run-edit-1:0:0",
         tenant_id=_TENANT,

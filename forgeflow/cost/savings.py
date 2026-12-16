@@ -16,10 +16,10 @@ baseline, every derived field is ``None`` so the API/SPA renders ``—``. It mus
 
 from __future__ import annotations
 
-from typing import Iterable, Sequence
+from collections.abc import Iterable, Sequence
 
-from forgeflow.cost.models import SavingsResult
 from forgeflow.config import get_settings
+from forgeflow.cost.models import SavingsResult
 
 __all__ = ["compute_savings", "savings_from_totals"]
 

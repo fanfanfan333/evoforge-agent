@@ -94,6 +94,7 @@ class ResearcherAgent(BaseAgent):
                 tool_id = tool_call["id"]
 
                 tool = self._tool_map.get(tool_name)
+                result: str | dict
                 if not tool:
                     result = f"Tool '{tool_name}' not found"
                     logger.warning("ResearcherAgent: unknown tool '%s'", tool_name)

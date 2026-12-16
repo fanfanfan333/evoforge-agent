@@ -20,9 +20,9 @@ works offline (docs R6).
 from __future__ import annotations
 
 import asyncio
+import builtins
 import copy
 import math
-from typing import Any
 
 from forgeflow.experience.models import ExperienceRecord
 from forgeflow.repositories.base import TenantScopedRepository
@@ -157,12 +157,12 @@ class MemoryExperienceRepository(TenantScopedRepository):
     async def find_similar(
         self,
         tenant_id: str | None,
-        embedding: list[float] | None,
+        embedding: builtins.list[float] | None,
         *,
         k: int = 10,
         min_similarity: float = 0.85,
-        tags: list[str] | None = None,
-    ) -> list[tuple[ExperienceRecord, float]]:
+        tags: builtins.list[str] | None = None,
+    ) -> builtins.list[tuple[ExperienceRecord, float]]:
         if not tenant_id:  # BE-5 fail-closed
             return []
         rows = list(_STORE.get(self.scope_key(tenant_id), {}).values())
@@ -195,7 +195,7 @@ class MemoryExperienceRepository(TenantScopedRepository):
             if rec is not None and memory_id not in rec.memory_ids:
                 rec.memory_ids.append(memory_id)
 
-    async def list_memories(self, tenant_id: str | None, experience_id: str) -> list[str]:
+    async def list_memories(self, tenant_id: str | None, experience_id: str) -> builtins.list[str]:
         if not tenant_id:  # BE-5 fail-closed
             return []
         key = self.scope_key(tenant_id)
@@ -207,7 +207,7 @@ class MemoryExperienceRepository(TenantScopedRepository):
             return 0
         return len(_STORE.get(self.scope_key(tenant_id), {}))
 
-    def all_records(self, tenant_id: str | None) -> list[ExperienceRecord]:
+    def all_records(self, tenant_id: str | None) -> builtins.list[ExperienceRecord]:
         """Raw accessor used by the candidate compiler's clustering step."""
         if not tenant_id:  # BE-5 fail-closed: cluster over nothing, not everyone
             return []

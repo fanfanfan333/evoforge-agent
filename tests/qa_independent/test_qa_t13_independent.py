@@ -51,7 +51,7 @@ class _Listener:
         while not self._stop.is_set():
             try:
                 conn, _ = self._sock.accept()
-            except socket.timeout:
+            except TimeoutError:
                 continue
             except OSError:
                 break
@@ -111,7 +111,7 @@ def test_w2_readonly_rootfs_is_unlanded_and_not_overclaimed():
     ro = [r for r in report if "只读" in r["requirement"]]
     assert ro and ro[0]["status"] == "unlanded", ro
     # no field of the RO row may claim "landed"
-    assert all("landed" != str(v) for k, v in ro[0].items() if k != "requirement")
+    assert all(str(v) != "landed" for k, v in ro[0].items() if k != "requirement")
     assert "landed" not in str(ro[0].get("means", ""))
 
     # positive control: a genuinely-landed item DOES say landed (not vacuous).

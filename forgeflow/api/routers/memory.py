@@ -30,8 +30,8 @@ from forgeflow.api.hub_schemas import (
 from forgeflow.api.schemas import MemorySearchResult, MemoryStoreRequest, MemoryStoreResponse
 from forgeflow.config import get_settings
 from forgeflow.experience.memory_store import archive_memory as archive_scoped_memory
-from forgeflow.experience.memory_store import lifecycle_sweep as run_lifecycle_sweep
 from forgeflow.experience.memory_store import lifecycle_summary as get_lifecycle_summary
+from forgeflow.experience.memory_store import lifecycle_sweep as run_lifecycle_sweep
 from forgeflow.experience.memory_store import list_memories as list_scoped_memories
 from forgeflow.experience.memory_store import save_memory as save_scoped_memory
 from forgeflow.experience.memory_store import search as search_scoped_memories

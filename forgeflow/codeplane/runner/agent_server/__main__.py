@@ -43,13 +43,14 @@ import argparse
 import os
 import sys
 from collections.abc import Callable
+from typing import Any
 
 _LOOPBACK_HOSTS = frozenset({"127.0.0.1", "::1", "[::1]", "localhost"})
 _LOOPBACK_HOST = "127.0.0.1"
 _SESSION_API_KEY_ENV = "SESSION_API_KEY"
 
 
-def _load_app() -> Callable[..., object]:
+def _load_app() -> Callable[..., Any]:
     """Return ``create_app`` from ``agent_server.app`` (works bare or as ``-m``)."""
     if __package__:
         from .app import create_app
@@ -61,9 +62,11 @@ def _load_app() -> Callable[..., object]:
     parent = os.path.dirname(here)
     if parent not in sys.path:
         sys.path.insert(0, parent)
-    from agent_server.app import create_app  # noqa: E402 — path bootstrapped above
+    from agent_server.app import (
+        create_app as standalone_app,  # noqa: E402 — path bootstrapped above
+    )
 
-    return create_app
+    return standalone_app
 
 
 def main() -> int:

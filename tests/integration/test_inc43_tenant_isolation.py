@@ -70,10 +70,9 @@ def _postgres_reachable() -> bool:
 
     dsn = get_settings().postgres_sync_url.replace("postgresql+psycopg://", "postgresql://")
     try:
-        with psycopg.connect(dsn, connect_timeout=4) as conn:
-            with conn.cursor() as cur:
-                cur.execute("SELECT 1")
-                cur.fetchone()
+        with psycopg.connect(dsn, connect_timeout=4) as conn, conn.cursor() as cur:
+            cur.execute("SELECT 1")
+            cur.fetchone()
         return True
     except Exception:  # noqa: BLE001 — any failure means "not usable here"
         return False
@@ -335,7 +334,6 @@ async def test_candidate_and_experience_repos_isolate_tenant_markers(active_back
 # --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("active_backend", ["memory", "postgres"], indirect=True)
 async def test_registry_select_is_confined_to_filtered_candidates(active_backend) -> None:
-    from forgeflow.repositories import get_skill_repository
     from forgeflow.skills.registry import SkillRegistry
 
     cleanup: list[tuple[str, str]] = []

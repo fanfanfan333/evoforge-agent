@@ -26,9 +26,10 @@ exists to remove.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Any, Sequence
+from datetime import UTC, datetime
+from typing import Any
 
 __all__ = [
     "COMPUTABILITY_OK",
@@ -510,14 +511,14 @@ def aggregate(
             if not groundedness_values:
                 return _unavailable(
                     spec,
-                    "judge 未接线/未落库（judged_samples=%d），暂无评分" % judged,
+                    f"judge 未接线/未落库（judged_samples={judged}），暂无评分",
                 )
             return _measured(spec, sum(groundedness_values) / len(groundedness_values))
         if name == "hallucination_rate":
             if not hallucination_values:
                 return _unavailable(
                     spec,
-                    "judge 未接线/未落库（judged_samples=%d）；确定性代理见 note" % judged,
+                    f"judge 未接线/未落库（judged_samples={judged}）；确定性代理见 note",
                 )
             return _measured(spec, sum(hallucination_values) / len(hallucination_values))
         if name == "memory_recall":
@@ -552,17 +553,17 @@ def aggregate(
         raise KeyError(name)  # pragma: no cover
 
     quality = {
-        spec.name: (_q(spec.name) if spec.dimension == "quality" else None)
+        spec.name: _q(spec.name)
         for spec in SPECS
         if spec.dimension == "quality"
     }
     cost = {
-        spec.name: (_c(spec.name) if spec.dimension == "cost" else None)
+        spec.name: _c(spec.name)
         for spec in SPECS
         if spec.dimension == "cost"
     }
     reliability = {
-        spec.name: (_r(spec.name) if spec.dimension == "reliability" else None)
+        spec.name: _r(spec.name)
         for spec in SPECS
         if spec.dimension == "reliability"
     }
@@ -576,5 +577,5 @@ def aggregate(
         quality=quality,
         cost=cost,
         reliability=reliability,
-        generated_at=generated_at or datetime.now(timezone.utc).isoformat(),
+        generated_at=generated_at or datetime.now(UTC).isoformat(),
     )

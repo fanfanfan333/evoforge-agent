@@ -210,7 +210,8 @@ class RunTokenStream:
                 first_by_turn[turn] = index
                 continue
             earlier = self._queue[prev]
-            later = self._queue[index]
+            assert earlier is not None  # Only token frames populate first_by_turn.
+            later = item
             later.data["fragment"] = str(earlier.data.get("fragment", "")) + str(
                 later.data.get("fragment", "")
             )

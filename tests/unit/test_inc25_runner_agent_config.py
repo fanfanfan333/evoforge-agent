@@ -129,19 +129,19 @@ _FAKE_MODULES = (
 
 def _install_fake_openhands() -> None:
     sdk = types.ModuleType("openhands.sdk")
-    sdk.LLM, sdk.Agent, sdk.Conversation, sdk.Tool = (
+    vars(sdk)["LLM"], vars(sdk)["Agent"], vars(sdk)["Conversation"], vars(sdk)["Tool"] = (
         _FakeLLM,
         _FakeAgent,
         _FakeConversation,
         _FakeTool,
     )
     file_editor = types.ModuleType("openhands.tools.file_editor")
-    file_editor.FileEditorTool = _FileEditorTool
+    vars(file_editor)["FileEditorTool"] = _FileEditorTool
     terminal = types.ModuleType("openhands.tools.terminal")
-    terminal.TerminalTool = _TerminalTool
+    vars(terminal)["TerminalTool"] = _TerminalTool
     preset = types.ModuleType("openhands.tools.preset")
     default = types.ModuleType("openhands.tools.preset.default")
-    default.get_default_tools = lambda *a, **k: [
+    vars(default)["get_default_tools"] = lambda *a, **k: [
         _FakeTool("terminal"),
         _FakeTool("file_editor"),
         _FakeTool("task_tracker"),

@@ -23,8 +23,9 @@ cached pass:
 from __future__ import annotations
 
 import logging
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Any, Sequence
+from typing import Any
 
 from forgeflow.repositories.eval_sample_repo import EvalSample
 

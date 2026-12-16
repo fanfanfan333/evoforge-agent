@@ -23,8 +23,9 @@ What it produces
 from __future__ import annotations
 
 import io
-import zipfile
 import xml.etree.ElementTree as ET
+import zipfile
+from datetime import UTC
 from typing import Any
 
 from docx import Document
@@ -55,9 +56,9 @@ _W_ID = f"{{{_W}}}id"
 
 
 def _iso_now() -> str:
-    from datetime import datetime, timezone
+    from datetime import datetime
 
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def _make_run(text: str, *, deleted: bool) -> Any:
@@ -144,7 +145,7 @@ def build_tracked_docx(
         cloned = _deep_copy(source)
         element = old_paras[-1]._p if old_paras else None
         parent = element.getparent() if element is not None else None
-        if parent is None:
+        if element is None or parent is None:
             document.element.body.append(cloned)
         else:
             element.addnext(cloned)

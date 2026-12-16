@@ -18,8 +18,6 @@ set (no second source of truth).
 
 from __future__ import annotations
 
-from typing import Any
-
 import pytest
 
 from forgeflow.runtime.gate import (

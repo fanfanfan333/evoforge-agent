@@ -47,10 +47,9 @@ def _postgres_reachable() -> bool:
 
     dsn = get_settings().postgres_sync_url.replace("postgresql+psycopg://", "postgresql://")
     try:
-        with psycopg.connect(dsn, connect_timeout=4) as conn:
-            with conn.cursor() as cur:
-                cur.execute("SELECT 1")
-                cur.fetchone()
+        with psycopg.connect(dsn, connect_timeout=4) as conn, conn.cursor() as cur:
+            cur.execute("SELECT 1")
+            cur.fetchone()
         return True
     except Exception:  # noqa: BLE001 — any failure means "not usable here"
         return False

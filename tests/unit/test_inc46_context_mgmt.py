@@ -26,6 +26,7 @@ import io
 
 import pytest
 from docx import Document
+from docx.document import Document as DocxDocument
 
 from forgeflow.context import (
     CONVERSATION_PROTECTED_TAGS,
@@ -56,7 +57,7 @@ from forgeflow.experience.token_budget import estimate_tokens
 # --------------------------------------------------------------------------- #
 # Synthetic DOCX fixtures (python-docx; deterministic)                          #
 # --------------------------------------------------------------------------- #
-def _save(document: Document) -> bytes:
+def _save(document: DocxDocument) -> bytes:
     buffer = io.BytesIO()
     document.save(buffer)
     return buffer.getvalue()
@@ -310,7 +311,7 @@ def test_target_range_crossing_chunk_boundary_is_complete() -> None:
     text = plan.target_chunk.text
     assert "小节标题3" in text          # 章标题
     assert "细节3 子标题" in text        # 内部子标题（跨边界）
-    assert f"子标题3下的额外正文段落。" in text  # 子标题下的正文（边界之后）
+    assert "子标题3下的额外正文段落。" in text  # 子标题下的正文（边界之后）
     # 子标题下的段落**完整**保留（没有被截断在边界处）。
     assert text.count("子标题3下的额外正文段落。") == 4
 
@@ -451,6 +452,7 @@ async def test_build_context_document_bad_bytes_degrades_honestly(force_memory_b
 def test_section_load_ledger_snapshot_evidence() -> None:
     data = _build_doc(section_count=40, sub_on=3)
     plan = load_sections(data, selector="第三部分", adjacency=1)
+    assert plan.ledger is not None
     snap = plan.ledger.snapshot()
     print(
         "[T29 ledger snapshot] "

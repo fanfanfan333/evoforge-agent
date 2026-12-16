@@ -153,6 +153,7 @@ async def test_run_detail_exposes_funnel_dropped_errors(monkeypatch) -> None:
     assert record.errors == []
     assert record.verdict_funnel_dropped_errors == _delegate_errors()
 
+    assert record.tenant_id is not None
     client = _runs_client(record.tenant_id, record)
     response = client.get(f"/runs/{handle.run_id}")
     assert response.status_code == 200, response.text
@@ -184,6 +185,7 @@ async def test_run_detail_keeps_empty_dropped_list_without_funnel_action(
     record = get_run_store().get(handle.run_id)
     assert record is not None
 
+    assert record.tenant_id is not None
     client = _runs_client(record.tenant_id, record)
     response = client.get(f"/runs/{handle.run_id}")
     assert response.status_code == 200, response.text

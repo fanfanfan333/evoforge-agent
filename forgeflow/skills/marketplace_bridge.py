@@ -418,7 +418,7 @@ async def install_listing(
 
 async def _find_listing(tenant_id: str | None, listing_id: str) -> SkillListing | None:
     if not _is_postgres():
-        for scope, items in _LISTINGS.items():
+        for _scope, items in _LISTINGS.items():
             for listing in items.values():
                 if listing.id == listing_id:
                     return listing

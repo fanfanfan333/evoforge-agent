@@ -36,7 +36,7 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import Enum, StrEnum
 from typing import Any
 
 from forgeflow.evaluation.regression import RegressionFinding, check_dict
@@ -61,13 +61,15 @@ class CanaryError(Exception):
     """
 
 
-class CanaryState(str, Enum):
+class CanaryState(StrEnum):
     """Release states of one skill version (INC9 §4.1).
 
     ``PROMOTED`` is the historical meaning of *every* version created via
     :func:`forgeflow.skills.versioning.create_version` (it took effect at once),
     which is why ``SkillVersionRecord.release_state`` defaults to ``"promoted"``.
     """
+
+    __str__ = Enum.__str__
 
     CANDIDATE = "candidate"  # evaluated & passed, not yet released
     CANARY = "canary"  # released as a *non-default* candidate, under exposure

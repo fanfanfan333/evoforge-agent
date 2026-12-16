@@ -10,17 +10,17 @@ This package defines the label vocabulary, the success-rate arithmetic and the
 """
 
 from forgeflow.outcomes.signals import (
+    ABANDONED,
     ACCEPTED_EXPLICIT,
     ACCEPTED_IMPLICIT,
-    ABANDONED,
     FAILED_SYSTEM,
     IMPLICIT_WINDOW_HOURS,
     MINER_NEGATIVE,
     MINER_POSITIVE,
     OUTCOME_LABELS,
     REJECTED,
-    REVISED,
     REVERTED,
+    REVISED,
     UNKNOWN,
     counts_toward_rate,
     is_miner_negative,

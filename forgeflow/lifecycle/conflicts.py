@@ -18,8 +18,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 from forgeflow.skills.candidate_gates import CONFLICT_CODES, detect_conflicts
 

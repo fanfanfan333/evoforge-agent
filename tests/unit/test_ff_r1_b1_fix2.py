@@ -17,8 +17,6 @@ Two gaps Codex/大川 found in the B1 round:
 
 from __future__ import annotations
 
-from types import SimpleNamespace
-
 import httpx
 import pytest
 
@@ -51,8 +49,8 @@ def _reset_probe_cache():
     provider_module._ollama_probe_cache.update({"at": 0.0, "ok": False})
 
 
-def _settings() -> SimpleNamespace:
-    return SimpleNamespace(ollama_base_url="http://127.0.0.1:9")
+def _settings() -> config_module.Settings:
+    return get_settings().model_copy(update={"ollama_base_url": "http://127.0.0.1:9"})
 
 
 def test_probe_retries_until_policy_attempts_exhausted(monkeypatch) -> None:

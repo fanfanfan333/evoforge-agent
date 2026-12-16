@@ -380,7 +380,7 @@ class PostgresQuarantineStore(QuarantineStore):
             "findings", "payload", "content_sha256", "detector_version",
             "created_at", "released_at", "released_by",
         )
-        return [dict(zip(names, r)) for r in rows]
+        return [dict(zip(names, r, strict=False)) for r in rows]
 
     def _get(self, tenant: str | None, entry_id: str) -> dict[str, Any] | None:
         if not tenant:
@@ -401,7 +401,7 @@ class PostgresQuarantineStore(QuarantineStore):
             "findings", "payload", "content_sha256", "detector_version",
             "created_at", "released_at", "released_by",
         )
-        return dict(zip(names, row))
+        return dict(zip(names, row, strict=False))
 
     def _mark_released(
         self, tenant: str | None, entry_id: str, released_at: datetime, released_by: str

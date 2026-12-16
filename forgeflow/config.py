@@ -60,7 +60,10 @@ class Settings(BaseSettings):
         description="Ollama daemon URL",
     )
     ollama_model: str = Field("qwen2.5vl:3b", description="Default Ollama model")
-    ollama_model_strong: str = Field("qwen2.5vl:3b", description="Strong Ollama model")
+    ollama_model_strong: str = Field(
+        default_factory=lambda data: data["ollama_model"],
+        description="Reasoning model. Defaults to OLLAMA_MODEL unless explicitly configured.",
+    )
     ollama_vision_model: str = Field(
         "qwen2.5vl:3b",
         description=(
@@ -112,7 +115,7 @@ class Settings(BaseSettings):
 
     @field_validator("mcp_tool_grants", mode="before")
     @classmethod
-    def parse_mcp_grants(cls, value: Any):
+    def parse_mcp_grants(cls, value: Any) -> dict[str, Any]:
         parsed = json.loads(value) if isinstance(value, str) and value.strip() else ({} if isinstance(value, str) else value)
         if not isinstance(parsed, dict):
             raise ValueError("MCP_TOOL_GRANTS must be a JSON object")

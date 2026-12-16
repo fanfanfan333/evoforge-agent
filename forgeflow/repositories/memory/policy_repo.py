@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import asyncio
-from typing import Any
 
 from forgeflow.governance.models import ApprovalRecord, PolicyRecord
 from forgeflow.repositories.base import TenantScopedRepository

@@ -12,7 +12,6 @@ fields behaves exactly as before (``model_validate({})``).
 from __future__ import annotations
 
 import enum
-from typing import Optional
 
 from pydantic import BaseModel
 
@@ -46,7 +45,7 @@ class _Inner(BaseModel):
 
 class _Complex(BaseModel):
     name: str
-    maybe: Optional[str]
+    maybe: str | None
     color: _Color
     inner: _Inner
     mapping: dict

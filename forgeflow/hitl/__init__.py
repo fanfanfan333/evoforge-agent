@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from forgeflow.hitl.pending import (
     APPROVE_DIFF,
+    CANCELLED,
     CLARIFY,
     CONFIRM_PERMISSION,
     DEFAULT_TIMEOUT_HOURS,
@@ -32,7 +33,6 @@ from forgeflow.hitl.pending import (
     RUN_STATUS_RESUMED,
     TERMINAL_PENDING_STATUSES,
     WAITING,
-    CANCELLED,
     CrossTenantPendingAction,
     InMemoryPendingActionStore,
     PendingAction,

@@ -20,7 +20,6 @@ Scope (六问 ③④):
 from __future__ import annotations
 
 import asyncio
-import copy
 import io
 import json
 import zipfile
@@ -104,7 +103,7 @@ class FakeSkillRepo:
 
     async def get_skill(self, *args, **kwargs) -> SkillRecord | None:
         skill_id = args[-1] if args else kwargs.get("skill_id")
-        return self._skills.get(skill_id)
+        return self._skills.get(skill_id) if skill_id is not None else None
 
     async def get_version(self, *args, **kwargs) -> SkillVersionRecord | None:
         if len(args) >= 2:
@@ -212,6 +211,12 @@ def test_absent_content_is_not_fabricated_but_declared():
 # --------------------------------------------------------------------------- #
 # 3. 阴性：显式报错，不静默补全 / 不猜测 slug                                    #
 # --------------------------------------------------------------------------- #
+def test_imported_package_without_files_is_rejected():
+    skill, version = _records({"kind": "skill_package"})
+    with pytest.raises(SkillMaterializationError, match="package files"):
+        materialize_skill(skill, version)
+
+
 def test_missing_required_segment_raises_explicit_error():
     spec = _contract()
     del spec["examples"]

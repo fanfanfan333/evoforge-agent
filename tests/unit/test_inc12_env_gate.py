@@ -13,6 +13,7 @@ Pins three things:
 from __future__ import annotations
 
 import os
+from typing import Any
 from unittest.mock import patch
 
 import pytest
@@ -21,7 +22,7 @@ from forgeflow.config import Settings
 
 
 def _settings(**overrides) -> Settings:
-    base = dict(
+    base: dict[str, Any] = dict(
         api_secret_key="a-sufficiently-strong-secret",
         dev_login_enabled=False,
         dev_login_password="",
@@ -144,9 +145,11 @@ async def test_query_db_returns_rows_in_dev():
 async def test_query_db_raises_outside_dev():
     from forgeflow.mcp.server.tools import data_tools
 
-    with patch.object(data_tools, "get_settings", return_value=_settings(app_env="staging")):
-        with pytest.raises(RuntimeError):
-            await data_tools.query_db("leads")
+    with (
+        patch.object(data_tools, "get_settings", return_value=_settings(app_env="staging")),
+        pytest.raises(RuntimeError),
+    ):
+        await data_tools.query_db("leads")
 
 
 # --------------------------------------------------------------------------- #

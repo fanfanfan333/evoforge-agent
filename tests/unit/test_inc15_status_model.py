@@ -31,6 +31,8 @@ Every case declares its storage tier via ``force_memory_backend``.
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 from forgeflow.runtime import tool_registry
@@ -58,7 +60,7 @@ def _clean_registry():
 
 
 def _ctx(**kw) -> ToolCallContext:
-    base = dict(
+    base: dict[str, Any] = dict(
         run_id="run-inc15",
         step_id="run-inc15:0:0",
         tenant_id="t-inc15",
@@ -77,11 +79,11 @@ def _ctx(**kw) -> ToolCallContext:
 # --------------------------------------------------------------------------- #
 def test_status_vocabulary_is_pinned(force_memory_backend):
     assert SUCCEEDED_STATUS == "ok"
-    assert FAILED_STATUSES == frozenset({"error", "unavailable", "refused"})
+    assert frozenset({"error", "unavailable", "refused"}) == FAILED_STATUSES
     assert BLOCKED_STATUS == "blocked"
     assert NOT_APPLICABLE_STATUS == "not_applicable"
-    assert EXECUTED_STATUSES == frozenset({"ok", "error"})
-    assert TERMINAL_STATUSES == frozenset({"ok", "error", "unavailable", "refused", "blocked"})
+    assert frozenset({"ok", "error"}) == EXECUTED_STATUSES
+    assert frozenset({"ok", "error", "unavailable", "refused", "blocked"}) == TERMINAL_STATUSES
 
 
 def test_legacy_skipped_reader_alias(force_memory_backend):

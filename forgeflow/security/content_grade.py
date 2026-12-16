@@ -431,8 +431,8 @@ def calibration_report(grades: list[dict[str, object]]) -> dict[str, object]:
     for grade in grades:
         level = str(grade.get("level") or "unknown")
         by_level[level] = by_level.get(level, 0) + 1
-        packs = grade.get("packs") if isinstance(grade.get("packs"), dict) else {}
-        if packs:
+        packs = grade.get("packs")
+        if isinstance(packs, dict) and packs:
             by_pack_a[str(packs.get("a"))] = by_pack_a.get(str(packs.get("a")), 0) + 1
             by_pack_b[str(packs.get("b"))] = by_pack_b.get(str(packs.get("b")), 0) + 1
             if packs.get("disagreement"):

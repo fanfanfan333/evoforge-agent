@@ -37,8 +37,9 @@ Tenant discipline (红线 5): 本模块是纯函数（无存储、无租户状�
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Any, Iterable
+from typing import Any
 
 from forgeflow.security import prompt_guard as _guard
 

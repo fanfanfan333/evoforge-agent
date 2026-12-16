@@ -26,8 +26,9 @@ from __future__ import annotations
 import hashlib
 import io
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import pytest
 import yaml
@@ -193,7 +194,7 @@ def test_directed_edit_changes_only_target_paragraph(feature_id, sample):
     assert changes == 1, f"{sample['file']} 期望恰好改动 1 处，实得 {changes}"
     after = body_paragraph_signatures(edited)
     assert len(before) == len(after)
-    changed = [i for i, (a, b) in enumerate(zip(before, after)) if a != b]
+    changed = [i for i, (a, b) in enumerate(zip(before, after, strict=False)) if a != b]
     assert len(changed) == 1, f"{sample['file']} 变化的段落不止一处：{changed}"
     # 目标段落确实是含标记的那一段，且已写入替换文本
     assert sample["replacement"] in after[changed[0]]
@@ -275,7 +276,7 @@ def test_pass_matrix_all_features_pass_and_report_written():
             )
             before = body_paragraph_signatures(original)
             after = body_paragraph_signatures(edited)
-            changed = [i for i, (a, b) in enumerate(zip(before, after)) if a != b]
+            changed = [i for i, (a, b) in enumerate(zip(before, after, strict=False)) if a != b]
             edit_ok = edit_changes == 1 and len(changed) == 1
             if not (noop_ok and edit_ok):
                 failures.append(f"{sample['file']}(noop={noop_ok},edit={edit_ok})")

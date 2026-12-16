@@ -87,9 +87,10 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 from forgeflow.runtime.gate import PLATFORM_PLAN_TOOLS
 from forgeflow.skills.models import SkillRecord, SkillVersionRecord

@@ -45,8 +45,9 @@ import logging
 import math
 import re
 from collections import Counter
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any
 
 from forgeflow.experience.embedding import cosine_similarity, embed_text
 from forgeflow.skills.tool_permissions import CLASS_ORDER, class_of_skill
@@ -296,7 +297,7 @@ def capability_filter(
         if need and not need <= _declared_tools(spec):
             continue
         if ceiling is not None:
-            overall = class_of_skill(spec)["overall"]
+            overall = class_of_skill(dict(spec) if spec is not None else None)["overall"]
             if CLASS_ORDER.get(overall, 0) > ceiling:
                 continue
         kept.append(index)
@@ -339,11 +340,11 @@ def rerank(
     scored: dict[int, float] = {}
     for index in indices:
         d = dense.get(index)
-        l = lex.get(index)
+        lexical_score = lex.get(index)
         scored[index] = (
             0.45 * (fused.get(index, 0.0) / f_max)
             + 0.25 * (d if d is not None else 0.0)
-            + 0.20 * ((l if l is not None else 0.0) / l_max)
+            + 0.20 * ((lexical_score if lexical_score is not None else 0.0) / l_max)
             + 0.10 * (usage.get(index, 0) / u_max)
         )
     return scored

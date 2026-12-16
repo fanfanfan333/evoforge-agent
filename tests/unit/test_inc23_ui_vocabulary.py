@@ -147,7 +147,7 @@ def _ts_outcome_meta_region(src: str) -> str:
     try:
         start = next(i for i, line in enumerate(lines) if line.startswith("export function outcomeMeta"))
     except StopIteration:  # pragma: no cover — only if the function is renamed
-        raise AssertionError("outcomeMeta not found in realRun.ts")
+        raise AssertionError("outcomeMeta not found in realRun.ts") from None
     for i in range(start + 1, len(lines)):
         if lines[i] == "}":  # a top-level (unindented) closing brace
             return "\n".join(lines[start : i + 1])
@@ -166,14 +166,14 @@ def test_python_label_map_is_parsed_from_the_source_literal():
     """Positive control — the AST parser returns the real, populated map."""
     labels = _py_labels_dict(_read(_PY_EXTRACTOR))
     assert labels, "parsed an EMPTY _OUTCOME_LABELS (parser vacuous / literal moved)"
-    assert _EXPECTED_KEYS <= set(labels), f"missing outcome keys: {_EXPECTED_KEYS - set(labels)}"
+    assert set(labels) >= _EXPECTED_KEYS, f"missing outcome keys: {_EXPECTED_KEYS - set(labels)}"
 
 
 def test_typescript_label_map_is_parsed_from_the_case_arms():
     """Positive control — the ``case`` parser returns the real, populated map."""
     labels = _ts_labels_dict(_ts_outcome_meta_region(_read(_TS_REALRUN)))
     assert labels, "parsed an EMPTY map from outcomeMeta (case parser vacuous)"
-    assert _EXPECTED_KEYS <= set(labels), f"missing outcome keys: {_EXPECTED_KEYS - set(labels)}"
+    assert set(labels) >= _EXPECTED_KEYS, f"missing outcome keys: {_EXPECTED_KEYS - set(labels)}"
 
 
 # --------------------------------------------------------------------------- #

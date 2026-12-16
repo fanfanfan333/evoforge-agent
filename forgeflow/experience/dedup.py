@@ -31,7 +31,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 from forgeflow.config import get_settings
@@ -62,7 +62,7 @@ def dedup_key(text: str) -> str:
 def _pair_hash(a: str, b: str) -> str:
     """Order-independent hash of an id pair (stable across callers)."""
     low, high = sorted((str(a), str(b)))
-    return hashlib.sha1(f"{low}|{high}".encode("utf-8")).hexdigest()
+    return hashlib.sha1(f"{low}|{high}".encode()).hexdigest()
 
 
 def _attr_list(record: Any, attr: str) -> list[Any]:

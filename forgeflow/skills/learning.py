@@ -71,10 +71,12 @@ async def suggest_from_run(record: Any) -> dict[str, Any]:
             < settings.skill_candidate_similarity_threshold
         ):
             continue
-        source = get_run_store().get(experience.run_id)
-        if source is None or source.tenant_id != record.tenant_id:
-            source = await get_workspace_store().get(record.tenant_id, experience.run_id)
-        if verified_run(source):
+        source_run = get_run_store().get(experience.run_id)
+        if source_run is None or source_run.tenant_id != record.tenant_id:
+            verified = verified_run(await get_workspace_store().get(record.tenant_id, experience.run_id))
+        else:
+            verified = verified_run(source_run)
+        if verified:
             selected.append(experience)
     if len(selected) < settings.skill_candidate_min_experiences:
         return {"status": "insufficient", "verified_sources": len(selected)}

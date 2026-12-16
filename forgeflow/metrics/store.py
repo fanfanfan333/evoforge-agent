@@ -201,7 +201,7 @@ class PostgresMetricsStore:
     @staticmethod
     def _snap_row(row: Any) -> MetricSnapshotRecord:
         names = ("id", "tenant_id", "metrics", "window_hours", "total_tasks", "labeled_runs", "generated_at")
-        d = dict(zip(names, row))
+        d = dict(zip(names, row, strict=False))
         raw = d["metrics"]
         if isinstance(raw, str):
             import json
@@ -274,7 +274,7 @@ class PostgresMetricsStore:
             "id", "tenant_id", "corpus_hash", "total_cases", "passed", "failed",
             "errors", "skipped", "report", "created_at",
         )
-        d = dict(zip(names, row))
+        d = dict(zip(names, row, strict=False))
         raw = d["report"]
         if isinstance(raw, str):
             import json

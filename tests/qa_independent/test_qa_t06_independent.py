@@ -13,7 +13,6 @@ future refactor that changes it goes red (they are labelled as such).
 """
 
 from __future__ import annotations
-from tests.business_auth import authenticate_business_app
 
 import pytest
 from fastapi import FastAPI
@@ -29,6 +28,7 @@ from forgeflow.repositories.memory.experience_repo import clear_memory_store
 from forgeflow.repositories.memory.skill_repo import clear_skill_store
 from forgeflow.skills.models import SkillRecord, SkillVersionRecord
 from forgeflow.skills.rule_assets import clear_rule_store, extract_rules, persist_rules
+from tests.business_auth import authenticate_business_app
 
 pytestmark = pytest.mark.asyncio
 

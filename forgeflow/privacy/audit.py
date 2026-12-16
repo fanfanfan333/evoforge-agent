@@ -244,7 +244,7 @@ class PostgresScrubAuditStore(ScrubAuditStore):
             "status", "categories", "match_count", "changed", "content_sha256",
             "created_at",
         )
-        return [dict(zip(names, r)) for r in rows]
+        return [dict(zip(names, r, strict=False)) for r in rows]
 
 
 # --------------------------------------------------------------------------- #

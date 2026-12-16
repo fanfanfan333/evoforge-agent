@@ -13,6 +13,7 @@ from __future__ import annotations
 import sys
 import types
 from types import SimpleNamespace
+from typing import Literal
 
 import pytest
 
@@ -27,7 +28,7 @@ class _FakeCursor:
     def __enter__(self) -> _FakeCursor:
         return self
 
-    def __exit__(self, *exc: object) -> bool:
+    def __exit__(self, *exc: object) -> Literal[False]:
         return False
 
     def execute(self, sql: str, params: tuple = ()) -> None:
@@ -42,7 +43,7 @@ class _FakeConn:
     def __enter__(self) -> _FakeConn:
         return self
 
-    def __exit__(self, *exc: object) -> bool:
+    def __exit__(self, *exc: object) -> Literal[False]:
         return False
 
     def execute(self, sql: str, params: tuple = ()) -> None:

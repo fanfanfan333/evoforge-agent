@@ -139,9 +139,7 @@ def should_archive(
 
     if floor > 0.0 and health.score < floor:
         return True
-    if age_limit > 0.0 and health.age_days > age_limit:
-        return True
-    return False
+    return bool(age_limit > 0.0 and health.age_days > age_limit)
 
 
 def is_archived(entry: Any) -> bool:

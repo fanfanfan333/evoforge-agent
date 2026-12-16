@@ -3,7 +3,7 @@
 import json
 
 
-def validate_handoff_results(value):
+def validate_handoff_results(value: object) -> list[dict]:
     if not isinstance(value, list) or not 1 <= len(value) <= 8:
         raise ValueError("前置结果必须包含 1–8 条资料")
     for item in value:

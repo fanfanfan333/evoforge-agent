@@ -101,7 +101,7 @@ def redact_secrets(
         password = getattr(settings, "smtp_password", "")
         secret = (
             password.get_secret_value()
-            if hasattr(password, "get_secret_value")
+            if password is not None and hasattr(password, "get_secret_value")
             else str(password or "")
         )
         if secret and secret in out:
@@ -203,7 +203,7 @@ class SmtpEmailSender:
         password = getattr(settings, "smtp_password", None)
         secret = (
             password.get_secret_value()
-            if hasattr(password, "get_secret_value")
+            if password is not None and hasattr(password, "get_secret_value")
             else str(password or "")
         )
         context = ssl.create_default_context()

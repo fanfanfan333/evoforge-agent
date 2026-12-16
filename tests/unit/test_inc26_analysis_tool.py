@@ -17,9 +17,9 @@ from __future__ import annotations
 
 import pytest
 
-from forgeflow.runtime.tool_handlers import analysis_profile
-from forgeflow.runtime.tool_executor import ToolCallContext, ToolExecutor
 from forgeflow.runtime import tool_registry
+from forgeflow.runtime.tool_executor import ToolCallContext, ToolExecutor
+from forgeflow.runtime.tool_handlers import analysis_profile
 
 pytestmark = pytest.mark.asyncio
 

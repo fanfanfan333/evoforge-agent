@@ -32,8 +32,9 @@ holdout 用例若与某候选的训练 Experience 共享**同一份源文档**�
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Any, Iterable
+from typing import Any
 
 __all__ = [
     "FINGERPRINT_PREFIX",
@@ -252,8 +253,8 @@ def detect_leakage(
     training_index: dict[str, list[str]] = {}
     for record in training_experiences:
         exp_id = _experience_id(record)
-        for fp in experience_source_fingerprints(record):
-            training_index.setdefault(fp, []).append(exp_id)
+        for training_fp in experience_source_fingerprints(record):
+            training_index.setdefault(training_fp, []).append(exp_id)
 
     cases = list(holdout_cases)
     overlaps: list[LeakageOverlap] = []

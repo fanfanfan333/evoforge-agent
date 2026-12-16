@@ -40,6 +40,7 @@ import subprocess
 import sys
 import threading
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
 
@@ -100,7 +101,7 @@ class _CallBudget:
             for name in ("litellm_completion", "litellm_responses", "litellm_acompletion", "litellm_aresponses"):
                 target = getattr(module, name)
                 setattr(module, name, async_wrapper(target) if name in {"litellm_acompletion", "litellm_aresponses"} else sync_wrapper(target))
-            module._forgeflow_call_budget_state = state
+            vars(module)["_forgeflow_call_budget_state"] = state
         state.budget = self
 
     def install_tools(self, conversation: Any) -> None:
@@ -515,7 +516,10 @@ class _PathFormatRule(_PolicyRule):
         if fixed == path:
             return PolicyDecision(_POLICY_ALLOW)
         try:
-            corrected = action.model_copy(update={"path": fixed})
+            copy_action = getattr(action, "model_copy", None)
+            if not callable(copy_action):
+                return PolicyDecision(_POLICY_ALLOW)
+            corrected = copy_action(update={"path": fixed})
         except Exception:  # noqa: BLE001 - an uncopyable action is left to the SDK
             return PolicyDecision(_POLICY_ALLOW)
         return PolicyDecision(_POLICY_NORMALIZE, corrected, f"path normalized: {path} -> {fixed}")
@@ -688,7 +692,7 @@ class _PolicyGuardedExecutor:
 
     def __init__(
         self,
-        inner: object,
+        inner: Callable[..., object],
         rules: Any,
         workspace_root: str = "",
         emitter: Emitter | None = None,
@@ -1254,12 +1258,12 @@ class _EventRelay:
         if str(getattr(event, "code", "")) == "MaxIterationsReached":
             self.limit_hit = True
 
-    def drain(self, events: object) -> int:
+    def drain(self, events: Any) -> int:
         """Feed an iterable of events; returns how many were newly emitted."""
         if events is None:
             return 0
         try:
-            iterator = iter(events)  # type: ignore[arg-type]
+            iterator = iter(events)
         except TypeError:
             return 0
         added = 0

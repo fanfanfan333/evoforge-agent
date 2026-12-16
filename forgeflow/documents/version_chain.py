@@ -334,7 +334,7 @@ class PostgresVersionChainStore(VersionChainStore):
             "tenant_id", "artifact_id", "child_version", "parent_version",
             "edge_kind", "source_version", "created_at",
         )
-        return dict(zip(names, row))
+        return dict(zip(names, row, strict=False))
 
     def _load(self, tenant: str | None, artifact_id: str, child_version: int) -> dict[str, Any] | None:
         if not tenant:
@@ -358,7 +358,7 @@ class PostgresVersionChainStore(VersionChainStore):
         sql += " ORDER BY artifact_id, child_version"
         with self._connect(tenant) as conn, conn.cursor() as cur:
             cur.execute(sql, params)
-            return [self._edge_row(r) for r in cur.fetchall()]
+            return [record for r in cur.fetchall() if (record := self._edge_row(r)) is not None]
 
     def _save(self, row: dict[str, Any]) -> None:
         with self._connect(row.get("tenant_id")) as conn, conn.cursor() as cur:
@@ -586,7 +586,7 @@ def revert(
 
     # The preview must be real: diff(current head → restored content).
     diff: dict[str, Any] | None = None
-    if head is not None and head_version != to_version:
+    if head_version is not None and head_version != to_version:
         try:
             head_bytes = review_store.read_content(tenant, artifact_id, head_version)
             diff = diff_documents(head_bytes, content, fmt=fmt).to_dict()

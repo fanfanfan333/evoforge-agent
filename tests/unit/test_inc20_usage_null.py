@@ -21,13 +21,15 @@ run?" by **model-driven evidence**, never by the token value itself (see
 
 from __future__ import annotations
 
+from typing import cast
+
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from forgeflow.api.hub_deps import resolve_tenant
 from forgeflow.api.routers import runs as runs_router
-from forgeflow.runtime.orchestrator import get_run_store, reset_run_store
+from forgeflow.runtime.orchestrator import RunRecord, get_run_store, reset_run_store
 
 
 class _BareRecord:
@@ -60,10 +62,10 @@ class _ZeroRecord(_BareRecord):
     total_cost_usd = 0.0
 
 
-def _client(tenant: str, record: object) -> TestClient:
+def _client(tenant: str, record: _BareRecord) -> TestClient:
     app = FastAPI()
     app.dependency_overrides[resolve_tenant] = lambda: tenant
-    get_run_store().save(record)
+    get_run_store().save(cast(RunRecord, record))  # Simulate a legacy row without usage fields.
     app.include_router(runs_router.router, prefix="/runs")
     return TestClient(app)
 

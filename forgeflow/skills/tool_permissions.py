@@ -29,7 +29,8 @@ trivially covers the whole ``PLATFORM_PLAN_TOOLS âˆª TOOL_PERMISSION_MAP`` set â
 
 from __future__ import annotations
 
-from typing import Any, Iterable
+from collections.abc import Iterable
+from typing import Any
 
 __all__ = [
     "TOOL_CLASSES",

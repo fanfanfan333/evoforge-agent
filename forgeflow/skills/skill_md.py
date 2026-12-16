@@ -237,15 +237,18 @@ def materialize_skill(skill: SkillRecord, version: SkillVersionRecord) -> SkillB
     if spec.get("kind") == "skill_package":
         from forgeflow.skills.package_import import package_spec
 
-        imported = package_spec(spec.get("package_files"))
-        files = imported["package_files"]
+        package_files = spec.get("package_files")
+        if not isinstance(package_files, dict):
+            raise SkillMaterializationError("Missing or invalid skill package files")
+        imported = package_spec(package_files)
+        imported_files = imported["package_files"]
         if imported["package_hash"] != spec.get("package_hash"):
             raise SkillMaterializationError("Imported skill package hash mismatch")
         slug = imported["manifest"]["name"]
         return SkillBundle(
-            slug=slug, skill_id=str(skill.id), version=str(version.semver), files=files,
+            slug=slug, skill_id=str(skill.id), version=str(version.semver), files=imported_files,
             content_hash=imported["package_hash"],
-            validation=validate_skill_md(files["SKILL.md"], parent_dir=slug).to_dict(),
+            validation=validate_skill_md(imported_files["SKILL.md"], parent_dir=slug).to_dict(),
             skills_ref={"status": "skipped", "reason": "Imported content is data only"},
             warnings=["Imported scripts have not been executed or functionally evaluated"],
         )
@@ -306,10 +309,10 @@ def materialize_skill(skill: SkillRecord, version: SkillVersionRecord) -> SkillB
 
     # assets/evals/ — 评估集只声明引用；权威记录始终在 ForgeFlow DB。
     if document.evaluation is not None:
-        ref = str(document.evaluation.ref or "").strip()
-        if ref:
+        evaluation_ref = str(document.evaluation.ref or "").strip()
+        if evaluation_ref:
             not_materialised.append(
-                f"{ref}（评估集仅声明引用、未提供内容；权威评估记录在 ForgeFlow DB）"
+                f"{evaluation_ref}（评估集仅声明引用、未提供内容；权威评估记录在 ForgeFlow DB）"
             )
 
     skills_ref = _run_skills_ref(slug, files)

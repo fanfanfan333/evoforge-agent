@@ -124,8 +124,7 @@ def evaluate_candidate_gate(candidate: Any) -> CandidateGateResult:
 
     blocking_codes = [str(f["code"]) for f in crit.findings if _is_blocking(f)]
     # De-duplicate while preserving order (a code appears once per rule).
-    seen: set[str] = set()
-    blocking_codes = [c for c in blocking_codes if not (c in seen or seen.add(c))]
+    blocking_codes = list(dict.fromkeys(blocking_codes))
 
     reasons: list[str] = []
     if blocking_codes:
@@ -186,8 +185,8 @@ def detect_conflicts(left: Any, right: Any) -> list[dict[str, Any]]:
     b = _risk.as_contract(right)
     findings: list[dict[str, Any]] = []
 
-    for field in ("inputs", "outputs"):
-        ta, tb = _io_types(a, field), _io_types(b, field)
+    for direction in ("inputs", "outputs"):
+        ta, tb = _io_types(a, direction), _io_types(b, direction)
         for key in sorted(set(ta) & set(tb)):
             if ta[key] != tb[key]:
                 findings.append(
@@ -195,9 +194,9 @@ def detect_conflicts(left: Any, right: Any) -> list[dict[str, Any]]:
                         "code": "io_type_conflict",
                         "severity": "high",
                         "message": (
-                            f"{field}['{key}'] 类型冲突：{ta[key]!r} vs {tb[key]!r}"
+                            f"{direction}['{key}'] 类型冲突：{ta[key]!r} vs {tb[key]!r}"
                         ),
-                        "field": f"{field}.{key}",
+                        "field": f"{direction}.{key}",
                     }
                 )
 

@@ -428,7 +428,7 @@ class PostgresPreferenceStore(PreferenceStore):
             "id", "tenant_id", "scope", "user_id", "kind", "pref_key", "value",
             "source", "created_by", "created_at",
         )
-        return [dict(zip(names, r)) for r in rows]
+        return [dict(zip(names, r, strict=False)) for r in rows]
 
     def _delete(self, tenant: str, pref_id: str) -> bool:
         with self._connect(tenant) as conn, conn.cursor() as cur:

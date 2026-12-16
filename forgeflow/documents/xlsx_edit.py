@@ -40,6 +40,8 @@ from forgeflow.documents.sheet_edit import (
     SheetEditOp,
     _coerce_op,
     _select_sheet,
+)
+from forgeflow.documents.sheet_edit import (
     apply_edits as _apply_sheet_edits,
 )
 from forgeflow.documents.sheet_inspect import (
@@ -130,7 +132,7 @@ def _guard_formula_overwrite(
     if allow:
         return
     workbook = open_workbook(data)
-    for item, op in zip(raw_edits, ops):
+    for item, op in zip(raw_edits, ops, strict=False):
         if op.op != "set_cell":
             continue
         if _explicit_formula_intent(item):

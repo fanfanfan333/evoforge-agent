@@ -36,7 +36,7 @@ def _step(tool: str, *, status: str = "ok", run_id: str = "r1", index: int = 0) 
 
 def _run(run_id: str, tools: list[str], *, statuses: list[str] | None = None) -> list[dict]:
     statuses = statuses or ["ok"] * len(tools)
-    return [_step(t, status=st, run_id=run_id, index=i) for i, (t, st) in enumerate(zip(tools, statuses))]
+    return [_step(t, status=st, run_id=run_id, index=i) for i, (t, st) in enumerate(zip(tools, statuses, strict=False))]
 
 
 @pytest.fixture(autouse=True)

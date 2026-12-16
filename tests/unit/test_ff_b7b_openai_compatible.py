@@ -41,7 +41,7 @@ class _Capture:
 
 
 class _Handler(BaseHTTPRequestHandler):
-    capture: _Capture = None  # set by the fixture
+    capture: _Capture  # set by the fixture
 
     def log_message(self, *args):  # silence the test server
         pass

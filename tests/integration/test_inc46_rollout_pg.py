@@ -225,7 +225,8 @@ async def test_rollback_ledger_is_append_only(pool) -> None:
     rows = fresh.list_rollbacks(_TENANT_A, rollout.id)
     assert len(rows) == 2  # 追加而非覆盖（红线 6 / 20）
     assert {r.trigger for r in rows} == {"success_rate_drop", "manual"}
-    assert fresh.get_rollout(_TENANT_A, rollout.id).candidate_version == "1.2.0"
+    reloaded = fresh.get_rollout(_TENANT_A, rollout.id)
+    assert reloaded is not None and reloaded.candidate_version == "1.2.0"
 
 
 async def test_database_rejects_bad_stage_and_unknown_state(pool) -> None:

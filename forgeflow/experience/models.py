@@ -61,7 +61,7 @@ class ExperienceRecord:
         return data
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "ExperienceRecord":
+    def from_dict(cls, data: dict[str, Any]) -> ExperienceRecord:
         """Rebuild from ``to_dict()`` output (or a DB row mapping)."""
         payload = dict(data)
         created = payload.get("created_at")

@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, overload
 
 __all__ = [
     "DEFAULT_DEAD_LOOP_ERROR_LIMIT",
@@ -176,6 +176,18 @@ def _int_override(context: dict, key: str, default: int, *, lo: int, hi: int) ->
     if isinstance(raw, bool) or not isinstance(raw, int):
         return default
     return raw if lo <= raw <= hi else default
+
+
+@overload
+def _float_override(
+    context: dict, key: str, default: float, *, lo: float, hi: float
+) -> float: ...
+
+
+@overload
+def _float_override(
+    context: dict, key: str, default: None, *, lo: float, hi: float
+) -> float | None: ...
 
 
 def _float_override(

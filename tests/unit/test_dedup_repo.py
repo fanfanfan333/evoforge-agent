@@ -144,7 +144,7 @@ async def test_postgres_round_trip_four_columns():
             columns = {r["column_name"] for r in rows}
         if not columns:
             pytest.skip("experiences table missing — run `alembic upgrade head`")
-        if not _REQUIRED_COLUMNS <= columns:
+        if not columns >= _REQUIRED_COLUMNS:
             pytest.skip(f"experiences missing 011 columns: {sorted(_REQUIRED_COLUMNS - columns)}")
 
         repo = PgExperienceRepository(pool=pool)

@@ -34,7 +34,7 @@ import zipfile
 
 import pytest
 from docx import Document
-from docx.oxml import OxmlElement
+from docx.document import Document as DocxDocument
 from docx.oxml.ns import qn
 
 from forgeflow.documents import (
@@ -51,14 +51,24 @@ from forgeflow.documents.validation import (
     ValidationConfig,
     ValidationVerdict,
     validate_document,
-    verify_docx as package_verify_docx,
 )
 from forgeflow.documents.validation import (
     format as format_layer,
+)
+from forgeflow.documents.validation import (
     invariants as invariants_layer,
+)
+from forgeflow.documents.validation import (
     render as render_layer,
+)
+from forgeflow.documents.validation import (
     semantic as semantic_layer,
+)
+from forgeflow.documents.validation import (
     structural as structural_layer,
+)
+from forgeflow.documents.validation import (
+    verify_docx as package_verify_docx,
 )
 from forgeflow.documents.validation.legacy import verify_docx as legacy_verify_docx
 from forgeflow.documents.validation.verdict import (
@@ -80,7 +90,7 @@ _REPLACEMENT = "已编辑::unit"
 # --------------------------------------------------------------------------- #
 # Fixtures / builders                                                          #
 # --------------------------------------------------------------------------- #
-def _save(document: Document) -> bytes:
+def _save(document: DocxDocument) -> bytes:
     buffer = io.BytesIO()
     document.save(buffer)
     return buffer.getvalue()

@@ -41,8 +41,9 @@ Relationship to the existing contract layer (无破坏，纯加法)
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Any, Mapping
+from typing import Any
 
 from pydantic import (
     BaseModel,
@@ -166,7 +167,7 @@ class ManifestSegment(_SegmentModel):
         return value
 
     @model_validator(mode="after")
-    def _check_parent_dir(self) -> "ManifestSegment":
+    def _check_parent_dir(self) -> ManifestSegment:
         if self.parent_dir:
             errors = [
                 e for e in validate_skill_name(self.name, parent_dir=self.parent_dir)
@@ -251,7 +252,7 @@ class ToolBindingsSegment(_SegmentModel):
         return value
 
     @model_validator(mode="after")
-    def _require_one_binding(self) -> "ToolBindingsSegment":
+    def _require_one_binding(self) -> ToolBindingsSegment:
         if not self.tools and not self.scripts:
             raise ValueError(
                 "tool_bindings 至少需声明一个工具或一个 scripts/ 脚本"

@@ -38,7 +38,7 @@ _BENIGN_PRIOR = "上一轮交付：客户报告已完成，共 3 页"
 
 
 def _ctx(**overrides: object) -> SimpleNamespace:
-    base = {
+    base: dict[str, object] = {
         "available_skills": [],
         "injected_skills": [],
         "retrieved_context": [],

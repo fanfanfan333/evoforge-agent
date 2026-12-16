@@ -105,9 +105,7 @@ def _within_window(entry: dict[str, Any], since: datetime | None, until: datetim
         return False
     if since is not None and moment < since:
         return False
-    if until is not None and moment >= until:
-        return False
-    return True
+    return not (until is not None and moment >= until)
 
 
 def _memory_filter(

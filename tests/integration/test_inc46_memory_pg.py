@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import socket
 import uuid
+from collections.abc import Iterator
 
 import pytest
 
@@ -56,7 +57,7 @@ pytestmark = pytest.mark.skipif(
 
 
 @pytest.fixture()
-def store() -> PostgresPreferenceStore:
+def store() -> Iterator[PostgresPreferenceStore]:
     created = PostgresPreferenceStore(_sync_dsn())
     try:
         yield created

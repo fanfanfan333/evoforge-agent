@@ -67,7 +67,7 @@ def _run(
     payloads = payloads or [None] * len(tools)
     return [
         _step(t, status=st, run_id=run_id, index=i, payload=pl, created_at=created_at)
-        for i, (t, st, pl) in enumerate(zip(tools, statuses, payloads))
+        for i, (t, st, pl) in enumerate(zip(tools, statuses, payloads, strict=False))
     ]
 
 

@@ -72,8 +72,9 @@ import inspect
 import json
 import logging
 import os
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 from typing_extensions import TypedDict
 
@@ -167,12 +168,12 @@ def skill_subgraph_enabled() -> bool:
 # --------------------------------------------------------------------------- #
 try:  # pragma: no cover — exercised by the availability probe below
     from langgraph.graph import END as _LG_END
-    from langgraph.graph import StateGraph as _LG_StateGraph
+    from langgraph.graph import StateGraph
+
 
     _LANGGRAPH_AVAILABLE = True
 except Exception as _exc:  # noqa: BLE001 — a missing optional dep must degrade, not crash
     _LG_END = "__end__"  # type: ignore[assignment]
-    _LG_StateGraph = None  # type: ignore[assignment]
     _LANGGRAPH_AVAILABLE = False
     _LANGGRAPH_IMPORT_ERROR: str | None = str(_exc)
 else:
@@ -731,37 +732,37 @@ class SkillSubgraph:
         return self._state
 
     # -- graph nodes (bound methods — LangGraph calls them with only the state) #
-    async def _gate_node(self, gstate: _GraphState) -> dict[str, Any]:
+    async def _gate_node(self, state: _GraphState) -> dict[str, Any]:
         """Graph node — gate/resume the run's current step (see :func:`_decide_step`)."""
-        state = self._state
+        run_state = self._state
         store = _store_or_default(self._store)
-        if state.pending_id is not None:
-            _apply_pending(state, store)
-        elif state.cursor < len(state.steps) and state.status == RUNNING:
-            _decide_step(state, state.steps[state.cursor], state.cursor, store)
-        return {"iter": int(gstate.get("iter", 0)) + 1}
+        if run_state.pending_id is not None:
+            _apply_pending(run_state, store)
+        elif run_state.cursor < len(run_state.steps) and run_state.status == RUNNING:
+            _decide_step(run_state, run_state.steps[run_state.cursor], run_state.cursor, store)
+        return {"iter": int(state.get("iter", 0)) + 1}
 
-    async def _execute_node(self, gstate: _GraphState) -> dict[str, Any]:
+    async def _execute_node(self, state: _GraphState) -> dict[str, Any]:
         """Graph node — execute the current step under the execution budget."""
-        it = int(gstate.get("iter", 0)) + 1
-        state = self._state
+        it = int(state.get("iter", 0)) + 1
+        run_state = self._state
         budget = (
             self._max_iterations
             if self._max_iterations > 0
-            else _default_budget(len(state.steps))
+            else _default_budget(len(run_state.steps))
         )
-        if len(state.executed) >= budget:
-            _halt_budget(state)
+        if len(run_state.executed) >= budget:
+            _halt_budget(run_state)
             return {"iter": it}
-        await _execute_current(state, self._runner)
-        if state.status == RUNNING:
-            state.cursor += 1
+        await _execute_current(run_state, self._runner)
+        if run_state.status == RUNNING:
+            run_state.cursor += 1
         return {"iter": it}
 
-    async def _finalize_node(self, gstate: _GraphState) -> dict[str, Any]:
+    async def _finalize_node(self, state: _GraphState) -> dict[str, Any]:
         """Graph node — finalize the run status."""
         _finalize(self._state)
-        return {"iter": int(gstate.get("iter", 0)) + 1}
+        return {"iter": int(state.get("iter", 0)) + 1}
 
     # -- routers (read the authoritative shared object, never a channel copy) #
     def _route_after_gate(self, gstate: _GraphState) -> str:
@@ -789,7 +790,7 @@ class SkillSubgraph:
             raise LangGraphUnavailable(
                 f"langgraph 不可用，Skill 子图无法执行（诚实降级，红线 10）：{_LANGGRAPH_IMPORT_ERROR}"
             )
-        builder = _LG_StateGraph(_GraphState)
+        builder = StateGraph(_GraphState)
         builder.add_node("gate", self._gate_node)
         builder.add_node("execute", self._execute_node)
         builder.add_node("finalize", self._finalize_node)

@@ -21,9 +21,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
-from typing import TYPE_CHECKING, Any, Callable
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     from forgeflow.lifecycle.store import LifecycleEvent, LifecycleStore
@@ -97,7 +98,7 @@ class IllegalTransition(LifecycleError):
 def can_transition(from_state: str, to_state: str) -> bool:
     """``from_state → to_state`` 是否合法（``from`` 未知 ⇒ 一律拒绝）。"""
     allowed = ALLOWED_TRANSITIONS.get(str(from_state))
-    return bool(allowed) and str(to_state) in allowed
+    return allowed is not None and str(to_state) in allowed
 
 
 def validate_transition(from_state: str, to_state: str) -> None:
@@ -112,7 +113,7 @@ def validate_transition(from_state: str, to_state: str) -> None:
 
 
 def current_state(
-    store: "LifecycleStore", tenant_id: str | None, skill_id: str, *, default: str = DEFAULT_STATE
+    store: LifecycleStore, tenant_id: str | None, skill_id: str, *, default: str = DEFAULT_STATE
 ) -> str:
     """该 skill 的当前生命周期状态（取最近一条迁移的 ``to_state``；无则 ``default``）。"""
     event = store.latest_event(tenant_id, skill_id)
@@ -120,7 +121,7 @@ def current_state(
 
 
 def apply_transition(
-    store: "LifecycleStore",
+    store: LifecycleStore,
     tenant_id: str | None,
     skill_id: str,
     to_state: str,
@@ -129,7 +130,7 @@ def apply_transition(
     actor: str | None = None,
     now: datetime | None = None,
     default_from: str = DEFAULT_STATE,
-) -> "LifecycleEvent":
+) -> LifecycleEvent:
     """校验并**追加**一条状态迁移事件（不修改任何既有行）。
 
     Args:
@@ -170,7 +171,7 @@ def apply_transition(
 
 
 def retrieval_excluded(
-    store: "LifecycleStore", tenant_id: str | None, skill_id: str, *, default: str = DEFAULT_STATE
+    store: LifecycleStore, tenant_id: str | None, skill_id: str, *, default: str = DEFAULT_STATE
 ) -> bool:
     """该 skill 是否应被检索剔除（``deprecated`` / ``archived``）。"""
     return current_state(store, tenant_id, skill_id, default=default) in RETRIEVAL_EXCLUDED_STATES
@@ -197,7 +198,7 @@ class LifecycleService:
         reason: str = "",
         actor: str | None = None,
         now: datetime | None = None,
-    ) -> "LifecycleEvent":
+    ) -> LifecycleEvent:
         event = apply_transition(
             self.store, tenant_id, skill_id, to_state, reason=reason, actor=actor, now=now
         )

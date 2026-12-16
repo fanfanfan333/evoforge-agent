@@ -57,7 +57,7 @@ class PgEvalSampleRepository(TenantScopedRepository):
             source=str(d.get("source") or "judge"),
             dataset=d.get("dataset"),
             meta=meta if isinstance(meta, dict) else {},
-            created_at=d.get("created_at"),
+            created_at=d["created_at"],
         )
 
     async def save_sample(

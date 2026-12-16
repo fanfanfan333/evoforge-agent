@@ -77,7 +77,7 @@ def _valid_contract(**overrides: object) -> dict:
 # --------------------------------------------------------------------------- #
 def test_seven_sections_are_the_t18_mapping():
     """The contract's seven segments are exactly T18's authoritative order."""
-    assert seg.SEGMENT_ORDER == tuple(SEVEN_SECTIONS)
+    assert tuple(SEVEN_SECTIONS) == seg.SEGMENT_ORDER
     assert len(seg.SEGMENT_ORDER) == 7
 
 
