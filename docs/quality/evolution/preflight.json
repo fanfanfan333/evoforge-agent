@@ -1,0 +1,93 @@
+{
+  "image": "sha256:6dfb631dc401ec75e21cda240a4a3bf6839140e7d46789f9c28636ca1255ddb4",
+  "tests": {
+    "test_unprivileged": "passed",
+    "test_read_only_root": "passed",
+    "test_no_external_interface": "passed"
+  },
+  "offline_rollout": {
+    "previous": "trial",
+    "serving_version": "stable",
+    "action": "rollback",
+    "rollback_records": 1
+  },
+  "production_rollout_verified": false,
+  "interlock": {
+    "tenant_id": "test",
+    "auto_publish_flag": false,
+    "level1_open": false,
+    "level1_missing": [
+      "R4"
+    ],
+    "released": false,
+    "missing": [
+      "R4",
+      "R7",
+      "R8"
+    ],
+    "requirements": [
+      {
+        "requirement": "R1",
+        "task": "T08",
+        "description": "Candidate Gate / Critic 增强生效，DANGEROUS 候选阻断自动发布",
+        "met": true,
+        "evidence": "tests/unit/test_inc46_candidate_gates.py：DANGEROUS 工具 ⇒ 风险升级 high 且 blocks_auto_publish=True（candidate_gates.evaluate_candidate_gate 自检通过）"
+      },
+      {
+        "requirement": "R2",
+        "task": "T13",
+        "description": "真实隔离沙箱（零生产副作用、越权不折算 pass）",
+        "met": true,
+        "evidence": "受限用户、只读根目录和网络隔离检查通过，镜像 sha256:6dfb631dc401ec75e21cda240a4a3bf6839140e7d46789f9c28636ca1255ddb4"
+      },
+      {
+        "requirement": "R3",
+        "task": "T16",
+        "description": "outcome 标签闭环（UNKNOWN 不入成功样本）",
+        "met": true,
+        "evidence": "未知结果不计成功，评测样本不回写"
+      },
+      {
+        "requirement": "R4",
+        "task": "T17",
+        "description": "独立 Golden 回归集与泄漏防护",
+        "met": false,
+        "evidence": "能力自报未满足：无证据：能力已就绪（冻结哈希锁定/泄漏防护/写保护自检通过），但尚无冻结的 golden 集 —— 待 admin 通过 POST /eval/golden-sets 导入人工策划用例（红线 13：不预置伪造集）"
+      },
+      {
+        "requirement": "R5",
+        "task": "T32",
+        "description": "经验脱敏（未审计不入 Miner）",
+        "met": true,
+        "evidence": "未清洗经验被拒绝，摘要、步骤与决策已脱敏"
+      },
+      {
+        "requirement": "R6",
+        "task": "T33",
+        "description": "注入与污染防护（quarantine）",
+        "met": true,
+        "evidence": "恶意指令触发隔离，正常样本放行，隔离记录分租户"
+      },
+      {
+        "requirement": "R7",
+        "task": "T34",
+        "description": "灰度与自动回滚",
+        "met": false,
+        "evidence": "无证据：forgeflow.skills.auto_rollback.INTERLOCK_PROBE 未实现（T34 未落地）"
+      },
+      {
+        "requirement": "R8",
+        "task": "T36",
+        "description": "关键指标较基线未回退",
+        "met": false,
+        "evidence": "无证据：forgeflow.evaluation.effect_benchmarks.INTERLOCK_PROBE 未实现（T36 未落地）"
+      }
+    ]
+  },
+  "other_missing": [
+    "R2",
+    "R4",
+    "R7",
+    "R8"
+  ]
+}

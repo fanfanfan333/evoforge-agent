@@ -181,6 +181,9 @@ async def promote_candidate(
     if not evaluated_hash:
         raise GovernanceError("Candidate evaluation is not bound to its current draft")
 
+    from forgeflow.skills.publish_interlock import require_learned_release
+    await require_learned_release(tenant_id, candidate.draft_spec, candidate_id=candidate_id)
+
     # 2. policy gate (RBAC → ABAC → risk → HITL).
     engine = policy_engine
     if engine is None:
@@ -396,6 +399,8 @@ async def resolve_canary(
 
     applied = decision.action
     if decision.action == "promote" and canary_version is not None:
+        from forgeflow.skills.publish_interlock import require_learned_release
+        await require_learned_release(tenant_id, canary_version.spec or {})
         skill.current_version = canary_version.semver
         await sk_repo.update_skill(skill)
     elif decision.action == "rollback" and canary_version is not None:

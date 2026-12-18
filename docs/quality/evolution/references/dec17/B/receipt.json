@@ -1,0 +1,49 @@
+{
+  "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+  "image": "sha256:6dfb631dc401ec75e21cda240a4a3bf6839140e7d46789f9c28636ca1255ddb4",
+  "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+  "patch_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "before": {
+    "test_bad_exit": "failed",
+    "test_missing_exit": "failed",
+    "test_no_result": "failed",
+    "test_existing": "passed",
+    "test_mixed_results": "passed"
+  },
+  "after": {
+    "test_bad_exit": "failed",
+    "test_missing_exit": "failed",
+    "test_no_result": "failed",
+    "test_existing": "passed",
+    "test_mixed_results": "passed"
+  },
+  "targets": [
+    "test_bad_exit",
+    "test_missing_exit",
+    "test_no_result"
+  ],
+  "outcome": "unmeasured",
+  "usage": [
+    {
+      "input": 3101,
+      "output": 99
+    },
+    {
+      "input": 3218,
+      "output": 36
+    },
+    {
+      "input": 5164,
+      "output": 122
+    }
+  ],
+  "runner_error": "timeout",
+  "variant": "B",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "base_runner": "eb102f62ae79b643018805a52eb6b22c7b4c79ab",
+  "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+  "instance_id": "forgeflow-verdict-88bf7a4",
+  "purpose": "development",
+  "seconds": 127.625,
+  "release_eligible": false
+}

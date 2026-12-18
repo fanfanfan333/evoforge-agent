@@ -1,0 +1,5 @@
+[
+  "First handle missing input at the function entry before branching.",
+  "In EACH path that counts results, handle an empty count before calculating the verdict.",
+  "Check nonzero exits on every path, preserving the original pass and fail counts."
+]

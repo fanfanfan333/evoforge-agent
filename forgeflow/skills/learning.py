@@ -44,9 +44,10 @@ async def suggest_from_run(record: Any) -> dict[str, Any]:
     seed = await repo.get(record.tenant_id, record.experience_id)
     if seed is None or not filter_miner_eligible([seed]) or not seed.reusable_steps:
         return {"status": "ineligible", "reason": "No scrubbed executable experience"}
+    actor = getattr(record, "actor_user_id", None)
     if seed.run_id != record.run_id:
         original = await get_workspace_store().get(record.tenant_id, seed.run_id)
-        if not verified_run(original):
+        if not verified_run(original) or getattr(original, "actor_user_id", None) != actor:
             return {"status": "ineligible", "reason": "Merged experience has no verified source"}
     settings = get_settings()
     seed_embedding = seed.embedding or embed_text(f"{seed.summary} {' '.join(seed.tags)}")
@@ -54,6 +55,8 @@ async def suggest_from_run(record: Any) -> dict[str, Any]:
     for experience in filter_miner_eligible(await repo.list(record.tenant_id, limit=200)):
         if (
             experience.id == seed.id
+            or not experience.run_id
+            or any(e.run_id == experience.run_id for e in selected)
             or experience.outcome != "success"
             or not experience.reusable_steps
         ):
@@ -71,12 +74,13 @@ async def suggest_from_run(record: Any) -> dict[str, Any]:
             < settings.skill_candidate_similarity_threshold
         ):
             continue
-        source_run = get_run_store().get(experience.run_id)
-        if source_run is None or source_run.tenant_id != record.tenant_id:
-            verified = verified_run(await get_workspace_store().get(record.tenant_id, experience.run_id))
-        else:
-            verified = verified_run(source_run)
-        if verified:
+        cached = get_run_store().get(experience.run_id)
+        source_run = (
+            cached
+            if cached is not None and cached.tenant_id == record.tenant_id
+            else await get_workspace_store().get(record.tenant_id, experience.run_id)
+        )
+        if verified_run(source_run) and getattr(source_run, "actor_user_id", None) == actor:
             selected.append(experience)
     if len(selected) < settings.skill_candidate_min_experiences:
         return {"status": "insufficient", "verified_sources": len(selected)}

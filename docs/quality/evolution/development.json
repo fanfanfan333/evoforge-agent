@@ -1,0 +1,2447 @@
+[
+  {
+    "trial": "compact",
+    "receipts": [
+      {
+        "path": "8ca491f8cfb8b9b53282aad8e3f64bbd6cbd6e20059e06b6c937dae4c5c7d154/1/0000-C/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+        "patch_hash": "655652d608409d1d6f30c70f9066d803bd3d2f8d55354c5b35e5a0932857f754",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "passed",
+          "test_no_result": "passed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1579,
+            "output_tokens": 676,
+            "prompt_hash": "68ad1d327f9b31b4874902ab2e9708e2ed192a90b16dd1128ed1be34378470ac",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "passed"
+            }
+          },
+          {
+            "input_tokens": 1709,
+            "output_tokens": 702,
+            "prompt_hash": "0977b881ed92a56f435da512147af88b578bc54b2bf12779f79c2a7275a7e01f",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "passed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed",
+          "test_keep_existing_failure_precedence": "passed"
+        },
+        "input_tokens": 3288,
+        "output_tokens": 1378,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 29.016,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "8ca491f8cfb8b9b53282aad8e3f64bbd6cbd6e20059e06b6c937dae4c5c7d154/1/0000-D/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+        "patch_hash": "b51860d6b8f375396618cfcf453e1b2532d8e37faf41448e76a6da29c56686f1",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1587,
+            "output_tokens": 693,
+            "prompt_hash": "6f85c3bd6e9e595b3a9c90501b8d03cdc44e78709db595a2d433b93664ef2641",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "failed"
+            },
+            "error": "visible_regression"
+          },
+          {
+            "input_tokens": 1612,
+            "output_tokens": 654,
+            "prompt_hash": "c869cad7920b893ccaf624c1902bef47483257e861a392fd840ba7aa6d2378c4",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed",
+          "test_keep_existing_failure_precedence": "passed"
+        },
+        "input_tokens": 3199,
+        "output_tokens": 1347,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 26.125,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "34c8f9e53581c43e6012fbef2248619f56eac3b6890830bb94aa84f579644895"
+      },
+      {
+        "path": "8ca491f8cfb8b9b53282aad8e3f64bbd6cbd6e20059e06b6c937dae4c5c7d154/1/0000-E/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+        "patch_hash": "c4edf684c7fbc6d45d037f7622fca9d2205a70adf78dd5e4e8d6513fac483269",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1610,
+            "output_tokens": 688,
+            "prompt_hash": "a86c51ae03d0fedcdbc8f90114cd5c9523265e815d3a29f0dffffdcedcd97806",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "failed"
+            },
+            "error": "visible_regression"
+          },
+          {
+            "input_tokens": 1635,
+            "output_tokens": 661,
+            "prompt_hash": "375a52d72cca95db2e7847b4b380eec1aac3ef270621e357362ea90fcac536a3",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed",
+          "test_keep_existing_failure_precedence": "passed"
+        },
+        "input_tokens": 3245,
+        "output_tokens": 1349,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 56.359,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "0690044bd8cb185421bbb40c9d120cc289c63b46a1833e194058b7bf8a352318"
+      },
+      {
+        "path": "8ca491f8cfb8b9b53282aad8e3f64bbd6cbd6e20059e06b6c937dae4c5c7d154/1/0000-F/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+        "patch_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "unmeasured",
+        "attempts": [
+          {
+            "input_tokens": 877,
+            "output_tokens": 574,
+            "prompt_hash": "1021356458142fe6ff23d8816eef78ebbeca00d54f4ff87aea8b1b0e30d0a1aa",
+            "seed": 42,
+            "limit": 2048,
+            "error": "invalid_edit",
+            "strategy": "edit"
+          },
+          {
+            "input_tokens": 877,
+            "output_tokens": 574,
+            "prompt_hash": "1021356458142fe6ff23d8816eef78ebbeca00d54f4ff87aea8b1b0e30d0a1aa",
+            "seed": 43,
+            "limit": 2048,
+            "error": "invalid_edit",
+            "strategy": "edit"
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed",
+          "test_keep_existing_failure_precedence": "passed"
+        },
+        "input_tokens": 1754,
+        "output_tokens": 1148,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 20.797,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "d6992839d10b9e3addf26bda35b7dfa652f60673cbe177a978e3d86a0c32be18"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "current",
+    "receipts": [
+      {
+        "path": "a3579aa2d544cd1a0bf6061817c9693684091f4853220af834251ef42d0ef47b/1/0000-C/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "302c85a99e09d12a4b42357af7d698a39883437d7e6cc581f3048845cd0a9871",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1536,
+            "output_tokens": 758,
+            "prompt_hash": "0b2c745e71d350fafd1f585468197921361c51547bc9f7d5058992517abf6717",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1736,
+            "output_tokens": 758,
+            "prompt_hash": "bb5988330d28af073bf6a87952f625c0b7549f538b5c3453870a2d8b7f84584c",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit"
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3272,
+        "output_tokens": 1516,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 26.437,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "a3579aa2d544cd1a0bf6061817c9693684091f4853220af834251ef42d0ef47b/1/0000-D/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "b394d3f9fdb38b5a2b611cb13f126ed59e372e11846becd318d5d1b87eb4fce6",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1544,
+            "output_tokens": 705,
+            "prompt_hash": "aa45f9072727e4ed83463ffb1dab948623d303db6789378de551646ca47e3227",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1703,
+            "output_tokens": 745,
+            "prompt_hash": "ad5924e58f338232a41e24fdedb24d82c85a4128593b508eefdfd89c5f38e09a",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3247,
+        "output_tokens": 1450,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 25.407,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "34c8f9e53581c43e6012fbef2248619f56eac3b6890830bb94aa84f579644895"
+      },
+      {
+        "path": "a3579aa2d544cd1a0bf6061817c9693684091f4853220af834251ef42d0ef47b/1/0000-E/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "3f67daa04d82b46ef81de783ac92317d68fa4c7310245513e73f613fbb2dcdf5",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1567,
+            "output_tokens": 730,
+            "prompt_hash": "53c32912f277e2b33396d7118761c50fb569e503d85ed6699f3d1c86db733ba8",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1739,
+            "output_tokens": 730,
+            "prompt_hash": "f02b5c2fe9a892dbaa00a1108b5df2be38ba742f5861c2184f0009c51387a4fa",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit"
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3306,
+        "output_tokens": 1460,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 30.438,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "0690044bd8cb185421bbb40c9d120cc289c63b46a1833e194058b7bf8a352318"
+      },
+      {
+        "path": "a3579aa2d544cd1a0bf6061817c9693684091f4853220af834251ef42d0ef47b/1/0000-F/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "a75d99de89c2a8e5d460d91cadb97b687fad828101b64fb441c871416beeb7d5",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1574,
+            "output_tokens": 727,
+            "prompt_hash": "5c972be35f59db523a376eec7cb0261805995b0ba7037d8d7c429cb15502185a",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1430,
+            "output_tokens": 32,
+            "prompt_hash": "8c9002ca6c1303aae4f416d7ab1d356d7448f1708e105463649aaf60945b72b9",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "entry_guard",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3004,
+        "output_tokens": 759,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 16.515,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "d6992839d10b9e3addf26bda35b7dfa652f60673cbe177a978e3d86a0c32be18"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "eight",
+    "receipts": [
+      {
+        "path": "70babf6d24a7cb8ae7f8fe4ad566fc19e6a096063b2d14f0b768c33795816c10/1/0000-C/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+        "patch_hash": "a61c9342fd4c89502b1f72fe01aeb733de5443577d7d5a35a3aebfea75f8de86",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1587,
+            "output_tokens": 472,
+            "prompt_hash": "68ad1d327f9b31b4874902ab2e9708e2ed192a90b16dd1128ed1be34378470ac",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "passed"
+            }
+          },
+          {
+            "input_tokens": 1513,
+            "output_tokens": 472,
+            "prompt_hash": "416ac205f4af27a5e530b1efa7791cbfca3e09de1a0a0b0a3fa1f25c5f860347",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit"
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed",
+          "test_keep_existing_failure_precedence": "passed"
+        },
+        "input_tokens": 3100,
+        "output_tokens": 944,
+        "model": "qwen3:8b",
+        "elapsed": 77.922,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "70babf6d24a7cb8ae7f8fe4ad566fc19e6a096063b2d14f0b768c33795816c10/1/0000-F/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+        "patch_hash": "391c0e7e25cdf82baaf279a8fd361ee13c98b3a2dbced48f0de3eda7d21217cf",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1625,
+            "output_tokens": 447,
+            "prompt_hash": "a49c7d8d547a8a9575ca3164e3c04d942bdf8598d4748071d9cbcd50727d8a8d",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "passed"
+            }
+          },
+          {
+            "input_tokens": 1526,
+            "output_tokens": 447,
+            "prompt_hash": "6906b6f939ee352e99af33d24cd0a9d5792a8ee1a6579451edce1eaf3846083c",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit"
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed",
+          "test_keep_existing_failure_precedence": "passed"
+        },
+        "input_tokens": 3151,
+        "output_tokens": 894,
+        "model": "qwen3:8b",
+        "elapsed": 85.079,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "d6992839d10b9e3addf26bda35b7dfa652f60673cbe177a978e3d86a0c32be18"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "experiment",
+    "receipts": [
+      {
+        "path": "371711ccf2b231991dd734d3855dc1bf60251e2da5f6f5ad90432b61712ea473/1/0000-C/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "b22f369c0770def91b10d98d4f3a86af1c254b089dd4dd768912fe6101733129",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "input_tokens": 1388,
+        "output_tokens": 727,
+        "prompt_hash": "90a14751d6f519f2a7df3ea8bb2f49efe40734f7fa54422746d06692783e13e1",
+        "seed": 42,
+        "limit": 2048,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 12.203,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "76fd4c8140e6105bab171b772e3dad6c74e0a8b61bc4abebe4663090f8777ac7",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "371711ccf2b231991dd734d3855dc1bf60251e2da5f6f5ad90432b61712ea473/1/0000-D/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "09ad2f803b3d2e92b9a000dd630c0516bac6ec96e546d060f5aef5ca8ed8a2dd",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "input_tokens": 1395,
+        "output_tokens": 640,
+        "prompt_hash": "194471f837a538bc5bc639e41c678a8879c0a8c737971fd7e6c73f7caf0c88a8",
+        "seed": 42,
+        "limit": 2048,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 10.828,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "76fd4c8140e6105bab171b772e3dad6c74e0a8b61bc4abebe4663090f8777ac7",
+        "guidance_hash": "34c8f9e53581c43e6012fbef2248619f56eac3b6890830bb94aa84f579644895"
+      },
+      {
+        "path": "371711ccf2b231991dd734d3855dc1bf60251e2da5f6f5ad90432b61712ea473/1/0000-E/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "bc610efaf66deff34108b90e675a6d2043ed4742859992d0a08c8533a0e461ac",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "input_tokens": 1418,
+        "output_tokens": 726,
+        "prompt_hash": "5a01195890ec41e5ef7bc4401f8f37070cdbdbffb1b32bf03f8a3044a69b9cd0",
+        "seed": 42,
+        "limit": 2048,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 18.656,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "76fd4c8140e6105bab171b772e3dad6c74e0a8b61bc4abebe4663090f8777ac7",
+        "guidance_hash": "0690044bd8cb185421bbb40c9d120cc289c63b46a1833e194058b7bf8a352318"
+      },
+      {
+        "path": "371711ccf2b231991dd734d3855dc1bf60251e2da5f6f5ad90432b61712ea473/1/0000-F/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "b7d421c9754d4a8538559d2b786fc9635f3cdb745e920bc5430d3f5369e57cb8",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "input_tokens": 1425,
+        "output_tokens": 726,
+        "prompt_hash": "da90d7c5e67b4eec683aaea2cc76ef8d87c88e4a58b69652e91f3fb80ef161f6",
+        "seed": 42,
+        "limit": 2048,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 11.812,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "76fd4c8140e6105bab171b772e3dad6c74e0a8b61bc4abebe4663090f8777ac7",
+        "guidance_hash": "d6992839d10b9e3addf26bda35b7dfa652f60673cbe177a978e3d86a0c32be18"
+      },
+      {
+        "path": "8eb09e6072e1bacdbdc78eb15387aa02e6054f02b037d4edc173e99ef7527808/1/0000-C/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "2190efc7890043c1a9bfee4e4ff2a6cb143f49642d70aafe3ff32d267831b4f0",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1536,
+            "output_tokens": 705,
+            "prompt_hash": "0b2c745e71d350fafd1f585468197921361c51547bc9f7d5058992517abf6717",
+            "seed": 42,
+            "limit": 2048,
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 2144,
+            "output_tokens": 659,
+            "prompt_hash": "043aa5eece6985266046a33ee5d8651355f28e8149f69e64740e49f5f4cffbbb",
+            "seed": 43,
+            "limit": 2048,
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3680,
+        "output_tokens": 1364,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 24.078,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "8eb09e6072e1bacdbdc78eb15387aa02e6054f02b037d4edc173e99ef7527808/1/0000-D/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "2190efc7890043c1a9bfee4e4ff2a6cb143f49642d70aafe3ff32d267831b4f0",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1544,
+            "output_tokens": 705,
+            "prompt_hash": "aa45f9072727e4ed83463ffb1dab948623d303db6789378de551646ca47e3227",
+            "seed": 42,
+            "limit": 2048,
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 2152,
+            "output_tokens": 670,
+            "prompt_hash": "25cfe5c6f72659f66927cb86a273d84b0b44b905c739b0c54e70ee11ca7f4cae",
+            "seed": 43,
+            "limit": 2048,
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3696,
+        "output_tokens": 1375,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 25.0,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "34c8f9e53581c43e6012fbef2248619f56eac3b6890830bb94aa84f579644895"
+      },
+      {
+        "path": "8eb09e6072e1bacdbdc78eb15387aa02e6054f02b037d4edc173e99ef7527808/1/0000-E/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "3f4f88fed1d036395b70be6ce4065f0f9e1fb9053dd9eafe69702e3cde4f9dd5",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1567,
+            "output_tokens": 732,
+            "prompt_hash": "53c32912f277e2b33396d7118761c50fb569e503d85ed6699f3d1c86db733ba8",
+            "seed": 42,
+            "limit": 2048,
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 2226,
+            "output_tokens": 711,
+            "prompt_hash": "c07c11484ddb0846fdb6f02e5adc1e40510da300654f559e928ae10d6bfc46b7",
+            "seed": 43,
+            "limit": 2048,
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3793,
+        "output_tokens": 1443,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 25.609,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "0690044bd8cb185421bbb40c9d120cc289c63b46a1833e194058b7bf8a352318"
+      },
+      {
+        "path": "8eb09e6072e1bacdbdc78eb15387aa02e6054f02b037d4edc173e99ef7527808/1/0000-F/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "67082f446e7ce68a40a27c5337e931991e6eaf80daf6a9ef6d2a4dfa084f62fa",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1574,
+            "output_tokens": 706,
+            "prompt_hash": "5c972be35f59db523a376eec7cb0261805995b0ba7037d8d7c429cb15502185a",
+            "seed": 42,
+            "limit": 2048,
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 2207,
+            "output_tokens": 685,
+            "prompt_hash": "2259de42f38941aaae6d473c1b44cd3e3c9048f6c1f02712e6ab046b9781c238",
+            "seed": 43,
+            "limit": 2048,
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3781,
+        "output_tokens": 1391,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 25.875,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "d6992839d10b9e3addf26bda35b7dfa652f60673cbe177a978e3d86a0c32be18"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "extended",
+    "receipts": [
+      {
+        "path": "b0faf60467db19a93102eefc163e4f9b197a1bddbafba0a131aa56095d826ac2/1/0000-C/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+        "patch_hash": "69eb342c1ad637855734136bd39f0ddd27a56ebfcfbef836cac3dbed9b7c2c76",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1579,
+            "output_tokens": 689,
+            "prompt_hash": "68ad1d327f9b31b4874902ab2e9708e2ed192a90b16dd1128ed1be34378470ac",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "passed"
+            }
+          },
+          {
+            "input_tokens": 1722,
+            "output_tokens": 744,
+            "prompt_hash": "9fa8f4a16b112052a3408b04b41e197b62e86c223b14236f3dc9b09dc26c3538",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed",
+          "test_keep_existing_failure_precedence": "passed"
+        },
+        "input_tokens": 3301,
+        "output_tokens": 1433,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 25.172,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "b0faf60467db19a93102eefc163e4f9b197a1bddbafba0a131aa56095d826ac2/1/0000-D/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+        "patch_hash": "b51860d6b8f375396618cfcf453e1b2532d8e37faf41448e76a6da29c56686f1",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1587,
+            "output_tokens": 693,
+            "prompt_hash": "6f85c3bd6e9e595b3a9c90501b8d03cdc44e78709db595a2d433b93664ef2641",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "failed"
+            },
+            "error": "visible_regression"
+          },
+          {
+            "input_tokens": 1612,
+            "output_tokens": 654,
+            "prompt_hash": "c869cad7920b893ccaf624c1902bef47483257e861a392fd840ba7aa6d2378c4",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed",
+          "test_keep_existing_failure_precedence": "passed"
+        },
+        "input_tokens": 3199,
+        "output_tokens": 1347,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 22.688,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "34c8f9e53581c43e6012fbef2248619f56eac3b6890830bb94aa84f579644895"
+      },
+      {
+        "path": "b0faf60467db19a93102eefc163e4f9b197a1bddbafba0a131aa56095d826ac2/1/0000-E/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+        "patch_hash": "e42bdaec205b394033fd8cd4ae5d32f77c2202aef1f82e2135d22a89aa29d260",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1610,
+            "output_tokens": 682,
+            "prompt_hash": "a86c51ae03d0fedcdbc8f90114cd5c9523265e815d3a29f0dffffdcedcd97806",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "passed"
+            }
+          },
+          {
+            "input_tokens": 1746,
+            "output_tokens": 739,
+            "prompt_hash": "4a46b5a6df25a63f00f0b8fe3275ef4e550dd2fef5c32b28d25ad652dbb39614",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed",
+          "test_keep_existing_failure_precedence": "passed"
+        },
+        "input_tokens": 3356,
+        "output_tokens": 1421,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 24.344,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "0690044bd8cb185421bbb40c9d120cc289c63b46a1833e194058b7bf8a352318"
+      },
+      {
+        "path": "b0faf60467db19a93102eefc163e4f9b197a1bddbafba0a131aa56095d826ac2/1/0000-F/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+        "patch_hash": "215a41ece2df45bd2b22be54ac4bc31f2ac24bc9b3495829fbf7001115c31ce3",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed",
+          "test_mixed_results": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1617,
+            "output_tokens": 659,
+            "prompt_hash": "a49c7d8d547a8a9575ca3164e3c04d942bdf8598d4748071d9cbcd50727d8a8d",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "passed"
+            }
+          },
+          {
+            "input_tokens": 1730,
+            "output_tokens": 712,
+            "prompt_hash": "88d1f66cf6d90837675478cf22615d540bb90240bd25f4c9d6da13e7fa075a69",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+              "test_keep_existing_failure_precedence": "failed"
+            },
+            "error": "visible_regression"
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed",
+          "test_keep_existing_failure_precedence": "passed"
+        },
+        "input_tokens": 3347,
+        "output_tokens": 1371,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 23.938,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "d6992839d10b9e3addf26bda35b7dfa652f60673cbe177a978e3d86a0c32be18"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "paired",
+    "receipts": [
+      {
+        "path": "becbc58f6d9ade216040755d7b976ce0b8e68fb130d76cd298997a350febac8d/1/0000-C/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "302c85a99e09d12a4b42357af7d698a39883437d7e6cc581f3048845cd0a9871",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1536,
+            "output_tokens": 758,
+            "prompt_hash": "0b2c745e71d350fafd1f585468197921361c51547bc9f7d5058992517abf6717",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1736,
+            "output_tokens": 758,
+            "prompt_hash": "bb5988330d28af073bf6a87952f625c0b7549f538b5c3453870a2d8b7f84584c",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit"
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3272,
+        "output_tokens": 1516,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 26.453,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "becbc58f6d9ade216040755d7b976ce0b8e68fb130d76cd298997a350febac8d/1/0000-D/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "e110ec2aa803f3b935fd3f2167d49d47d2be19423b97a10aa6f4aad2030113f8",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "passed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1544,
+            "output_tokens": 707,
+            "prompt_hash": "aa45f9072727e4ed83463ffb1dab948623d303db6789378de551646ca47e3227",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1705,
+            "output_tokens": 715,
+            "prompt_hash": "5f1c26d63e78a3eb15b841a012ca30c55ac8635b99c006de836281183059e034",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "passed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3249,
+        "output_tokens": 1422,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 27.391,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "34c8f9e53581c43e6012fbef2248619f56eac3b6890830bb94aa84f579644895"
+      },
+      {
+        "path": "becbc58f6d9ade216040755d7b976ce0b8e68fb130d76cd298997a350febac8d/1/0000-E/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "3f4f88fed1d036395b70be6ce4065f0f9e1fb9053dd9eafe69702e3cde4f9dd5",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1567,
+            "output_tokens": 732,
+            "prompt_hash": "53c32912f277e2b33396d7118761c50fb569e503d85ed6699f3d1c86db733ba8",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1741,
+            "output_tokens": 728,
+            "prompt_hash": "5fa32f1c10bba402d56492b6039bcf3d21c7c5434125ec4f44a47fe0ed731579",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3308,
+        "output_tokens": 1460,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 26.156,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "0690044bd8cb185421bbb40c9d120cc289c63b46a1833e194058b7bf8a352318"
+      },
+      {
+        "path": "becbc58f6d9ade216040755d7b976ce0b8e68fb130d76cd298997a350febac8d/1/0000-F/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "510e856ad7b7c31349cd90d7268a0aac1089145025a2125e369d25464432ed75",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "passed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "verified",
+        "attempts": [
+          {
+            "input_tokens": 1574,
+            "output_tokens": 706,
+            "prompt_hash": "5c972be35f59db523a376eec7cb0261805995b0ba7037d8d7c429cb15502185a",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 403,
+            "output_tokens": 15,
+            "prompt_hash": "70117b13697468dfa1473cbfb954c8e3985ad5ceae338e0141929f536181aba1",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "entry_guard",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "passed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 1977,
+        "output_tokens": 721,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 18.063,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "d6992839d10b9e3addf26bda35b7dfa652f60673cbe177a978e3d86a0c32be18"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "review",
+    "receipts": [
+      {
+        "path": "812ed4755bf1e49989edf51cd86efb3fac081596d0a26f659e0a6fc081ad3915/1/0000-C/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "302c85a99e09d12a4b42357af7d698a39883437d7e6cc581f3048845cd0a9871",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1536,
+            "output_tokens": 758,
+            "prompt_hash": "0b2c745e71d350fafd1f585468197921361c51547bc9f7d5058992517abf6717",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1736,
+            "output_tokens": 758,
+            "prompt_hash": "bb5988330d28af073bf6a87952f625c0b7549f538b5c3453870a2d8b7f84584c",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit"
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3272,
+        "output_tokens": 1516,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 26.563,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "812ed4755bf1e49989edf51cd86efb3fac081596d0a26f659e0a6fc081ad3915/1/0000-D/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "6c4dfefb5bf881df543b423625b171dee203d62d5773aa33f8d5a234e51e392f",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "passed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1544,
+            "output_tokens": 707,
+            "prompt_hash": "aa45f9072727e4ed83463ffb1dab948623d303db6789378de551646ca47e3227",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1705,
+            "output_tokens": 732,
+            "prompt_hash": "5f1c26d63e78a3eb15b841a012ca30c55ac8635b99c006de836281183059e034",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "passed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3249,
+        "output_tokens": 1439,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 26.375,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "34c8f9e53581c43e6012fbef2248619f56eac3b6890830bb94aa84f579644895"
+      },
+      {
+        "path": "812ed4755bf1e49989edf51cd86efb3fac081596d0a26f659e0a6fc081ad3915/1/0000-E/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "3f4f88fed1d036395b70be6ce4065f0f9e1fb9053dd9eafe69702e3cde4f9dd5",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1567,
+            "output_tokens": 732,
+            "prompt_hash": "53c32912f277e2b33396d7118761c50fb569e503d85ed6699f3d1c86db733ba8",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1741,
+            "output_tokens": 728,
+            "prompt_hash": "5fa32f1c10bba402d56492b6039bcf3d21c7c5434125ec4f44a47fe0ed731579",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3308,
+        "output_tokens": 1460,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 26.547,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "0690044bd8cb185421bbb40c9d120cc289c63b46a1833e194058b7bf8a352318"
+      },
+      {
+        "path": "812ed4755bf1e49989edf51cd86efb3fac081596d0a26f659e0a6fc081ad3915/1/0000-F/receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "a75d99de89c2a8e5d460d91cadb97b687fad828101b64fb441c871416beeb7d5",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1574,
+            "output_tokens": 727,
+            "prompt_hash": "5c972be35f59db523a376eec7cb0261805995b0ba7037d8d7c429cb15502185a",
+            "seed": 42,
+            "limit": 2048,
+            "strategy": "edit",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1538,
+            "output_tokens": 33,
+            "prompt_hash": "349321072c9b3cdbb069ffe30c0446181e7d1093a1bcbced43326990f7d41942",
+            "seed": 43,
+            "limit": 2048,
+            "strategy": "entry_guard",
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3112,
+        "output_tokens": 760,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 26.594,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "d6992839d10b9e3addf26bda35b7dfa652f60673cbe177a978e3d86a0c32be18"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "verdict-run-1",
+    "receipts": [
+      {
+        "path": "receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "unmeasured",
+        "input_tokens": 1595,
+        "output_tokens": 981,
+        "prompt_hash": "2f07743ea390b280118775c4a36341d46380d7342cd99476a6064ccfcaf71bf7",
+        "seed": 42,
+        "limit": 2048,
+        "error": "invalid_edit",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 21.656,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "2caddd9a6fcfea1c37024e25a6c7680b924023c8d374afb7ea354a1197897756",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "verdict-run-10",
+    "receipts": [
+      {
+        "path": "receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "364d8008121b498f40ac9c7fb5df9a2d62f2401c79170b0c0852f0862d7fdcc6",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "passed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "input_tokens": 1440,
+        "output_tokens": 465,
+        "prompt_hash": "3291755c97872855e104737a5c4e3e3bfd774e7e897a7c35403494042e0e6d11",
+        "seed": 42,
+        "limit": 2048,
+        "model": "qwen3:8b",
+        "elapsed": 53.969,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "76fd4c8140e6105bab171b772e3dad6c74e0a8b61bc4abebe4663090f8777ac7",
+        "guidance_hash": "7707b58036bbb87f70248b1b9371367f8d0ac5adb26ea302602e91a9144d8af4"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "verdict-run-11",
+    "receipts": [
+      {
+        "path": "receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "5b7726e89cd8feda977b4ad578df5ee343c72df85b5e245c98c5b0de43cfe350",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "failed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "regression",
+        "attempts": [
+          {
+            "input_tokens": 1581,
+            "output_tokens": 749,
+            "prompt_hash": "8d83e0683d4a24ab3b725c0c29b36bd313e998377f61a94d3c7805c58da90197",
+            "seed": 42,
+            "limit": 2048,
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1784,
+            "output_tokens": 749,
+            "prompt_hash": "7a1cda1477d554f8ace6828d1886fbedee803179013c8533293c6729a8db78e6",
+            "seed": 43,
+            "limit": 2048
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 3365,
+        "output_tokens": 1498,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 25.578,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "7707b58036bbb87f70248b1b9371367f8d0ac5adb26ea302602e91a9144d8af4"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "verdict-run-12",
+    "receipts": [
+      {
+        "path": "receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "29920c74338d34d9924765e2fab9fc1b347b7c2f62baab9ad0ef08b2e15fbfa3",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "attempts": [
+          {
+            "input_tokens": 1544,
+            "output_tokens": 447,
+            "prompt_hash": "0b2c745e71d350fafd1f585468197921361c51547bc9f7d5058992517abf6717",
+            "seed": 42,
+            "limit": 2048,
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "failed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          },
+          {
+            "input_tokens": 1445,
+            "output_tokens": 542,
+            "prompt_hash": "ccdde42f47c98c72cc1bdc5b41d4f57a7177c74821dced1e71ee723ca6d41795",
+            "seed": 43,
+            "limit": 2048,
+            "visible": {
+              "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+              "test_nonzero_exit_overrides_passed_structured_result": "passed",
+              "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+            }
+          }
+        ],
+        "seed": 42,
+        "limit": 2048,
+        "public_before": {
+          "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+          "test_nonzero_exit_overrides_passed_structured_result": "failed",
+          "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+        },
+        "input_tokens": 2989,
+        "output_tokens": 989,
+        "model": "qwen3:8b",
+        "elapsed": 107.688,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "verdict-run-2",
+    "receipts": [],
+    "note": "No valid response from provider"
+  },
+  {
+    "trial": "verdict-run-3",
+    "receipts": [],
+    "note": "No valid response from provider"
+  },
+  {
+    "trial": "verdict-run-4",
+    "receipts": [
+      {
+        "path": "receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "unmeasured",
+        "input_tokens": 2091,
+        "output_tokens": 76,
+        "prompt_hash": "cbcb07ccec062fd3299659e8f1b200b22598439336d90a1879bad9f707d1a44d",
+        "seed": 42,
+        "limit": 2048,
+        "error": "invalid_edit",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 3.312,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "2caddd9a6fcfea1c37024e25a6c7680b924023c8d374afb7ea354a1197897756",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "verdict-run-5",
+    "receipts": [
+      {
+        "path": "receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "d9a87d4949064fef3801394850b7623da5bf58173cb513e93e2a7afb904f0f5e",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "input_tokens": 1316,
+        "output_tokens": 564,
+        "prompt_hash": "87a4a2f78f1f3430ba06379131ee2248e3da36834e0d821ae5119cabccef8d6b",
+        "seed": 42,
+        "limit": 2048,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 10.016,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "4b6e736d5837dbe3efa3fec34b52b1cd9f28d9f00584bd45922f90a38d7821af",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "verdict-run-6",
+    "receipts": [
+      {
+        "path": "receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "d70a0dd1530fcab5e20be942c351ef9b7f37e7c8c7022c19a0eb696eb0814d20",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "input_tokens": 1324,
+        "output_tokens": 599,
+        "prompt_hash": "87a4a2f78f1f3430ba06379131ee2248e3da36834e0d821ae5119cabccef8d6b",
+        "seed": 42,
+        "limit": 2048,
+        "model": "qwen3:8b",
+        "elapsed": 77.0,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "4b6e736d5837dbe3efa3fec34b52b1cd9f28d9f00584bd45922f90a38d7821af",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "verdict-run-7",
+    "receipts": [
+      {
+        "path": "receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "6184cf9e6cb5a281e60f259818ba159e0a9426e1ce0f0d764a2b6aac8bd42935",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "input_tokens": 1345,
+        "output_tokens": 623,
+        "prompt_hash": "59787355bffcf450d1283ed6e5f9f314b12bc18715958cfc9616a66fe4df89cd",
+        "seed": 42,
+        "limit": 2048,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 15.844,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "4b6e736d5837dbe3efa3fec34b52b1cd9f28d9f00584bd45922f90a38d7821af",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "verdict-run-8",
+    "receipts": [
+      {
+        "path": "receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "5e8aa2f0cad28399099c1f70d84a4f90a5da9cc41d229c83f896569470548d33",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "passed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "input_tokens": 1389,
+        "output_tokens": 718,
+        "prompt_hash": "6b385db634f4e5fe0816232d47a88d138bdc7062e2fec1b0ecd986786765c3ce",
+        "seed": 42,
+        "limit": 2048,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 11.297,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "4b6e736d5837dbe3efa3fec34b52b1cd9f28d9f00584bd45922f90a38d7821af",
+        "guidance_hash": "7707b58036bbb87f70248b1b9371367f8d0ac5adb26ea302602e91a9144d8af4"
+      }
+    ],
+    "note": "development only"
+  },
+  {
+    "trial": "verdict-run-9",
+    "receipts": [
+      {
+        "path": "receipt.json",
+        "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+        "patch_hash": "e7cc8dcd9d823ceb4254f7ab116f1a5da13adcf75eb2a79549a951f5dd200075",
+        "before": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "failed",
+          "test_existing": "passed"
+        },
+        "after": {
+          "test_bad_exit": "failed",
+          "test_missing_exit": "failed",
+          "test_no_result": "passed",
+          "test_existing": "passed"
+        },
+        "targets": [
+          "test_bad_exit",
+          "test_missing_exit",
+          "test_no_result"
+        ],
+        "outcome": "failed",
+        "input_tokens": 1388,
+        "output_tokens": 657,
+        "prompt_hash": "90a14751d6f519f2a7df3ea8bb2f49efe40734f7fa54422746d06692783e13e1",
+        "seed": 42,
+        "limit": 2048,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "elapsed": 10.703,
+        "instance_id": "forgeflow-verdict-88bf7a4",
+        "purpose": "evaluation_only",
+        "manifest_hash": "76fd4c8140e6105bab171b772e3dad6c74e0a8b61bc4abebe4663090f8777ac7",
+        "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "note": "development only"
+  }
+]

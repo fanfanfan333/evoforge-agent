@@ -15,3 +15,14 @@
 .gitattributes text eol=lf
 Makefile text eol=lf
 tests/data/** text eol=lf
+# The repair runner hashes manifests, contracts and patch bytes on disk.
+examples/evolution/** text eol=lf
+docs/quality/evolution/** text eol=lf
+docs/quality/evolution/**/*.zip binary
+docs/quality/evolution/**/*.bundle binary
+docs/quality/evolution/**/*.png binary
+scripts/quix_evolution.py text eol=lf
+scripts/repair_*.py text eol=lf
+forgeflow/experience/repair_policy.py text eol=lf
+# The archived QuixBugs manifest pins the original Windows generator bytes.
+scripts/run_evolution_benchmark.py text eol=crlf

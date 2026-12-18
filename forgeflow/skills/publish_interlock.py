@@ -56,6 +56,7 @@ from __future__ import annotations
 import importlib
 import logging
 from collections.abc import Callable
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
@@ -324,6 +325,9 @@ class InterlockStatus:
         }
 
 
+probe_tenant: ContextVar[str] = ContextVar("probe_tenant", default="")
+
+
 def evaluate_interlock(
     tenant_id: str | None,
     *,
@@ -338,11 +342,15 @@ def evaluate_interlock(
     tenant = require_tenant(tenant_id)
     probe_fn: ProbeFn = probe or _probe_capability
     flag = bool(getattr(get_settings(), "evolution_auto_publish", False))
-    return InterlockStatus(
-        tenant_id=tenant,
-        auto_publish_flag=flag,
-        requirements=[probe_fn(anchor) for anchor in REQUIREMENTS],
-    )
+    token = probe_tenant.set(tenant)
+    try:
+        return InterlockStatus(
+            tenant_id=tenant,
+            auto_publish_flag=flag,
+            requirements=[probe_fn(anchor) for anchor in REQUIREMENTS],
+        )
+    finally:
+        probe_tenant.reset(token)
 
 
 def auto_publish_permitted(tenant_id: str | None) -> bool:
@@ -575,6 +583,27 @@ async def _require_learning_evidence(tenant: str, spec: dict, candidate_id: str 
         )
 
 
+async def require_learned_release(tenant_id: str | None, spec: dict, *, rollback: bool = False,
+                                  candidate_id: str = "") -> None:
+    """All paths activating a learned skill must bind to the same measured draft."""
+    if "learning_provenance" not in spec:
+        return
+    tenant = require_tenant(tenant_id)
+    if not spec["learning_provenance"]:
+        raise GovernanceError("Missing learned skill provenance")
+    await _require_learning_evidence(tenant, spec, candidate_id)
+    if rollback:
+        return
+    status = evaluate_interlock(tenant)
+    if not status.level1_open:
+        raise GovernanceError("Learned publication blocked: " + ", ".join(status.level1_missing))
+    from forgeflow.evaluation.golden_registry import get_golden_registry
+
+    frozen = await get_golden_registry().latest_frozen_set(tenant)
+    if frozen is None or not frozen.case_count:
+        raise GovernanceError("No frozen regression set for the current tenant")
+
+
 async def stage_pending_version(
     tenant_id: str | None,
     skill: Any,
@@ -743,7 +772,7 @@ async def approve_publish(
     version = await sk_repo.get_version(tenant, skill_id, semver)
     if version is None:
         raise GovernanceError(f"version {semver} not found", status_code=404)
-    await _require_learning_evidence(tenant, version.spec or {})
+    await require_learned_release(tenant, version.spec or {})
 
     # 4. 状态机：只允许从 pending_approval 迁移；rejected 为终态。
     latest = await latest_decision(tenant, skill_id, semver)

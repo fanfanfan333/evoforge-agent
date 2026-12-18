@@ -1,0 +1,170 @@
+{
+  "states": [
+    {
+      "sources": [],
+      "scores": {
+        "baseline": 0,
+        "reproduce_first": 0,
+        "regression_first": 0
+      },
+      "route": "baseline",
+      "guidance": [],
+      "release_eligible": false,
+      "version": "78a506f39f99eb4b63ccda9367727bdb3a48f749adff3bdbd26dd8e7d7e4fc54"
+    },
+    {
+      "sources": [
+        "Python/0",
+        "Python/3",
+        "Python/4",
+        "Python/5",
+        "Python/7",
+        "Python/8"
+      ],
+      "scores": {
+        "baseline": 6,
+        "reproduce_first": 6,
+        "regression_first": 6
+      },
+      "route": "baseline",
+      "guidance": [],
+      "release_eligible": false,
+      "version": "ab96807d0ec3e68cbf3d43f60ed132c27ff8f78f2edd3f40c334995ace561440"
+    },
+    {
+      "sources": [
+        "Python/0",
+        "Python/11",
+        "Python/12",
+        "Python/14",
+        "Python/15",
+        "Python/17",
+        "Python/3",
+        "Python/4",
+        "Python/5",
+        "Python/7",
+        "Python/8",
+        "Python/9"
+      ],
+      "scores": {
+        "baseline": 12,
+        "reproduce_first": 12,
+        "regression_first": 12
+      },
+      "route": "baseline",
+      "guidance": [],
+      "release_eligible": false,
+      "version": "923cf04772706e4acb4863cfcc5b01575662cf3b23303a63ededccc06f2fea31"
+    }
+  ],
+  "observations": [
+    {
+      "id": "Python/0",
+      "purpose": "training",
+      "outcomes": {
+        "baseline": "verified",
+        "reproduce_first": "verified",
+        "regression_first": "verified"
+      }
+    },
+    {
+      "id": "Python/3",
+      "purpose": "training",
+      "outcomes": {
+        "reproduce_first": "verified",
+        "baseline": "verified",
+        "regression_first": "verified"
+      }
+    },
+    {
+      "id": "Python/4",
+      "purpose": "training",
+      "outcomes": {
+        "baseline": "verified",
+        "regression_first": "verified",
+        "reproduce_first": "verified"
+      }
+    },
+    {
+      "id": "Python/5",
+      "purpose": "training",
+      "outcomes": {
+        "regression_first": "verified",
+        "baseline": "verified",
+        "reproduce_first": "verified"
+      }
+    },
+    {
+      "id": "Python/7",
+      "purpose": "training",
+      "outcomes": {
+        "regression_first": "verified",
+        "baseline": "verified",
+        "reproduce_first": "verified"
+      }
+    },
+    {
+      "id": "Python/8",
+      "purpose": "training",
+      "outcomes": {
+        "regression_first": "verified",
+        "baseline": "verified",
+        "reproduce_first": "verified"
+      }
+    },
+    {
+      "id": "Python/9",
+      "purpose": "training",
+      "outcomes": {
+        "reproduce_first": "verified",
+        "regression_first": "verified",
+        "baseline": "verified"
+      }
+    },
+    {
+      "id": "Python/11",
+      "purpose": "training",
+      "outcomes": {
+        "regression_first": "verified",
+        "reproduce_first": "verified",
+        "baseline": "verified"
+      }
+    },
+    {
+      "id": "Python/12",
+      "purpose": "training",
+      "outcomes": {
+        "reproduce_first": "verified",
+        "baseline": "verified",
+        "regression_first": "verified"
+      }
+    },
+    {
+      "id": "Python/14",
+      "purpose": "training",
+      "outcomes": {
+        "reproduce_first": "verified",
+        "baseline": "verified",
+        "regression_first": "verified"
+      }
+    },
+    {
+      "id": "Python/15",
+      "purpose": "training",
+      "outcomes": {
+        "baseline": "verified",
+        "reproduce_first": "verified",
+        "regression_first": "verified"
+      }
+    },
+    {
+      "id": "Python/17",
+      "purpose": "training",
+      "outcomes": {
+        "reproduce_first": "verified",
+        "baseline": "verified",
+        "regression_first": "verified"
+      }
+    }
+  ]
+}

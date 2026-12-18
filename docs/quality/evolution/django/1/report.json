@@ -1,0 +1,155 @@
+{
+  "total": 1,
+  "wins": [],
+  "losses": [],
+  "missing": [],
+  "regressions": [],
+  "baseline": 0.0,
+  "candidate": 0.0,
+  "delta": 0.0,
+  "ci95": null,
+  "allowed": false,
+  "groups": {
+    "C": {
+      "successes": 0,
+      "tokens": 3720,
+      "tokens_per_success": null,
+      "p95_seconds": 5.187
+    },
+    "F": {
+      "successes": 0,
+      "tokens": 1410,
+      "tokens_per_success": null,
+      "p95_seconds": 5.344
+    }
+  },
+  "cases": {
+    "C": {
+      "django-31-slug-edges": "failed"
+    },
+    "F": {
+      "django-31-slug-edges": "failed"
+    }
+  },
+  "version": "0deb00d2f7acc3300276f1b8e410e8defb6c8f9e41a6c96a734ca7bd5fa5076e",
+  "ablation": {
+    "D": {
+      "total": 1,
+      "wins": [
+        "django-31-slug-edges"
+      ],
+      "losses": [],
+      "missing": [],
+      "regressions": [],
+      "baseline": 0.0,
+      "candidate": 1.0,
+      "delta": 1.0,
+      "ci95": null,
+      "allowed": false,
+      "groups": {
+        "C": {
+          "successes": 0,
+          "tokens": 3720,
+          "tokens_per_success": null,
+          "p95_seconds": 5.187
+        },
+        "D": {
+          "successes": 1,
+          "tokens": 3812,
+          "tokens_per_success": 3812.0,
+          "p95_seconds": 6.5
+        }
+      },
+      "cases": {
+        "C": {
+          "django-31-slug-edges": "failed"
+        },
+        "D": {
+          "django-31-slug-edges": "verified"
+        }
+      }
+    },
+    "E": {
+      "total": 1,
+      "wins": [
+        "django-31-slug-edges"
+      ],
+      "losses": [],
+      "missing": [],
+      "regressions": [],
+      "baseline": 0.0,
+      "candidate": 1.0,
+      "delta": 1.0,
+      "ci95": null,
+      "allowed": false,
+      "groups": {
+        "C": {
+          "successes": 0,
+          "tokens": 3720,
+          "tokens_per_success": null,
+          "p95_seconds": 5.187
+        },
+        "E": {
+          "successes": 1,
+          "tokens": 3772,
+          "tokens_per_success": 3772.0,
+          "p95_seconds": 6.797
+        }
+      },
+      "cases": {
+        "C": {
+          "django-31-slug-edges": "failed"
+        },
+        "E": {
+          "django-31-slug-edges": "verified"
+        }
+      }
+    }
+  },
+  "purpose": "development",
+  "synthetic_sources": true,
+  "release_eligible": false,
+  "patches": {},
+  "measurements": [
+    {
+      "variant": "E",
+      "instance_id": "django-31-slug-edges",
+      "elapsed": 6.797,
+      "input_tokens": 3574,
+      "output_tokens": 198,
+      "patch_hash": "7b28e172b505576db636cd0ed91875d2229b1c0b7174963a4e563dd7c16cde3c",
+      "guidance_hash": "0690044bd8cb185421bbb40c9d120cc289c63b46a1833e194058b7bf8a352318",
+      "outcome": "verified"
+    },
+    {
+      "variant": "D",
+      "instance_id": "django-31-slug-edges",
+      "elapsed": 6.5,
+      "input_tokens": 3551,
+      "output_tokens": 261,
+      "patch_hash": "b59694e98c45959eeef9af07cbee7cab319065a5826fa94839b7fe81b43219f2",
+      "guidance_hash": "34c8f9e53581c43e6012fbef2248619f56eac3b6890830bb94aa84f579644895",
+      "outcome": "verified"
+    },
+    {
+      "variant": "F",
+      "instance_id": "django-31-slug-edges",
+      "elapsed": 5.344,
+      "input_tokens": 1246,
+      "output_tokens": 164,
+      "patch_hash": "bb71118e4bb5116c7e94cf6e55c0b594f07d81d2ea31d173567ffa0c19bf139b",
+      "guidance_hash": "d6992839d10b9e3addf26bda35b7dfa652f60673cbe177a978e3d86a0c32be18",
+      "outcome": "failed"
+    },
+    {
+      "variant": "C",
+      "instance_id": "django-31-slug-edges",
+      "elapsed": 5.187,
+      "input_tokens": 3544,
+      "output_tokens": 176,
+      "patch_hash": "8b0e16992005fa833b94874fd184e4217ca67984b820e0c67dd8fceaa8b2dc08",
+      "guidance_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "outcome": "failed"
+    }
+  ]
+}

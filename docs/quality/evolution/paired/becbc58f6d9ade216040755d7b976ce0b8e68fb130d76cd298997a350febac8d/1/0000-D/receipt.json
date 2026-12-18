@@ -1,0 +1,67 @@
+{
+  "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+  "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+  "contract_hash": "fcea2261d437d690d4132bbe965cf9cd21b52d254d538ad5ca9e3013af30d518",
+  "patch_hash": "e110ec2aa803f3b935fd3f2167d49d47d2be19423b97a10aa6f4aad2030113f8",
+  "before": {
+    "test_bad_exit": "failed",
+    "test_missing_exit": "failed",
+    "test_no_result": "failed",
+    "test_existing": "passed"
+  },
+  "after": {
+    "test_bad_exit": "failed",
+    "test_missing_exit": "passed",
+    "test_no_result": "passed",
+    "test_existing": "passed"
+  },
+  "targets": [
+    "test_bad_exit",
+    "test_missing_exit",
+    "test_no_result"
+  ],
+  "outcome": "failed",
+  "attempts": [
+    {
+      "input_tokens": 1544,
+      "output_tokens": 707,
+      "prompt_hash": "aa45f9072727e4ed83463ffb1dab948623d303db6789378de551646ca47e3227",
+      "seed": 42,
+      "limit": 2048,
+      "strategy": "edit",
+      "visible": {
+        "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+        "test_nonzero_exit_overrides_passed_structured_result": "failed",
+        "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+      }
+    },
+    {
+      "input_tokens": 1705,
+      "output_tokens": 715,
+      "prompt_hash": "5f1c26d63e78a3eb15b841a012ca30c55ac8635b99c006de836281183059e034",
+      "seed": 43,
+      "limit": 2048,
+      "strategy": "edit",
+      "visible": {
+        "test_exit_unavailable_even_if_stdout_reports_success": "passed",
+        "test_nonzero_exit_overrides_passed_structured_result": "failed",
+        "test_only_unknown_statuses_do_not_count_as_measured": "passed"
+      }
+    }
+  ],
+  "seed": 42,
+  "limit": 2048,
+  "public_before": {
+    "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+    "test_nonzero_exit_overrides_passed_structured_result": "failed",
+    "test_only_unknown_statuses_do_not_count_as_measured": "failed"
+  },
+  "input_tokens": 3249,
+  "output_tokens": 1422,
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "elapsed": 27.391,
+  "instance_id": "forgeflow-verdict-88bf7a4",
+  "purpose": "evaluation_only",
+  "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+  "guidance_hash": "34c8f9e53581c43e6012fbef2248619f56eac3b6890830bb94aa84f579644895"
+}

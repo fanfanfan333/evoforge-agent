@@ -233,6 +233,19 @@ async def run_golden_regression(
     )
 
 
+async def refresh(tenant: str) -> str | None:
+    from forgeflow.evaluation.golden_registry import (
+        INITIAL_MIN_CASES,
+        get_golden_registry,
+        verify_content_hash,
+    )
+    current = await get_golden_registry().latest_frozen_set(tenant)
+    if (not current or not current.frozen or current.tenant_id != tenant
+            or current.case_count < INITIAL_MIN_CASES):
+        return None
+    return verify_content_hash(current)
+
+
 def INTERLOCK_PROBE() -> dict[str, Any]:
     """T15 forward-contract probe for requirement **R4**.
 
@@ -254,7 +267,8 @@ def INTERLOCK_PROBE() -> dict[str, Any]:
             "evidence": f"无证据：golden 能力自检未通过（{check.get('evidence') or '未通过'}）",
         }
 
-    count = frozen_set_count()
+    from forgeflow.skills.publish_interlock import probe_tenant
+    count = frozen_set_count(probe_tenant.get() or None)
     if count <= 0:
         return {
             "ok": False,

@@ -1,0 +1,56 @@
+--- a/forgeflow/codeplane/tests_verdict.py
++++ b/forgeflow/codeplane/tests_verdict.py
+@@ -113,24 +113,48 @@
+                 errors += 1
+                 if name:
+                     failed_cases.append(name)
++            else:
++                # Unknown outcome — does not count as passed, failed, or error
++                # So no increment, and no failed case
++                pass
++        # If no passed, failed, or errors, then it's measured only if exit_code is 0
++        # But if exit_code is missing or non-zero, we still need to check measured
++        # However, if all outcomes are unknown, then no counts → measured=False
++        if passed == 0 and failed == 0 and errors == 0:
++            return TestResult(
++                command=command,
++                verdict="unmeasured",
++                measured=False,
++            )
+         verdict = "failed" if (failed or errors) else "passed"
++        # Non-zero exit code overrides success
++        if exit_code is not None and exit_code != 0:
++            verdict = "failed"
+         return TestResult(
+-            passed=passed, failed=failed, errors=errors,
+-            failed_cases=failed_cases, command=command, verdict=verdict, measured=True,
++            passed=passed,
++            failed=failed,
++            errors=errors,
++            failed_cases=failed_cases,
++            command=command,
++            verdict=verdict,
++            measured=True,
+         )
+ 
+     counts = _counts_from_stdout(stdout)
+     matched = counts["passed"] + counts["failed"] + counts["errors"] > 0
+     if not matched:
+         # Nothing parseable ⇒ unmeasured. NOT a pass (AC-16).
+-        return TestResult(command=command, verdict="unmeasured", measured=False)
++        return TestResult(
++            command=command,
++            verdict="unmeasured",
++            measured=False,
++        )
+ 
+     failed_cases = _cases_from_stdout(stdout)
+     failed_total = counts["failed"] + counts["errors"]
+     if failed_total > 0:
+         verdict = "failed"
+-    elif exit_code not in (0, None):
+-        # A non-zero exit is never a pass, even when only "passed N" was seen.
++    elif exit_code is not None and exit_code != 0:
+         verdict = "failed"
+     else:
+         verdict = "passed"

@@ -1,0 +1,13 @@
+{
+  "instance_id":"django-31-slug-edges",
+  "repository":"django/django",
+  "upstream":"ec5bc3a991bf6f2b9afe9b1b4068e4a1e62001c2",
+  "source_sha256":"d12459a6f55313d2898dfa03933f7ea3debabda6501421dab376696b59406ac5",
+  "sha":"ed1cd8fe8f952f6ef54c7f3e35a91207ca343ff0",
+  "files":["django/utils/text.py"],
+  "editable":["django/utils/text.py"],
+  "symbol":"slugify",
+  "issue":"Update slugify so that the resulting slug cannot start or end with underscores or dashes. Keep internal underscores, whitespace normalization and the existing Unicode and ASCII behavior.",
+  "targets":["test_edges","test_empty"],
+  "contract":"slug_contract.py"
+}

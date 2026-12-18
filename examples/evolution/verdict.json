@@ -1,0 +1,12 @@
+{
+  "instance_id": "forgeflow-verdict-88bf7a4",
+  "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+  "files": ["forgeflow/codeplane/tests_verdict.py"],
+  "editable": ["forgeflow/codeplane/tests_verdict.py"],
+  "symbol": "evaluate_test_output",
+  "visible": "public_verdict.py",
+  "reproduction": "For example, exit_code=None always means measured=False, even for stdout='1 passed'. A nonempty cases list containing only skipped/unknown outcomes also means measured=False because passed, failed, errors are all zero.",
+  "issue": "evaluate_test_output reports success for structured cases with a nonzero exit code. Treat a nonzero exit as failed even if cases passed. If the exit code is missing, or no structured result was counted, return an unmeasured TestResult. Handle missing exit code for stdout too. Preserve the normal passed and failed results.",
+  "targets": ["test_bad_exit", "test_missing_exit", "test_no_result"],
+  "contract": "verdict_contract.py"
+}

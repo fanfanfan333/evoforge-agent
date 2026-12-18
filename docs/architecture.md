@@ -5,6 +5,20 @@ service, with durable state in PostgreSQL and tools exposed over the Model
 Context Protocol (MCP). This page explains how the pieces fit together, with
 diagrams.
 
+## Repair experiments
+
+The workspace savepoint records a minimized failure label alongside the terminal
+run. A PostgreSQL worker groups distinct runs by tenant, owner, label and base.
+It produces versioned templates and leases development experiments. Revocation
+invalidates derived drafts and prevents stale workers from committing results.
+
+The operator selects the suite, Git revision, editable paths and Linux image.
+Ollama proposes edits from visible examples. ForgeFlow applies each diff to a
+temporary index and reruns separate checks in fresh Docker containers. The
+worker stores paired results for inspection. Neither the model nor the web UI
+can submit a passing score. Draft PR creation is a separate operator command.
+See the [runbook and limitations](operations/evolution.md).
+
 ## High-level components
 
 ```mermaid

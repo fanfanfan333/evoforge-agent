@@ -579,7 +579,7 @@ async def resume_run(
     task = TaskCreate(**declared)
     task._recovery_state = state
     task._recovery_source = run_id
-    task._functional_eval = bool(state.get("evaluation_only"))
+    task._functional_eval = state.get("evaluation_only") is not False
     ctx = RequestContext(tenant_id=tenant, user_id=user.user_id, role=user.role)
     try:
         handle = await get_run_dispatcher().dispatch(task, ctx, session_id=record.session_id, parent_run_id=record.parent_run_id)

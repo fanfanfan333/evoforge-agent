@@ -1,0 +1,46 @@
+{
+  "sha": "ed1cd8fe8f952f6ef54c7f3e35a91207ca343ff0",
+  "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+  "contract_hash": "bce6cd51d2ea53b81da98ab9b9250b142098070067d0662f4a254c5478a952b1",
+  "patch_hash": "7b28e172b505576db636cd0ed91875d2229b1c0b7174963a4e563dd7c16cde3c",
+  "before": {
+    "test_edges": "failed",
+    "test_empty": "failed",
+    "test_inner_dash": "passed",
+    "test_unicode": "passed",
+    "test_ascii": "passed"
+  },
+  "after": {
+    "test_edges": "passed",
+    "test_empty": "passed",
+    "test_inner_dash": "passed",
+    "test_unicode": "passed",
+    "test_ascii": "passed"
+  },
+  "targets": [
+    "test_edges",
+    "test_empty"
+  ],
+  "outcome": "verified",
+  "attempts": [
+    {
+      "input_tokens": 3574,
+      "output_tokens": 198,
+      "prompt_hash": "9c352a6aaa910aee24a309c7e373b5a0f53db4c82bed1450e289f84664ae0199",
+      "seed": 42,
+      "limit": 2048,
+      "strategy": "edit"
+    }
+  ],
+  "seed": 42,
+  "limit": 2048,
+  "public_before": {},
+  "input_tokens": 3574,
+  "output_tokens": 198,
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "elapsed": 6.797,
+  "instance_id": "django-31-slug-edges",
+  "purpose": "evaluation_only",
+  "manifest_hash": "1e1297f745a0c2ec5845b19182799bab5d1783f27c3af8a936b8b0d8001650c6",
+  "guidance_hash": "0690044bd8cb185421bbb40c9d120cc289c63b46a1833e194058b7bf8a352318"
+}

@@ -2056,6 +2056,7 @@ class RequestContext:
 
     # Process-local execution state, excluded from dataclass serialization.
     if TYPE_CHECKING:
+        _repair_selection: dict[str, Any] | None = field(init=False)
         _skill_read_versions: dict[str, tuple[Any, ...]] = field(init=False)
         _functional_skill_version: Any = field(init=False)
         allowed_tools: list[str] = field(init=False)
@@ -4442,6 +4443,22 @@ async def _persist_final_record(
     execution_budget = current_budget.get()
     if execution_budget is not None:
         record.llm["execution_budget"] = execution_budget.snapshot()
+    from forgeflow.experience.repair_store import enabled as repair_enabled
+
+    record.llm.pop("repair_signal", None)
+    if repair_enabled() and record.codeplane and not getattr(task, "_functional_eval", False):
+        from forgeflow.experience.outcome_labels import accepted_observation, observation
+
+        try:
+            signal = accepted_observation(record) or observation(record.codeplane, record.status,
+                                 bool(record.llm.get("evaluation_only")), record.intent)
+            if signal is not None and ctx.user_id and ctx.user_id != "anonymous":
+                record.llm["repair_signal"] = signal
+        except Exception:
+            logger.warning("Repair observation excluded for %s", record.run_id, exc_info=True)
+    if getattr(ctx, "_repair_selection", None) and record.codeplane:
+        from forgeflow.runtime.repair_context import finish
+        await finish(ctx, record)
     await persist_workspace_record(record)
 
     # Learning cannot change execution success or run another model in the user's budget.
@@ -4589,6 +4606,8 @@ async def _run_task(
             "procedure": trial_spec.get("procedure", []),
         }]
 
+    from forgeflow.runtime.repair_context import attach
+    ctx._repair_selection = await attach(ctx, task, run_id)
     pinned_skills = getattr(ctx, "_skill_read_versions", {})
     for selected in ctx.injected_skills:
         identity = (selected.get("version"), selected.get("content_hash"))
@@ -4951,6 +4970,8 @@ async def _run_task(
     # no key — the record is byte-identical for them.
     _continued_prov = _continued_context_provenance(task.context or {})
     _record_llm = dict(llm_meta) if llm_meta else {}
+    if ctx._repair_selection:
+        _record_llm["repair_selection"] = ctx._repair_selection
     if _continued_prov is not None:
         _record_llm["continued_context"] = _continued_prov
     # FF-R1 B1 (FF-G3) — record the mode that ACTUALLY produced the run.

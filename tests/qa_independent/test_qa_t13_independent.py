@@ -11,7 +11,7 @@ Covers:
   child reads ``None`` and ``evidence["no_prod_credentials"] is True``.
 * W5    QA-designed counterfactual: strip the native quota ⇒ a *memory* bomb is
   no longer killed by the quota (was ``quota_exceeded=="memory"``).
-* R2    no ``forgeflow.sandbox.real_isolation`` anchor ⇒ interlock R2 unresolved.
+* R2    no current runtime evidence ⇒ interlock R2 unresolved.
 
 Self-attest: v1 2026-10-03 — initial QA independent probe.
 """
@@ -179,17 +179,16 @@ def test_w5_memory_bomb_quota_counterfactual():
 
 
 # --------------------------------------------------------------------------- #
-# R2 — no real_isolation anchor ⇒ interlock R2 unresolved                       #
+# R2 — no active runtime evidence ⇒ interlock R2 unresolved                     #
 # --------------------------------------------------------------------------- #
-def test_r2_remains_unmet_no_real_isolation_anchor():
-    import importlib
+def test_r2_remains_unmet_without_real_isolation_evidence():
+    from forgeflow.sandbox.real_isolation import INTERLOCK_PROBE
 
-    with pytest.raises(ModuleNotFoundError):
-        importlib.import_module("forgeflow.sandbox.real_isolation")
+    assert INTERLOCK_PROBE()["ok"] is False
 
     status = pi.evaluate_interlock("qa-tenant-t13")
     r2 = next(r for r in status.requirements if r.requirement == "R2")
     assert r2.met is False
     assert "无证据" in r2.evidence
-    assert status.missing == [f"R{i}" for i in range(2, 9)]
+    assert status.missing == ["R2", "R4", "R7", "R8"]
     assert status.released is False

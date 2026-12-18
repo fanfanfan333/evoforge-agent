@@ -1,0 +1,63 @@
+{
+  "ids": [
+    "quix-bitcount",
+    "quix-bucketsort",
+    "quix-find_first_in_sorted",
+    "quix-find_in_sorted",
+    "quix-flatten",
+    "quix-gcd",
+    "quix-get_factors",
+    "quix-hanoi",
+    "quix-is_valid_parenthesization",
+    "quix-kheapsort",
+    "quix-knapsack",
+    "quix-kth",
+    "quix-lcs_length",
+    "quix-levenshtein",
+    "quix-lis",
+    "quix-longest_common_subsequence",
+    "quix-max_sublist_sum",
+    "quix-mergesort",
+    "quix-next_palindrome",
+    "quix-next_permutation",
+    "quix-pascal",
+    "quix-possible_change",
+    "quix-powerset",
+    "quix-quicksort",
+    "quix-rpn_eval",
+    "quix-shunting_yard",
+    "quix-sieve",
+    "quix-sqrt",
+    "quix-subsequences",
+    "quix-to_base",
+    "quix-wrap"
+  ],
+  "sha": "6c12ea86866d36f2202497a987c2ceb5a7941c46",
+  "revision": "4257f44b0ff1181dedaedee6a447e133219fcebf",
+  "dataset": "06e8cef574488bfef4a5b48c3b5e4f4535660adedbb529d3c505f43533c478c8",
+  "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+  "variants": "CDEF",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "seed": 42,
+  "limit": 1024,
+  "guidance": {
+    "C": [],
+    "D": [
+      "A visible assertion failed after editing."
+    ],
+    "E": [
+      "A visible assertion failed after editing.",
+      "Reproduce the failing assertion before editing. Trace the caller and test the boundary case together with the existing behavior."
+    ],
+    "F": [
+      "A visible assertion failed after editing.",
+      "Reproduce the failing assertion before editing. Trace the caller and test the boundary case together with the existing behavior.",
+      "Execution order: reproduce_first"
+    ]
+  },
+  "runner": "4282ac178e2878c441216233865d706aa3f3e1e3eba6f9fcb6f01d3768659e46",
+  "generator": "47098357d6033be1d141da3191af456b183e60607041ec03d98b5647232d16f5",
+  "purpose": "development",
+  "release_eligible": false,
+  "attempts": 1
+}

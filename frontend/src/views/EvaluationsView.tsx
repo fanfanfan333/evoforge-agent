@@ -1,4 +1,5 @@
 import { useEvaluationSummary } from '../api/hooks'
+import { RepairExperiments } from './RepairExperiments'
 
 export function EvaluationsView() {
   const q = useEvaluationSummary()
@@ -22,6 +23,7 @@ export function EvaluationsView() {
         </div>
       </div>
       <div className="page-body">
+        <RepairExperiments />
         <div className="kpi-strip">
           <div className="kpi">
             <span className="label">综合得分</span>

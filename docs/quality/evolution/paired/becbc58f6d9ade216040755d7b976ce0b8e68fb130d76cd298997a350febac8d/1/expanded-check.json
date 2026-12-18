@@ -1,0 +1,26 @@
+{
+  "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+  "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+  "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+  "patch_hash": "510e856ad7b7c31349cd90d7268a0aac1089145025a2125e369d25464432ed75",
+  "before": {
+    "test_bad_exit": "failed",
+    "test_missing_exit": "failed",
+    "test_no_result": "failed",
+    "test_existing": "passed",
+    "test_mixed_results": "passed"
+  },
+  "after": {
+    "test_bad_exit": "passed",
+    "test_missing_exit": "passed",
+    "test_no_result": "passed",
+    "test_existing": "passed",
+    "test_mixed_results": "failed"
+  },
+  "targets": [
+    "test_bad_exit",
+    "test_missing_exit",
+    "test_no_result"
+  ],
+  "outcome": "regression"
+}

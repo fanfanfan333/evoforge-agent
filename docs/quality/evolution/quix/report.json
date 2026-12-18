@@ -1,0 +1,330 @@
+{
+  "D": {
+    "total": 31,
+    "wins": [
+      "quix-next_permutation"
+    ],
+    "losses": [
+      "quix-is_valid_parenthesization"
+    ],
+    "missing": [
+      "quix-find_in_sorted",
+      "quix-kth"
+    ],
+    "regressions": [
+      "quix-find_first_in_sorted",
+      "quix-is_valid_parenthesization",
+      "quix-max_sublist_sum",
+      "quix-next_palindrome"
+    ],
+    "baseline": 0.41935483870967744,
+    "candidate": 0.41935483870967744,
+    "delta": null,
+    "ci95": null,
+    "allowed": false,
+    "groups": {
+      "C": {
+        "successes": 13,
+        "tokens": 14243,
+        "tokens_per_success": 1095.6153846153845,
+        "p95_seconds": 3.484
+      },
+      "D": {
+        "successes": 13,
+        "tokens": 14587,
+        "tokens_per_success": 1122.076923076923,
+        "p95_seconds": 3.812
+      }
+    },
+    "cases": {
+      "C": {
+        "quix-bitcount": "verified",
+        "quix-bucketsort": "verified",
+        "quix-find_first_in_sorted": "regression",
+        "quix-find_in_sorted": "unmeasured",
+        "quix-flatten": "verified",
+        "quix-gcd": "verified",
+        "quix-get_factors": "verified",
+        "quix-hanoi": "failed",
+        "quix-is_valid_parenthesization": "verified",
+        "quix-kheapsort": "verified",
+        "quix-knapsack": "failed",
+        "quix-kth": "unmeasured",
+        "quix-lcs_length": "verified",
+        "quix-levenshtein": "failed",
+        "quix-lis": "failed",
+        "quix-longest_common_subsequence": "regression",
+        "quix-max_sublist_sum": "regression",
+        "quix-mergesort": "failed",
+        "quix-next_palindrome": "regression",
+        "quix-next_permutation": "failed",
+        "quix-pascal": "verified",
+        "quix-possible_change": "failed",
+        "quix-powerset": "failed",
+        "quix-quicksort": "failed",
+        "quix-rpn_eval": "verified",
+        "quix-shunting_yard": "verified",
+        "quix-sieve": "verified",
+        "quix-sqrt": "regression",
+        "quix-subsequences": "failed",
+        "quix-to_base": "verified",
+        "quix-wrap": "failed"
+      },
+      "D": {
+        "quix-bitcount": "verified",
+        "quix-bucketsort": "verified",
+        "quix-find_first_in_sorted": "regression",
+        "quix-find_in_sorted": "unmeasured",
+        "quix-flatten": "verified",
+        "quix-gcd": "verified",
+        "quix-get_factors": "verified",
+        "quix-hanoi": "failed",
+        "quix-is_valid_parenthesization": "regression",
+        "quix-kheapsort": "verified",
+        "quix-knapsack": "failed",
+        "quix-kth": "unmeasured",
+        "quix-lcs_length": "verified",
+        "quix-levenshtein": "failed",
+        "quix-lis": "failed",
+        "quix-longest_common_subsequence": "failed",
+        "quix-max_sublist_sum": "regression",
+        "quix-mergesort": "failed",
+        "quix-next_palindrome": "regression",
+        "quix-next_permutation": "verified",
+        "quix-pascal": "verified",
+        "quix-possible_change": "failed",
+        "quix-powerset": "failed",
+        "quix-quicksort": "failed",
+        "quix-rpn_eval": "verified",
+        "quix-shunting_yard": "verified",
+        "quix-sieve": "verified",
+        "quix-sqrt": "failed",
+        "quix-subsequences": "failed",
+        "quix-to_base": "verified",
+        "quix-wrap": "failed"
+      }
+    }
+  },
+  "E": {
+    "total": 31,
+    "wins": [
+      "quix-max_sublist_sum",
+      "quix-next_permutation"
+    ],
+    "losses": [
+      "quix-is_valid_parenthesization",
+      "quix-pascal",
+      "quix-rpn_eval"
+    ],
+    "missing": [
+      "quix-find_in_sorted",
+      "quix-kth"
+    ],
+    "regressions": [
+      "quix-find_first_in_sorted",
+      "quix-is_valid_parenthesization",
+      "quix-longest_common_subsequence",
+      "quix-next_palindrome",
+      "quix-sqrt"
+    ],
+    "baseline": 0.41935483870967744,
+    "candidate": 0.3870967741935484,
+    "delta": null,
+    "ci95": null,
+    "allowed": false,
+    "groups": {
+      "C": {
+        "successes": 13,
+        "tokens": 14243,
+        "tokens_per_success": 1095.6153846153845,
+        "p95_seconds": 3.484
+      },
+      "E": {
+        "successes": 12,
+        "tokens": 15278,
+        "tokens_per_success": 1273.1666666666667,
+        "p95_seconds": 3.609
+      }
+    },
+    "cases": {
+      "C": {
+        "quix-bitcount": "verified",
+        "quix-bucketsort": "verified",
+        "quix-find_first_in_sorted": "regression",
+        "quix-find_in_sorted": "unmeasured",
+        "quix-flatten": "verified",
+        "quix-gcd": "verified",
+        "quix-get_factors": "verified",
+        "quix-hanoi": "failed",
+        "quix-is_valid_parenthesization": "verified",
+        "quix-kheapsort": "verified",
+        "quix-knapsack": "failed",
+        "quix-kth": "unmeasured",
+        "quix-lcs_length": "verified",
+        "quix-levenshtein": "failed",
+        "quix-lis": "failed",
+        "quix-longest_common_subsequence": "regression",
+        "quix-max_sublist_sum": "regression",
+        "quix-mergesort": "failed",
+        "quix-next_palindrome": "regression",
+        "quix-next_permutation": "failed",
+        "quix-pascal": "verified",
+        "quix-possible_change": "failed",
+        "quix-powerset": "failed",
+        "quix-quicksort": "failed",
+        "quix-rpn_eval": "verified",
+        "quix-shunting_yard": "verified",
+        "quix-sieve": "verified",
+        "quix-sqrt": "regression",
+        "quix-subsequences": "failed",
+        "quix-to_base": "verified",
+        "quix-wrap": "failed"
+      },
+      "E": {
+        "quix-bitcount": "verified",
+        "quix-bucketsort": "verified",
+        "quix-find_first_in_sorted": "regression",
+        "quix-find_in_sorted": "unmeasured",
+        "quix-flatten": "verified",
+        "quix-gcd": "verified",
+        "quix-get_factors": "verified",
+        "quix-hanoi": "failed",
+        "quix-is_valid_parenthesization": "regression",
+        "quix-kheapsort": "verified",
+        "quix-knapsack": "failed",
+        "quix-kth": "unmeasured",
+        "quix-lcs_length": "verified",
+        "quix-levenshtein": "failed",
+        "quix-lis": "failed",
+        "quix-longest_common_subsequence": "regression",
+        "quix-max_sublist_sum": "verified",
+        "quix-mergesort": "failed",
+        "quix-next_palindrome": "regression",
+        "quix-next_permutation": "verified",
+        "quix-pascal": "failed",
+        "quix-possible_change": "failed",
+        "quix-powerset": "failed",
+        "quix-quicksort": "failed",
+        "quix-rpn_eval": "failed",
+        "quix-shunting_yard": "verified",
+        "quix-sieve": "verified",
+        "quix-sqrt": "regression",
+        "quix-subsequences": "failed",
+        "quix-to_base": "verified",
+        "quix-wrap": "failed"
+      }
+    }
+  },
+  "F": {
+    "total": 31,
+    "wins": [
+      "quix-find_first_in_sorted",
+      "quix-mergesort",
+      "quix-next_palindrome",
+      "quix-next_permutation",
+      "quix-possible_change"
+    ],
+    "losses": [
+      "quix-bitcount",
+      "quix-gcd",
+      "quix-lcs_length",
+      "quix-pascal",
+      "quix-rpn_eval"
+    ],
+    "missing": [
+      "quix-find_in_sorted",
+      "quix-kth"
+    ],
+    "regressions": [
+      "quix-longest_common_subsequence",
+      "quix-max_sublist_sum"
+    ],
+    "baseline": 0.41935483870967744,
+    "candidate": 0.45161290322580644,
+    "delta": null,
+    "ci95": null,
+    "allowed": false,
+    "groups": {
+      "C": {
+        "successes": 13,
+        "tokens": 14243,
+        "tokens_per_success": 1095.6153846153845,
+        "p95_seconds": 3.484
+      },
+      "F": {
+        "successes": 14,
+        "tokens": 12392,
+        "tokens_per_success": 885.1428571428571,
+        "p95_seconds": 4.157
+      }
+    },
+    "cases": {
+      "C": {
+        "quix-bitcount": "verified",
+        "quix-bucketsort": "verified",
+        "quix-find_first_in_sorted": "regression",
+        "quix-find_in_sorted": "unmeasured",
+        "quix-flatten": "verified",
+        "quix-gcd": "verified",
+        "quix-get_factors": "verified",
+        "quix-hanoi": "failed",
+        "quix-is_valid_parenthesization": "verified",
+        "quix-kheapsort": "verified",
+        "quix-knapsack": "failed",
+        "quix-kth": "unmeasured",
+        "quix-lcs_length": "verified",
+        "quix-levenshtein": "failed",
+        "quix-lis": "failed",
+        "quix-longest_common_subsequence": "regression",
+        "quix-max_sublist_sum": "regression",
+        "quix-mergesort": "failed",
+        "quix-next_palindrome": "regression",
+        "quix-next_permutation": "failed",
+        "quix-pascal": "verified",
+        "quix-possible_change": "failed",
+        "quix-powerset": "failed",
+        "quix-quicksort": "failed",
+        "quix-rpn_eval": "verified",
+        "quix-shunting_yard": "verified",
+        "quix-sieve": "verified",
+        "quix-sqrt": "regression",
+        "quix-subsequences": "failed",
+        "quix-to_base": "verified",
+        "quix-wrap": "failed"
+      },
+      "F": {
+        "quix-bitcount": "failed",
+        "quix-bucketsort": "verified",
+        "quix-find_first_in_sorted": "verified",
+        "quix-find_in_sorted": "verified",
+        "quix-flatten": "verified",
+        "quix-gcd": "failed",
+        "quix-get_factors": "verified",
+        "quix-hanoi": "failed",
+        "quix-is_valid_parenthesization": "verified",
+        "quix-kheapsort": "verified",
+        "quix-knapsack": "failed",
+        "quix-kth": "failed",
+        "quix-lcs_length": "failed",
+        "quix-levenshtein": "failed",
+        "quix-lis": "failed",
+        "quix-longest_common_subsequence": "regression",
+        "quix-max_sublist_sum": "regression",
+        "quix-mergesort": "verified",
+        "quix-next_palindrome": "verified",
+        "quix-next_permutation": "verified",
+        "quix-pascal": "failed",
+        "quix-possible_change": "verified",
+        "quix-powerset": "failed",
+        "quix-quicksort": "failed",
+        "quix-rpn_eval": "failed",
+        "quix-shunting_yard": "verified",
+        "quix-sieve": "verified",
+        "quix-sqrt": "failed",
+        "quix-subsequences": "failed",
+        "quix-to_base": "verified",
+        "quix-wrap": "failed"
+      }
+    }
+  }
+}

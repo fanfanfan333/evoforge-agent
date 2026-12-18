@@ -504,11 +504,11 @@ def test_probe_fail_closed_when_capability_module_missing(monkeypatch):
     assert st.met is False, f"缺失模块不得判 met：{st}"
     assert st.evidence.strip(), "缺失时证据栏不得为空（无证据必须显式注明）"
 
-    # (2) 真实态 fail-closed：真实 R2–R8 模块缺失 ⇒ 锁死（不缩集）。
+    # (2) 缺少隔离、冻结集、真实灰度和效果证据时，自动发布必须锁定。
     monkeypatch.setattr(get_settings(), "evolution_auto_publish", True)
     real = pi.evaluate_interlock(_tenant())
     assert real.released is False
-    assert {"R2", "R3", "R4", "R5", "R6", "R7", "R8"} <= set(real.missing), real.missing
+    assert {"R2", "R4", "R7", "R8"} == set(real.missing), real.missing
     assert pi.auto_publish_permitted(_tenant()) is False
 
     # [局限] 下面注入 stub 模拟的“全满足态” ≠ 真实全满足态（真实 R2–R8 未落地，造不出 8/8）。

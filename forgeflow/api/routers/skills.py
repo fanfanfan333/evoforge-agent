@@ -1467,7 +1467,7 @@ async def promote(
             status_code=403,
             detail=f"role '{user.role}' cannot approve skills",
         )
-    actor = request.actor or user.user_id
+    actor = user.user_id
     try:
         version = await promote_candidate(
             candidate_id, actor, tenant_id=tenant, actor_role=user.role

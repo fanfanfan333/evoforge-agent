@@ -499,9 +499,7 @@ app.include_router(
     prefix="/skill-candidates",
     tags=["Skill Engineering"],
 )
-# INC46 T15 — publish interlock status (read-only GET /evolution/interlock;
-# the T06 Readiness surface's data source). Mapped by the additive
-# ("GET", "/evolution") RBAC entry → read:skills (no existing entry changed).
+# Publish readiness, owner-scoped experiments and administrator sandbox checks.
 app.include_router(evolution.router, prefix="/evolution", tags=["Evolution"])
 app.include_router(skill_insights.router, prefix="/skills", tags=["Skill Insights"])
 app.include_router(policies.router, prefix="/policies", tags=["Policies"])

@@ -923,6 +923,12 @@ async def delegate(args: dict[str, Any], ctx: Any) -> dict[str, Any]:
         "status": "running",
     }
     parent_task.context["llm_runtime"].setdefault("delegations", []).append(meta)
+    if getattr(parent_task, "_functional_eval", False):
+        task._functional_eval = True
+        meta["evaluation_only"] = True
+    if getattr(parent, "_repair_selection", None):
+        from forgeflow.runtime.repair_context import delegate
+        await delegate(parent, child, role, meta)
     record.llm = dict(meta)
     await get_workspace_store().save(WorkspaceRunRecord.from_run_record(record))
     await bus.emit(ctx.run_id, "run.delegation", dict(meta))

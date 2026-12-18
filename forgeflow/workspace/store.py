@@ -438,6 +438,23 @@ class PgWorkspaceStore(TenantScopedRepository):
                 record.updated_at,
                 json.dumps(record.detail, ensure_ascii=False),
             )
+            signal = record.llm.get("repair_signal")
+            if (signal and (record.status == "failed" and signal.get("label") != "verified"
+                            or record.status == "completed" and signal.get("label") == "verified")
+                    and not record.llm.get("evaluation_only")
+                    and record.actor_user_id and record.actor_user_id != "anonymous"):
+                from forgeflow.experience.repair_store import enabled, enqueue
+
+                if enabled():
+                    # A savepoint keeps an unavailable learner from rolling back the run.
+                    try:
+                        async with conn.transaction():
+                            await enqueue(conn, self.scope_key(record.tenant_id), record.actor_user_id,
+                                          record.parent_run_id or record.run_id, signal)
+                    except Exception:
+                        import logging
+
+                        logging.getLogger(__name__).warning("Repair outbox unavailable", exc_info=True)
         return record
 
     async def claim(self, record: WorkspaceRunRecord) -> bool:

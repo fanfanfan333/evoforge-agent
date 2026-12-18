@@ -122,6 +122,9 @@ async def create_version(
     version (pending/rejected included) so repeated staging can never reuse a
     semver — with the default ``None`` the historical bump path is unchanged.
     """
+    if publish and "learning_provenance" in spec:
+        from forgeflow.skills.publish_interlock import require_learned_release
+        await require_learned_release(tenant_id, spec)
     previous = await repo.get_version(tenant_id, skill.id, skill.current_version or "")
     old_spec = previous.spec if previous else {}
     diff = diff_specs(old_spec, spec)
@@ -173,6 +176,13 @@ async def rollback(
     if target is None:
         raise GovernanceError(f"version {to_version} not found", status_code=404)
 
+    if "learning_provenance" in target.spec:
+        from forgeflow.skills.publish_interlock import require_learned_release
+        if not getattr(target, "approved_by", None) or getattr(target, "release_state", "") in (
+            "pending_approval", "rejected", "canary", "rolled_back",
+        ):
+            raise GovernanceError("Rollback requires an approved stable version")
+        await require_learned_release(tenant_id, target.spec, rollback=True)
     current = await repo.get_version(tenant_id, skill_id, skill.current_version or "")
     diff = diff_specs(current.spec if current else {}, target.spec)
 

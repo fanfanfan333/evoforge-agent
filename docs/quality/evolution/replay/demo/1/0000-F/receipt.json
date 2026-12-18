@@ -1,0 +1,72 @@
+{
+  "sha": "88bf7a45aa9433ad7b1c6859172da61ef8b92ba1",
+  "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+  "contract_hash": "0ea2e0f98eae3eece1493e0bf70e9ea63d79bf836d3ea6662c6ce521a1f3c6de",
+  "patch_hash": "7f3bfd54a01e2a324c6a3aba66066ecdc72ad932555d267275ee286a90d024d4",
+  "before": {
+    "test_bad_exit": "failed",
+    "test_missing_exit": "failed",
+    "test_no_result": "failed",
+    "test_existing": "passed",
+    "test_mixed_results": "passed"
+  },
+  "after": {
+    "test_bad_exit": "passed",
+    "test_missing_exit": "passed",
+    "test_no_result": "passed",
+    "test_existing": "passed",
+    "test_mixed_results": "passed"
+  },
+  "targets": [
+    "test_bad_exit",
+    "test_missing_exit",
+    "test_no_result"
+  ],
+  "outcome": "verified",
+  "attempts": [
+    {
+      "input_tokens": 877,
+      "output_tokens": 574,
+      "prompt_hash": "1021356458142fe6ff23d8816eef78ebbeca00d54f4ff87aea8b1b0e30d0a1aa",
+      "seed": 42,
+      "limit": 2048,
+      "strategy": "edit",
+      "visible": {
+        "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+        "test_nonzero_exit_overrides_passed_structured_result": "failed",
+        "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+        "test_keep_existing_failure_precedence": "passed"
+      }
+    },
+    {
+      "input_tokens": 439,
+      "output_tokens": 34,
+      "prompt_hash": "b5fdbe3acaa127612eb725e54723b3f2a0de68f2d96274feb9f6dda1e4c371cd",
+      "seed": 43,
+      "limit": 2048,
+      "strategy": "entry_guard",
+      "visible": {
+        "test_exit_unavailable_even_if_stdout_reports_success": "passed",
+        "test_nonzero_exit_overrides_passed_structured_result": "passed",
+        "test_only_unknown_statuses_do_not_count_as_measured": "passed",
+        "test_keep_existing_failure_precedence": "passed"
+      }
+    }
+  ],
+  "seed": 42,
+  "limit": 2048,
+  "public_before": {
+    "test_exit_unavailable_even_if_stdout_reports_success": "failed",
+    "test_nonzero_exit_overrides_passed_structured_result": "failed",
+    "test_only_unknown_statuses_do_not_count_as_measured": "failed",
+    "test_keep_existing_failure_precedence": "passed"
+  },
+  "input_tokens": 1316,
+  "output_tokens": 608,
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "elapsed": 13.516,
+  "instance_id": "forgeflow-verdict-88bf7a4",
+  "purpose": "evaluation_only",
+  "manifest_hash": "0d0a42273cfbd653e9764946583e4e0d209d156c97ecfc6ba9743bf9861f8a57",
+  "guidance_hash": "d6992839d10b9e3addf26bda35b7dfa652f60673cbe177a978e3d86a0c32be18"
+}

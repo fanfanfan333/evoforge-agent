@@ -1,0 +1,116 @@
+{
+  "total": 1,
+  "wins": [],
+  "losses": [],
+  "missing": [],
+  "regressions": [],
+  "baseline": 0.0,
+  "candidate": 0.0,
+  "delta": 0.0,
+  "ci95": [
+    0.0,
+    0.0
+  ],
+  "allowed": false,
+  "groups": {
+    "C": {
+      "successes": 0,
+      "tokens": 4666,
+      "tokens_per_success": null,
+      "p95_seconds": 25.125
+    },
+    "F": {
+      "successes": 0,
+      "tokens": 1956,
+      "tokens_per_success": null,
+      "p95_seconds": 14.875
+    }
+  },
+  "cases": {
+    "C": {
+      "forgeflow-verdict-88bf7a4": "failed"
+    },
+    "F": {
+      "forgeflow-verdict-88bf7a4": "failed"
+    }
+  },
+  "version": "703c046fc1c486cada963f8bf2e2f8fefadfb72598e567112e6793df1b7c3cb0",
+  "ablation": {
+    "D": {
+      "total": 1,
+      "wins": [],
+      "losses": [],
+      "missing": [],
+      "regressions": [],
+      "baseline": 0.0,
+      "candidate": 0.0,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "allowed": false,
+      "groups": {
+        "C": {
+          "successes": 0,
+          "tokens": 4666,
+          "tokens_per_success": null,
+          "p95_seconds": 25.125
+        },
+        "D": {
+          "successes": 0,
+          "tokens": 4546,
+          "tokens_per_success": null,
+          "p95_seconds": 24.047
+        }
+      },
+      "cases": {
+        "C": {
+          "forgeflow-verdict-88bf7a4": "failed"
+        },
+        "D": {
+          "forgeflow-verdict-88bf7a4": "failed"
+        }
+      }
+    },
+    "E": {
+      "total": 1,
+      "wins": [],
+      "losses": [],
+      "missing": [],
+      "regressions": [],
+      "baseline": 0.0,
+      "candidate": 0.0,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "allowed": false,
+      "groups": {
+        "C": {
+          "successes": 0,
+          "tokens": 4666,
+          "tokens_per_success": null,
+          "p95_seconds": 25.125
+        },
+        "E": {
+          "successes": 0,
+          "tokens": 4594,
+          "tokens_per_success": null,
+          "p95_seconds": 29.64
+        }
+      },
+      "cases": {
+        "C": {
+          "forgeflow-verdict-88bf7a4": "failed"
+        },
+        "E": {
+          "forgeflow-verdict-88bf7a4": "failed"
+        }
+      }
+    }
+  },
+  "purpose": "development",
+  "release_eligible": false
+}

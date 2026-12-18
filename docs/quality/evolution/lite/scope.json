@@ -1,0 +1,27 @@
+{
+  "instance_id": "pallets__flask-4045",
+  "source": "https://raw.githubusercontent.com/pallets/flask/d8c37f43724cd9fb0870f77877b7c4c7e38a19e0/src/flask/blueprints.py",
+  "sha256": "4491da7637d5d262c95fb1992fccf5d8236a9608b8934e6f607821098436569c",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "symbol": "Blueprint.__init__",
+  "localization": "operator",
+  "purpose": "evaluation_only",
+  "C": {
+    "input_tokens": 346,
+    "output_tokens": 17,
+    "prompt_hash": "e6cff9afc9cbf227637f221c60d77926108cfb51656d356dc329b76f2f5a1da1",
+    "seed": 42,
+    "limit": 1024,
+    "mode": "prepend_guard",
+    "patch_hash": "dd6392db12a15ca29e2937c8ee9b66c422c59089783b64ab6f4b2c9529787ff1"
+  },
+  "F": {
+    "input_tokens": 381,
+    "output_tokens": 17,
+    "prompt_hash": "eb204f76464e5f92e1fb7ee1a4be2fa7b93302e06f85df03c75eadb872b6ae07",
+    "seed": 42,
+    "limit": 1024,
+    "mode": "prepend_guard",
+    "patch_hash": "8e905e75fc5ac8ccb8c01160900112cfd514cbb34a81ea18c65c3da59317d5d1"
+  }
+}

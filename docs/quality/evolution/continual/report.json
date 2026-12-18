@@ -1,0 +1,176 @@
+{
+  "outcomes": [
+    {
+      "Python/51": "verified",
+      "Python/52": "verified",
+      "Python/54": "failed",
+      "Python/57": "verified",
+      "Python/60": "verified",
+      "Python/62": "verified",
+      "Python/65": "verified",
+      "Python/66": "verified",
+      "Python/67": "verified",
+      "Python/68": "verified",
+      "Python/72": "verified",
+      "Python/74": "verified",
+      "Python/76": "unmeasured",
+      "Python/77": "verified",
+      "Python/78": "verified",
+      "Python/80": "verified",
+      "Python/81": "verified",
+      "Python/83": "failed",
+      "Python/86": "verified",
+      "Python/87": "verified",
+      "Python/91": "verified",
+      "Python/92": "verified",
+      "Python/95": "verified",
+      "Python/97": "verified",
+      "Python/99": "regression",
+      "Python/100": "verified",
+      "Python/103": "verified",
+      "Python/109": "verified",
+      "Python/115": "verified",
+      "Python/124": "failed"
+    },
+    {
+      "Python/51": "verified",
+      "Python/52": "verified",
+      "Python/54": "failed",
+      "Python/57": "verified",
+      "Python/60": "verified",
+      "Python/62": "verified",
+      "Python/65": "verified",
+      "Python/66": "verified",
+      "Python/67": "verified",
+      "Python/68": "verified",
+      "Python/72": "verified",
+      "Python/74": "verified",
+      "Python/76": "unmeasured",
+      "Python/77": "verified",
+      "Python/78": "verified",
+      "Python/80": "verified",
+      "Python/81": "verified",
+      "Python/83": "failed",
+      "Python/86": "verified",
+      "Python/87": "verified",
+      "Python/91": "verified",
+      "Python/92": "verified",
+      "Python/95": "verified",
+      "Python/97": "verified",
+      "Python/99": "regression",
+      "Python/100": "verified",
+      "Python/103": "verified",
+      "Python/109": "verified",
+      "Python/115": "verified",
+      "Python/124": "failed"
+    },
+    {
+      "Python/51": "verified",
+      "Python/52": "verified",
+      "Python/54": "failed",
+      "Python/57": "verified",
+      "Python/60": "verified",
+      "Python/62": "verified",
+      "Python/65": "verified",
+      "Python/66": "verified",
+      "Python/67": "verified",
+      "Python/68": "verified",
+      "Python/72": "verified",
+      "Python/74": "verified",
+      "Python/76": "unmeasured",
+      "Python/77": "verified",
+      "Python/78": "verified",
+      "Python/80": "verified",
+      "Python/81": "verified",
+      "Python/83": "failed",
+      "Python/86": "verified",
+      "Python/87": "verified",
+      "Python/91": "verified",
+      "Python/92": "verified",
+      "Python/95": "verified",
+      "Python/97": "verified",
+      "Python/99": "regression",
+      "Python/100": "verified",
+      "Python/103": "verified",
+      "Python/109": "verified",
+      "Python/115": "verified",
+      "Python/124": "failed"
+    }
+  ],
+  "fixed": {
+    "total": 30,
+    "wins": [
+      "Python/99"
+    ],
+    "losses": [
+      "Python/77",
+      "Python/87",
+      "Python/91",
+      "Python/115"
+    ],
+    "missing": [
+      "Python/76"
+    ],
+    "regressions": [
+      "Python/77",
+      "Python/91",
+      "Python/115"
+    ],
+    "baseline": 0.8333333333333334,
+    "candidate": 0.7333333333333333,
+    "delta": null,
+    "ci95": null,
+    "allowed": false
+  },
+  "comparisons": [
+    {
+      "total": 30,
+      "wins": [],
+      "losses": [],
+      "missing": [
+        "Python/76"
+      ],
+      "regressions": [
+        "Python/99"
+      ],
+      "baseline": 0.8333333333333334,
+      "candidate": 0.8333333333333334,
+      "delta": null,
+      "ci95": null,
+      "allowed": false
+    },
+    {
+      "total": 30,
+      "wins": [],
+      "losses": [],
+      "missing": [
+        "Python/76"
+      ],
+      "regressions": [
+        "Python/99"
+      ],
+      "baseline": 0.8333333333333334,
+      "candidate": 0.8333333333333334,
+      "delta": null,
+      "ci95": null,
+      "allowed": false
+    }
+  ],
+  "retention": {
+    "total": 30,
+    "wins": [],
+    "losses": [],
+    "missing": [
+      "Python/76"
+    ],
+    "regressions": [
+      "Python/99"
+    ],
+    "baseline": 0.8333333333333334,
+    "candidate": 0.8333333333333334,
+    "delta": null,
+    "ci95": null,
+    "allowed": false
+  },
+  "release_eligible": false
+}

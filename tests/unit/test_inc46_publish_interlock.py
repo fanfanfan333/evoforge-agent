@@ -245,22 +245,16 @@ def _drive_loop_to_regression_pass(monkeypatch) -> dict:
 def test_default_interlock_is_fully_locked_and_lists_every_missing_requirement():
     status = pi.evaluate_interlock(TENANT)
 
-    # 时效性注释（主理人登记 TODO，留 T34/T36 收口）：本用例（及 L~612 的 HTTP 版）
-    # 的 `missing`/`level1_missing` 等**时点快照**与当前实现进度耦合（R1 已 met、
-    # R2–R8 未落地）。T34/T36 收口时应改为**定向构造**（monkeypatch REQUIREMENTS
-    # 造确定态）以与实现进度解耦；本次保留快照为**有意的成本权衡**，非遗漏。
-    #
-    # INC46 T08 落地 R1（锚点 forgeflow.skills.candidate_gate，自检探针 ok）后，
-    # R1 已是**真实满足**；R2–R8 仍未落地 ⇒ 联锁依旧不得解除（fail-closed）。
-    assert status.released is False, "R1 已满足但 R2–R8 缺失 ⇒ 联锁仍不得解除"
+    # Real R1/R3/R5/R6 probes must pass. Missing execution evidence still blocks release.
+    assert status.released is False
     assert status.level1_open is False
     assert status.auto_publish_flag is False
-    assert status.missing == [f"R{i}" for i in range(2, 9)]
-    assert status.level1_missing == [f"R{i}" for i in range(2, 7)]
+    assert status.missing == ["R2", "R4", "R7", "R8"]
+    assert status.level1_missing == ["R2", "R4"]
     payload = status.to_dict()
     assert len(payload["requirements"]) == 8
     for item in payload["requirements"]:
-        met_expected = item["requirement"] == "R1"  # T08 已落地
+        met_expected = item["requirement"] in {"R1", "R3", "R5", "R6"}  # T08 已落地
         assert item["met"] is met_expected, item
         assert item["evidence"], "无证据必须注明，不得空证据栏"
         if not met_expected:
@@ -279,9 +273,10 @@ def test_unresolved_tenant_fails_closed_on_every_entry_point():
 
 
 def test_probe_fail_closed_when_capability_module_missing():
-    # R1 的锚点（forgeflow.skills.candidate_gate）已由 T08 落地；改用仍未落地的
-    # R2/T13 锚点验证「模块不存在 ⇒ fail-closed 未满足」这一不变式。
-    status = pi._probe_capability(pi.REQUIREMENTS[1])
+    from dataclasses import replace
+
+    missing = replace(pi.REQUIREMENTS[1], module="forgeflow.sandbox.missing_test_backend")
+    status = pi._probe_capability(missing)
     assert status.met is False
     assert "无证据" in status.evidence
     assert "T13" in status.evidence
@@ -561,8 +556,9 @@ async def test_approval_refused_while_level1_is_closed_and_lists_missing():
     assert exc.value.status_code == 403
     text = str(exc.value)
     assert "Level-1" in text
-    for req in ("R2", "R6"):
+    for req in ("R2", "R4"):
         assert req in text, "缺失项必须列出"
+    assert "R6" not in text
     assert skill.current_version == "1.0.0"
     latest = await pi.latest_decision(TENANT, SKILL_ID, staged.semver)
     assert latest == "pending", "未批准 ⇒ 状态保持 pending_approval"
@@ -623,11 +619,10 @@ def test_interlock_endpoint_over_http_reports_real_unmet_state():
     assert body["released"] is False, "不得空 200 冒充已解除"
     assert body["level1_open"] is False
     assert body["auto_publish_flag"] is False
-    # T08 已落地 R1；其余 R2–R8 仍缺失（真实态，非构造）。
-    assert body["missing"] == [f"R{i}" for i in range(2, 9)]
+    assert body["missing"] == ["R2", "R4", "R7", "R8"]
     assert len(body["requirements"]) == 8
     for r in body["requirements"]:
-        assert r["met"] is (r["requirement"] == "R1")
+        assert r["met"] is (r["requirement"] in {"R1", "R3", "R5", "R6"})
         assert r["evidence"]
 
 
