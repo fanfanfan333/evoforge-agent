@@ -1,6 +1,6 @@
 # Tutorial 5 — Author a custom tool
 
-**Goal:** add your own tool to ForgeFlow's MCP server and have agents pick it up
+**Goal:** add your own tool to EvoForge Agent's MCP server and have agents pick it up
 automatically. You'll write a tool, mount it, restart the server, and confirm
 agents can call it.
 
@@ -13,7 +13,7 @@ agents can call it.
 
 ## Concepts
 
-ForgeFlow exposes tools to agents over the
+EvoForge Agent exposes tools to agents over the
 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/):
 
 - The **MCP server** (`forgeflow/mcp/server/main.py`, port `8001`) is a
@@ -71,7 +71,7 @@ async def get_widget(widget_id: str) -> dict:
 > **Note:** return only JSON-serializable values (`dict`, `list`, `str`,
 > numbers). Tools that fetch **arbitrary URLs** must go through the SSRF guard —
 > see `scrape_url` in
-> [`search_tools.py`](https://github.com/JoelJohnsonThomas/forgeflow/blob/main/forgeflow/mcp/server/tools/search_tools.py)
+> [`search_tools.py`](https://github.com/fanfanfan333/evoforge-agent/blob/main/forgeflow/mcp/server/tools/search_tools.py)
 > and `forgeflow/security/ssrf_guard.py`.
 
 ## 2. Mount it on the server

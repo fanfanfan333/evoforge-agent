@@ -1,7 +1,7 @@
 # Tutorial 4 — Semantic memory
 
 **Goal:** store a few pieces of context and recall them by meaning (not keyword)
-using ForgeFlow's pgvector-backed memory.
+using EvoForge Agent's pgvector-backed memory.
 
 **Time:** ~10 minutes.
 
@@ -18,7 +18,7 @@ REP=$(curl -s http://localhost:8000/auth/login -H 'Content-Type: application/jso
 ## 1. Store some memories
 
 Each entry is text plus an optional `namespace` that scopes it (so one workflow
-can't recall another's data). ForgeFlow embeds the content on write.
+can't recall another's data). EvoForge Agent embeds the content on write.
 
 ```bash
 curl -s -X POST http://localhost:8000/memory/store \

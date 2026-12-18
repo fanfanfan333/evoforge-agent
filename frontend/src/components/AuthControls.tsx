@@ -84,13 +84,13 @@ function SignInDialog({ open, onClose }: { open: boolean; onClose: () => void })
   }
 
   return (
-    <PreviewDialog className="auth-overlay" label="登录 ForgeFlow" onClose={onClose}>
+    <PreviewDialog className="auth-overlay" label="登录 EvoForge Agent" onClose={onClose}>
       <div
         className="auth-dialog"
         aria-labelledby="auth-dialog-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 id="auth-dialog-title">登录 ForgeFlow</h2>
+        <h2 id="auth-dialog-title">登录 EvoForge Agent</h2>
         {pwdLoginOff ? (
           /* 已由服务端确认本部署未开放口令登录 —— 只给单点登录引导。 */
           <p className="auth-hint">

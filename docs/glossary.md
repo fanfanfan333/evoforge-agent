@@ -1,6 +1,6 @@
 # Glossary
 
-Plain-language definitions of the terms used across ForgeFlow. Each entry points
+Plain-language definitions of the terms used across EvoForge Agent. Each entry points
 to where the concept lives in the code or the deeper docs.
 
 ## Core workflow model
@@ -48,7 +48,7 @@ the scaffold workflows. **Dry runs still call the LLM and still cost money.**
 
 ## Tools & agents
 
-**MCP** — [Model Context Protocol](https://modelcontextprotocol.io/). ForgeFlow
+**MCP** — [Model Context Protocol](https://modelcontextprotocol.io/). EvoForge Agent
 exposes tools over an MCP server (`forgeflow/mcp/server/`, port `8001`) so agents
 call tools through a uniform interface and providers can be swapped without
 touching agent code.

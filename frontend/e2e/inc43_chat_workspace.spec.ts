@@ -4,7 +4,7 @@
  * 覆盖 P0-1 ~ P0-9 + 「首屏（聊天工作区 / 输入区）不含『任务』字样」：
  *   · P0-1 侧栏：「新任务」→「新对话」、「最近任务」→「最近对话」，且 5 个 `sidebar-nav-*`
  *     testid 逐字存在；`id/href/onSelect` 导航机制不变。
- *   · P0-2 Agent 头像行 `chat-agent-header`（`ForgeFlow Agent` + 副标题）。
+ *   · P0-2 Agent 头像行 `chat-agent-header`（`EvoForge Agent` + 副标题）。
  *   · P0-3 欢迎气泡 `chat-welcome`（逐字欢迎语）。
  *   · P0-4 用户气泡 `chat-user-message`（逐字原文）。
  *   · P0-5/P0-6 运行中轨迹：`chat-exec-trace` 默认 `open`、标题「正在处理你的诉求」、

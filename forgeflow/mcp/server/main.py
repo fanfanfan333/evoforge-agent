@@ -1,4 +1,4 @@
-"""ForgeFlow MCP Tool Server — authenticated, tenant-scoped HTTP transport.
+"""EvoForge Agent MCP Tool Server — authenticated, tenant-scoped HTTP transport.
 
 Usage:
   HTTP (production):  python -m forgeflow.mcp.server.main http
@@ -41,12 +41,12 @@ logger = logging.getLogger(__name__)
 
 # Main MCP server — compose all tool sub-routers
 mcp = FastMCP(
-    name="ForgeFlow Tool Server",
+    name="EvoForge Agent Tool Server",
     version="1.0.0",
     auth=MCPTokenVerifier(),
     middleware=[MCPAuthorization()],
     instructions=(
-        "This server exposes enterprise tools for ForgeFlow agents: "
+        "This server exposes enterprise tools for EvoForge Agent agents: "
         "web search, CRM management, email sending, and data enrichment."
     ),
 )

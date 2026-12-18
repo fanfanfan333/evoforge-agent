@@ -1,6 +1,6 @@
 # Architecture
 
-ForgeFlow orchestrates a **supervisor multi-agent system** behind a FastAPI
+EvoForge Agent orchestrates a **supervisor multi-agent system** behind a FastAPI
 service, with durable state in PostgreSQL and tools exposed over the Model
 Context Protocol (MCP). This page explains how the pieces fit together, with
 diagrams.

@@ -1,4 +1,4 @@
-# ForgeFlow Documentation
+# EvoForge Agent Documentation
 
 Start at the [project README](../README.md) for the overview and quickstart. This
 index links the deeper guides by what you're trying to do.
@@ -11,7 +11,7 @@ index links the deeper guides by what you're trying to do.
 - [Troubleshooting](troubleshooting.md) — 401s, port conflicts, slow startup, and other first-run issues
 - [Configuration reference](configuration.md) — every environment variable, with defaults
 
-## Using ForgeFlow
+## Using EvoForge Agent
 - [Tutorial 1 — Your first workflow](tutorials/01-first-workflow.md) · [2 — Offline with Ollama](tutorials/02-run-offline-with-ollama.md) · [3 — Stream & debug](tutorials/03-streaming-and-debugging.md) · [4 — Semantic memory](tutorials/04-semantic-memory.md)
 - [Examples](examples.md) — runnable patterns: API, programmatic, streaming, custom connectors/templates
 - [API reference](api-reference.md) — endpoints, auth requirements, roles, error semantics

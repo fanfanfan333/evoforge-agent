@@ -32,7 +32,7 @@ function DsNav() {
       <div className="inner">
         <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
           <Link to="/" className="brand">
-            <span className="brand-name">ForgeFlow</span>
+            <span className="brand-name">EvoForge Agent</span>
           </Link>
           <ul>
             <li><a href="/design-hub">索引</a></li>
@@ -54,7 +54,7 @@ function DsHero() {
   return (
     <section className="ds-hero">
       <div className="section-eyebrow">设计系统 · v1.0</div>
-      <h1>我们用来构建 ForgeFlow 的语言。</h1>
+      <h1>我们用来构建 EvoForge Agent 的语言。</h1>
       <p className="lede">
         Token、字体、组件、动效。同一套界面语言，供每个团队 —— 落地页、控制台、市场、文档、内部工具 ——
         组合使用。为高信息密度而优化，不带来视觉噪音；为操作者与工程师而设计；为凌晨两点的暗室而设计。
@@ -195,7 +195,7 @@ function TypeSection() {
         </TypeSpec>
         <TypeSpec lbl="正文 / 14" spec="geist · 400 · 1.55">
           <span style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--fg-secondary)', maxWidth: '56ch' }}>
-            ForgeFlow 编排贯穿整个业务的专职智能体团队 —— 具备人工介入审批、语义记忆与审计轨迹。
+            EvoForge Agent 编排贯穿整个业务的专职智能体团队 —— 具备人工介入审批、语义记忆与审计轨迹。
           </span>
         </TypeSpec>
         <TypeSpec lbl="说明 / 11" spec="jbmono · 500 · +12% · uppercase">

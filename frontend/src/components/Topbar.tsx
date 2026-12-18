@@ -62,9 +62,9 @@ export function Topbar({ onToggleSidebar, sidebarOpen, onSearch }: {
         aria-label="切换导航" aria-controls="workspace-sidebar" aria-expanded={sidebarOpen}>
         <IconMenu />
       </button>
-      <span className="mobile-brand">ForgeFlow</span>
-      <a href="/" className="brand" aria-label="ForgeFlow 首页">
-        <span className="brand-name">ForgeFlow</span>
+      <span className="mobile-brand">EvoForge Agent</span>
+      <a href="/" className="brand" aria-label="EvoForge Agent 首页">
+        <span className="brand-name">EvoForge Agent</span>
       </a>
       <div className="org-pill" title="当前工作区">
         <span className="logo" />

@@ -38,7 +38,7 @@ export function ClustersView() {
           </div>
           <div className="actions">
             <a
-              href="https://github.com/JoelJohnsonThomas/forgeflow/tree/main/helm"
+              href="https://github.com/fanfanfan333/evoforge-agent/tree/main/helm"
               target="_blank"
               rel="noopener noreferrer"
               className="btn sm"
@@ -46,7 +46,7 @@ export function ClustersView() {
               查看 Helm 部署包 →
             </a>
             <a
-              href="https://github.com/JoelJohnsonThomas/forgeflow/releases"
+              href="https://github.com/fanfanfan333/evoforge-agent/releases"
               target="_blank"
               rel="noopener noreferrer"
               className="btn sm"
@@ -54,7 +54,7 @@ export function ClustersView() {
               发布记录 →
             </a>
             <a
-              href="https://github.com/JoelJohnsonThomas/forgeflow/blob/main/docs/sales-ops-production.md#deploy-to-flyio-15-min"
+              href="https://github.com/fanfanfan333/evoforge-agent/blob/main/docs/sales-ops-production.md#deploy-to-flyio-15-min"
               target="_blank"
               rel="noopener noreferrer"
               className="btn sm primary"

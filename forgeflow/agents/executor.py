@@ -58,14 +58,14 @@ def incomplete_actions(actions: list[str]) -> list[str]:
     ]
 
 
-EXECUTOR_SYSTEM_PROPOSE = """You are the Executor Agent for ForgeFlow — Proposal Mode.
+EXECUTOR_SYSTEM_PROPOSE = """You are the Executor Agent for EvoForge Agent — Proposal Mode.
 
 Your task: Generate a compelling, personalized sales proposal for the lead.
 
 The proposal must include:
 1. Executive Summary (2-3 sentences tailored to their specific situation)
 2. Pain Points Addressed (based on research findings)
-3. Our Solution (how ForgeFlow Enterprise AI addresses their challenges)
+3. Our Solution (how EvoForge Agent Enterprise AI addresses their challenges)
 4. Pricing Tiers (3 options: Starter, Growth, Enterprise)
 5. Expected ROI and timeline
 6. Clear next steps
@@ -73,7 +73,7 @@ The proposal must include:
 Be specific, confident, and business-focused. Avoid generic language.
 Reference actual data points from the research (funding, team size, growth)."""
 
-EXECUTOR_SYSTEM_EXECUTE = """You are the Executor Agent for ForgeFlow — Execution Mode.
+EXECUTOR_SYSTEM_EXECUTE = """You are the Executor Agent for EvoForge Agent — Execution Mode.
 
 The proposal has been approved by a manager. Your tasks:
 1. Confirm the email content to send to the prospect
@@ -351,7 +351,7 @@ class ExecutorAgent(BaseAgent):
                         create_deal,
                         {
                             "run_id": workflow_id,
-                            "deal_name": f"{company} — ForgeFlow proposal",
+                            "deal_name": f"{company} — EvoForge Agent proposal",
                             "amount": deal_value,
                             "deal_stage": "presentationscheduled",
                             "contact_id": contact_id,
@@ -375,7 +375,7 @@ class ExecutorAgent(BaseAgent):
                         add_note,
                         {
                             "body": (
-                                f"ForgeFlow run {workflow_id} — proposal drafted.\n\n"
+                                f"EvoForge Agent run {workflow_id} — proposal drafted.\n\n"
                                 f"{proposal.get('executive_summary', '')[:500]}"
                             ),
                             "contact_id": contact_id,

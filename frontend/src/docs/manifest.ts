@@ -37,7 +37,7 @@ export const DOCS: DocEntry[] = [
   { slug: 'auth', file: 'auth.md', title: '认证', group: '参考', summary: '令牌、刷新轮换、MFA、OIDC、RBAC。' },
   { slug: 'testing', file: 'testing.md', title: '测试', group: '参考', summary: '如何运行与编写测试。' },
 
-  // Operations — running ForgeFlow for real.
+  // Operations — running EvoForge Agent for real.
   { slug: 'operations-backup-dr', file: 'operations/backup-dr.md', title: '备份与灾难恢复', group: '运维', summary: '备份、恢复、RPO/RTO 与灾难恢复手册。' },
   { slug: 'deployment-airgapped', file: 'deployment/AIRGAPPED.md', title: '离线（气隙）部署', group: '运维', summary: '离线打包工具。' },
 
@@ -56,10 +56,10 @@ export function prevNext(slug: string): { prev?: DocEntry; next?: DocEntry } {
   return { prev: DOCS[i - 1], next: DOCS[i + 1] }
 }
 
-const GH_BLOB = 'https://github.com/JoelJohnsonThomas/forgeflow/blob/main'
-const GH_RAW = 'https://raw.githubusercontent.com/JoelJohnsonThomas/forgeflow/main'
-const GH_EDIT = 'https://github.com/JoelJohnsonThomas/forgeflow/edit/main'
-const GH_ISSUES = 'https://github.com/JoelJohnsonThomas/forgeflow/issues/new'
+const GH_BLOB = 'https://github.com/fanfanfan333/evoforge-agent/blob/main'
+const GH_RAW = 'https://raw.githubusercontent.com/fanfanfan333/evoforge-agent/main'
+const GH_EDIT = 'https://github.com/fanfanfan333/evoforge-agent/edit/main'
+const GH_ISSUES = 'https://github.com/fanfanfan333/evoforge-agent/issues/new'
 
 /** "Edit this page" target on GitHub for a docs/ file. */
 export function editUrl(file: string): string {

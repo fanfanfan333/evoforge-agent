@@ -4,7 +4,7 @@ Short, honest answers. Where a feature isn't implemented, this page says so.
 
 ## General
 
-**What is ForgeFlow?**
+**What is EvoForge Agent?**
 An open-source platform for running **supervisor-orchestrated multi-agent
 workflows** in production — with human-in-the-loop approvals, semantic memory,
 cost controls, an immutable audit log, and a live operations console. It's built
@@ -19,7 +19,7 @@ on LangGraph, FastAPI, PostgreSQL (+ pgvector), and the Model Context Protocol
 Apache 2.0 ([LICENSE](../LICENSE)).
 
 **How is it different from LangGraph / CrewAI / n8n / Temporal?**
-ForgeFlow *uses* LangGraph as its execution core and adds the production layer on
+EvoForge Agent *uses* LangGraph as its execution core and adds the production layer on
 top: RBAC + audit, typed human approvals with escalation, per-run budget guards,
 an evaluation harness, enterprise connectors over MCP, and an operations console.
 It is code-first (Python), not a drag-and-drop builder — a visual graph editor is
@@ -38,7 +38,7 @@ so the `sales_ops` demo runs end to end with no HubSpot/Salesforce account.
 See [Tutorial 1 — Your first workflow](tutorials/01-first-workflow.md) (~15 min).
 
 **Is there a CLI?**
-**No unified CLI yet.** ForgeFlow is driven through the **REST API**
+**No unified CLI yet.** EvoForge Agent is driven through the **REST API**
 (`http://localhost:8000`, see [api-reference.md](api-reference.md)) and Docker
 Compose. There are purpose-built helper scripts in [`scripts/`](../scripts/):
 `run_demo.py`, `seed_db.py`, `marketplace.py`, `run_eval.py`,
@@ -76,7 +76,7 @@ Seeded demo users `rep-1` (role `sales_rep`, executes) and `manager-1` (role
 returns an access + refresh token pair. Dev login is gated by
 `DEV_LOGIN_ENABLED` — **turn it off in production**.
 
-**Does ForgeFlow support SSO?**
+**Does EvoForge Agent support SSO?**
 **OIDC, yes** (`POST /auth/oidc/exchange`, `OIDC_ENABLED=true`, RS256/JWKS
 verification with just-in-time provisioning). **SAML and SCIM are not
 implemented.** Do not assume them.
@@ -85,7 +85,7 @@ implemented.** Do not assume them.
 Yes — TOTP via `/auth/mfa/enroll` and `/auth/mfa/verify`.
 
 **Is it SOC 2 / HIPAA certified?**
-No. ForgeFlow provides security *controls* (RBAC, immutable audit log, encryption
+No. EvoForge Agent provides security *controls* (RBAC, immutable audit log, encryption
 at the database layer, GDPR-style erasure by trace ID) but carries **no
 compliance certification**. See [SECURITY.md](../SECURITY.md).
 

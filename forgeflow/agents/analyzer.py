@@ -18,7 +18,7 @@ from forgeflow.state.workflow_state import WorkflowState
 
 logger = logging.getLogger(__name__)
 
-ANALYZER_SYSTEM = """You are the Analyzer Agent for ForgeFlow.
+ANALYZER_SYSTEM = """You are the Analyzer Agent for EvoForge Agent.
 
 Your job is to score a sales lead and determine whether they are a good fit.
 

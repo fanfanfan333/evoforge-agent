@@ -36,7 +36,7 @@ function LandingNav() {
       <div className="wrap inner">
         <div className="row gap-6">
           <Link to="/" className="brand">
-            <span className="brand-name">ForgeFlow</span>
+            <span className="brand-name">EvoForge Agent</span>
           </Link>
           <ul>
             <li><a href="#platform">平台</a></li>
@@ -78,7 +78,7 @@ function Hero() {
           为<em>生产级 AI&nbsp;智能体</em>打造的操作系统。
         </h1>
         <p className="lede">
-          ForgeFlow 编排贯穿整个业务的专职智能体团队 —— 具备人工介入审批、语义记忆、亚秒级
+          EvoForge Agent 编排贯穿整个业务的专职智能体团队 —— 具备人工介入审批、语义记忆、亚秒级
           可观测性，以及能让安全团队真正签核的审计轨迹。
         </p>
         <div className="hero-cta">
@@ -90,7 +90,7 @@ function Hero() {
           </a>
           <a href="#architecture" className="btn">
             <span className="mono" style={{ color: 'var(--fg-muted)', fontSize: 11 }}>$</span>
-            docker compose up forgeflow
+            docker compose up -d
           </a>
         </div>
 
@@ -116,7 +116,7 @@ function Hero() {
       </div>
 
       <p className="sr-only">
-        插图：ForgeFlow 控制台展示一次销售运营工作流示例运行 —— 主控将任务分派给
+        插图：EvoForge Agent 控制台展示一次销售运营工作流示例运行 —— 主控将任务分派给
         研究员、分析器与执行器智能体，并在人工审批步骤处暂停。
       </p>
       <HeroStage />
@@ -135,7 +135,7 @@ function HeroStage() {
               <span /><span /><span />
             </div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--fg-muted)', marginLeft: 8 }}>
-              forgeflow.app/runs/wf_8K42n
+              /runs/wf_8K42n
             </div>
             <div style={{ marginLeft: 'auto', display: 'flex', gap: 8, alignItems: 'center' }}>
               <span className="status-bar">
@@ -504,7 +504,7 @@ function ObservabilityPreview() {
           <div className="preview-chrome">
             <div className="traffic"><span /><span /><span /></div>
             <span className="mono" style={{ color: 'var(--fg-muted)', fontSize: 11, marginLeft: 12 }}>
-              app.forgeflow.io · 控制台
+              EvoForge Agent · 控制台
             </span>
             <span className="status-bar" style={{ marginLeft: 'auto' }}>
               <span className="dot live" /> 12 次运行流式传输中
@@ -625,7 +625,7 @@ function PreviewGantt({ who, left, width, tone }: { who: string; left: string; w
 }
 
 function Developers() {
-  const code = `# pip install forgeflow
+  const code = `# pip install -e .
 from forgeflow import Workflow, Supervisor, Agent
 from forgeflow.tools import mcp
 
@@ -756,7 +756,7 @@ function Docs() {
     <section id="docs">
       <div className="wrap">
         <div className="section-eyebrow">文档 · v0.1.0 · 预发布</div>
-        <h2>交付、运维与扩展 ForgeFlow 所需的一切。</h2>
+        <h2>交付、运维与扩展 EvoForge Agent 所需的一切。</h2>
         <p className="sub">
           三条命令即可快速上手，提供完整的交互式接口文档，
           以及值班团队真正在用的生产运维手册。
@@ -816,8 +816,8 @@ function QuickstartAndChangelog() {
 
 function Quickstart() {
   const code = `# 1. clone + configure
-$ git clone https://github.com/JoelJohnsonThomas/forgeflow
-$ cp .env.example .env  # set API_SECRET_KEY (LLM: local Ollama)
+$ git clone https://github.com/fanfanfan333/evoforge-agent
+$ cd evoforge-agent && cp .env.example .env  # configure .env as in README
 
 # 2. boot the stack
 $ docker compose --profile migration run --rm migrate
@@ -867,7 +867,7 @@ $ curl -X POST http://localhost:8000/workflows/run \\
         <a href="/api/docs" target="_blank" rel="noopener noreferrer" className="btn sm">
           REST 参考
         </a>
-        <a href="https://github.com/JoelJohnsonThomas/forgeflow" target="_blank" rel="noopener noreferrer" className="btn ghost sm">
+        <a href="https://github.com/fanfanfan333/evoforge-agent" target="_blank" rel="noopener noreferrer" className="btn ghost sm">
           GitHub ↗
         </a>
       </div>
@@ -939,7 +939,7 @@ function Changelog() {
         ))}
       </div>
       <a
-        href="https://github.com/JoelJohnsonThomas/forgeflow/blob/main/CHANGELOG.md"
+        href="https://github.com/fanfanfan333/evoforge-agent/blob/main/CHANGELOG.md"
         target="_blank"
         rel="noopener noreferrer"
         style={{ marginTop: 'auto', paddingTop: 14, fontSize: 12, color: 'var(--blue-4)', textDecoration: 'none' }}
@@ -1274,8 +1274,8 @@ function PaintIcon() {
 
 function CallToAction() {
   const cliBlock = `# clone + boot
-$ git clone https://github.com/JoelJohnsonThomas/forgeflow
-$ cd forgeflow && cp .env.example .env
+$ git clone https://github.com/fanfanfan333/evoforge-agent
+$ cd evoforge-agent && cp .env.example .env
 
 # bring up the stack
 $ docker compose up
@@ -1299,7 +1299,7 @@ $ docker compose up
               <a href={CONSOLE_HREF} className="btn primary">
                 打开控制台 →
               </a>
-              <a href="https://github.com/JoelJohnsonThomas/forgeflow/discussions" target="_blank" rel="noopener noreferrer" className="btn">
+              <a href="https://github.com/fanfanfan333/evoforge-agent/issues" target="_blank" rel="noopener noreferrer" className="btn">
                 联系工程团队 →
               </a>
             </div>
@@ -1311,7 +1311,7 @@ $ docker compose up
   )
 }
 
-const GITHUB_REPO = 'https://github.com/JoelJohnsonThomas/forgeflow'
+const GITHUB_REPO = 'https://github.com/fanfanfan333/evoforge-agent'
 
 type FooterLink = { label: string; href: string; external?: boolean }
 
@@ -1364,7 +1364,7 @@ function Footer() {
         <div className="grid">
           <div>
             <Link to="/" className="brand">
-              <span className="brand-name">ForgeFlow</span>
+              <span className="brand-name">EvoForge Agent</span>
             </Link>
             <p style={{ marginTop: 14, maxWidth: '32ch' }}>
               为生产级 AI 智能体打造的操作系统。开放内核，Apache 2.0。
@@ -1389,10 +1389,10 @@ function Footer() {
         </div>
         <div className="hairline" style={{ marginTop: 40 }} />
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 18, fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.04em' }}>
-          <span>© 2026 ForgeFlow 实验室 · Apache 2.0</span>
+          <span>© 2026 EvoForge Agent 实验室 · Apache 2.0</span>
           <span>
             <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
-              github.com/JoelJohnsonThomas/forgeflow
+              github.com/fanfanfan333/evoforge-agent
             </a>
           </span>
         </div>

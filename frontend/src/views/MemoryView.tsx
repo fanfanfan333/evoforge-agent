@@ -23,7 +23,7 @@ export function MemoryView() {
               嵌入模型：text-embed-3-large ▾
             </button>
             <a
-              href="https://github.com/JoelJohnsonThomas/forgeflow/blob/main/forgeflow/api/routers/memory.py"
+              href="https://github.com/fanfanfan333/evoforge-agent/blob/main/forgeflow/api/routers/memory.py"
               target="_blank"
               rel="noopener noreferrer"
               className="btn sm primary"
@@ -171,7 +171,7 @@ function SampleResults() {
           <span className="ns">命名空间：销售/Stripe · 互动记录</span>
           <span className="sim">相似度 0.84</span>
         </div>
-        <div className="snippet">工程副总裁在高管晚宴上体验了 ForgeFlow，对收入运营自动化表现出兴趣。负责人：陈思。</div>
+        <div className="snippet">工程副总裁在高管晚宴上体验了 EvoForge Agent，对收入运营自动化表现出兴趣。负责人：陈思。</div>
         <div className="footer">
           <span className="badge">2026-02-08</span>
           <span className="badge">陈思</span>

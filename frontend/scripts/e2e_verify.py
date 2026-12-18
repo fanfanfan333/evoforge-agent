@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""ForgeFlow — repeatable browser E2E verification (Playwright, system Chrome).
+"""EvoForge Agent — repeatable browser E2E verification (Playwright, system Chrome).
 
 This is the *frozen* replacement for the ad-hoc Playwright snippets that used to
 be rewritten for every verification round. It is a black-box check of the running
@@ -270,7 +270,7 @@ def capture_route(page: Any, frontend: str, path: str, width: int, shot_dir: Pat
 # Main                                                                         #
 # --------------------------------------------------------------------------- #
 def main() -> int:
-    ap = argparse.ArgumentParser(description="ForgeFlow browser E2E verification")
+    ap = argparse.ArgumentParser(description="EvoForge Agent browser E2E verification")
     ap.add_argument("--backend", default="http://127.0.0.1:8010")
     ap.add_argument("--frontend", default="http://127.0.0.1:5173")
     ap.add_argument("--user", default="admin")
@@ -450,7 +450,7 @@ def main() -> int:
 
     # --- human summary -----------------------------------------------------
     print("=" * 72)
-    print("ForgeFlow E2E verification")
+    print("EvoForge Agent E2E verification")
     print(f"  backend  : {args.backend}  reachable={be_ok} ({be_detail})")
     print(f"  frontend : {args.frontend}  reachable={fe_ok} ({fe_detail})")
     print(f"  auth     : role={role} token={'yes' if token else 'NO'}")

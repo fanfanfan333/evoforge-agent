@@ -24,8 +24,8 @@ function DocsTopbar({ navOpen, onMenuToggle }: { navOpen: boolean; onMenuToggle:
         {/* INC34 — SVG line icons replace the `✕` / `☰` text glyphs. */}
         <span aria-hidden="true">{navOpen ? <IconClose width={14} height={14} /> : <IconMenu width={14} height={14} />}</span>
       </button>
-      <Link to="/" className="brand" aria-label="ForgeFlow 首页">
-        <span className="brand-name">ForgeFlow</span>
+      <Link to="/" className="brand" aria-label="EvoForge Agent 首页">
+        <span className="brand-name">EvoForge Agent</span>
         <span className="docs-tag">文档</span>
       </Link>
       <span className="docs-version" title="文档版本">v0.1.0</span>
@@ -34,7 +34,7 @@ function DocsTopbar({ navOpen, onMenuToggle }: { navOpen: boolean; onMenuToggle:
         <a href="/console">控制台</a>
         <Link to="/architecture">架构</Link>
         <a href="/api/docs">API 参考 ↗</a>
-        <a href="https://github.com/JoelJohnsonThomas/forgeflow" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://github.com/fanfanfan333/evoforge-agent" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </header>
   )
@@ -191,9 +191,9 @@ export function DocsIndexPage() {
     <DocsShell>
       <div className="doc-prose">
         <p className="doc-eyebrow">文档 · v0.1.0 · 预发布</p>
-        <h1>ForgeFlow 文档</h1>
+        <h1>EvoForge Agent 文档</h1>
         <p>
-          从安装、运维到扩展 ForgeFlow 的一切。初次使用？请从{' '}
+          从安装、运维到扩展 EvoForge Agent 的一切。初次使用？请从{' '}
           <Link to="/docs/$slug" params={{ slug: 'tutorials-first-workflow' }}>
             你的第一个工作流
           </Link>{' '}

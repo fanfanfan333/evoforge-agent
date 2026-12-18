@@ -124,7 +124,7 @@ function ForgeRootCause() {
       <span className="mono" style={{ color: 'var(--emerald-fg)' }}>~0.03%</span>，且不增加评审成本。
       <div style={{ marginTop: 8 }}>
         <a
-          href="https://github.com/JoelJohnsonThomas/forgeflow/discussions/categories/ideas"
+          href="https://github.com/fanfanfan333/evoforge-agent/issues"
           target="_blank"
           rel="noopener noreferrer"
           className="btn sm primary"

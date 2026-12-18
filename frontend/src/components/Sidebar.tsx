@@ -172,7 +172,7 @@ export function Sidebar({ active, onSelect, onNewChat, onNavigate }: SidebarProp
     <aside className="sidebar" id="workspace-sidebar" aria-label="主导航">
       <a className="sidebar-brand" href="/">
         <span className="brand-text">
-          <span className="brand-name">ForgeFlow</span>
+          <span className="brand-name">EvoForge Agent</span>
           <span className="brand-sub">多智能体协作空间</span>
         </span>
       </a>

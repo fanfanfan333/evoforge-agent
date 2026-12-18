@@ -35,7 +35,7 @@ def test_health_endpoint(client):
 def test_root_endpoint(client):
     response = client.get("/")
     assert response.status_code == 200
-    assert "ForgeFlow" in response.json().get("service", "")
+    assert response.json()["service"] == "EvoForge Agent"
 
 
 def test_docs_accessible(client):

@@ -1,12 +1,12 @@
 <div align="center">
 
-# ForgeFlow
+# EvoForge Agent
 
-### 多智能体协作 · 技能管理 · 文档与代码任务
+**Hermes-inspired** · 多智能体协作、技能复用与可验证的代码修复
 
 让任务从一句指令走向可检查、可追溯、可下载的结果。
 
-[![CI](https://github.com/fanfanfan333/forgeflow/actions/workflows/ci.yml/badge.svg)](https://github.com/fanfanfan333/forgeflow/actions/workflows/ci.yml)
+[![CI](https://github.com/fanfanfan333/evoforge-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/fanfanfan333/evoforge-agent/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-24292f?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![React](https://img.shields.io/badge/React-19-24292f?style=flat-square&logo=react&logoColor=white)](frontend/package.json)
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-24292f?style=flat-square)](forgeflow/graph/builder.py)
@@ -16,11 +16,15 @@
 
 </div>
 
-![ForgeFlow 实际运行的对话工作区](docs/images/conversation-live.png)
+参考 [Hermes Agent](https://github.com/NousResearch/hermes-agent) 从任务经验中提炼并复用技能的思路。EvoForge Agent 使用 LangGraph 编排任务，候选技能经评估和人工发布后才会用于新任务。[查看升级分支的代码修复与两轮学习实验](https://github.com/fanfanfan333/evoforge-agent/tree/codex/forgeflow-evolution-20261218#代码修复与经验学习)。
+
+> 项目原名 ForgeFlow。为兼容已有部署，Python 导入路径仍为 `forgeflow`，环境变量前缀保持不变。历史截图和实验回执保留原名。
+
+![改名前的对话工作区](docs/images/conversation-live.png)
 
 ## 项目介绍
 
-ForgeFlow 是一个多智能体任务平台：后端 Python + FastAPI + LangGraph，前端 React，工具调用走 MCP。用户上传文件、选技能、发任务，在一个工作区里看执行过程、校验结果和产物文件，也能接着历史对话继续做。
+EvoForge Agent 是一个多智能体任务平台：后端 Python + FastAPI + LangGraph，前端 React，工具调用走 MCP。用户上传文件、选技能、发任务，在一个工作区里看执行过程、校验结果和产物文件，也能接着历史对话继续做。
 
 让模型调用工具不难，难的是把执行做成可控的：技能不能是一段谁都能改的提示词，文件改完要能验证，高风险动作要有人批，不同租户的数据不能串。为此做了几个取舍。技能包导入后一律是草稿，评估通过、人工发布后才能被新任务使用；版本与内容哈希固定，恢复执行时对不上就停。智能体的工具调用统一过执行器，超时、熔断、重试与日志脱敏在一处收口；结果不确定的写操作不自动重试，宁可报未知也不假装成功。数据库用两个账户：迁移账户建表，运行账户权限受限并开强制行级安全，API 进程自己也绕不过租户隔离。
 
@@ -144,8 +148,8 @@ flowchart TB
 - 本地开发需要 Python 3.11+；前端建议使用 Node.js 22.12+。
 
 ```bash
-git clone https://github.com/fanfanfan333/forgeflow.git
-cd forgeflow
+git clone https://github.com/fanfanfan333/evoforge-agent.git
+cd evoforge-agent
 cp .env.example .env
 ```
 
@@ -157,7 +161,7 @@ Windows PowerShell 可用 `Copy-Item .env.example .env` 完成配置复制。
 | :--- | :--- |
 | `POSTGRES_PASSWORD` | 数据库迁移账户密码。 |
 | `POSTGRES_RUNTIME_PASSWORD` | 独立的低权限运行账户密码，不与迁移账户共用。 |
-| `API_SECRET_KEY` | 随机签名密钥，替换示例值。 |
+| `API_SECRET_KEY` / `MCP_SERVICE_SECRET` | 分别生成两个独立的随机密钥，每个至少 32 个字符。 |
 | `DEV_LOGIN_PASSWORD` | 本地演示登录密码，替换示例值。 |
 | `LLM_PROVIDER` | 真实任务使用 `ollama`；仅验证离线界面与流程时可用 `mock`。 |
 | `OLLAMA_BASE_URL` | 容器可以访问的 Ollama 地址。Docker Desktop 常用 `http://host.docker.internal:11434`。 |

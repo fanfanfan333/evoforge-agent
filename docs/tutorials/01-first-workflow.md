@@ -1,6 +1,6 @@
 # Tutorial 1 — Your first workflow
 
-**Goal:** boot ForgeFlow locally and run the production `sales_ops` workflow end
+**Goal:** boot EvoForge Agent locally and run the production `sales_ops` workflow end
 to end — trigger it as a sales rep, watch it pause for approval, approve it as a
 manager, and see the result in the console.
 
@@ -17,8 +17,8 @@ manager, and see the result in the console.
 ## 1. Configure
 
 ```bash
-git clone https://github.com/JoelJohnsonThomas/forgeflow
-cd forgeflow
+git clone https://github.com/fanfanfan333/evoforge-agent
+cd evoforge-agent
 cp .env.example .env
 ```
 

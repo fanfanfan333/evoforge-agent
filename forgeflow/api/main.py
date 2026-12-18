@@ -1,4 +1,4 @@
-"""ForgeFlow FastAPI application — app factory with lifespan management.
+"""EvoForge Agent FastAPI application — app factory with lifespan management.
 
 Startup:
   1. Initialize asyncpg connection pool
@@ -55,7 +55,7 @@ async def lifespan(app: FastAPI):
 
 @asynccontextmanager
 async def _application_lifespan(app: FastAPI):
-    logger.info("ForgeFlow API starting...")
+    logger.info("EvoForge Agent API starting...")
 
     # Startup observability (INC48 §7). Emitted from *inside* the running loop,
     # so ``event_loop`` is the authoritative loop class the server actually got —
@@ -277,7 +277,7 @@ async def _application_lifespan(app: FastAPI):
     except Exception as exc:  # noqa: BLE001 — housekeeping must never block startup
         logger.warning("workspace startup reconciliation skipped: %s", exc)
 
-    logger.info("ForgeFlow API ready")
+    logger.info("EvoForge Agent API ready")
     import asyncio
 
     from forgeflow.context.viking_sync import worker as viking_worker
@@ -292,7 +292,7 @@ async def _application_lifespan(app: FastAPI):
 
     await close_sessions()
 
-    logger.info("ForgeFlow API shutting down...")
+    logger.info("EvoForge Agent API shutting down...")
     if viking_task:
         viking_task.cancel()
         await asyncio.gather(viking_task, return_exceptions=True)
@@ -363,7 +363,7 @@ async def _build_event_consumer(settings: Settings, dispatcher: EventDispatcher)
 
 _settings_for_app = get_settings()
 app = FastAPI(
-    title="ForgeFlow API",
+    title="EvoForge Agent API",
     description="Multi-Agent Enterprise Workflow Orchestrator — LangGraph + MCP + A2A",
     version="0.1.0",
     lifespan=lifespan,
@@ -544,7 +544,7 @@ app.include_router(eval_router.router, prefix="/eval", tags=["Eval"])
 
 @app.get("/", include_in_schema=False)
 async def root():
-    return {"service": "ForgeFlow", "version": "0.1.0", "docs": "/docs"}
+    return {"service": "EvoForge Agent", "version": "0.1.0", "docs": "/docs"}
 
 
 @app.get("/health")
