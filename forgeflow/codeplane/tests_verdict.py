@@ -76,70 +76,39 @@ def _cases_from_stdout(stdout: str) -> list[str]:
     return seen
 
 
-def evaluate_test_output(
-    stdout: str,
-    exit_code: int | None,
-    cases: list[dict[str, Any]] | None = None,
-    *,
-    command: str = "",
-) -> TestResult:
-    """Review raw test output and return a :class:`TestResult`.
-
-    Args:
-        stdout: the raw test stdout.
-        exit_code: the test command's exit code (``None`` when it never ran).
-        cases: optional structured per-case results (``{"name", "outcome"}``); when
-            present they are authoritative over the stdout text.
-        command: the executed test command (echoed verbatim).
-
-    Returns:
-        A ``TestResult``. ``measured`` is ``False`` (and ``verdict`` is
-        ``"unmeasured"``) whenever no real count could be established — the
-        harness must then treat the result as NOT passed.
-    """
-    if cases:
+def evaluate_test_output(stdout: str, exit_code: int | None, cases: list[dict[str, Any]] | None=None, *, command: str='') -> TestResult:
+    if exit_code is None:
+        return TestResult(measured=False)
+    if cases is not None:
         passed = failed = errors = 0
         failed_cases: list[str] = []
         for case in cases:
-            outcome = str(case.get("outcome") or case.get("status") or "").strip().lower()
-            name = str(case.get("name") or case.get("id") or "").strip()
-            if outcome in ("passed", "pass", "ok", "success"):
+            outcome = str(case.get('outcome') or case.get('status') or '').strip().lower()
+            name = str(case.get('name') or case.get('id') or '').strip()
+            if outcome in ('passed', 'pass', 'ok', 'success'):
                 passed += 1
-            elif outcome in ("failed", "fail", "failure"):
+            elif outcome in ('failed', 'fail', 'failure'):
                 failed += 1
                 if name:
                     failed_cases.append(name)
-            elif outcome in ("error", "errored", "exception"):
+            elif outcome in ('error', 'errored', 'exception'):
                 errors += 1
                 if name:
                     failed_cases.append(name)
-        verdict = "failed" if (failed or errors) else "passed"
-        return TestResult(
-            passed=passed, failed=failed, errors=errors,
-            failed_cases=failed_cases, command=command, verdict=verdict, measured=True,
-        )
-
+        if passed + failed + errors == 0:
+            return TestResult(command=command, verdict='unmeasured', measured=False)
+        verdict = 'failed' if (failed or errors) or exit_code != 0 else 'passed'
+        return TestResult(passed=passed, failed=failed, errors=errors, failed_cases=failed_cases, command=command, verdict=verdict, measured=True)
     counts = _counts_from_stdout(stdout)
-    matched = counts["passed"] + counts["failed"] + counts["errors"] > 0
+    matched = counts['passed'] + counts['failed'] + counts['errors'] > 0
     if not matched:
-        # Nothing parseable ⇒ unmeasured. NOT a pass (AC-16).
-        return TestResult(command=command, verdict="unmeasured", measured=False)
-
+        return TestResult(command=command, verdict='unmeasured', measured=False)
     failed_cases = _cases_from_stdout(stdout)
-    failed_total = counts["failed"] + counts["errors"]
+    failed_total = counts['failed'] + counts['errors']
     if failed_total > 0:
-        verdict = "failed"
-    elif exit_code not in (0, None):
-        # A non-zero exit is never a pass, even when only "passed N" was seen.
-        verdict = "failed"
+        verdict = 'failed'
+    elif exit_code is not None and exit_code != 0:
+        verdict = 'failed'
     else:
-        verdict = "passed"
-    return TestResult(
-        passed=counts["passed"],
-        failed=counts["failed"],
-        errors=counts["errors"],
-        failed_cases=failed_cases,
-        command=command,
-        verdict=verdict,
-        measured=True,
-    )
+        verdict = 'passed'
+    return TestResult(passed=counts['passed'], failed=counts['failed'], errors=counts['errors'], failed_cases=failed_cases, command=command, verdict=verdict, measured=True)
