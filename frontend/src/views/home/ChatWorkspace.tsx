@@ -4,7 +4,7 @@ import { Link } from '@tanstack/react-router'
  *
  * 结构（对齐截图界面一）：
  *   `chat-workspace`
- *    ├─ `chat-agent-header`（🤖 低饱和头像 + `ForgeFlow Agent` + 副标题）
+ *    ├─ `chat-agent-header`（🤖 低饱和头像 + `EvoForge Agent` + 副标题）
  *    ├─ `chat-welcome`（逐字欢迎语）
  *    ├─ 角色建议 chips（`hero-chips` 无 testid，可自由处理；`to` 存在则是站内链接）
  *    └─ `chat-thread`（消息流：user turn / agent turn）
@@ -58,7 +58,7 @@ export function ChatWorkspace({
         </span>
         <span className="chat-agent-meta">
           <span className="chat-agent-name">{hasConversation ? thread.title : '今天，我们完成什么？'}</span>
-          <span className="chat-agent-sub">{hasConversation ? 'ForgeFlow · 智能体协作' : '从一个想法、一份文件，开始你的下一项工作'}</span>
+          <span className="chat-agent-sub">{hasConversation ? 'EvoForge Agent · 智能体协作' : '从一个想法、一份文件，开始你的下一项工作'}</span>
         </span>
       </header>
 

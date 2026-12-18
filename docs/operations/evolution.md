@@ -72,10 +72,12 @@ $id = (Get-Content "$dir/experiment.json" -Raw | ConvertFrom-Json).image
 python -m scripts.deliver_repair examples/evolution/verdict.json "$dir/0000-F/patch.diff" --image $id --tenant local --actor dry-run --repository demo/local --branch main --issue 1
 ```
 
-已创建的历史演练草稿可用以下命令重新验证。只读访问 GitHub，检查作者、Issue 关联、基线、草稿状态、父提交及整棵 Git 文件树。已关闭或已变更的草稿将拒绝复用。
+仓库更名后，可只读核对[历史草稿 PR #29](https://github.com/fanfanfan333/evoforge-agent/pull/29) 的提交与[原始交付回执](../quality/evolution/delivery.json)。旧审批摘要绑定原仓库名，不能用它授权新仓库上的操作。以下命令只比较提交 ID，不会创建 PR，也不会重新核验审批和草稿状态。
 
 ```powershell
-python -m scripts.deliver_repair examples/evolution/verdict.json "$dir/0000-F/patch.diff" --image $id --tenant forgeflow-replay --actor fanfanfan333 --repository fanfanfan333/forgeflow --branch codex/repair-replay-88bf7a4 --issue 28 --approve 4cb36ea48e7c40540ff0511d57e83217b3fdee425c4e4e0275f278501feb32de --verify-draft
+$receipt = Get-Content docs/quality/evolution/delivery.json -Raw | ConvertFrom-Json
+$ref = git ls-remote --exit-code https://github.com/fanfanfan333/evoforge-agent.git refs/pull/29/head
+if ($LASTEXITCODE -ne 0 -or ($ref -split '\s+')[0] -ne $receipt.commit) { throw 'Draft head changed' }
 ```
 
 ## 六组对照、持续学习和官方单题复现

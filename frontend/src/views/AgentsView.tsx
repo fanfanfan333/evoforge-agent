@@ -30,7 +30,7 @@ export function AgentsView() {
             <button className="btn sm" disabled title="筛选界面 —— 待接入真实查询参数">时间范围：60s ▾</button>
             <button className="btn sm" disabled title="筛选界面 —— 待接入真实查询参数">筛选：全部工作流 ▾</button>
             <a
-              href="https://github.com/JoelJohnsonThomas/forgeflow/blob/main/forgeflow/a2a/registry.py"
+              href="https://github.com/fanfanfan333/evoforge-agent/blob/main/forgeflow/a2a/registry.py"
               target="_blank"
               rel="noopener noreferrer"
               className="btn sm primary"

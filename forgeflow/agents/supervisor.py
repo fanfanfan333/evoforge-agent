@@ -20,7 +20,7 @@ from forgeflow.state.workflow_state import WorkflowState
 
 logger = logging.getLogger(__name__)
 
-SUPERVISOR_SYSTEM = """You are the Supervisor Agent for ForgeFlow, a sales operations AI system.
+SUPERVISOR_SYSTEM = """You are the Supervisor Agent for EvoForge Agent, a sales operations AI system.
 
 Your job is to coordinate a team of specialist agents to process sales leads:
 - researcher: Gathers web data about a company (funding, size, market)

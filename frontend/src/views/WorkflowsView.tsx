@@ -68,7 +68,7 @@ export function WorkflowsView() {
           </div>
           <div className="actions">
             <a
-              href="https://github.com/JoelJohnsonThomas/forgeflow/blob/main/docs/sales-ops-production.md"
+              href="https://github.com/fanfanfan333/evoforge-agent/blob/main/docs/sales-ops-production.md"
               target="_blank"
               rel="noopener noreferrer"
               className="btn sm"
@@ -76,7 +76,7 @@ export function WorkflowsView() {
               生产运行手册 →
             </a>
             <a
-              href="https://github.com/JoelJohnsonThomas/forgeflow/blob/main/forgeflow/workflows/sales_ops/pipeline.py"
+              href="https://github.com/fanfanfan333/evoforge-agent/blob/main/forgeflow/workflows/sales_ops/pipeline.py"
               target="_blank"
               rel="noopener noreferrer"
               className="btn sm primary"
@@ -194,7 +194,7 @@ function TemplateCard({ t }: { t: Template }) {
               {t.ctaPrimary}
             </button>
             <a
-              href="https://github.com/JoelJohnsonThomas/forgeflow/blob/main/docs/sales-ops-production.md"
+              href="https://github.com/fanfanfan333/evoforge-agent/blob/main/docs/sales-ops-production.md"
               target="_blank"
               rel="noopener noreferrer"
               className="btn sm"

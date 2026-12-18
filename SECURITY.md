@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-ForgeFlow is pre-1.0 and ships from `main`. Security fixes are applied to the
+EvoForge Agent is pre-1.0 and ships from `main`. Security fixes are applied to the
 latest release and to `main`; older tagged releases are not backported.
 
 | Version | Supported |
@@ -19,10 +19,10 @@ disclosure before a fix is available puts every deployment at risk.
 Instead, report privately via one of:
 
 1. **GitHub Private Security Advisory** (preferred) — open a draft advisory at
-   <https://github.com/JoelJohnsonThomas/forgeflow/security/advisories/new>.
+   <https://github.com/fanfanfan333/evoforge-agent/security/advisories/new>.
    This keeps the report private and lets us collaborate on a fix.
 2. **Email the maintainer** — if you cannot use GitHub advisories, email the
-   repository owner (see the GitHub profile of `@JoelJohnsonThomas`). Encrypt
+   repository owner (see the GitHub profile of `@fanfanfan333`). Encrypt
    with the maintainer's public key if one is published.
 
 Please include:
@@ -48,7 +48,7 @@ the advisory and `CHANGELOG.md` unless you prefer to remain anonymous.
 
 ## Scope
 
-In scope: the ForgeFlow application code (API, MCP tool server, agents,
+In scope: the EvoForge Agent application code (API, MCP tool server, agents,
 middleware, connectors, auth), its default Docker/Kubernetes/Helm/Terraform
 deployment manifests, and documented configuration.
 
@@ -61,7 +61,7 @@ checklist below).
 
 ## Hardening Checklist (operators)
 
-Before exposing ForgeFlow to untrusted traffic:
+Before exposing EvoForge Agent to untrusted traffic:
 
 - Set a strong `API_SECRET_KEY` (`openssl rand -hex 32`) — never a default.
 - Set `DEV_LOGIN_ENABLED=false` and front the API with an OIDC IdP

@@ -135,11 +135,11 @@ python -m scripts.repair_worker --demo --demo-suite django --repo $repo --image 
 | T10 回滚 | 测试库注入时间窗口和样本，5% → 25% → 100%。分别验证紧急停用和连续失败退化，第 29 条失败时保持观察，第 30 条触发退化回滚。两次演练均恢复稳定版，每次仅一条回滚记录 |
 | T11 对照 | 六组开发实验、两轮学习留出、官方单题已运行。B 缺少有效观测，未证明增益 |
 | T12 降级 | 后端单元测试与 T13/T15 独立 QA 合计 4667 通过、23 跳过、409 条警告，耗时 239.84 秒。新增只读交付测试后另跑修复相关测试 30 项通过。未对生产环境做故障注入 |
-| T13 交付 | Chromium 验证提交、下载与哈希、撤回。[Issue 28](https://github.com/fanfanfan333/forgeflow/issues/28) → [草稿 PR 29](https://github.com/fanfanfan333/forgeflow/pull/29)。本地批准后通过 Git 推送与 GitHub 连接器创建，重复生成复用同一提交，两次只读核验均匹配[完整文件树](delivery.json)。直接 REST 创建路径仍为模拟接口测试 |
+| T13 交付 | Chromium 验证提交、下载与哈希、撤回。[Issue 28](https://github.com/fanfanfan333/evoforge-agent/issues/28) → [草稿 PR 29](https://github.com/fanfanfan333/evoforge-agent/pull/29)。本地批准后通过 Git 推送与 GitHub 连接器创建，重复生成复用同一提交，两次只读核验均匹配[完整文件树](delivery.json)。直接 REST 创建路径仍为模拟接口测试 |
 
 12 月 18 日用空库迁移至 053，低权限应用账号运行 5 项集成测试，全部通过（59.62 秒）。[浏览器截图](browser.png)来自单独一次重跑，使用测试身份和模拟任务，调用实际 Worker、Ollama 和 Docker。该次 C 消耗 4,644 Token，F 消耗 1,924 Token。截图中的 4/8 指浏览器测试租户尚未预检时的状态。灰度测试使用另一个临时租户。
 
-另一次临时库演练接通代码审查角色，5 项测试通过，耗时 11.62 秒。模型读取差异消耗 324 个输入 Token 和 30 个输出 Token，未改动测试仓库。历史草稿 PR 的[远端检查](https://github.com/fanfanfan333/forgeflow/actions/runs/50202094596/job/154825660151)中，前端和数据库任务通过，历史版本的 `make check` 失败。本地分别对历史基线和草稿提交运行同一 Makefile 指定的 Ruff 检查，二者均在格式检查中报告 `forgeflow/skills/candidate_compiler.py:517`。远程摘要只标出失败步骤，未核实远端完整日志。该文件不在补丁允许范围内，保留草稿，未合并。升级分支的受管格式及类型检查通过。
+另一次临时库演练接通代码审查角色，5 项测试通过，耗时 11.62 秒。模型读取差异消耗 324 个输入 Token 和 30 个输出 Token，未改动测试仓库。历史草稿 PR 的[远端检查](https://github.com/fanfanfan333/evoforge-agent/actions/runs/50202094596/job/154825660151)中，前端和数据库任务通过，历史版本的 `make check` 失败。本地分别对历史基线和草稿提交运行同一 Makefile 指定的 Ruff 检查，二者均在格式检查中报告 `forgeflow/skills/candidate_compiler.py:517`。远程摘要只标出失败步骤，未核实远端完整日志。该文件不在补丁允许范围内，保留草稿，未合并。升级分支的受管格式及类型检查通过。
 
 后端回归命令如下，数据库集成测试环境见[运行手册](../../operations/evolution.md)和[测试入口](../../../tests/integration/test_repair_learning_pg.py)。
 

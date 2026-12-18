@@ -1,6 +1,6 @@
 # Tutorial 2 — Run fully offline with Ollama
 
-**Goal:** run ForgeFlow workflows against a **local** LLM — no external provider
+**Goal:** run EvoForge Agent workflows against a **local** LLM — no external provider
 key, no outbound calls to a model provider. This is the same path used for
 air-gapped deployments.
 
@@ -14,7 +14,7 @@ air-gapped deployments.
 
 ## 1. Pull the models
 
-ForgeFlow uses two model tiers — a cheap default and a stronger one for the
+EvoForge Agent uses two model tiers — a cheap default and a stronger one for the
 supervisor and the judge. The defaults are small enough to run on a laptop:
 
 ```bash
@@ -29,7 +29,7 @@ Confirm the daemon is reachable:
 curl -s http://localhost:11434/api/tags | jq '.models[].name'
 ```
 
-## 2. Point ForgeFlow at Ollama
+## 2. Point EvoForge Agent at Ollama
 
 In `.env`:
 

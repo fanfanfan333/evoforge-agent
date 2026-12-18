@@ -19,7 +19,7 @@ from forgeflow.state.workflow_state import WorkflowState
 
 logger = logging.getLogger(__name__)
 
-RESEARCHER_SYSTEM = """You are the Researcher Agent for ForgeFlow.
+RESEARCHER_SYSTEM = """You are the Researcher Agent for EvoForge Agent.
 
 Your mission: gather comprehensive intelligence about a sales lead's company.
 

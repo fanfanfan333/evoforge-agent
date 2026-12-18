@@ -35,7 +35,7 @@ function ArchTopbar() {
       <div className="inner">
         <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
           <Link to="/" className="brand">
-            <span className="brand-name">ForgeFlow</span>
+            <span className="brand-name">EvoForge Agent</span>
           </Link>
           <ul>
             <li><a href="/design-hub">索引</a></li>
@@ -61,7 +61,7 @@ function PageHeader() {
         <div className="section-eyebrow">系统</div>
         <h1 className="page-h1" style={{ marginTop: 8 }}>一次工作流的解剖。</h1>
         <p className="lede">
-          ForgeFlow 运行时的八幅可视化图 —— 从单次主控决策到多区域 Kubernetes 部署。
+          EvoForge Agent 运行时的八幅可视化图 —— 从单次主控决策到多区域 Kubernetes 部署。
           可将其作为安全审查、平台入职与容量规划的参考架构。
         </p>
         <p

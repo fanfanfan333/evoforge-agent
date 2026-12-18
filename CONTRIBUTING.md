@@ -1,12 +1,12 @@
-# Contributing to ForgeFlow
+# Contributing to EvoForge Agent
 
-Thanks for your interest in ForgeFlow. This document describes how to contribute code, docs, and ideas.
+Thanks for your interest in EvoForge Agent. This document describes how to contribute code, docs, and ideas.
 
 ## Quick start for contributors
 
 ```bash
-git clone https://github.com/JoelJohnsonThomas/ForgeFlow.git
-cd ForgeFlow
+git clone https://github.com/fanfanfan333/evoforge-agent.git
+cd evoforge-agent
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
@@ -17,7 +17,7 @@ pytest tests/unit -v
 
 ## Where to contribute
 
-Open a [GitHub issue](https://github.com/JoelJohnsonThomas/ForgeFlow/issues) before starting non-trivial work. See [ROADMAP.md](ROADMAP.md) for planned features — issues tagged `help wanted` and `good first issue` are open for community pickup.
+Open a [GitHub issue](https://github.com/fanfanfan333/evoforge-agent/issues) before starting non-trivial work. See [ROADMAP.md](ROADMAP.md) for planned features — issues tagged `help wanted` and `good first issue` are open for community pickup.
 
 ### Carryover from Phases 1-6 — open for pickup
 
@@ -88,7 +88,7 @@ Use the **Bug Report** issue template. Include:
 - Minimal reproduction (lead data, env vars, command)
 - Expected vs. actual behavior
 - Stack trace if any
-- ForgeFlow version (`pip show forgeflow`) and Python version
+- EvoForge Agent version (`pip show forgeflow`) and Python version
 
 ## Reporting security issues
 

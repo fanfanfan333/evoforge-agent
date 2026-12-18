@@ -1,12 +1,12 @@
 <div align="center">
 
-# ForgeFlow
+# EvoForge Agent
 
-**多智能体任务平台 · 可验证的代码修复 · 经验学习与技能复用**
+**Hermes-inspired** · 多智能体协作、技能复用与可验证的代码修复
 
 上传文档或提交代码任务，跟踪智能体的每一步操作，检查修改结果并下载产物。
 
-[![CI main](https://github.com/fanfanfan333/forgeflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fanfanfan333/forgeflow/actions/workflows/ci.yml)
+[![CI main](https://github.com/fanfanfan333/evoforge-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fanfanfan333/evoforge-agent/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-24292f?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![React](https://img.shields.io/badge/React-19-24292f?style=flat-square&logo=react&logoColor=white)](frontend/package.json)
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-24292f?style=flat-square)](forgeflow/graph/builder.py)
@@ -16,7 +16,11 @@
 
 </div>
 
-ForgeFlow 用 **FastAPI + LangGraph** 编排任务，**React** 展示执行过程、审批和产物，工具通过 **MCP** 接入。工作区支持延续历史对话，业务工作流支持多智能体分工。
+参考 [Hermes Agent](https://github.com/NousResearch/hermes-agent) 从任务经验中提炼并复用技能的思路。EvoForge Agent 使用 LangGraph 编排任务，候选技能经评估和人工发布后才会用于新任务。[经验学习实验](docs/quality/evolution/README.md)。
+
+> 项目原名 ForgeFlow。为兼容已有部署，Python 导入路径仍为 `forgeflow`，环境变量前缀保持不变。历史截图和实验回执保留原名。
+
+EvoForge Agent 用 **FastAPI + LangGraph** 编排任务，**React** 展示执行过程、审批和产物，工具通过 **MCP** 接入。工作区支持延续历史对话，业务工作流支持多智能体分工。
 
 | 使用场景 | 可以检查的结果 |
 | --- | --- |
@@ -28,9 +32,9 @@ ForgeFlow 用 **FastAPI + LangGraph** 编排任务，**React** 展示执行过�
 
 ### 从一次真实缺陷看修复流程
 
-ForgeFlow 的历史版本在测试进程异常退出或缺少有效结果时，可能把失败误判为成功。对同一份源码执行 5 项独立检查，原版有 3 项失败，基线修复后仍有 2 项失败，候选补丁通过全部 5 项。这个案例展示从发现错误到提交草稿 PR 的过程。
+EvoForge Agent 的历史版本在测试进程异常退出或缺少有效结果时，可能把失败误判为成功。对同一份源码执行 5 项独立检查，原版有 3 项失败，基线修复后仍有 2 项失败，候选补丁通过全部 5 项。这个案例展示从发现错误到提交草稿 PR 的过程。
 
-[缺陷定义](examples/evolution/verdict.json) → [生成补丁](docs/quality/evolution/replay/demo/1/0000-F/patch.diff) → [独立测试](docs/quality/evolution/replay/demo/1/0000-F/receipt.json) → [四组对照](docs/quality/evolution/replay/demo/1/report.json) → [草稿 PR #29](https://github.com/fanfanfan333/forgeflow/pull/29)
+[缺陷定义](examples/evolution/verdict.json) → [生成补丁](docs/quality/evolution/replay/demo/1/0000-F/patch.diff) → [独立测试](docs/quality/evolution/replay/demo/1/0000-F/receipt.json) → [四组对照](docs/quality/evolution/replay/demo/1/report.json) → [草稿 PR #29](https://github.com/fanfanfan333/evoforge-agent/pull/29)
 
 ### 历史经验能改善新任务吗？
 
@@ -64,7 +68,7 @@ Skill 将读取原文等只读步骤放到规划前执行，仍受父任务权�
 
 ## 界面预览
 
-![ForgeFlow 对话工作区中的真实模型回答与任务状态](docs/images/conversation-live.png)
+![改名前的对话工作区中的真实模型回答与任务状态](docs/images/conversation-live.png)
 
 [截图来源与运行环境](docs/images/README.md)
 
@@ -170,8 +174,8 @@ flowchart TB
 以下命令检出包含经验学习实验的分支。已有该版本代码时，直接进入仓库根目录，按需选择下列入口。
 
 ```bash
-git clone --branch codex/forgeflow-evolution-20261218 https://github.com/fanfanfan333/forgeflow.git
-cd forgeflow
+git clone --branch codex/forgeflow-evolution-20261218 https://github.com/fanfanfan333/evoforge-agent.git
+cd evoforge-agent
 ```
 
 ### 离线复核

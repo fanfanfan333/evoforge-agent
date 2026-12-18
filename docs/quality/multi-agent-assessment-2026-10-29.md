@@ -50,7 +50,7 @@ AutoGen group chat）的通用要求逐项核对：
 > 实现只读专家委派与 2–4 专家并行委派（事前校验、失败隔离、服务端预算），
 > 跨项目结果服务端派生交接；技能成对实测 20 案例 token 减少 29.8%（63,955 →
 > 44,904），单元测试 3572 通过；租户隔离、RBAC、审批与审计齐全。
-> 仓库：https://github.com/fanfanfan333/forgeflow
+> 仓库：https://github.com/fanfanfan333/evoforge-agent
 
 **不要写的话：**
 

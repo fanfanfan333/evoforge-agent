@@ -22,7 +22,7 @@ from forgeflow.bootstrap.runtime import (
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m forgeflow.bootstrap",
-        description="Start the ForgeFlow API on a Windows Selector event loop.",
+        description="Start the EvoForge Agent API on a Windows Selector event loop.",
     )
     parser.add_argument("--app", default=DEFAULT_APP, help="ASGI app import string")
     parser.add_argument("--host", default=DEFAULT_HOST)
