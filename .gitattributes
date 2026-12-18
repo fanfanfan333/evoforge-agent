@@ -26,6 +26,10 @@ docs/quality/evolution/**/*.png binary
 scripts/quix_evolution.py text eol=lf
 scripts/repair_*.py text eol=lf
 scripts/adaptive_*.py text eol=lf
+scripts/migration_*.py text eol=lf
+forgeflow/evaluation/migration_checks.py text eol=lf
+forgeflow/runtime/migration.py text eol=lf
+forgeflow/skills/import_migration.py text eol=lf
 scripts/operator_study.py text eol=lf
 forgeflow/experience/operator_learning.py text eol=lf
 forgeflow/experience/adaptive_repair.py text eol=lf

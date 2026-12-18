@@ -1,0 +1,533 @@
+{
+  "arms": [
+    "cold",
+    "first",
+    "learned",
+    "manual"
+  ],
+  "attempts": 2,
+  "code": {
+    "forgeflow/evaluation/migration_checks.py": "febf7d776ab6277759c001964262d977ac616a3e1dde368dc17772327803bd4e",
+    "forgeflow/evaluation/repair.py": "20b5150098efa58f00880757d66e808b15fb3f1d1bc3d70bd94cc99a66bcc8a2",
+    "forgeflow/runtime/migration.py": "45db45e6b16dfa97f289eeeb0ac98fb050eefeb5d53ad8d4006e081bc1920047",
+    "forgeflow/skills/import_migration.py": "0d31872efaf5bddc6dd3ea8930f50502a798e9ed489d33d578eed355d87047e6",
+    "scripts/migration_agent.py": "1bbb3f00779e10471a1b652f26c175ecc723e2b95255bcea022d8e5db456476d",
+    "scripts/migration_study.py": "a3a2a6fde30d5351ca022a9b4a4161eefe25b51850aa05bc2f9e58f8e7b616ed"
+  },
+  "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "objective": "Preserve every cold success, reduce model calls on reproduced held-out failures. Include failures. Report manual control separately.",
+  "release_eligible": false,
+  "seed": 42,
+  "test": [
+    {
+      "checks": {
+        "boundary": "from frozendict import frozendict as F\nassert len({F(a=1), F(a=1)})==1",
+        "load": "from frozendict import frozendict as F",
+        "use": "from frozendict import frozendict as F\nassert F(a=1)[\"a\"]==1"
+      },
+      "id": "frozendict@1.2",
+      "inputs": [
+        {
+          "module": "frozendict",
+          "name": "frozendict",
+          "prefix": "frozendict-1.2/",
+          "sha256": "774179f22db2ef8a106e9c38d4d1f8503864603db08de2e33be5b778230f6e45",
+          "url": "https://files.pythonhosted.org/packages/4e/55/a12ded2c426a4d2bee73f88304c9c08ebbdbadb82569ebdd6a0c007cfd08/frozendict-1.2.tar.gz",
+          "version": "1.2"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from more_itertools import chunked\nassert list(chunked([],2))==[]",
+        "load": "from more_itertools import chunked",
+        "use": "from more_itertools import chunked\nassert list(chunked([1,2,3],2))==[[1,2],[3]]"
+      },
+      "id": "more-itertools@4.1.0",
+      "inputs": [
+        {
+          "module": "more_itertools",
+          "name": "more-itertools",
+          "prefix": "",
+          "sha256": "11a625025954c20145b37ff6309cd54e39ca94f72f6bb9576d1195db6fa2442e",
+          "url": "https://files.pythonhosted.org/packages/4a/88/c28e2a2da8f3dc3a391d9c97ad949f2ea0c05198222e7e6af176e5bf9b26/more_itertools-4.1.0-py2-none-any.whl",
+          "version": "4.1.0"
+        },
+        {
+          "module": "six",
+          "name": "six",
+          "prefix": "",
+          "sha256": "8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254",
+          "url": "https://files.pythonhosted.org/packages/d9/5a/e7c31adbe875f2abbb91bd84cf2dc52d792b5a01506781dbcf25c91daf11/six-1.16.0-py2.py3-none-any.whl",
+          "version": "1.16.0"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "import yaml\nassert yaml.safe_load(\"[]\")==[]",
+        "load": "import yaml",
+        "use": "import yaml\nassert yaml.safe_load(\"n: 4\")=={\"n\":4}"
+      },
+      "id": "PyYAML@3.13",
+      "inputs": [
+        {
+          "module": "yaml",
+          "name": "PyYAML",
+          "prefix": "PyYAML-3.13/lib3/",
+          "sha256": "3ef3092145e9b70e3ddd2c7ad59bdd0252a94dfe3949721633e41344de00a6bf",
+          "url": "https://files.pythonhosted.org/packages/9e/a3/1d13970c3f36777c583f136c136f804d70f500168edc1edea6daa7200769/PyYAML-3.13.tar.gz",
+          "version": "3.13"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from urllib3.util import parse_url\nassert parse_url(\"/foo\").host is None",
+        "load": "from urllib3.util import parse_url",
+        "use": "from urllib3.util import parse_url\nassert parse_url(\"https://example.org:443/foo\").port==443"
+      },
+      "id": "urllib3@1.22",
+      "inputs": [
+        {
+          "module": "urllib3",
+          "name": "urllib3",
+          "prefix": "",
+          "sha256": "06330f386d6e4b195fbfc736b297f58c5a892e4440e54d294d7004e3a9bbea1b",
+          "url": "https://files.pythonhosted.org/packages/63/cb/6965947c13a94236f6d4b8223e21beb4d576dc72e8130bd7880f600839b8/urllib3-1.22-py2.py3-none-any.whl",
+          "version": "1.22"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from jinja2.sandbox import SandboxedEnvironment as E\nassert E().from_string(\"{{ name }}\").render()==\"\"",
+        "load": "from jinja2.sandbox import SandboxedEnvironment as E",
+        "use": "from jinja2.sandbox import SandboxedEnvironment as E\nassert E().from_string(\"{{ n + 1 }}\").render(n=3)==\"4\""
+      },
+      "id": "Jinja2@2.10",
+      "inputs": [
+        {
+          "module": "jinja2",
+          "name": "Jinja2",
+          "prefix": "",
+          "sha256": "74c935a1b8bb9a3947c50a54766a969d4846290e1e788ea44c1392163723c3bd",
+          "url": "https://files.pythonhosted.org/packages/7f/ff/ae64bacdfc95f27a016a7bed8e8686763ba4d277a78ca76f32659220a731/Jinja2-2.10-py2.py3-none-any.whl",
+          "version": "2.10"
+        },
+        {
+          "module": "markupsafe",
+          "name": "markupsafe",
+          "prefix": "MarkupSafe-2.0.1/src/",
+          "sha256": "594c67807fb16238b30c44bdf74f36c02cdf22d1c8cda91ef8a0ed8dabf5620a",
+          "url": "https://files.pythonhosted.org/packages/bf/10/ff66fea6d1788c458663a84d88787bae15d45daa16f6b3ef33322a51fc7e/MarkupSafe-2.0.1.tar.gz",
+          "version": "2.0.1"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from tabulate import tabulate\nassert tabulate([])==\"\"",
+        "load": "from tabulate import tabulate",
+        "use": "from tabulate import tabulate\nassert \"alice\" in tabulate([[\"alice\",3]])"
+      },
+      "id": "tabulate@0.8.3",
+      "inputs": [
+        {
+          "module": "tabulate",
+          "name": "tabulate",
+          "prefix": "tabulate-0.8.3/",
+          "sha256": "8af07a39377cee1103a5c8b3330a421c2d99b9141e9cc5ddd2e3263fea416943",
+          "url": "https://files.pythonhosted.org/packages/c2/fd/202954b3f0eb896c53b7b6f07390851b1fd2ca84aa95880d7ae4f434c4ac/tabulate-0.8.3.tar.gz",
+          "version": "0.8.3"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from bs4 import BeautifulSoup as B\nassert B(\"\",\"html.parser\").find(\"p\") is None",
+        "load": "from bs4 import BeautifulSoup as B",
+        "use": "from bs4 import BeautifulSoup as B\nassert B(\"<b>hello</b>\",\"html.parser\").find(\"b\").text==\"hello\""
+      },
+      "id": "beautifulsoup4@4.6.0",
+      "inputs": [
+        {
+          "module": "bs4",
+          "name": "beautifulsoup4",
+          "prefix": "",
+          "sha256": "11a9a27b7d3bddc6d86f59fb76afb70e921a25ac2d6cc55b40d072bd68435a76",
+          "url": "https://files.pythonhosted.org/packages/9e/d4/10f46e5cfac773e22707237bfcd51bbffeaf0a576b0a847ec7ab15bd7ace/beautifulsoup4-4.6.0-py3-none-any.whl",
+          "version": "4.6.0"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "import html5lib\nassert html5lib.parseFragment(\"\").tag==\"DOCUMENT_FRAGMENT\"",
+        "load": "import html5lib",
+        "use": "import html5lib\nassert html5lib.parse(\"<p>abc\").tag.endswith(\"html\")"
+      },
+      "id": "html5lib@0.999999999",
+      "inputs": [
+        {
+          "module": "html5lib",
+          "name": "html5lib",
+          "prefix": "",
+          "sha256": "b8934484cf22f1db684c0fae27569a0db404d0208d20163fbf51cc537245d008",
+          "url": "https://files.pythonhosted.org/packages/f7/71/a96f36d34394bcfff9fb54bfe0aa72cc5b4ff2f803e5728645aef38f7aee/html5lib-0.999999999-py2.py3-none-any.whl",
+          "version": "0.999999999"
+        },
+        {
+          "module": "six",
+          "name": "six",
+          "prefix": "",
+          "sha256": "8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254",
+          "url": "https://files.pythonhosted.org/packages/d9/5a/e7c31adbe875f2abbb91bd84cf2dc52d792b5a01506781dbcf25c91daf11/six-1.16.0-py2.py3-none-any.whl",
+          "version": "1.16.0"
+        },
+        {
+          "module": "webencodings",
+          "name": "webencodings",
+          "prefix": "",
+          "sha256": "a0af1213f3c2226497a97e2b3aa01a7e4bee4f403f95be16fc9acd2947514a78",
+          "url": "https://files.pythonhosted.org/packages/f4/24/2a3e3df732393fed8b3ebf2ec078f05546de641fe1b667ee316ec1dcf3b7/webencodings-0.5.1-py2.py3-none-any.whl",
+          "version": "0.5.1"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from boltons.iterutils import chunked\nassert chunked([],3)==[]",
+        "load": "from boltons.iterutils import chunked",
+        "use": "from boltons.iterutils import chunked\nassert chunked([1,2,3],2)==[[1,2],[3]]"
+      },
+      "id": "boltons@17.2.0",
+      "inputs": [
+        {
+          "module": "boltons",
+          "name": "boltons",
+          "prefix": "",
+          "sha256": "1d8d6fca01680ea8325e12e8497348d4c4d9c0e48f6bd221b1d183d325f54119",
+          "url": "https://files.pythonhosted.org/packages/b3/16/8da12511d879007dbd0755b2721b2264d3c1ec1023b0139bc31e933329e1/boltons-17.2.0-py2.py3-none-any.whl",
+          "version": "17.2.0"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from ordered_set import OrderedSet as S\nassert len(S())==0",
+        "load": "from ordered_set import OrderedSet as S",
+        "use": "from ordered_set import OrderedSet as S\nassert list(S([3,1,3]))==[3,1]"
+      },
+      "id": "ordered-set@2.0.2",
+      "inputs": [
+        {
+          "module": "ordered_set",
+          "name": "ordered-set",
+          "prefix": "ordered-set-2.0.2/",
+          "sha256": "942cad5d7d5b0760d5cbe93dfb385ac2ed402ca1d48c9f4e102d7d5cce3a90eb",
+          "url": "https://files.pythonhosted.org/packages/c3/1c/4ddba479a75369b31655e295463bc37e5f84acb4fa7f34548946ff0160e3/ordered-set-2.0.2.tar.gz",
+          "version": "2.0.2"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from cachetools import LRUCache\nassert len(LRUCache(1))==0",
+        "load": "from cachetools import LRUCache",
+        "use": "from cachetools import LRUCache\nc=LRUCache(1);c[1]=3;c[2]=4;assert 1 not in c and c[2]==4"
+      },
+      "id": "cachetools@2.0.1",
+      "inputs": [
+        {
+          "module": "cachetools",
+          "name": "cachetools",
+          "prefix": "",
+          "sha256": "4319bbb78172e7bcf99423e1ecd6914b32336ccfe97d2058ffe62e641a7f3abe",
+          "url": "https://files.pythonhosted.org/packages/ac/e8/5492fd5ada0b05a1bc485bcb634b559acdec59383eef5c4203b5e22be296/cachetools-2.0.1-py2.py3-none-any.whl",
+          "version": "2.0.1"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "import toolz\nassert toolz.first([False]) is False",
+        "load": "import toolz",
+        "use": "import toolz\nassert list(toolz.unique([3,2,3]))==[3,2]"
+      },
+      "id": "toolz@0.9.0",
+      "inputs": [
+        {
+          "module": "toolz",
+          "name": "toolz",
+          "prefix": "toolz-0.9.0/",
+          "sha256": "929f0a7ea7f61c178bd951bdae93920515d3fbdbafc8e6caf82d752b9b3b31c9",
+          "url": "https://files.pythonhosted.org/packages/14/d0/a73c15bbeda3d2e7b381a36afb0d9cd770a9f4adc5d1532691013ba881db/toolz-0.9.0.tar.gz",
+          "version": "0.9.0"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "import funcy\nassert funcy.first([]) is None",
+        "load": "import funcy",
+        "use": "import funcy\nassert list(funcy.distinct([2,1,2]))==[2,1]"
+      },
+      "id": "funcy@1.10",
+      "inputs": [
+        {
+          "module": "funcy",
+          "name": "funcy",
+          "prefix": "funcy-1.10/",
+          "sha256": "215c95e81142d831a0a71a84777268ce852b57e87582c743c662514b85be6bcd",
+          "url": "https://files.pythonhosted.org/packages/90/1c/87da25f2ca977970ff36dd796b1759b23cadf5b7399decbcca59cd608588/funcy-1.10.tar.gz",
+          "version": "1.10"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from pyparsing import Word, nums\nassert list(Word(nums).scanString(\"abc\"))==[]",
+        "load": "from pyparsing import Word, nums",
+        "use": "from pyparsing import Word, nums\nassert Word(nums).parseString(\"123abc\")[0]==\"123\""
+      },
+      "id": "pyparsing@2.2.0",
+      "inputs": [
+        {
+          "module": "pyparsing",
+          "name": "pyparsing",
+          "prefix": "",
+          "sha256": "fee43f17a9c4087e7ed1605bd6df994c6173c1e977d7ade7b651292fab2bd010",
+          "url": "https://files.pythonhosted.org/packages/6a/8a/718fd7d3458f9fab8e67186b00abdd345b639976bc7fb3ae722e1b026a50/pyparsing-2.2.0-py2.py3-none-any.whl",
+          "version": "2.2.0"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from voluptuous import Schema\nassert Schema({})({})=={}",
+        "load": "from voluptuous import Schema",
+        "use": "from voluptuous import Schema\nassert Schema({\"a\":int})({\"a\":2})=={\"a\":2}"
+      },
+      "id": "voluptuous@0.11.1",
+      "inputs": [
+        {
+          "module": "voluptuous",
+          "name": "voluptuous",
+          "prefix": "",
+          "sha256": "6bbbe83a509d948230e9f921ba2e75173590be988eeb446dbe7a54268bef4da8",
+          "url": "https://files.pythonhosted.org/packages/f5/09/a0e20a0bd743131e237128bad3a4f83b283f70c032b7e7c0f06baf7f6862/voluptuous-0.11.1-py2.py3-none-any.whl",
+          "version": "0.11.1"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from marshmallow import fields\nassert fields.Integer(allow_none=True).deserialize(None) is None",
+        "load": "from marshmallow import fields",
+        "use": "from marshmallow import fields\nassert fields.Integer().deserialize(\"34\")==34"
+      },
+      "id": "marshmallow@2.15.3",
+      "inputs": [
+        {
+          "module": "marshmallow",
+          "name": "marshmallow",
+          "prefix": "",
+          "sha256": "c231784b5a5d2b26e50c90f3038004a3552ec27658cde6e0a5a7279d0c5a8e26",
+          "url": "https://files.pythonhosted.org/packages/bd/c0/b176d4bcb59e973e23029573785ca3dd3a908dac26915f67004dd4ffc356/marshmallow-2.15.3-py2.py3-none-any.whl",
+          "version": "2.15.3"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from watchdog.utils.bricks import OrderedSet as S\nassert len(S())==0",
+        "load": "from watchdog.utils.bricks import OrderedSet as S",
+        "use": "from watchdog.utils.bricks import OrderedSet as S\nassert list(S([2,1,2]))==[2,1]"
+      },
+      "id": "watchdog@0.9.0",
+      "inputs": [
+        {
+          "module": "watchdog",
+          "name": "watchdog",
+          "prefix": "watchdog-0.9.0/src/",
+          "sha256": "965f658d0732de3188211932aeb0bb457587f04f63ab4c1e33eab878e9de961d",
+          "url": "https://files.pythonhosted.org/packages/bb/e3/5a55d48a29300160779f0a0d2776d17c1b762a2039b36de528b093b87d5b/watchdog-0.9.0.tar.gz",
+          "version": "0.9.0"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "import jwt\nassert \"HS256\" in jwt.algorithms.get_default_algorithms()",
+        "load": "import jwt",
+        "use": "import jwt\nassert jwt.get_unverified_header(jwt.encode({\"n\":1},\"test-key\"))[\"alg\"]==\"HS256\""
+      },
+      "id": "pyjwt@1.6.4",
+      "inputs": [
+        {
+          "module": "jwt",
+          "name": "pyjwt",
+          "prefix": "",
+          "sha256": "30b1380ff43b55441283cc2b2676b755cca45693ae3097325dea01f3d110628c",
+          "url": "https://files.pythonhosted.org/packages/93/d1/3378cc8184a6524dc92993090ee8b4c03847c567e298305d6cf86987e005/PyJWT-1.6.4-py2.py3-none-any.whl",
+          "version": "1.6.4"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from dateutil.parser import parse\nassert parse(\"2000-02-29\").day==29",
+        "load": "from dateutil.parser import parse",
+        "use": "from dateutil.parser import parse\nassert parse(\"2004-03-01\").month==3"
+      },
+      "id": "python-dateutil@2.6.1",
+      "inputs": [
+        {
+          "module": "dateutil",
+          "name": "python-dateutil",
+          "prefix": "",
+          "sha256": "95511bae634d69bc7329ba55e646499a842bc4ec342ad54a8cdb65645a0aad3c",
+          "url": "https://files.pythonhosted.org/packages/4b/0d/7ed381ab4fe80b8ebf34411d14f253e1cf3e56e2820ffa1d8844b23859a2/python_dateutil-2.6.1-py2.py3-none-any.whl",
+          "version": "2.6.1"
+        },
+        {
+          "module": "six",
+          "name": "six",
+          "prefix": "",
+          "sha256": "8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254",
+          "url": "https://files.pythonhosted.org/packages/d9/5a/e7c31adbe875f2abbb91bd84cf2dc52d792b5a01506781dbcf25c91daf11/six-1.16.0-py2.py3-none-any.whl",
+          "version": "1.16.0"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from docx.shared import Inches,Pt\nassert Pt(0).inches==0",
+        "load": "from docx.shared import Inches,Pt",
+        "use": "from docx.shared import Inches,Pt\nassert Inches(1).pt==72"
+      },
+      "id": "python-docx@0.8.6",
+      "inputs": [
+        {
+          "module": "docx",
+          "name": "python-docx",
+          "prefix": "python-docx-0.8.6/",
+          "sha256": "55ece6fd4a4fa3389909fa0e51400fce428e1fb6f6ef3599cbba31673441f184",
+          "url": "https://files.pythonhosted.org/packages/2e/07/6a89e91c4fa32f074b77a05564e926420b28e5966ee0fc2a1983805acb3c/python-docx-0.8.6.tar.gz",
+          "version": "0.8.6"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from requests import Request\nassert Request(\"GET\",\"https://example.org\").prepare().body is None",
+        "load": "from requests import Request",
+        "use": "from requests import Request\nassert Request(\"GET\",\"https://example.org\",params={\"id\":3}).prepare().url.endswith(\"?id=3\")"
+      },
+      "id": "requests@2.18.4",
+      "inputs": [
+        {
+          "module": "requests",
+          "name": "requests",
+          "prefix": "",
+          "sha256": "6a1b267aa90cac58ac3a765d067950e7dbbf75b1da07e895d1f594193a40a38b",
+          "url": "https://files.pythonhosted.org/packages/49/df/50aa1999ab9bde74656c2919d9c0c085fd2b3775fd3eca826012bef76d8c/requests-2.18.4-py2.py3-none-any.whl",
+          "version": "2.18.4"
+        },
+        {
+          "module": "chardet",
+          "name": "chardet",
+          "prefix": "",
+          "sha256": "fc323ffcaeaed0e0a02bf4d117757b98aed530d9ed4531e3e15460124c106691",
+          "url": "https://files.pythonhosted.org/packages/bc/a9/01ffebfb562e4274b6487b4bb1ddec7ca55ec7510b22e4c51f14098443b8/chardet-3.0.4-py2.py3-none-any.whl",
+          "version": "3.0.4"
+        }
+      ]
+    }
+  ],
+  "train": [
+    {
+      "checks": {
+        "boundary": "from attrdict import AttrDict as A\nassert A().get(\"none\") is None",
+        "load": "from attrdict import AttrDict as A",
+        "use": "from attrdict import AttrDict as A\nassert A({\"a\":{\"b\":2}}).a.b==2"
+      },
+      "id": "attrdict@2.0.1",
+      "inputs": [
+        {
+          "module": "attrdict",
+          "name": "attrdict",
+          "prefix": "",
+          "sha256": "9432e3498c74ff7e1b20b3d93b45d766b71cbffa90923496f82c4ae38b92be34",
+          "url": "https://files.pythonhosted.org/packages/ef/97/28fe7e68bc7adfce67d4339756e85e9fcf3c6fd7f0c0781695352b70472c/attrdict-2.0.1-py2.py3-none-any.whl",
+          "version": "2.0.1"
+        },
+        {
+          "module": "six",
+          "name": "six",
+          "prefix": "",
+          "sha256": "8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254",
+          "url": "https://files.pythonhosted.org/packages/d9/5a/e7c31adbe875f2abbb91bd84cf2dc52d792b5a01506781dbcf25c91daf11/six-1.16.0-py2.py3-none-any.whl",
+          "version": "1.16.0"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from werkzeug.datastructures import MultiDict as M\nassert M().getlist(\"n\")==[]",
+        "load": "from werkzeug.datastructures import MultiDict as M",
+        "use": "from werkzeug.datastructures import MultiDict as M\nassert M([(\"n\",1),(\"n\",2)]).getlist(\"n\")==[1,2]"
+      },
+      "id": "werkzeug@0.14.1",
+      "inputs": [
+        {
+          "module": "werkzeug",
+          "name": "werkzeug",
+          "prefix": "",
+          "sha256": "d5da73735293558eb1651ee2fddc4d0dedcfa06538b8813a2e20011583c9e49b",
+          "url": "https://files.pythonhosted.org/packages/20/c4/12e3e56473e52375aa29c4764e70d1b8f3efa6682bef8d0aae04fe335243/Werkzeug-0.14.1-py2.py3-none-any.whl",
+          "version": "0.14.1"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from sortedcontainers import SortedList,SortedSet\nassert list(SortedSet([1,1]))==[1]",
+        "load": "from sortedcontainers import SortedList,SortedSet",
+        "use": "from sortedcontainers import SortedList,SortedSet\nassert list(SortedList([2,1,2]))==[1,2,2]"
+      },
+      "id": "sortedcontainers@1.5.9",
+      "inputs": [
+        {
+          "module": "sortedcontainers",
+          "name": "sortedcontainers",
+          "prefix": "",
+          "sha256": "fb9e22cd6ee4b459f0d7b9b4189b19631031c72ac05715563139162014c13672",
+          "url": "https://files.pythonhosted.org/packages/ea/67/c76c354ff30a689aeb2c75c4d383ae618c27fc2180d313f387f8918a3429/sortedcontainers-1.5.9-py2.py3-none-any.whl",
+          "version": "1.5.9"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "boundary": "from cerberus import Validator as V\nassert not V({\"a\":{\"type\":\"integer\"}}).validate({\"a\":\"2\"})",
+        "load": "from cerberus import Validator as V",
+        "use": "from cerberus import Validator as V\nassert V({\"a\":{\"type\":\"integer\"}}).validate({\"a\":2})"
+      },
+      "id": "cerberus@1.2",
+      "inputs": [
+        {
+          "module": "cerberus",
+          "name": "cerberus",
+          "prefix": "Cerberus-1.2/",
+          "sha256": "f5c2e048fb15ecb3c088d192164316093fcfa602a74b3386eefb2983aa7e800a",
+          "url": "https://files.pythonhosted.org/packages/90/31/e30784a1f9a4b46875cfed1c9f806c188e2181e7ba3b568e81e7b0bc5718/Cerberus-1.2.tar.gz",
+          "version": "1.2"
+        }
+      ]
+    }
+  ],
+  "weights": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+}
