@@ -6,6 +6,8 @@
 
 让任务从一句指令走向可检查、可追溯、可下载的结果。
 
+**历史经验能改善下一次修复吗？** [合成运算符错误](docs/quality/evolution/operators/README.md)中，学习前、第一轮、第二轮分别还原 24、50、47 道题的原始语法树，共 161 题。[通用 Python 修复](docs/quality/evolution/adaptive/README.md)中，第二轮通过 43/60，基线通过 44/60。两项实验均未上线。
+
 **代码修复实验** · [历史缺陷](examples/evolution/verdict.json) · [生成的补丁](docs/quality/evolution/replay/demo/1/0000-F/patch.diff) · [独立测试](docs/quality/evolution/replay/demo/1/0000-F/receipt.json) · [四组对照](docs/quality/evolution/replay/demo/1/report.json) · [本地复现](docs/operations/evolution.md)
 
 同一历史缺陷上，基线仍有 2 项失败，候选通过 5 项检查，已交付[隔离分支草稿 PR](https://github.com/fanfanfan333/forgeflow/pull/29)。[六组对照与两轮学习验收](docs/quality/evolution/README.md)包含 198 条开发评测记录、30 题留出结果和 SWE-bench Lite 单题报告。固定增强策略在留出集通过 22 题，基线通过 25 题。自动发布保持关闭。

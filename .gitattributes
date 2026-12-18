@@ -18,11 +18,18 @@ tests/data/** text eol=lf
 # The repair runner hashes manifests, contracts and patch bytes on disk.
 examples/evolution/** text eol=lf
 docs/quality/evolution/** text eol=lf
+# Keep the exact bytes of the frozen Windows experiment plan for SHA-256 verification.
+docs/quality/evolution/operators/plan.json -text !eol whitespace=cr-at-eol
 docs/quality/evolution/**/*.zip binary
 docs/quality/evolution/**/*.bundle binary
 docs/quality/evolution/**/*.png binary
 scripts/quix_evolution.py text eol=lf
 scripts/repair_*.py text eol=lf
+scripts/adaptive_*.py text eol=lf
+scripts/operator_study.py text eol=lf
+forgeflow/experience/operator_learning.py text eol=lf
+forgeflow/experience/adaptive_repair.py text eol=lf
+forgeflow/evaluation/repair.py text eol=lf
 forgeflow/experience/repair_policy.py text eol=lf
 # The archived QuixBugs manifest pins the original Windows generator bytes.
 scripts/run_evolution_benchmark.py text eol=crlf
