@@ -1,0 +1,109 @@
+{
+  "attrdict@2.0.1": {
+    "source": "276635cd83bc066ac1ca8cd5272f8c4b41591ba4ed9a6a057663ddde3ea59640",
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "calls": 1,
+    "probes": 1,
+    "tokens": 121,
+    "attempts": [
+      {
+        "origin": "model",
+        "missing": "Mapping",
+        "module": "collections",
+        "target": "collections.abc",
+        "names": [
+          "Mapping",
+          "MutableMapping",
+          "Sequence"
+        ],
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "candidate": "e68fc015ec6169b5cf4315108160d7513c2a44011fb6d67d12983c6a6a5bd652",
+        "outcome": "verified"
+      }
+    ],
+    "outcome": "verified",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+    "model": "qwen3:4b-instruct-2507-q4_K_M"
+  },
+  "werkzeug@0.14.1": {
+    "source": "9386b07e001d4250b3159ba33f41872f4fc24850f453d2ea966219bb5fdf1cf4",
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "calls": 1,
+    "probes": 1,
+    "tokens": 125,
+    "attempts": [
+      {
+        "origin": "model",
+        "missing": "Container",
+        "module": "collections",
+        "target": "collections.abc",
+        "names": [
+          "Container",
+          "Iterable",
+          "MutableSet"
+        ],
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "candidate": "16e301b8589699201b129156eaf32e53260ce6ff33a0ad54f06b68f1d49ce224",
+        "outcome": "verified"
+      }
+    ],
+    "outcome": "verified",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+    "model": "qwen3:4b-instruct-2507-q4_K_M"
+  },
+  "urllib3@1.22": {
+    "source": "900e79f977d2560db3c3291b439a9d3fddce5d0ccc819120691c432f74d3e00b",
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "calls": 0,
+    "probes": 1,
+    "tokens": 0,
+    "attempts": [
+      {
+        "origin": "transfer",
+        "missing": "Mapping",
+        "module": "collections",
+        "target": "collections.abc",
+        "names": [
+          "Mapping",
+          "MutableMapping"
+        ],
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "candidate": "bb052e2122a479ab89624be04663c6ad000cb7576d7193669b2490eb1f511ba9",
+        "outcome": "verified"
+      }
+    ],
+    "outcome": "verified",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+    "model": null
+  }
+}

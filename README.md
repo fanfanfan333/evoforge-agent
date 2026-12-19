@@ -2,7 +2,7 @@
 
 # EvoForge Agent
 
-**Hermes-inspired** · 多智能体协作、技能复用与可验证的代码修复
+**Hermes-inspired** · 能从纠错和测试结果中学习的智能体工作区
 
 上传文档或提交代码任务，跟踪智能体的每一步操作，检查修改结果并下载产物。
 
@@ -12,11 +12,41 @@
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-24292f?style=flat-square)](forgeflow/graph/builder.py)
 [![License](https://img.shields.io/badge/License-Apache--2.0-24292f?style=flat-square)](LICENSE)
 
-[修复与学习](#代码修复与经验学习) · [Skill 实测](#skill-实测) · [界面预览](#界面预览) · [快速开始](#快速开始) · [技术架构](#技术架构) · [开发与验证](#开发与验证)
+[经验学习](#纠正一次下次能做对吗) · [代码修复](#代码修复与经验学习) · [界面预览](#界面预览) · [快速开始](#快速开始) · [开发与验证](#开发与验证)
 
 </div>
 
 EvoForge Agent 可以帮你审阅文档、修复代码，并把验证过的做法留给下一次任务。设计参考了 [Hermes Agent](https://github.com/NousResearch/hermes-agent) 的经验复用思路。
+
+## 纠正一次，下次能做对吗？
+
+一张小票写着应付 8,999、现金支付 10,000、找零 1,001。工作区最初把付款额 **10,000** 当成了总额。我们用另一张小票教它认出 `TL` 这一行，再处理原来的小票，它选中了 **8,999**。
+
+**在网页里试一下**。登录后，在输入框上方把「普通对话」切换为「小票总额」。粘贴分行文字，发送后确认金额或更正。再发一张小票，工作区会自动使用你确认过的经验。点「撤回反馈」可以移除本次学习。英文银行工单也支持同样的操作。
+
+### 同一批任务，学习前后对比
+
+我们通过工作区接口分别运行两次。中间只用另一批带答案的真实样本提供反馈。工单必须分到正确的类别，小票必须选对金额。需要审批而未完成的任务也算失败。
+
+| 工作区任务 | 学习前答对 | 学习后答对 | 多做对 |
+| --- | ---: | ---: | ---: |
+| 英文银行工单，77 类各一条 | 23/77（29.9%） | **30/77（39.0%）** | 7 条 |
+| 从小票文字找总额 | 87/95（91.6%） | **90/95（94.7%）** | 3 张 |
+
+工单有 11 条由错变对，4 条由对变错。小票有 3 张由错变对，没有新增错误。两轮各有 15 条工单和 5 张小票被审批规则拦下。**工单仍需人工复核。**
+
+这组测试使用真实工作区路由和执行器，测试身份由程序提供。反馈来自公开数据集的标准答案。上面的小票例子另用浏览器实际操作过。两个任务使用本地分类和金额排序，模型权重保持不变。小票已转录为文字，图片识别未评测。
+
+<details>
+<summary>多给一些经验，效果还会提高吗？</summary>
+
+单独测试学习模块时，2,464 条确认记录让 3,080 条工单的正确率从 **37.0% 提到 71.8%**。另取 7,528 条未用于学习的工单复核，从 **37.4% 提到 67.9%**。这项对照没有经过网页审批，样本和反馈数量也不同。
+
+小票测试从 92/95 提到 95/95，另一次复核两组均为 97/97。现有证据只能说明部分版式受益。
+
+</details>
+
+[看逐条答案](docs/quality/evolution/workspace/routes.json) · [复现实验和浏览器示例](docs/quality/evolution/workspace/README.md) · [查看学习代码](forgeflow/experience/workspace_examples.py)
 
 ## 代码修复与经验学习
 
@@ -38,7 +68,7 @@ EvoForge Agent 可以帮你审阅文档、修复代码，并把验证过的做�
 | 先查已学到的经验 | 27 / 29 | **0 次** |
 | 由开发者提前写好这类修复规则 | 27 / 29 | 0 次 |
 
-**学习的收益是少问模型，修好的项目数相同。** 前面 4 个学习任务共用了 2 次模型调用，另计。表中有 20 个项目曾用于改进工具。单看后来加入的 9 个新项目，两组都修好 7 个，模型调用从 8 次降到 0 次。另有 1 个本来就正常的项目，三种方式都没有修改它。
+**这组代码任务的成功率没有提高。** 前面 4 个学习任务共用了 2 次模型调用，另计。表中有 20 个项目曾用于改进工具。单看后来加入的 9 个新项目，两组都修好 7 个，模型调用从 8 次降到 0 次。另有 1 个本来就正常的项目，三种方式都没有修改它。
 
 这些项目集中在同一类 Python 导入错误。对于这种已知问题，手写规则同样有效。通用代码修复能力还没有证据表明会随使用次数提升。
 
@@ -195,11 +225,12 @@ python -m venv .venv
 source .venv/bin/activate
 # Windows PowerShell 请改用 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev,ollama]"
+python -m pytest -q tests/unit/test_workspace_learning_evidence.py
 python -m scripts.migration_report docs/quality/evolution/migrations/checked
 python -m pytest tests/unit/test_migration_agent.py tests/unit/test_operator_learning.py tests/unit/test_adaptive_repair.py --no-cov -q
 ```
 
-要在自己的代码上生成修复建议，参见[本地使用说明](docs/quality/evolution/migrations/README.md#在自己的项目上试用)。代码修复工具通过命令行运行，网页工作区不会自动应用这些规则。
+管理员[配置受信任项目](docs/quality/evolution/workspace/README.md#网页兼容修复)后，有代码执行权限的用户可以在网页选择「兼容修复」。工作区自动尝试已验证的规则，展示补丁和检查结果，原文件不变。也可[在命令行使用](docs/quality/evolution/migrations/README.md#在自己的项目上试用)。
 
 ### Docker Compose 启动完整工作区
 

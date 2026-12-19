@@ -1,6 +1,8 @@
 // Generated from FastAPI OpenAPI.
 const arrayPaths = [
   "/approvals/pending",
+  "/evolution/runs/{run_id}/lineage",
+  "/evolution/versions",
   "/memory/scopes",
   "/memory/search",
   "/metrics/runs",

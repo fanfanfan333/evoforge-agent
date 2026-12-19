@@ -4638,7 +4638,7 @@ async def _run_task(
 
     skill_subgraph_steps: list[dict[str, Any]] = []
     skill_subgraph_errors: list[str] = []
-    if skill_subgraph_enabled():
+    if skill_subgraph_enabled() and not task.context.get("_workspace_practice"):
         skill_subgraph_steps, skill_subgraph_errors = await _drive_selected_skill_subgraph(
             task, ctx, bus, run_id
         )
@@ -4656,7 +4656,12 @@ async def _run_task(
         # Do not ask the model to choose whether to commit, or run the agent again.
         runtime_mode = "deterministic"
     executor: Any | None = None
-    if graph is not None and hasattr(graph, "ainvoke"):
+    if task.context.get("_workspace_practice"):
+        from forgeflow.runtime.workspace_learning import execute
+
+        runtime_mode = "deterministic"
+        steps, errors = await execute(task, ctx, run_id)
+    elif graph is not None and hasattr(graph, "ainvoke"):
         runtime_mode = "graph"
         steps, errors = await _execute_graph(graph, task, ctx, bus, run_id)
     else:
@@ -4772,7 +4777,7 @@ async def _run_task(
     attempt = 0
     breaker = LoopBreaker()
     loop_started = time.monotonic()
-    while not verdict.success:
+    while not verdict.success and not task.context.get("_workspace_practice"):
         # Run-lease loss is terminal for THIS process: the run's writes
         # now belong to the worker that took the lease over. Replanning
         # would re-execute under a dead fencing token — writes fenced
@@ -4970,6 +4975,8 @@ async def _run_task(
     # no key — the record is byte-identical for them.
     _continued_prov = _continued_context_provenance(task.context or {})
     _record_llm = dict(llm_meta) if llm_meta else {}
+    if not task.context.get("_workspace_practice"):
+        _record_llm.pop("workspace_learning", None)
     if ctx._repair_selection:
         _record_llm["repair_selection"] = ctx._repair_selection
     if _continued_prov is not None:

@@ -1,0 +1,87 @@
+{
+  "Banking77": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+  "CORD": "7f0115a4b758a71d6473b8d085751692da2fef98",
+  "ticket": {
+    "train_rows": 10003,
+    "train_eligible": 10003,
+    "rejected": [],
+    "feedback_sha256": "64803839ea1fee231f00570419b627f3ef9411bbbb6fbf4f0db34e51207589d7",
+    "learned_examples": [
+      0,
+      616,
+      2464
+    ],
+    "test": {
+      "test_rows": 3080,
+      "scored": 3080,
+      "distinct_inputs": 3079,
+      "train_test_overlap": 0,
+      "correct": [
+        1139,
+        1356,
+        2210
+      ],
+      "gained": 1220,
+      "lost": 149
+    },
+    "recheck": {
+      "test_rows": 7528,
+      "scored": 7528,
+      "distinct_inputs": 7528,
+      "train_test_overlap": 0,
+      "correct": [
+        2814,
+        3303,
+        5112
+      ],
+      "gained": 2698,
+      "lost": 400
+    }
+  },
+  "receipt": {
+    "train_rows": 800,
+    "train_eligible": 777,
+    "rejected": [],
+    "feedback_sha256": "914f56edd3d930f7ef9111f341d2a777f539903473a53a947ab360a1a2964317",
+    "learned_examples": [
+      0,
+      184,
+      736
+    ],
+    "test": {
+      "test_rows": 100,
+      "scored": 95,
+      "distinct_inputs": 95,
+      "train_test_overlap": 0,
+      "correct": [
+        92,
+        95,
+        95
+      ],
+      "gained": 3,
+      "lost": 0
+    },
+    "recheck": {
+      "test_rows": 100,
+      "scored": 97,
+      "distinct_inputs": 97,
+      "train_test_overlap": 0,
+      "correct": [
+        97,
+        97,
+        97
+      ],
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "sha256": {
+    "workspace_study.py": "fc4a548467e1b5c09b1a1b5de5476182f67526580f6bbf783fd2f1d386273fe7",
+    "workspace_examples.py": "28b42e26a564fe78e042ad6247e6578f91776cdd6fa73c7b7699322034f54452",
+    "ticket_categories.py": "9fbfb0a4feff398812a51ad8b4b6a9878374e6ba2dc5ff7744e60429f1e6c64f",
+    "ticket.csv": "f1cd0d5c0a80335e7cb5a6bc5e421f0ce3e14a9f2a2e75b27d8f85bd59b02048",
+    "receipt.csv": "b1fe1d5ec191223d60c93ea1871c3979854e15aef000c92652c84b339c3df187",
+    "ticket_recheck.csv": "37533591186daada71d02fc9f44f195f11d270a8fda813bb0c6891b0012b9fa9",
+    "receipt_recheck.csv": "4593c236a4464138f0acf48151631ee6767b33d862d2d87a81fbad588dc9540d"
+  }
+}

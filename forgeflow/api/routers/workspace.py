@@ -20,12 +20,14 @@ entry touched).
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import hashlib
 import json
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel, Field
 
 from forgeflow.api.dependencies import get_current_user
 from forgeflow.api.hub_deps import resolve_tenant
@@ -78,6 +80,43 @@ def _request_digest(request: WorkspaceTaskCreateRequest) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+class LearningFeedback(BaseModel):
+    value: str | None = Field(..., max_length=100)
+
+
+@router.get("/learning/options")
+async def learning_options(user: UserContext = Depends(get_current_user)) -> dict:
+    from forgeflow.experience.ticket_categories import CATEGORIES
+    from forgeflow.runtime.workspace_learning import projects
+
+    return {"categories": CATEGORIES, "projects": list(projects(user.role))}
+
+
+@router.post("/learning/{run_id}")
+async def learning_feedback(run_id: str, change: LearningFeedback,
+                            user: UserContext = Depends(get_current_user),
+                            tenant: str = Depends(resolve_tenant)) -> dict:
+    from forgeflow.runtime.dispatcher import load_run_header
+    from forgeflow.runtime.workspace_learning import notebook
+
+    record = await load_run_header(tenant, run_id)
+    if not record or record.actor_user_id != user.user_id or record.tenant_id != tenant:
+        raise HTTPException(404, "任务不存在")
+    info = record.llm.get("workspace_learning")
+    if (record.status != "completed" or not isinstance(info, dict)
+            or info.get("kind") not in ("ticket", "receipt")
+            or not any(s.get("step_id") == "workspace-learning" and s.get("status") == "ok"
+                       and s.get("tool") == "workspace." + info["kind"]
+                       for s in record.steps)):
+        raise HTTPException(409, "缺少可学习的已完成任务记录")
+    try:
+        book = await asyncio.to_thread(notebook, tenant, user.user_id)
+        count = await asyncio.to_thread(book.feedback, info["kind"], record.intent, run_id, change.value)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return {"count": count}
+
+
 @router.get("/identity")
 async def workspace_identity(user: UserContext = Depends(get_current_user),
                              tenant: str = Depends(resolve_tenant)):
@@ -112,6 +151,24 @@ async def create_workspace_task(
     artifacts) immediately.
     """
     request.context = strip_reserved_context(request.context)
+    mode = request.context.get("learning_task")
+    if "learning_task" in request.context:
+        from forgeflow.experience.workspace_examples import candidates
+        from forgeflow.runtime.workspace_learning import projects
+
+        if (mode not in ("ticket", "receipt", "migration") or request.attachments
+                or request.workflow_type != "generic" or not request.intent.strip()
+                or len(request.intent) > 12000 or user.user_id == "anonymous"
+                or request.context.keys() - {"learning_task", "continued_from_run_id", "parent_run_id"}):
+            raise HTTPException(422, "请选择单项任务并输入纯文本")
+        if mode == "migration" and request.intent not in projects(user.role):
+            raise HTTPException(403, "仅能执行已授权的项目")
+        if mode == "receipt":
+            try:
+                if not candidates(request.intent):
+                    raise ValueError("小票中未找到金额")
+            except ValueError as exc:
+                raise HTTPException(422, str(exc)) from exc
     if "handoff_results" in request.context:
         from forgeflow.runtime.handoff import validate_handoff_results
         try:
@@ -220,6 +277,8 @@ async def create_workspace_task(
         workflow_type=request.workflow_type,
         context=strip_reserved_context({**request.context, **prepared.context}),
     )
+    if mode:
+        task.context["_workspace_practice"] = mode
 
     # Parent relationships supplied by the workspace API are input references too.
     task.context["parent_run_id"] = request.parent_run_id or task.context.get("parent_run_id", "")
@@ -340,6 +399,12 @@ async def delete_session(session_id: str, tenant: str = Depends(resolve_tenant),
     # at module scope (no new cycle — ``orchestrator`` imports ``workspace`` only
     # lazily inside functions).
     discarded = get_run_store().discard_session(session_id, tenant_id=tenant, actor_user_id=user.user_id)
+    samples = [r.run_id for r in owned if (r.llm or {}).get("workspace_learning")]
+    if samples:
+        from forgeflow.runtime.workspace_learning import notebook
+
+        book = await asyncio.to_thread(notebook, tenant, user.user_id)
+        await asyncio.to_thread(book.forget_runs, samples)
     if records:
         from forgeflow.context.viking_history import revoke_history
         await revoke_history(tenant, records)

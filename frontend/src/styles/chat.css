@@ -402,6 +402,26 @@
   box-shadow: var(--shadow-sm);
 }
 
+.learning-hint, .learning-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: var(--fs-12);
+}
+.learning-feedback :is(input, select, button), .learning-hint select {
+  max-width: 100%;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  background: transparent;
+  border-radius: 8px;
+  color: inherit;
+  padding: 6px 9px;
+}
+.learning-feedback button { cursor: pointer; }
+.learning-feedback button:first-of-type { color: white; background: #17654e; }
+.learning-feedback button:disabled { opacity: .55; cursor: default; }
+
 .chat-composer-tools {
   display: flex;
   align-items: center;

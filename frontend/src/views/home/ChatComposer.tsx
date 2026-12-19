@@ -21,7 +21,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useRecentHubRuns } from '../../api/hooks'
 import { useQuery } from '@tanstack/react-query'
-import { hubApi } from '../../api/client'
+import { hubApi, request } from '../../api/client'
 import { IconClose, IconPaperclip, IconPlus, IconSend, IconSparkle, IconStop } from '../../components/icons'
 import { ResourcePicker } from '../runs/ResourcePicker'
 import { ModelStatus } from '../runs/ModelStatus'
@@ -64,15 +64,24 @@ export function ChatComposer({
   // 模型只读入口的数据源：最近一次运行（真实）。没有运行过 ⇒ runId 为 null
   // ⇒ ModelStatus 显示诚实空态，不伪造模型名。
   const latest = useRecentHubRuns(1)
+  const [mode, setMode] = useState('')
+  const learning = !skillId && !resourceIds.length ? mode : ''
+  const options = useQuery({
+    queryKey: ['workspace', 'learning'],
+    queryFn: () => request<{ categories: string[]; projects: string[] }>('/workspace/learning/options'),
+    enabled: canExecute, retry: false,
+  })
   const skill = useQuery({ queryKey: ['skills', 'instructions', skillId], queryFn: () => hubApi.instructionSkill(skillId!), enabled: !!skillId, retry: false })
   const initialResource = useQuery({queryKey:['resources',initialResourceId],queryFn:()=>hubApi.resource(initialResourceId!),enabled:!!initialResourceId,retry:false})
   const latestRunId = latest.data?.items?.[0]?.run_id ?? null
-  const ready = canExecute && draft.trim().length > 0 && !busy && !running && (!skillId || (skill.isSuccess && skill.data.status === 'published')) && (!initialResourceId || !resourceIds.includes(initialResourceId) || initialResource.isSuccess)
+  const validProject = learning !== 'migration' || options.data?.projects.includes(draft) === true
+  const ready = canExecute && validProject && draft.trim().length > 0 && !busy && !running && (!skillId || (skill.isSuccess && skill.data.status === 'published')) && (!initialResourceId || !resourceIds.includes(initialResourceId) || initialResource.isSuccess)
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     if (!ready) return
     const context: Record<string, unknown> = {}
+    if (learning) context.learning_task = learning
     if (resourceIds.length > 0) context.resources = resourceIds
     const submittedIds = [...resourceIds]
     const accepted = await onSubmit(draft.trim(), Object.keys(context).length > 0 ? context : undefined)
@@ -114,12 +123,21 @@ export function ChatComposer({
           </span>)}
         </div>}
         <div className="chat-composer-tools">
+          {canExecute && !skillId && !resourceIds.length && (
+            <select className="chat-composer-tool" aria-label="自动执行方式" value={mode}
+              onChange={e => { setMode(e.target.value); setAttachOpen(false) }}>
+              <option value="">普通对话</option>
+              <option value="ticket">工单分类</option>
+              <option value="receipt">小票总额</option>
+              {!!options.data?.projects.length && <option value="migration">兼容修复</option>}
+            </select>
+          )}
           <button
             type="button"
             className={`chat-composer-tool${attachOpen ? ' on' : ''}`}
             data-testid="chat-composer-attach"
             aria-expanded={attachOpen}
-            disabled={!canExecute}
+            disabled={!canExecute || !!learning}
             onClick={() => setAttachOpen((v) => !v)}
           >
             <IconPaperclip width={14} height={14} />
@@ -146,8 +164,16 @@ export function ChatComposer({
 
           {/* INC55 缺陷② —— 优先显示最新 run 实际使用的模型；无 run 记录时回退显示
               平台**配置**的模型（`platformFallback`，带「平台配置」标签，绝不写「已连接」）。 */}
-          <ModelStatus runId={latestRunId} platformFallback />
+          {!learning && <ModelStatus runId={latestRunId} platformFallback />}
         </div>
+        {learning && <div className="learning-hint">
+          {learning === 'migration' ? (
+            <select aria-label="已授权项目" value={draft} onChange={e => onDraftChange(e.target.value)}>
+              <option value="">选择项目，检查通过后自动学习</option>
+              {options.data?.projects.map(p => <option key={p}>{p}</option>)}
+            </select>
+          ) : <>{learning === 'ticket' ? '输入英文银行工单' : '粘贴一张小票的分行文字'} · 自动使用个人经验，确认或更正后才学习</>}
+        </div>}
 
         <div className="chat-composer-inputrow">
           <label className="sr-only" htmlFor="chat-composer-input">
@@ -161,7 +187,8 @@ export function ChatComposer({
             data-testid="chat-composer-input"
             value={draft}
             onChange={(e) => onDraftChange(e.target.value)}
-            placeholder={canExecute ? (running ? '正在处理，你可以先写下一条消息…' : '描述你想完成的工作，或附加一份文件…') : '登录后开始对话'}
+            placeholder={learning === 'migration' ? '请选择上方项目' : learning === 'ticket' ? '例如 Where is my new card?' : learning === 'receipt' ? '保留每行的商品、税费、金额和找零' : canExecute ? (running ? '正在处理，你可以先写下一条消息…' : '描述你想完成的工作，或附加一份文件…') : '登录后开始对话'}
+            readOnly={learning === 'migration'}
             disabled={!canExecute}
             autoComplete="off"
             onKeyDown={(event) => {

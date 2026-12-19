@@ -26,6 +26,7 @@ import type { ChatTurn } from './chat'
 import { ChatExecTrace } from './ChatExecTrace'
 import { ChatArtifactChip } from './ChatArtifactChip'
 import { ChatDocDiff } from './ChatDocDiff'
+import { LearningFeedback } from './LearningFeedback'
 import type { InspectObject } from './inspect'
 
 export function ChatAgentTurn({
@@ -78,7 +79,9 @@ export function ChatAgentTurn({
         {reply && (
           <div className="chat-agent-reply" data-testid="chat-agent-reply"><ResultMarkdown source={reply} /></div>
         )}
-        {settled && detail.data && (
+        {settled && runId && detail.data?.status === 'completed' && detail.data.llm?.workspace_learning &&
+          <LearningFeedback key={runId} runId={runId} info={detail.data.llm.workspace_learning} />}
+        {settled && detail.data && !detail.data.llm?.workspace_learning && (
           <details className="chat-run-reports" data-testid="task-acceptance">
             <summary>任务完成情况 · {detail.data.llm?.acceptance?.requirements?.length && detail.data.llm.acceptance.complete ? '已验证' : '未全部验证'}</summary>
             {detail.data.llm?.acceptance?.requirements?.length ? (
