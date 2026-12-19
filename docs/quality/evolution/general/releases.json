@@ -1,0 +1,1064 @@
+{
+  "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+  "records": [
+    {
+      "case": "configparser@3.5.0",
+      "previous": "unsupported",
+      "source": "17ce0b41ac21e13a3a6a9fbd609e26be22dbf94d12407b0d7d9fa8b0d132e967",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "search",
+          "action": "optional-attribute",
+          "candidate": "f06bea12dea30c6e9f941c20e96dd5d6e14bd81d330b4619226392172d952e3b",
+          "outcome": "failed",
+          "result": {
+            "boundary": "failed",
+            "load": "failed",
+            "use": "failed"
+          }
+        },
+        {
+          "origin": "transfer",
+          "missing": "MutableMapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "MutableMapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "9ca1f28878b7eef53a792db72645075ec752afa9405c05b4533dde31df2684ea",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "9ca1f28878b7eef53a792db72645075ec752afa9405c05b4533dde31df2684ea",
+      "learned_edits": 1
+    },
+    {
+      "case": "requests-toolbelt@0.8.0",
+      "previous": "failed",
+      "source": "d05649b86287f0081d5dc670634b5c7001f51fd3e1e29fdfe242e1a021b85c5a",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Callable",
+            "Mapping",
+            "MutableMapping"
+          ],
+          "result": {
+            "boundary": "failed",
+            "load": "failed",
+            "use": "failed"
+          },
+          "candidate": "5d58ff5f33f7315934aefe081da78d6132f753b19bcbc1739b71861f8f6a3987",
+          "outcome": "failed"
+        },
+        {
+          "origin": "search",
+          "action": "optional-import",
+          "candidate": "9e202e2916c8be206ff5cada9a27785cb79b8918d56eb405350864a7d8ee376e",
+          "outcome": "verified",
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          }
+        }
+      ],
+      "candidate": "9e202e2916c8be206ff5cada9a27785cb79b8918d56eb405350864a7d8ee376e",
+      "learned_edits": 1
+    },
+    {
+      "case": "bitstring@3.1.5",
+      "previous": "verified",
+      "source": "fba136696b202743cbf49a1c716daacdd8d34afee261cb2cd5b1d7beb8048895",
+      "original": {
+        "boundary": "failed",
+        "load": "passed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Iterable",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Iterable"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "a6d3eb6a1e09aad2ea6d033b8e41ba91acd9f225a80b5b49b10202e92b79f8bb",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "a6d3eb6a1e09aad2ea6d033b8e41ba91acd9f225a80b5b49b10202e92b79f8bb",
+      "learned_edits": 0
+    },
+    {
+      "case": "python-debian@0.1.31",
+      "previous": "verified",
+      "source": "c5d709272732faff5f59874ef582b27bff29065330c3b712217ffb745aee1832",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Mapping",
+            "MutableMapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "2dbdcc0c6440e9647ac2dc1e166311d8b5206c3c0477ceb0fead7d7afa3ba509",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "2dbdcc0c6440e9647ac2dc1e166311d8b5206c3c0477ceb0fead7d7afa3ba509",
+      "learned_edits": 0
+    },
+    {
+      "case": "frozenordereddict@1.1",
+      "previous": "verified",
+      "source": "f0211123198d5b25aafa65d3509c834415ba497e26fdc2ba2b7fae8866cbb737",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Mapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "c561cbeb3d50d6aa641286d724ec41b58b797974a45db72473fa4103c03c0b67",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "c561cbeb3d50d6aa641286d724ec41b58b797974a45db72473fa4103c03c0b67",
+      "learned_edits": 0
+    },
+    {
+      "case": "pyrsistent@0.14.1",
+      "previous": "verified",
+      "source": "88015c6eede78d7d1ca459128fab7d28a3ade099af4f8ff8b30677d9169d4320",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Container",
+            "Hashable",
+            "Iterable",
+            "Mapping",
+            "Sequence",
+            "Set",
+            "Sized"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "83c9de4d1d1e9509a7efc8a60c4804565b5bd4408388e0e736a011d65aa5f07b",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "83c9de4d1d1e9509a7efc8a60c4804565b5bd4408388e0e736a011d65aa5f07b",
+      "learned_edits": 0
+    },
+    {
+      "case": "tornado@5.0.2",
+      "previous": "verified",
+      "source": "2c6f8506057713414e6249b19649459829b22ccf6ee946917d3095182d49fe53",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "MutableMapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "MutableMapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "32389750d3fd65eb4c694ad7dbee7640a451182867ef713bff27b1cf86add596",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "32389750d3fd65eb4c694ad7dbee7640a451182867ef713bff27b1cf86add596",
+      "learned_edits": 0
+    },
+    {
+      "case": "hyperframe@3.2.0",
+      "previous": "verified",
+      "source": "a279ff7b1cf803226e955f2e2f26073b8565af0c3e309ff62a265ed1800e3183",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "MutableSet",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "MutableSet"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "bb37e37b099049199f498af4b2991daa0d96224b732d90eaad50de88c7fa00e2",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "bb37e37b099049199f498af4b2991daa0d96224b732d90eaad50de88c7fa00e2",
+      "learned_edits": 0
+    },
+    {
+      "case": "bidict@0.14.2",
+      "previous": "verified",
+      "source": "631f1234983d8ac4a031a85c304e1934e2533e8457cd7100cfd880e22e5dc128",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "ItemsView",
+            "Mapping",
+            "MutableMapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "673d8acdc08e262f3a76447cce1b1470d8909148ae60e39b4172f646d9adca64",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "673d8acdc08e262f3a76447cce1b1470d8909148ae60e39b4172f646d9adca64",
+      "learned_edits": 0
+    },
+    {
+      "case": "requests@2.18.4",
+      "previous": "verified",
+      "source": "3968a7de61259103af6cfd11ac598de33afd52789710d1034c73f9dd5a838cac",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "MutableMapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Callable",
+            "Mapping",
+            "MutableMapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "d0248b0cc0098c454615ba8be969c2836757b83844f41cde15d6a2333f6f49ed",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "d0248b0cc0098c454615ba8be969c2836757b83844f41cde15d6a2333f6f49ed",
+      "learned_edits": 0
+    },
+    {
+      "case": "python-docx@0.8.6",
+      "previous": "verified",
+      "source": "e7cc92d07c97c454c3ad30e222bd8747d7705afe9bf06e17e50c6a2255b2e652",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Sequence",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Sequence"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "d3f3f18c8c299c3349fbd56a2f434ede817543f98aa69bf9cacf9322a020a95a",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "d3f3f18c8c299c3349fbd56a2f434ede817543f98aa69bf9cacf9322a020a95a",
+      "learned_edits": 0
+    },
+    {
+      "case": "python-dateutil@2.6.1",
+      "previous": "verified",
+      "source": "eb83cecb1beb6c9d97048bb545f927fbe1ea188d9557fd2b763a722ef5a39613",
+      "original": {
+        "boundary": "failed",
+        "load": "passed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Callable",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Callable"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "0c62ce74af549c42ba30b8f9ebb90baff4c0c749fca135424151717ddd8dca21",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "0c62ce74af549c42ba30b8f9ebb90baff4c0c749fca135424151717ddd8dca21",
+      "learned_edits": 0
+    },
+    {
+      "case": "pyjwt@1.6.4",
+      "previous": "verified",
+      "source": "d388ce193479d2d6a2cdd842ffa622d4cb182b7f45a42b76ece34b9fad29d870",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Iterable",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Iterable",
+            "Mapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "b60ef11c66be6a628596984a030c226e32215afb8b561cdc14008c9ad7bd922d",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "b60ef11c66be6a628596984a030c226e32215afb8b561cdc14008c9ad7bd922d",
+      "learned_edits": 0
+    },
+    {
+      "case": "watchdog@0.9.0",
+      "previous": "verified",
+      "source": "8a7958fe4f044af73f8b003884100350689e996be0bb112cd83b5692b18a4006",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "MutableSet",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "MutableSet"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "26436e0cf6f0e0ae518302ade5883d01d4215d800754bd25fa6e6116052340fa",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "26436e0cf6f0e0ae518302ade5883d01d4215d800754bd25fa6e6116052340fa",
+      "learned_edits": 0
+    },
+    {
+      "case": "marshmallow@2.15.3",
+      "previous": "verified",
+      "source": "0b4320e2abf3b71f04a8788dea542720206e28d4341ed3b10a74c0f4c45410db",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Iterable",
+            "Mapping",
+            "MutableSet"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "329a418eda7b404ff39ba835680006bb7802bb6fe33737036a6b16991cf79a29",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "329a418eda7b404ff39ba835680006bb7802bb6fe33737036a6b16991cf79a29",
+      "learned_edits": 0
+    },
+    {
+      "case": "voluptuous@0.11.1",
+      "previous": "verified",
+      "source": "113a64796b661e49dcda8b2687d8b8879e5e5a7262745509d709a43c8b19a7e9",
+      "original": {
+        "boundary": "failed",
+        "load": "passed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Mapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "8d00986adb6cfb846864abe61fd8fd7aa94c7d83ed4406c5148f923305d8631e",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "8d00986adb6cfb846864abe61fd8fd7aa94c7d83ed4406c5148f923305d8631e",
+      "learned_edits": 0
+    },
+    {
+      "case": "pyparsing@2.2.0",
+      "previous": "verified",
+      "source": "51bdc083aea716507f3f9d715b71aac9d471abe8823b648944f7735c33ecc951",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "MutableMapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Iterable",
+            "MutableMapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "e40b626e61cd5ccf5f0f23869b9af03bb175e74f30accc897384de384e2adf1f",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "e40b626e61cd5ccf5f0f23869b9af03bb175e74f30accc897384de384e2adf1f",
+      "learned_edits": 0
+    },
+    {
+      "case": "funcy@1.10",
+      "previous": "verified",
+      "source": "f2098ced6b090f2cd24696d4004683146e3bb107a9dbc293c04db1a5c8c0b0e7",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Hashable",
+            "Iterable",
+            "Iterator",
+            "Mapping",
+            "Sequence",
+            "Set"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "735e9d2335d62ad6056a15d2dcddf5e107eb5080e88a16c8431e6d1992bfbfd5",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "735e9d2335d62ad6056a15d2dcddf5e107eb5080e88a16c8431e6d1992bfbfd5",
+      "learned_edits": 0
+    },
+    {
+      "case": "toolz@0.9.0",
+      "previous": "already_passed",
+      "source": "bb9c3b16345246b5ffc9e6b5f27deec4e3467573d01a5b243d08270564a016df",
+      "original": {
+        "boundary": "passed",
+        "load": "passed",
+        "use": "passed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 0,
+      "outcome": "already_passed",
+      "attempts": [],
+      "candidate": "bb9c3b16345246b5ffc9e6b5f27deec4e3467573d01a5b243d08270564a016df",
+      "learned_edits": 0
+    },
+    {
+      "case": "cachetools@2.0.1",
+      "previous": "verified",
+      "source": "26573aaf01142eef2afeb2ea7bdae5bed2ed123874d181c3daa7032cd011e280",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "MutableMapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "MutableMapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "5579809354ae9eea1be67dbd269f1eba22045d51dd13037ffadb62ebbc9ae105",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "5579809354ae9eea1be67dbd269f1eba22045d51dd13037ffadb62ebbc9ae105",
+      "learned_edits": 0
+    },
+    {
+      "case": "ordered-set@2.0.2",
+      "previous": "verified",
+      "source": "ec388c4d1a5d01a005e422f9f78deae064043b8642101af904d71b26fc171be8",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "MutableSet",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "MutableSet"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "53aebc95eb91f4ad150516f710c8d1a78abdcdae02eb7b6ea9fef9154dfb46ce",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "53aebc95eb91f4ad150516f710c8d1a78abdcdae02eb7b6ea9fef9154dfb46ce",
+      "learned_edits": 0
+    },
+    {
+      "case": "boltons@17.2.0",
+      "previous": "verified",
+      "source": "40aef4bfa0f46ab834b58242b2c854d6af0a7c365fb808735dadd16ca2b44a8c",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "ItemsView",
+            "KeysView",
+            "Mapping",
+            "MutableSequence",
+            "MutableSet",
+            "Sequence",
+            "Set",
+            "ValuesView"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "b2b34ba59d1c6d534a573196c020f43983c1f6eaea324b45934d3930792f6551",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "b2b34ba59d1c6d534a573196c020f43983c1f6eaea324b45934d3930792f6551",
+      "learned_edits": 0
+    },
+    {
+      "case": "html5lib@0.999999999",
+      "previous": "verified",
+      "source": "966f59f7ccbe3f0c5d6f1446ac372b67a5fc6feb13589d80e6177d51637f577f",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Mapping",
+            "MutableMapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "dbce514754e04f09e72c93c77998137c697c1691709a32a1f881ec897df22337",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "dbce514754e04f09e72c93c77998137c697c1691709a32a1f881ec897df22337",
+      "learned_edits": 0
+    },
+    {
+      "case": "beautifulsoup4@4.6.0",
+      "previous": "verified",
+      "source": "8d16193d1cfd2c5fbaa1a598de8e1f8054de035b51a44c4c51b343debf755670",
+      "original": {
+        "boundary": "failed",
+        "load": "passed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Callable",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Callable"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "d2cfa8b8fbf66eaf43c00286281f00df9b3991525b2d08ce812ff383761f247b",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "d2cfa8b8fbf66eaf43c00286281f00df9b3991525b2d08ce812ff383761f247b",
+      "learned_edits": 0
+    },
+    {
+      "case": "tabulate@0.8.3",
+      "previous": "verified",
+      "source": "e0c6e7b22b5388ace4b553f6d374cad7aeeff14bf0fb6e96f7538111ab2881ea",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Iterable",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Iterable"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "5d9d1691ff19030514fa89f4e9cb4c9dd1baf7ada281f2369c581971b04a8dc3",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "5d9d1691ff19030514fa89f4e9cb4c9dd1baf7ada281f2369c581971b04a8dc3",
+      "learned_edits": 0
+    },
+    {
+      "case": "Jinja2@2.10",
+      "previous": "verified",
+      "source": "7d473f0590a4ff63c03015ee92e7166dcf18e1e2a0c653a9d7f4610ded3f6c11",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Mapping",
+            "MutableMapping",
+            "MutableSequence",
+            "MutableSet"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "61d91a3a8b458db52ca2ee3ab6c55052f5cb8215efc880df01cdcb2c23961fdd",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "61d91a3a8b458db52ca2ee3ab6c55052f5cb8215efc880df01cdcb2c23961fdd",
+      "learned_edits": 0
+    },
+    {
+      "case": "urllib3@1.22",
+      "previous": "verified",
+      "source": "900e79f977d2560db3c3291b439a9d3fddce5d0ccc819120691c432f74d3e00b",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Mapping",
+            "MutableMapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "bb052e2122a479ab89624be04663c6ad000cb7576d7193669b2490eb1f511ba9",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "bb052e2122a479ab89624be04663c6ad000cb7576d7193669b2490eb1f511ba9",
+      "learned_edits": 0
+    },
+    {
+      "case": "PyYAML@3.13",
+      "previous": "verified",
+      "source": "831a1c5f2efb4fe711edc23fc91309033ef4e0d78a7f455568d2babd0a4e46f9",
+      "original": {
+        "boundary": "passed",
+        "load": "passed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Hashable",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Hashable"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "67e85d466a9d365c80c244df3bd8be6fc67aa82d56bfa63ad5d9519b7a8fa168",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "67e85d466a9d365c80c244df3bd8be6fc67aa82d56bfa63ad5d9519b7a8fa168",
+      "learned_edits": 0
+    },
+    {
+      "case": "more-itertools@4.1.0",
+      "previous": "verified",
+      "source": "d79fb5c58a9e3cbe6a4104cae7a20e530afdf3a08759f4d478fd3a08a3dd677e",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Sequence",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Sequence"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "ddb8c9f5b184024f2af36951bcfe4543ebeb8bbaa2486e307be92686ddd8ee7a",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "ddb8c9f5b184024f2af36951bcfe4543ebeb8bbaa2486e307be92686ddd8ee7a",
+      "learned_edits": 0
+    },
+    {
+      "case": "frozendict@1.2",
+      "previous": "verified",
+      "source": "aebd2f88b4b087db71737959056d58c8f33715de1cacb4d65c51384df81dd22c",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Mapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "cdfc58370bb5b2af2d2822df5b0d994d470cbdb593a10de1132db07a82e11379",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "cdfc58370bb5b2af2d2822df5b0d994d470cbdb593a10de1132db07a82e11379",
+      "learned_edits": 0
+    }
+  ]
+}

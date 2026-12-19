@@ -3372,6 +3372,8 @@ async def _build_run_context(task: TaskCreate, ctx: RequestContext, run_id: str)
     """
     from forgeflow.experience.context_builder import ContextBundle, build_context
 
+    if task.context.get("_workspace_practice"):
+        return ContextBundle(retrieval_trace={"status": "local_only"})
     if getattr(task, "_functional_eval", False):
         return ContextBundle(retrieval_trace={"status": "evaluation_isolated"})
     from forgeflow.observability.context_stats import (
@@ -4430,10 +4432,10 @@ async def _persist_final_record(
             for invocation in record.tool_invocations
         ]
     from forgeflow.context.viking_sync import queue_run
-    if not getattr(task, "_functional_eval", False):
-        await queue_run(ctx, record)
-    else:
+    if getattr(task, "_functional_eval", False):
         record.llm["evaluation_only"] = True
+    elif not task.context.get("_workspace_practice"):
+        await queue_run(ctx, record)
 
     # INC32 ADR-02 — persist the header / relationship / artifacts projection.
     # Best-effort: the in-process record above stays authoritative for
@@ -4464,7 +4466,8 @@ async def _persist_final_record(
     # Learning cannot change execution success or run another model in the user's budget.
     from forgeflow.skills.learning import suggest_from_run, verified_run
 
-    if not getattr(task, "_functional_eval", False) and verified_run(record):
+    if (not getattr(task, "_functional_eval", False)
+            and not task.context.get("_workspace_practice") and verified_run(record)):
         try:
             record.llm["learning"] = await asyncio.wait_for(suggest_from_run(record), timeout=5)
         except Exception as exc:  # noqa: BLE001 — candidate housekeeping never fails the task
@@ -4933,7 +4936,7 @@ async def _run_task(
 
     # jump ② — always extract on a terminal state.
     experience_id = None
-    if not getattr(task, "_functional_eval", False):
+    if not getattr(task, "_functional_eval", False) and not task.context.get("_workspace_practice"):
         experience = await ExperienceExtractor(repo=exp_repo).extract(
             run_state, verdict, tenant_id=ctx.tenant_id, team_id=ctx.team_id
         )
@@ -4975,6 +4978,9 @@ async def _run_task(
     # no key — the record is byte-identical for them.
     _continued_prov = _continued_context_provenance(task.context or {})
     _record_llm = dict(llm_meta) if llm_meta else {}
+    _record_llm.pop("workspace_pattern", None)
+    if task.context.get("_workspace_pattern"):
+        _record_llm["workspace_pattern"] = task.context["_workspace_pattern"]
     if not task.context.get("_workspace_practice"):
         _record_llm.pop("workspace_learning", None)
     if ctx._repair_selection:

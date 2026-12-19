@@ -1,6 +1,8 @@
 # 网页工作区怎样从反馈学习
 
-首页选择任务类型后，发送仍走 `POST /workspace/tasks`。工作区按租户、账号、任务类型读取经验，执行后返回答案。普通对话和附件工作流保留原行为。工单和小票需要用户确认，系统不会把自己的猜测当答案。
+以下记录保留首版实验结果。[当前版本](../general/README.md)增加了普通对话学习，并将只读分析与操作审批分开。
+
+首页选择任务类型后，发送仍走 `POST /workspace/tasks`。工作区按租户、账号、任务类型读取经验，执行后返回答案。工单和小票需要用户确认，系统不会把自己的猜测当答案。
 
 ## 用两张小票试一次
 
@@ -84,7 +86,7 @@ $env:EVO_ROUTE_REPORT = '.pytest_cache/workspace-result/routes.json'
 python -m pytest -q tests/integration/test_workspace_learning.py
 ```
 
-Bash 可运行 `EVO_ROUTE_REPORT=.pytest_cache/workspace-result/routes.json python -m pytest -q tests/integration/test_workspace_learning.py`。对照仓库里的 `routes.json` 和 `report.json`。未设置变量时，日常测试仅运行无需下载数据的用例。
+Bash 可运行 `EVO_ROUTE_REPORT=.pytest_cache/workspace-result/routes.json python -m pytest -q tests/integration/test_workspace_learning.py`。对照[当前路由结果](../general/routes.json)和本目录的 `report.json`。未设置变量时，日常测试仅运行无需下载数据的用例。
 
 ## 网页兼容修复
 
@@ -98,6 +100,6 @@ projects/
     checks.json   检查名称到 Python 断言脚本的映射
 ```
 
-检查文件示例为 `{"load":"import my_package","use":"import my_package as m\nassert m.add(1, 2) == 3"}`。使用可信的管理员检查脚本。本地 API 进程需要可用的 Docker CLI、预装的 Python 3.11 镜像和本机 Ollama 模型 `qwen3:4b-instruct-2507-q4_K_M`。用 `FF_WORKSPACE_IMAGE` 指定镜像，默认 `python:3.11-slim`，运行前解析为本地镜像 ID。重启 API，选「兼容修复」和项目名。浏览器不能指定主机路径或提交执行脚本。
+检查文件示例为 `{"load":"import my_package","use":"import my_package as m\nassert m.add(1, 2) == 3"}`。使用可信的管理员检查脚本。本地 API 进程需要可用的 Docker CLI、预装的 Python 3.11 镜像和本机 Ollama 模型 `qwen3:4b-instruct-2507-q4_K_M`。用 `FF_WORKSPACE_IMAGE` 指定镜像，默认 `python:3.11-slim`，运行前解析为本地镜像 ID。重启 API，选「代码修复」和项目名。浏览器不能指定主机路径或提交执行脚本。
 
 这次用[已固定的包与断言](../migrations/checked/plan.json)注册 attrdict 2.0.1、Werkzeug 0.14.1、urllib3 1.22，通过工作区按顺序运行。前两个项目各调用一次模型，第三个复用了前两次确认的迁移方向。三个补丁都通过各自三项检查。[实际执行记录](migrations.json)保留每次改动的来源、测试结果和镜像 ID。这验证了接入，三例没有独立的无经验对照。原先的 [29 项对照](../migrations/README.md)中，两组都修好 27 项。

@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from forgeflow.config import get_settings
+from forgeflow.experience.reader_cache import indexed_reader
 from forgeflow.experience.workspace_examples import Notebook
 from forgeflow.runtime.gate import check_code_permission
 
@@ -41,8 +42,7 @@ def migrate(path: Path, before: str, run_id: str) -> tuple[str, dict[str, Any], 
     from forgeflow.evaluation.migration_checks import check_sources, probe_symbols
     from forgeflow.runtime.dispatcher import is_run_cancelled
     from forgeflow.runtime.execution_budget import current_budget
-    from forgeflow.runtime.migration import solve
-    from forgeflow.skills.import_migration import Library
+    from forgeflow.runtime.verified_repairs import recover
     from scripts.migration_agent import MODEL, patch, pin_image, propose
 
     def consume(kind: str) -> None:
@@ -70,19 +70,11 @@ def migrate(path: Path, before: str, run_id: str) -> tuple[str, dict[str, Any], 
             if not p.is_symlink() and p.resolve().is_relative_to(path.resolve())
         }
 
-    library = Library.from_json(before)
     files = sources(path / "src")
     deps = sources(path / "deps")
     checks = json.loads((path / "checks.json").read_bytes())
     image = pin_image(os.environ.get("FF_WORKSPACE_IMAGE", "python:3.11-slim"))
-    result = solve(
-        files,
-        check,
-        ask,
-        library,
-        learn=True,
-        probe=probe,
-    )
+    result, updated = recover(files, check, ask, before, probe)
     report = result.report
     report["image"] = image
     report["model"] = MODEL if report["calls"] else None
@@ -95,17 +87,19 @@ def migrate(path: Path, before: str, run_id: str) -> tuple[str, dict[str, Any], 
         answer = "原项目已通过全部检查，无需修改。"
     else:
         answer = "未找到通过检查的补丁，保留原文件。"
-    return answer, report, library.to_json()
+    return answer, report, updated
 
 
 async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]], list[str]]:
     from forgeflow.runtime.dispatcher import is_run_cancelled
 
     kind = task.context["_workspace_practice"]
-    book = await asyncio.to_thread(notebook, ctx.tenant_id, ctx.user_id)
     info: dict[str, Any] = {"kind": kind}
     errors = []
-    if kind == "migration":
+    if kind == "pattern":
+        answer = task.context["_workspace_pattern"]["prediction"]
+    elif kind == "migration":
+        book = await asyncio.to_thread(notebook, ctx.tenant_id, ctx.user_id)
         path = projects(ctx.role).get(task.intent)
         if not path:
             raise ValueError("项目不可用")
@@ -121,19 +115,29 @@ async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]
                 if info["saved"]
                 else "\n\n经验已被其他任务更新，本次未写入。"
             )
-        sources = {"model": "模型", "skill": "已验证规则", "transfer": "相似项目经验"}
+        sources = {
+            "model": "模型",
+            "skill": "已验证规则",
+            "transfer": "相似项目经验",
+            "learned-edit": "历史修复优先",
+            "search": "尝试局部修复",
+        }
         origins = [sources.get(a["origin"], a["origin"]) for a in report["attempts"]]
         if origins:
             answer += "\n\n尝试顺序：" + " → ".join(origins)
     else:
-        reader = await asyncio.to_thread(book.reader, kind)
-        prediction = await asyncio.to_thread(reader.predict, task.intent)
-        info.update(prediction=prediction, count=reader.count)
+
+        def predict() -> tuple[str, int]:
+            reader = indexed_reader(notebook(ctx.tenant_id, ctx.user_id), kind)
+            return reader.predict(task.intent), reader.count
+
+        prediction, count = await asyncio.to_thread(predict)
+        info.update(prediction=prediction, count=count)
         title = "工单类别" if kind == "ticket" else "小票总额"
-        answer = f"{title}：{prediction or '无法判断，请补充正确答案'}\n\n本次可用经验 {reader.count} 条。"
+        answer = f"{title}：{prediction or '无法判断，请补充正确答案'}\n\n本次可用经验 {count} 条。"
     task.context["llm_runtime"] = {
         "final_answer": {"text": answer, "iteration": 1},
-        "workspace_learning": info,
+        **({"workspace_learning": info} if kind != "pattern" else {}),
     }
     step = dict(
         step_id="workspace-learning",

@@ -81,7 +81,7 @@ def _request_digest(request: WorkspaceTaskCreateRequest) -> str:
 
 
 class LearningFeedback(BaseModel):
-    value: str | None = Field(..., max_length=100)
+    value: str | None = Field(..., max_length=160)
 
 
 @router.get("/learning/options")
@@ -103,6 +103,16 @@ async def learning_feedback(run_id: str, change: LearningFeedback,
     if not record or record.actor_user_id != user.user_id or record.tenant_id != tenant:
         raise HTTPException(404, "任务不存在")
     info = record.llm.get("workspace_learning")
+    # A failed ordinary answer can be corrected explicitly. It is never
+    # treated as a positive example just because the model generated it.
+    if record.status in ("completed", "failed") and record.llm.get("workspace_pattern"):
+        from forgeflow.experience.transformations import observe
+
+        try:
+            book = await asyncio.to_thread(notebook, tenant, user.user_id)
+            return await asyncio.to_thread(observe, book, record.intent, run_id, change.value)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
     if (record.status != "completed" or not isinstance(info, dict)
             or info.get("kind") not in ("ticket", "receipt")
             or not any(s.get("step_id") == "workspace-learning" and s.get("status") == "ok"
@@ -215,9 +225,13 @@ async def create_workspace_task(
             or source.actor_user_id != user.user_id
         ):
             raise HTTPException(status_code=404, detail="Handoff source run not found")
-    decision = await evaluate_task_entry(
-        user.user_id, user.role, request.intent, tenant_id=tenant
-    )
+    # These two executors only read data. A word on a receipt isn't a request
+    # to move money. The action is fixed here, never supplied by the caller.
+    operation = {
+        "ticket": "Classify one ticket locally",
+        "receipt": "Read the total from one receipt locally",
+    }.get(mode or "", request.intent)
+    decision = await evaluate_task_entry(user.user_id, user.role, operation, tenant_id=tenant)
     if not decision.allowed:
         raise HTTPException(status_code=403, detail=decision.reason)
     if decision.requires_approval:
@@ -298,6 +312,21 @@ async def create_workspace_task(
             status_code=403, detail=describe_code_denial(user.role, "code.execute")
         )
 
+    if (not mode and not request.attachments and request.workflow_type == "generic"
+            and user.user_id != "anonymous" and not _is_code_task(task, ctx)
+            and not request.context.keys() - {"parent_run_id", "continued_from_run_id"}):
+        from forgeflow.experience.transformations import recall, split_request
+        from forgeflow.runtime.workspace_learning import notebook
+
+        if split_request(task.intent):
+            try:
+                book = await asyncio.to_thread(notebook, tenant, user.user_id)
+                pattern = await asyncio.to_thread(recall, book, task.intent)
+                task.context["_workspace_pattern"] = pattern
+                if pattern.get("state") == "applied":
+                    task.context["_workspace_practice"] = "pattern"
+            except Exception:
+                logger.warning("Pattern lookup unavailable, running ordinary task", exc_info=True)
     idempotency: dict[str, str] = {}
     if request.request_key and raw_digest is not None:
         idempotency = {"request_key": request.request_key, "request_digest": raw_digest}
@@ -399,7 +428,8 @@ async def delete_session(session_id: str, tenant: str = Depends(resolve_tenant),
     # at module scope (no new cycle — ``orchestrator`` imports ``workspace`` only
     # lazily inside functions).
     discarded = get_run_store().discard_session(session_id, tenant_id=tenant, actor_user_id=user.user_id)
-    samples = [r.run_id for r in owned if (r.llm or {}).get("workspace_learning")]
+    samples = [r.run_id for r in owned if (r.llm or {}).get("workspace_learning")
+               or (r.llm or {}).get("workspace_pattern")]
     if samples:
         from forgeflow.runtime.workspace_learning import notebook
 

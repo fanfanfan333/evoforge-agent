@@ -1,0 +1,348 @@
+[
+  {
+    "project": "hep-163",
+    "status": "failed",
+    "kind": "migration",
+    "report": {
+      "source": "773bebdfadf0b53938204ea78e7e624cd981a82a3d0e7e94b72446624d0190b2",
+      "original": {
+        "test": "failed",
+        "example_test": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 0,
+      "outcome": "failed",
+      "attempts": [
+        {
+          "origin": "search",
+          "action": "Eq>NotEq",
+          "candidate": "9bae27fe7b47a3e83e027400afa8df3fb3393d59da6b3b0ab17082463a187c03",
+          "outcome": "failed",
+          "result": {
+            "test": "failed",
+            "example_test": "failed"
+          }
+        },
+        {
+          "origin": "search",
+          "action": "Mod>FloorDiv",
+          "candidate": "e121d1989fc985d7bc835162b279be756090a08d9894ee8b0ad8e1ea24184bf8",
+          "outcome": "failed",
+          "result": {
+            "test": "failed",
+            "example_test": "failed"
+          }
+        },
+        {
+          "origin": "search",
+          "action": "extremum",
+          "candidate": "4105903000d936abef95581187adaf58ef76b390cadcab5e4ebf12bdaacab406",
+          "outcome": "failed",
+          "result": {
+            "test": "failed",
+            "example_test": "failed"
+          }
+        },
+        {
+          "origin": "search",
+          "action": "integer1",
+          "candidate": "f22ea0dc2585ced162105d3a7fdba1847acffc3ffda0bd744bacd7db859f62a7",
+          "outcome": "failed",
+          "result": {
+            "test": "failed",
+            "example_test": "failed"
+          }
+        },
+        {
+          "origin": "search",
+          "action": "integer-1",
+          "candidate": "683b091cfebeb94558a25c282fe3fd3041e826ad6a950026a912fdc0cb13647c",
+          "outcome": "failed",
+          "result": {
+            "test": "failed",
+            "example_test": "failed"
+          }
+        },
+        {
+          "origin": "search",
+          "action": "extremum",
+          "candidate": "1c9ea64f29fcd7b939deb8829d8d024aa67a3138d8f00c8f0444677d15dc9ddd",
+          "outcome": "failed",
+          "result": {
+            "test": "failed",
+            "example_test": "failed"
+          }
+        }
+      ],
+      "candidate": "773bebdfadf0b53938204ea78e7e624cd981a82a3d0e7e94b72446624d0190b2",
+      "learned_edits": 0,
+      "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+      "model": null
+    }
+  },
+  {
+    "project": "hep-17",
+    "status": "completed",
+    "kind": "migration",
+    "report": {
+      "source": "67e8cea8b93676bdd5acadaa3dc0b9b3dab6f80eb1dbca7edfa0e897e346f8f2",
+      "original": {
+        "test": "failed",
+        "example_test": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 0,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "search",
+          "action": "integer1",
+          "candidate": "129fda6817795723e9f6123692ead93d3bc42abf1148f0c2a1f8d2d7f1096ca2",
+          "outcome": "verified",
+          "result": {
+            "test": "passed",
+            "example_test": "passed"
+          }
+        }
+      ],
+      "candidate": "129fda6817795723e9f6123692ead93d3bc42abf1148f0c2a1f8d2d7f1096ca2",
+      "learned_edits": 1,
+      "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+      "model": null
+    },
+    "saved": true
+  },
+  {
+    "project": "hep-163",
+    "status": "completed",
+    "kind": "migration",
+    "report": {
+      "source": "773bebdfadf0b53938204ea78e7e624cd981a82a3d0e7e94b72446624d0190b2",
+      "original": {
+        "test": "failed",
+        "example_test": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 0,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "learned-edit",
+          "action": "integer1",
+          "candidate": "f22ea0dc2585ced162105d3a7fdba1847acffc3ffda0bd744bacd7db859f62a7",
+          "outcome": "failed",
+          "result": {
+            "test": "failed",
+            "example_test": "failed"
+          }
+        },
+        {
+          "origin": "learned-edit",
+          "action": "integer1",
+          "candidate": "a49d3cfca1286b2c38ef3283cead4c3645ee8d37b2400484157b6c25c48573ec",
+          "outcome": "verified",
+          "result": {
+            "test": "passed",
+            "example_test": "passed"
+          }
+        }
+      ],
+      "candidate": "a49d3cfca1286b2c38ef3283cead4c3645ee8d37b2400484157b6c25c48573ec",
+      "learned_edits": 2,
+      "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+      "model": null
+    },
+    "saved": true
+  },
+  {
+    "project": "attrdict@2.0.1",
+    "status": "completed",
+    "kind": "migration",
+    "report": {
+      "source": "276635cd83bc066ac1ca8cd5272f8c4b41591ba4ed9a6a057663ddde3ea59640",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 1,
+      "tokens": 121,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "model",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Mapping",
+            "MutableMapping",
+            "Sequence"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "e68fc015ec6169b5cf4315108160d7513c2a44011fb6d67d12983c6a6a5bd652",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "e68fc015ec6169b5cf4315108160d7513c2a44011fb6d67d12983c6a6a5bd652",
+      "learned_edits": 2,
+      "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+      "model": "qwen3:4b-instruct-2507-q4_K_M"
+    },
+    "saved": true
+  },
+  {
+    "project": "werkzeug@0.14.1",
+    "status": "completed",
+    "kind": "migration",
+    "report": {
+      "source": "9386b07e001d4250b3159ba33f41872f4fc24850f453d2ea966219bb5fdf1cf4",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 1,
+      "tokens": 125,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "model",
+          "missing": "Container",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Container",
+            "Iterable",
+            "MutableSet"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "16e301b8589699201b129156eaf32e53260ce6ff33a0ad54f06b68f1d49ce224",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "16e301b8589699201b129156eaf32e53260ce6ff33a0ad54f06b68f1d49ce224",
+      "learned_edits": 2,
+      "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+      "model": "qwen3:4b-instruct-2507-q4_K_M"
+    },
+    "saved": true
+  },
+  {
+    "project": "requests-toolbelt@0.8.0",
+    "status": "completed",
+    "kind": "migration",
+    "report": {
+      "source": "d05649b86287f0081d5dc670634b5c7001f51fd3e1e29fdfe242e1a021b85c5a",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "transfer",
+          "missing": "Mapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "Callable",
+            "Mapping",
+            "MutableMapping"
+          ],
+          "result": {
+            "boundary": "failed",
+            "load": "failed",
+            "use": "failed"
+          },
+          "candidate": "5d58ff5f33f7315934aefe081da78d6132f753b19bcbc1739b71861f8f6a3987",
+          "outcome": "failed"
+        },
+        {
+          "origin": "search",
+          "action": "optional-import",
+          "candidate": "9e202e2916c8be206ff5cada9a27785cb79b8918d56eb405350864a7d8ee376e",
+          "outcome": "verified",
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          }
+        }
+      ],
+      "candidate": "9e202e2916c8be206ff5cada9a27785cb79b8918d56eb405350864a7d8ee376e",
+      "learned_edits": 3,
+      "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+      "model": null
+    },
+    "saved": true
+  },
+  {
+    "project": "configparser@3.5.0",
+    "status": "completed",
+    "kind": "migration",
+    "report": {
+      "source": "17ce0b41ac21e13a3a6a9fbd609e26be22dbf94d12407b0d7d9fa8b0d132e967",
+      "original": {
+        "boundary": "failed",
+        "load": "failed",
+        "use": "failed"
+      },
+      "calls": 0,
+      "tokens": 0,
+      "probes": 1,
+      "outcome": "verified",
+      "attempts": [
+        {
+          "origin": "search",
+          "action": "optional-attribute",
+          "candidate": "f06bea12dea30c6e9f941c20e96dd5d6e14bd81d330b4619226392172d952e3b",
+          "outcome": "failed",
+          "result": {
+            "boundary": "failed",
+            "load": "failed",
+            "use": "failed"
+          }
+        },
+        {
+          "origin": "transfer",
+          "missing": "MutableMapping",
+          "module": "collections",
+          "target": "collections.abc",
+          "names": [
+            "MutableMapping"
+          ],
+          "result": {
+            "boundary": "passed",
+            "load": "passed",
+            "use": "passed"
+          },
+          "candidate": "9ca1f28878b7eef53a792db72645075ec752afa9405c05b4533dde31df2684ea",
+          "outcome": "verified"
+        }
+      ],
+      "candidate": "9ca1f28878b7eef53a792db72645075ec752afa9405c05b4533dde31df2684ea",
+      "learned_edits": 4,
+      "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+      "model": null
+    },
+    "saved": true
+  }
+]

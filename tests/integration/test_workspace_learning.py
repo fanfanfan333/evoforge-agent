@@ -114,6 +114,63 @@ def test_receipt_scope_and_rejection(client: TestClient) -> None:
         )
 
 
+def test_read_only_data_never_turns_into_a_payment(client: TestClient) -> None:
+    text = "transfer payment 1200"
+    run, info = dispatch(client, "receipt", text)
+    data = client.get("/runs/" + run).json()
+    assert info["prediction"] == "1200"
+    assert data["runtime_mode"] == "deterministic"
+    assert [step["tool"] for step in data["steps"]] == ["workspace.receipt"]
+    assert not data.get("tool_invocations")
+    for context in ({}, {"_workspace_practice": "receipt"}):
+        assert (
+            client.post("/workspace/tasks", json={"intent": text, "context": context}).status_code
+            == 403
+        )
+    assert (
+        client.post(
+            "/workspace/tasks",
+            json={
+                "intent": text,
+                "context": {"learning_task": "receipt", "declared_tools": ["code.execute"]},
+            },
+        ).status_code
+        == 422
+    )
+
+
+def test_ordinary_turn_learns_then_defers_on_conflict(client: TestClient) -> None:
+    def run(body: str) -> dict[str, Any]:
+        res = client.post(
+            "/workspace/tasks", json={"intent": "Extract the build number only\n" + body}
+        )
+        assert res.status_code == 200, res.text
+        rid = res.json()["run_id"]
+        for _ in range(300):
+            data = client.get("/runs/" + rid).json()
+            if data.get("status") in ("completed", "failed"):
+                return data
+            time.sleep(0.02)
+        raise AssertionError("timed out")
+
+    def teach(record: dict[str, Any], value: str | None) -> dict[str, Any]:
+        r = client.post("/workspace/learning/" + record["run_id"], json={"value": value})
+        assert r.status_code == 200, r.text
+        return r.json()
+
+    a = run("build=301")
+    assert teach(a, "301")["state"] == "collecting"
+    assert teach(run("build=592"), "592")["state"] == "applied"
+    b = run("build=807")
+    assert b["llm"]["final_answer"]["text"] == "807"
+    assert b["steps"][0]["tool"] == "workspace.pattern"
+    assert teach(b, "invalid")["state"] == "conflict"
+    assert run("build=111")["llm"]["workspace_pattern"]["state"] == "conflict"
+    assert teach(b, None)["state"] == "applied"
+    assert client.delete("/workspace/sessions/" + a["run_id"]).status_code == 200
+    assert run("build=998")["llm"]["workspace_pattern"]["state"] == "collecting"
+
+
 @pytest.mark.skipif(
     not os.getenv("EVO_ROUTE_REPORT"), reason="Opt-in paired study with public datasets"
 )

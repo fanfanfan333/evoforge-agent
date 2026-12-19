@@ -1,0 +1,137 @@
+"""Verified recovery after an incomplete migration or a reproducible logic failure."""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from forgeflow.experience.edit_search import History, candidates, optional_import
+from forgeflow.runtime.migration import Check, Files, Probe, Propose, Result, fingerprint, solve
+from forgeflow.skills.import_migration import Library
+
+
+def recover(
+    files: Files, check: Check, model: Propose, before: str, probe: Probe
+) -> tuple[Result, str]:
+    library = Library.from_json(before)
+    history: History = json.loads(before).get("edits", {})
+    if not isinstance(history, dict):
+        raise ValueError("invalid edit history")
+    initial = fingerprint(files)
+    errors = check(files)
+    if not errors or any(not isinstance(v, str) for v in errors.values()):
+        raise ValueError("incomplete verification")
+    original = errors.copy()
+    attempted = {initial}
+    trace: list[dict[str, Any]] = []
+    steps: list[str] = []
+    calls = tokens = probes = 0
+    current = files
+    outcome = "unsupported" if any(errors.values()) else "already_passed"
+
+    def evaluate(tree: Files) -> dict[str, str]:
+        result = check(tree)
+        if (
+            not original
+            or set(result) != set(original)
+            or any(not isinstance(v, str) for v in result.values())
+        ):
+            raise ValueError("incomplete verification")
+        attempted.add(fingerprint(tree))
+        return result
+
+    def regression(result: dict[str, str]) -> bool:
+        return any(not original[k] and result[k] for k in original)
+
+    for _ in range(3):
+        if not any(errors.values()):
+            break
+        # A failed second import can mask a useful first edit. Only continue from
+        # intermediate trees which kept every original passing check green.
+        trial = current
+        observed = errors
+
+        def cached(
+            tree: Files, base: Files = current, prior: dict[str, str] = errors
+        ) -> dict[str, str]:
+            nonlocal trial, observed
+            if tree == base:
+                return prior
+            r = evaluate(tree)
+            if not regression(r) and r != prior:
+                trial, observed = tree, r
+            return r
+
+        part = solve(current, cached, model, library, learn=True, probe=probe)
+        report = part.report
+        trace.extend(report["attempts"])
+        calls += report["calls"]
+        tokens += report["tokens"]
+        probes += report["probes"]
+        outcome = report["outcome"]
+        if outcome == "verified":
+            current = part.files
+            break
+        current, errors = trial, observed
+        guard = next((edit for e in errors.values() if (edit := optional_import(current, e))), None)
+        if guard:
+            edits = [guard]
+        elif any(
+            e.startswith(
+                ("AssertionError", "TypeError", "ValueError", "IndexError", "ZeroDivisionError")
+            )
+            for e in errors.values()
+        ):
+            edits = candidates(current, history)
+        else:
+            break
+        for edit in edits:
+            changed = {**current, edit.path: edit.data}
+            if fingerprint(changed) in attempted:
+                continue
+            checked = evaluate(changed)
+            outcome = (
+                "regression"
+                if regression(checked)
+                else ("failed" if any(checked.values()) else "verified")
+            )
+            trace.append(
+                dict(
+                    origin="learned-edit" if edit.action in history.values() else "search",
+                    action=edit.action,
+                    candidate=fingerprint(changed),
+                    outcome=outcome,
+                    result={k: "failed" if error else "passed" for k, error in checked.items()},
+                )
+            )
+            if outcome == "verified" or (guard and outcome == "failed" and checked != errors):
+                current, errors = changed, checked
+                steps.append(edit.action)
+                break
+        else:
+            break
+    if outcome != "verified":
+        current = files
+    elif steps:
+        history.pop(initial, None)
+        history[initial] = steps[-1]
+        history = dict(list(history.items())[-256:])
+    # Also preserve retirements made by the import engine on failed runs.
+    state = json.loads(library.to_json())
+    if history:
+        state["edits"] = history
+    updated = before if state == json.loads(before) else json.dumps(state, indent=2)
+    return Result(
+        current,
+        dict(
+            source=initial,
+            original={k: "failed" if v else "passed" for k, v in original.items()},
+            calls=calls,
+            tokens=tokens,
+            probes=probes,
+            outcome=outcome,
+            attempts=trace,
+            candidate=fingerprint(current),
+            learned_edits=len(history),
+        ),
+    ), updated

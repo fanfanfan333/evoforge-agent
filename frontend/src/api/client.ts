@@ -679,6 +679,7 @@ export type RunFinalAnswer = {
  */
 export type RunLLM = {
   workspace_learning?: { kind: 'ticket' | 'receipt' | 'migration'; prediction?: string; count?: number }
+  workspace_pattern?: { count: number; state: 'collecting' | 'ambiguous' | 'conflict' | 'applied'; prediction?: string }
   context_requests?: Array<{ estimated_input_tokens: number; output_reserve: number; context_capacity: number; compacted: boolean; request_hash: string; history?: { evidence_ref: string; content_hash: string } | null }>
   tool_loading?: 'direct' | 'deferred'
   learning?: { status: 'draft' | 'insufficient' | 'ineligible' | 'unavailable'; candidate_id?: string; verified_sources?: number; reason?: string }

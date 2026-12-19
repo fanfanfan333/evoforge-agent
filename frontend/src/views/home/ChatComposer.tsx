@@ -129,7 +129,7 @@ export function ChatComposer({
               <option value="">普通对话</option>
               <option value="ticket">工单分类</option>
               <option value="receipt">小票总额</option>
-              {!!options.data?.projects.length && <option value="migration">兼容修复</option>}
+              {!!options.data?.projects.length && <option value="migration">代码修复</option>}
             </select>
           )}
           <button
@@ -166,6 +166,8 @@ export function ChatComposer({
               平台**配置**的模型（`platformFallback`，带「平台配置」标签，绝不写「已连接」）。 */}
           {!learning && <ModelStatus runId={latestRunId} platformFallback />}
         </div>
+        {!learning && !skillId && !resourceIds.length && draft.includes('\n') &&
+          <div className="learning-hint">首行写任务，下一行放数据。回复下方可教我自动处理相同格式。</div>}
         {learning && <div className="learning-hint">
           {learning === 'migration' ? (
             <select aria-label="已授权项目" value={draft} onChange={e => onDraftChange(e.target.value)}>

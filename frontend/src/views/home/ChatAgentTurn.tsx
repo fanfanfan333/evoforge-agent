@@ -81,7 +81,9 @@ export function ChatAgentTurn({
         )}
         {settled && runId && detail.data?.status === 'completed' && detail.data.llm?.workspace_learning &&
           <LearningFeedback key={runId} runId={runId} info={detail.data.llm.workspace_learning} />}
-        {settled && detail.data && !detail.data.llm?.workspace_learning && (
+        {settled && runId && detail.data && ['completed', 'failed'].includes(detail.data.status) && detail.data.llm?.workspace_pattern &&
+          <LearningFeedback key={runId} runId={runId} info={{kind: 'pattern', ...detail.data.llm.workspace_pattern}} />}
+        {settled && detail.data && !detail.data.llm?.workspace_learning && detail.data.llm?.workspace_pattern?.state !== 'applied' && (
           <details className="chat-run-reports" data-testid="task-acceptance">
             <summary>任务完成情况 · {detail.data.llm?.acceptance?.requirements?.length && detail.data.llm.acceptance.complete ? '已验证' : '未全部验证'}</summary>
             {detail.data.llm?.acceptance?.requirements?.length ? (

@@ -181,7 +181,11 @@ def requirement_list(
     intent: str, context: dict[str, Any], inputs: dict[str, Any] | None = None
 ) -> list[dict[str, Any]]:
     items = []
-    if re.search(r"返回(?:值)?(?:的)?语句|\breturn\b", intent, re.I):
+    if re.search(
+        r"返回(?:值)?(?:的)?语句|\breturn\b(?=\s*(?:[-+]?\d|;|statement\b|语句))"
+        r"|(?:函数|代码|添加|增加|补上|插入|修改|\b(?:add|insert|change|fix|function)\b)[^\n。！？]{0,48}\breturn\b",
+        intent, re.I,
+    ):
         items.append(("return", "在目标函数内增加返回语句"))
     operation_intent = re.sub(r"返回(?:修改|处理|修复|优化)?后(?:的)?(?:完整)?文件", "", intent)
     operation_intent = re.sub(
