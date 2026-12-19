@@ -1,0 +1,123 @@
+[
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "b60ef11c66be6a628596984a030c226e32215afb8b561cdc14008c9ad7bd922d",
+        "missing": "Iterable",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "Mapping"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "pyjwt@1.6.4",
+    "changed": [
+      "jwt/api_jws.py",
+      "jwt/api_jwt.py"
+    ],
+    "elapsed_seconds": 2.406,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "d388ce193479d2d6a2cdd842ffa622d4cb182b7f45a42b76ece34b9fad29d870",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "b60ef11c66be6a628596984a030c226e32215afb8b561cdc14008c9ad7bd922d",
+        "missing": "Iterable",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "Mapping"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "pyjwt@1.6.4",
+    "changed": [
+      "jwt/api_jws.py",
+      "jwt/api_jwt.py"
+    ],
+    "elapsed_seconds": 2.797,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "d388ce193479d2d6a2cdd842ffa622d4cb182b7f45a42b76ece34b9fad29d870",
+    "tokens": 114
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "b60ef11c66be6a628596984a030c226e32215afb8b561cdc14008c9ad7bd922d",
+        "missing": "Iterable",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "Mapping"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "pyjwt@1.6.4",
+    "changed": [
+      "jwt/api_jws.py",
+      "jwt/api_jwt.py"
+    ],
+    "elapsed_seconds": 1.859,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "d388ce193479d2d6a2cdd842ffa622d4cb182b7f45a42b76ece34b9fad29d870",
+    "tokens": 0
+  }
+]

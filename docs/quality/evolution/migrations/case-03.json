@@ -1,0 +1,158 @@
+[
+  {
+    "arm": "first",
+    "attempts": [
+      {
+        "candidate": "bb052e2122a479ab89624be04663c6ad000cb7576d7193669b2490eb1f511ba9",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "urllib3@1.22",
+    "changed": [
+      "urllib3/_collections.py",
+      "urllib3/util/selectors.py"
+    ],
+    "elapsed_seconds": 2.203,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "900e79f977d2560db3c3291b439a9d3fddce5d0ccc819120691c432f74d3e00b",
+    "tokens": 0
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "bb052e2122a479ab89624be04663c6ad000cb7576d7193669b2490eb1f511ba9",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "urllib3@1.22",
+    "changed": [
+      "urllib3/_collections.py",
+      "urllib3/util/selectors.py"
+    ],
+    "elapsed_seconds": 2.172,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "900e79f977d2560db3c3291b439a9d3fddce5d0ccc819120691c432f74d3e00b",
+    "tokens": 0
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "bb052e2122a479ab89624be04663c6ad000cb7576d7193669b2490eb1f511ba9",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "urllib3@1.22",
+    "changed": [
+      "urllib3/_collections.py",
+      "urllib3/util/selectors.py"
+    ],
+    "elapsed_seconds": 2.094,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "900e79f977d2560db3c3291b439a9d3fddce5d0ccc819120691c432f74d3e00b",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "3c3b00ca5b604a9c5d49886d6ab8c91793288467ce6533e662a6748eee4aabc7",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping",
+          "OrderedDict",
+          "namedtuple"
+        ],
+        "origin": "model",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "urllib3@1.22",
+    "changed": [],
+    "elapsed_seconds": 2.625,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "900e79f977d2560db3c3291b439a9d3fddce5d0ccc819120691c432f74d3e00b",
+    "tokens": 129
+  }
+]

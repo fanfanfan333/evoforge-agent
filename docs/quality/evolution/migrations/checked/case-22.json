@@ -1,0 +1,117 @@
+[
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "bb37e37b099049199f498af4b2991daa0d96224b732d90eaad50de88c7fa00e2",
+        "missing": "MutableSet",
+        "module": "collections",
+        "names": [
+          "MutableSet"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "hyperframe@3.2.0",
+    "changed": [
+      "hyperframe/flags.py"
+    ],
+    "elapsed_seconds": 1.188,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "a279ff7b1cf803226e955f2e2f26073b8565af0c3e309ff62a265ed1800e3183",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "bb37e37b099049199f498af4b2991daa0d96224b732d90eaad50de88c7fa00e2",
+        "missing": "MutableSet",
+        "module": "collections",
+        "names": [
+          "MutableSet"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "hyperframe@3.2.0",
+    "changed": [
+      "hyperframe/flags.py"
+    ],
+    "elapsed_seconds": 2.329,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "a279ff7b1cf803226e955f2e2f26073b8565af0c3e309ff62a265ed1800e3183",
+    "tokens": 112
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "bb37e37b099049199f498af4b2991daa0d96224b732d90eaad50de88c7fa00e2",
+        "missing": "MutableSet",
+        "module": "collections",
+        "names": [
+          "MutableSet"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "hyperframe@3.2.0",
+    "changed": [
+      "hyperframe/flags.py"
+    ],
+    "elapsed_seconds": 1.719,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "a279ff7b1cf803226e955f2e2f26073b8565af0c3e309ff62a265ed1800e3183",
+    "tokens": 0
+  }
+]

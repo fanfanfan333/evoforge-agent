@@ -9,6 +9,26 @@ import subprocess
 import uuid
 from pathlib import PurePosixPath
 
+from forgeflow.skills.import_migration import Move
+
+
+def probe_symbols(module: str, target: str, names: list[str], *, image: str) -> tuple[str, ...]:
+    """Check the candidate destination in the target image without the project on sys.path."""
+    Move(module, target, tuple(names))
+    checks = {
+        name: (
+            "from importlib import import_module\n"
+            f"src=import_module({module!r})\n"
+            f"assert not hasattr(src,{name!r})\n"
+            f"dst=import_module({target!r})\n"
+            f"assert hasattr(dst,{name!r})"
+        )
+        for name in names
+    }
+    result = check_sources({"_empty.py": b""}, checks, image)
+    return tuple(k for k in names if not result[k])
+
+
 _DRIVER = r"""
 import base64,json,sys,subprocess,pathlib
 files, checks=json.load(sys.stdin)

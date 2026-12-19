@@ -1,0 +1,158 @@
+[
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "dbce514754e04f09e72c93c77998137c697c1691709a32a1f881ec897df22337",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "html5lib@0.999999999",
+    "changed": [
+      "html5lib/_trie/_base.py",
+      "html5lib/treebuilders/dom.py"
+    ],
+    "elapsed_seconds": 2.562,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "966f59f7ccbe3f0c5d6f1446ac372b67a5fc6feb13589d80e6177d51637f577f",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "d5ee8d6db79cab98999ad216acd643820afdeff1412ad1c38cb2be1a1267e439",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping",
+          "OrderedDict",
+          "deque"
+        ],
+        "origin": "model",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "html5lib@0.999999999",
+    "changed": [],
+    "elapsed_seconds": 2.406,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "966f59f7ccbe3f0c5d6f1446ac372b67a5fc6feb13589d80e6177d51637f577f",
+    "tokens": 128
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "dbce514754e04f09e72c93c77998137c697c1691709a32a1f881ec897df22337",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "html5lib@0.999999999",
+    "changed": [
+      "html5lib/_trie/_base.py",
+      "html5lib/treebuilders/dom.py"
+    ],
+    "elapsed_seconds": 2.5,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "966f59f7ccbe3f0c5d6f1446ac372b67a5fc6feb13589d80e6177d51637f577f",
+    "tokens": 0
+  },
+  {
+    "arm": "first",
+    "attempts": [
+      {
+        "candidate": "dbce514754e04f09e72c93c77998137c697c1691709a32a1f881ec897df22337",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "html5lib@0.999999999",
+    "changed": [
+      "html5lib/_trie/_base.py",
+      "html5lib/treebuilders/dom.py"
+    ],
+    "elapsed_seconds": 2.531,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "966f59f7ccbe3f0c5d6f1446ac372b67a5fc6feb13589d80e6177d51637f577f",
+    "tokens": 0
+  }
+]

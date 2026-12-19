@@ -1,0 +1,151 @@
+[
+  {
+    "arm": "first",
+    "attempts": [
+      {
+        "candidate": "8d00986adb6cfb846864abe61fd8fd7aa94c7d83ed4406c5148f923305d8631e",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "voluptuous@0.11.1",
+    "changed": [
+      "voluptuous/schema_builder.py"
+    ],
+    "elapsed_seconds": 2.0,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "113a64796b661e49dcda8b2687d8b8879e5e5a7262745509d709a43c8b19a7e9",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "8d00986adb6cfb846864abe61fd8fd7aa94c7d83ed4406c5148f923305d8631e",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "voluptuous@0.11.1",
+    "changed": [
+      "voluptuous/schema_builder.py"
+    ],
+    "elapsed_seconds": 2.328,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "113a64796b661e49dcda8b2687d8b8879e5e5a7262745509d709a43c8b19a7e9",
+    "tokens": 107
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "8d00986adb6cfb846864abe61fd8fd7aa94c7d83ed4406c5148f923305d8631e",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "voluptuous@0.11.1",
+    "changed": [
+      "voluptuous/schema_builder.py"
+    ],
+    "elapsed_seconds": 1.875,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "113a64796b661e49dcda8b2687d8b8879e5e5a7262745509d709a43c8b19a7e9",
+    "tokens": 0
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "8d00986adb6cfb846864abe61fd8fd7aa94c7d83ed4406c5148f923305d8631e",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "voluptuous@0.11.1",
+    "changed": [
+      "voluptuous/schema_builder.py"
+    ],
+    "elapsed_seconds": 1.953,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "113a64796b661e49dcda8b2687d8b8879e5e5a7262745509d709a43c8b19a7e9",
+    "tokens": 0
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "arm": "train",
+    "attempts": [
+      {
+        "candidate": "e68fc015ec6169b5cf4315108160d7513c2a44011fb6d67d12983c6a6a5bd652",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping",
+          "Sequence"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "attrdict@2.0.1",
+    "changed": [
+      "attrdict/default.py",
+      "attrdict/mapping.py",
+      "attrdict/merge.py",
+      "attrdict/mixins.py"
+    ],
+    "elapsed_seconds": 87.781,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "276635cd83bc066ac1ca8cd5272f8c4b41591ba4ed9a6a057663ddde3ea59640",
+    "tokens": 121
+  },
+  {
+    "arm": "train",
+    "attempts": [
+      {
+        "candidate": "16e301b8589699201b129156eaf32e53260ce6ff33a0ad54f06b68f1d49ce224",
+        "missing": "Container",
+        "module": "collections",
+        "names": [
+          "Container",
+          "Iterable",
+          "MutableSet"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "werkzeug@0.14.1",
+    "changed": [
+      "werkzeug/datastructures.py"
+    ],
+    "elapsed_seconds": 4.047,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "9386b07e001d4250b3159ba33f41872f4fc24850f453d2ea966219bb5fdf1cf4",
+    "tokens": 125
+  },
+  {
+    "arm": "train",
+    "attempts": [
+      {
+        "candidate": "039c25cad6259263e56799e6c024945c9c689ea0b173fc261e2ad4ba584ee30c",
+        "missing": "Sequence",
+        "module": "collections",
+        "names": [
+          "ItemsView",
+          "KeysView",
+          "MutableSequence",
+          "MutableSet",
+          "Sequence",
+          "Set",
+          "ValuesView"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "sortedcontainers@1.5.9",
+    "changed": [
+      "sortedcontainers/sorteddict.py",
+      "sortedcontainers/sortedlist.py",
+      "sortedcontainers/sortedset.py"
+    ],
+    "elapsed_seconds": 2.062,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "77488dc8aea0771d2b75f494be5e4e7a86f535f1de1041e86ddf36b2be0fcc35",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "55c58e62f8ba4899652a98b1087f63b54390309aa9c67de4278abbc1880ab932",
+    "tokens": 0
+  },
+  {
+    "arm": "train",
+    "attempts": [
+      {
+        "candidate": "af315a37693604a1f807d34b431e4eb712d36f5ec0e7520cfb9e51348d119be3",
+        "missing": "Hashable",
+        "module": "collections",
+        "names": [
+          "Callable",
+          "Hashable",
+          "Iterable",
+          "Mapping",
+          "MutableMapping",
+          "Sequence"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "cerberus@1.2",
+    "changed": [
+      "cerberus/errors.py",
+      "cerberus/schema.py",
+      "cerberus/utils.py",
+      "cerberus/validator.py"
+    ],
+    "elapsed_seconds": 2.375,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "77488dc8aea0771d2b75f494be5e4e7a86f535f1de1041e86ddf36b2be0fcc35",
+    "source": "16cb731e1fdc8adfc6d9712adff93eb87610c562ca54fecb2772a0703c4bba61",
+    "tokens": 0
+  }
+]

@@ -1,0 +1,155 @@
+[
+  {
+    "arm": "first",
+    "attempts": [
+      {
+        "candidate": "d2cfa8b8fbf66eaf43c00286281f00df9b3991525b2d08ce812ff383761f247b",
+        "missing": "Callable",
+        "module": "collections",
+        "names": [
+          "Callable"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "beautifulsoup4@4.6.0",
+    "changed": [
+      "bs4/builder/_lxml.py",
+      "bs4/element.py"
+    ],
+    "elapsed_seconds": 2.313,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "8d16193d1cfd2c5fbaa1a598de8e1f8054de035b51a44c4c51b343debf755670",
+    "tokens": 110
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "d2cfa8b8fbf66eaf43c00286281f00df9b3991525b2d08ce812ff383761f247b",
+        "missing": "Callable",
+        "module": "collections",
+        "names": [
+          "Callable"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "beautifulsoup4@4.6.0",
+    "changed": [
+      "bs4/builder/_lxml.py",
+      "bs4/element.py"
+    ],
+    "elapsed_seconds": 2.031,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "8d16193d1cfd2c5fbaa1a598de8e1f8054de035b51a44c4c51b343debf755670",
+    "tokens": 0
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "d2cfa8b8fbf66eaf43c00286281f00df9b3991525b2d08ce812ff383761f247b",
+        "missing": "Callable",
+        "module": "collections",
+        "names": [
+          "Callable"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "beautifulsoup4@4.6.0",
+    "changed": [
+      "bs4/builder/_lxml.py",
+      "bs4/element.py"
+    ],
+    "elapsed_seconds": 2.391,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "8d16193d1cfd2c5fbaa1a598de8e1f8054de035b51a44c4c51b343debf755670",
+    "tokens": 110
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "d2cfa8b8fbf66eaf43c00286281f00df9b3991525b2d08ce812ff383761f247b",
+        "missing": "Callable",
+        "module": "collections",
+        "names": [
+          "Callable"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "beautifulsoup4@4.6.0",
+    "changed": [
+      "bs4/builder/_lxml.py",
+      "bs4/element.py"
+    ],
+    "elapsed_seconds": 2.406,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "8d16193d1cfd2c5fbaa1a598de8e1f8054de035b51a44c4c51b343debf755670",
+    "tokens": 110
+  }
+]

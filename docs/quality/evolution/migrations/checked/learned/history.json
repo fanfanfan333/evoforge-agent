@@ -1,0 +1,50 @@
+{
+  "events": [
+    {
+      "action": "verified",
+      "module": "collections",
+      "names": [
+        "Mapping",
+        "MutableMapping",
+        "Sequence"
+      ],
+      "source": "276635cd83bc066ac1ca8cd5272f8c4b41591ba4ed9a6a057663ddde3ea59640",
+      "target": "collections.abc"
+    },
+    {
+      "action": "verified",
+      "module": "collections",
+      "names": [
+        "Container",
+        "Iterable",
+        "MutableSet"
+      ],
+      "source": "9386b07e001d4250b3159ba33f41872f4fc24850f453d2ea966219bb5fdf1cf4",
+      "target": "collections.abc"
+    },
+    {
+      "action": "verified",
+      "module": "collections",
+      "names": [
+        "ItemsView",
+        "KeysView",
+        "MutableSequence",
+        "Set",
+        "ValuesView"
+      ],
+      "source": "55c58e62f8ba4899652a98b1087f63b54390309aa9c67de4278abbc1880ab932",
+      "target": "collections.abc"
+    },
+    {
+      "action": "verified",
+      "module": "collections",
+      "names": [
+        "Callable",
+        "Hashable"
+      ],
+      "source": "16cb731e1fdc8adfc6d9712adff93eb87610c562ca54fecb2772a0703c4bba61",
+      "target": "collections.abc"
+    }
+  ],
+  "format": 1
+}

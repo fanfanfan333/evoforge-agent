@@ -1,0 +1,177 @@
+[
+  {
+    "arm": "first",
+    "attempts": [
+      {
+        "candidate": "8a6c7d73a81815e7819ccaefbeab6817c6b869242714eeb9022e1bc694fb9bac",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping"
+        ],
+        "origin": "skill",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      },
+      {
+        "candidate": "54dfd162702d06cecf4e0ead728abc2a7ea0ff7cc49e1fa9f0a46704dfefee96",
+        "missing": "MutableSet",
+        "module": "collections",
+        "names": [
+          "MutableSet"
+        ],
+        "origin": "model",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "passed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "marshmallow@2.15.3",
+    "changed": [],
+    "elapsed_seconds": 3.781,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "0b4320e2abf3b71f04a8788dea542720206e28d4341ed3b10a74c0f4c45410db",
+    "tokens": 120
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "329a418eda7b404ff39ba835680006bb7802bb6fe33737036a6b16991cf79a29",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "Mapping",
+          "MutableSet"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "marshmallow@2.15.3",
+    "changed": [
+      "marshmallow/fields.py",
+      "marshmallow/orderedset.py",
+      "marshmallow/schema.py",
+      "marshmallow/utils.py"
+    ],
+    "elapsed_seconds": 2.141,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "0b4320e2abf3b71f04a8788dea542720206e28d4341ed3b10a74c0f4c45410db",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "a97601965d75b721ac65f3c778007a6e35f86e44d0eae153d9736bd64242e948",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableSet",
+          "OrderedDict",
+          "defaultdict",
+          "namedtuple"
+        ],
+        "origin": "model",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "marshmallow@2.15.3",
+    "changed": [],
+    "elapsed_seconds": 2.14,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "0b4320e2abf3b71f04a8788dea542720206e28d4341ed3b10a74c0f4c45410db",
+    "tokens": 138
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "329a418eda7b404ff39ba835680006bb7802bb6fe33737036a6b16991cf79a29",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "Mapping",
+          "MutableSet"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "marshmallow@2.15.3",
+    "changed": [
+      "marshmallow/fields.py",
+      "marshmallow/orderedset.py",
+      "marshmallow/schema.py",
+      "marshmallow/utils.py"
+    ],
+    "elapsed_seconds": 2.079,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "0b4320e2abf3b71f04a8788dea542720206e28d4341ed3b10a74c0f4c45410db",
+    "tokens": 0
+  }
+]

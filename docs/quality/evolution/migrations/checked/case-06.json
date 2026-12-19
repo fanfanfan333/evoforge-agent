@@ -1,0 +1,120 @@
+[
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "d2cfa8b8fbf66eaf43c00286281f00df9b3991525b2d08ce812ff383761f247b",
+        "missing": "Callable",
+        "module": "collections",
+        "names": [
+          "Callable"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "beautifulsoup4@4.6.0",
+    "changed": [
+      "bs4/builder/_lxml.py",
+      "bs4/element.py"
+    ],
+    "elapsed_seconds": 3.047,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "8d16193d1cfd2c5fbaa1a598de8e1f8054de035b51a44c4c51b343debf755670",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "d2cfa8b8fbf66eaf43c00286281f00df9b3991525b2d08ce812ff383761f247b",
+        "missing": "Callable",
+        "module": "collections",
+        "names": [
+          "Callable"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "beautifulsoup4@4.6.0",
+    "changed": [
+      "bs4/builder/_lxml.py",
+      "bs4/element.py"
+    ],
+    "elapsed_seconds": 3.609,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "8d16193d1cfd2c5fbaa1a598de8e1f8054de035b51a44c4c51b343debf755670",
+    "tokens": 110
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "d2cfa8b8fbf66eaf43c00286281f00df9b3991525b2d08ce812ff383761f247b",
+        "missing": "Callable",
+        "module": "collections",
+        "names": [
+          "Callable"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "beautifulsoup4@4.6.0",
+    "changed": [
+      "bs4/builder/_lxml.py",
+      "bs4/element.py"
+    ],
+    "elapsed_seconds": 2.532,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "8d16193d1cfd2c5fbaa1a598de8e1f8054de035b51a44c4c51b343debf755670",
+    "tokens": 0
+  }
+]

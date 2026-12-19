@@ -1,0 +1,159 @@
+[
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "b60ef11c66be6a628596984a030c226e32215afb8b561cdc14008c9ad7bd922d",
+        "missing": "Iterable",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "Mapping"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "pyjwt@1.6.4",
+    "changed": [
+      "jwt/api_jws.py",
+      "jwt/api_jwt.py"
+    ],
+    "elapsed_seconds": 1.875,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "d388ce193479d2d6a2cdd842ffa622d4cb182b7f45a42b76ece34b9fad29d870",
+    "tokens": 0
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "b60ef11c66be6a628596984a030c226e32215afb8b561cdc14008c9ad7bd922d",
+        "missing": "Iterable",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "Mapping"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "pyjwt@1.6.4",
+    "changed": [
+      "jwt/api_jws.py",
+      "jwt/api_jwt.py"
+    ],
+    "elapsed_seconds": 1.891,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "d388ce193479d2d6a2cdd842ffa622d4cb182b7f45a42b76ece34b9fad29d870",
+    "tokens": 0
+  },
+  {
+    "arm": "first",
+    "attempts": [
+      {
+        "candidate": "b60ef11c66be6a628596984a030c226e32215afb8b561cdc14008c9ad7bd922d",
+        "missing": "Iterable",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "Mapping"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "pyjwt@1.6.4",
+    "changed": [
+      "jwt/api_jws.py",
+      "jwt/api_jwt.py"
+    ],
+    "elapsed_seconds": 2.453,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "d388ce193479d2d6a2cdd842ffa622d4cb182b7f45a42b76ece34b9fad29d870",
+    "tokens": 114
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "b60ef11c66be6a628596984a030c226e32215afb8b561cdc14008c9ad7bd922d",
+        "missing": "Iterable",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "Mapping"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "pyjwt@1.6.4",
+    "changed": [
+      "jwt/api_jws.py",
+      "jwt/api_jwt.py"
+    ],
+    "elapsed_seconds": 2.172,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "d388ce193479d2d6a2cdd842ffa622d4cb182b7f45a42b76ece34b9fad29d870",
+    "tokens": 114
+  }
+]

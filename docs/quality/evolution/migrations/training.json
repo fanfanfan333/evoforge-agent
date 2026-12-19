@@ -1,0 +1,177 @@
+[
+  {
+    "arm": "train",
+    "attempts": [
+      {
+        "candidate": "e68fc015ec6169b5cf4315108160d7513c2a44011fb6d67d12983c6a6a5bd652",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping",
+          "Sequence"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "attrdict@2.0.1",
+    "changed": [
+      "attrdict/default.py",
+      "attrdict/mapping.py",
+      "attrdict/merge.py",
+      "attrdict/mixins.py"
+    ],
+    "elapsed_seconds": 6.219,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "276635cd83bc066ac1ca8cd5272f8c4b41591ba4ed9a6a057663ddde3ea59640",
+    "tokens": 121
+  },
+  {
+    "arm": "train",
+    "attempts": [
+      {
+        "candidate": "16e301b8589699201b129156eaf32e53260ce6ff33a0ad54f06b68f1d49ce224",
+        "missing": "Container",
+        "module": "collections",
+        "names": [
+          "Container",
+          "Iterable",
+          "MutableSet"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "werkzeug@0.14.1",
+    "changed": [
+      "werkzeug/datastructures.py"
+    ],
+    "elapsed_seconds": 2.984,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "9386b07e001d4250b3159ba33f41872f4fc24850f453d2ea966219bb5fdf1cf4",
+    "tokens": 125
+  },
+  {
+    "arm": "train",
+    "attempts": [
+      {
+        "candidate": "ca136386dcc39fe804a9b9c7d24f98d2d2f189d2b1d67a5e3b2948ca7124f1a8",
+        "missing": "Sequence",
+        "module": "collections",
+        "names": [
+          "MutableSet",
+          "Sequence"
+        ],
+        "origin": "skill",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      },
+      {
+        "candidate": "7db69c48e56ce8cc9e0c60a80e6f4dcd387ed07091ab331f1e2b2088e9576d98",
+        "missing": "MutableSequence",
+        "module": "collections",
+        "names": [
+          "MutableSequence"
+        ],
+        "origin": "model",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "sortedcontainers@1.5.9",
+    "changed": [],
+    "elapsed_seconds": 2.407,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "55c58e62f8ba4899652a98b1087f63b54390309aa9c67de4278abbc1880ab932",
+    "tokens": 121
+  },
+  {
+    "arm": "train",
+    "attempts": [
+      {
+        "candidate": "0566349fc1aa8ef654379c1821f07b8b0df64419c1a331e7c3f0449b19c451bf",
+        "missing": "Hashable",
+        "module": "collections",
+        "names": [
+          "Callable",
+          "Hashable",
+          "Iterable",
+          "Mapping",
+          "MutableMapping",
+          "Sequence",
+          "defaultdict",
+          "namedtuple"
+        ],
+        "origin": "model",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "cerberus@1.2",
+    "changed": [],
+    "elapsed_seconds": 2.078,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "16cb731e1fdc8adfc6d9712adff93eb87610c562ca54fecb2772a0703c4bba61",
+    "tokens": 156
+  }
+]

@@ -7,10 +7,11 @@ import difflib
 import json
 import subprocess
 import urllib.request
+from functools import partial
 from pathlib import Path
 from typing import Any
 
-from forgeflow.evaluation.migration_checks import check_sources
+from forgeflow.evaluation.migration_checks import check_sources, probe_symbols
 from forgeflow.runtime.migration import Files, solve
 from forgeflow.skills.import_migration import Failure, Library, Move
 from forgeflow.skills.spec_validator import validate_skill_md
@@ -113,7 +114,12 @@ def main() -> None:
     lib = Library.from_json(args.library.read_text(encoding="utf8")) if args.library else Library()
     args.output.mkdir(parents=True, exist_ok=False)
     result = solve(
-        files, lambda state: check_sources(state, checks, image), propose, lib, learn=args.learn
+        files,
+        lambda state: check_sources(state, checks, image),
+        propose,
+        lib,
+        learn=args.learn,
+        probe=partial(probe_symbols, image=image),
     )
     (args.output / "report.json").write_bytes(
         json.dumps(dict(result.report, image=image), indent=2).encode()

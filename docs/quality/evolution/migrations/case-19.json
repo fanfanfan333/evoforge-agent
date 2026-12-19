@@ -1,0 +1,151 @@
+[
+  {
+    "arm": "first",
+    "attempts": [
+      {
+        "candidate": "d3f3f18c8c299c3349fbd56a2f434ede817543f98aa69bf9cacf9322a020a95a",
+        "missing": "Sequence",
+        "module": "collections",
+        "names": [
+          "Sequence"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "python-docx@0.8.6",
+    "changed": [
+      "docx/section.py"
+    ],
+    "elapsed_seconds": 2.578,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "e7cc92d07c97c454c3ad30e222bd8747d7705afe9bf06e17e50c6a2255b2e652",
+    "tokens": 0
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "d3f3f18c8c299c3349fbd56a2f434ede817543f98aa69bf9cacf9322a020a95a",
+        "missing": "Sequence",
+        "module": "collections",
+        "names": [
+          "Sequence"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "python-docx@0.8.6",
+    "changed": [
+      "docx/section.py"
+    ],
+    "elapsed_seconds": 2.5,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "e7cc92d07c97c454c3ad30e222bd8747d7705afe9bf06e17e50c6a2255b2e652",
+    "tokens": 0
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "d3f3f18c8c299c3349fbd56a2f434ede817543f98aa69bf9cacf9322a020a95a",
+        "missing": "Sequence",
+        "module": "collections",
+        "names": [
+          "Sequence"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "python-docx@0.8.6",
+    "changed": [
+      "docx/section.py"
+    ],
+    "elapsed_seconds": 2.407,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "e7cc92d07c97c454c3ad30e222bd8747d7705afe9bf06e17e50c6a2255b2e652",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "d3f3f18c8c299c3349fbd56a2f434ede817543f98aa69bf9cacf9322a020a95a",
+        "missing": "Sequence",
+        "module": "collections",
+        "names": [
+          "Sequence"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "python-docx@0.8.6",
+    "changed": [
+      "docx/section.py"
+    ],
+    "elapsed_seconds": 2.953,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "e7cc92d07c97c454c3ad30e222bd8747d7705afe9bf06e17e50c6a2255b2e652",
+    "tokens": 107
+  }
+]

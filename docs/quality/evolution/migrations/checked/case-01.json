@@ -1,0 +1,117 @@
+[
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "ddb8c9f5b184024f2af36951bcfe4543ebeb8bbaa2486e307be92686ddd8ee7a",
+        "missing": "Sequence",
+        "module": "collections",
+        "names": [
+          "Sequence"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "more-itertools@4.1.0",
+    "changed": [
+      "more_itertools/more.py"
+    ],
+    "elapsed_seconds": 3.156,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "d79fb5c58a9e3cbe6a4104cae7a20e530afdf3a08759f4d478fd3a08a3dd677e",
+    "tokens": 113
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "ddb8c9f5b184024f2af36951bcfe4543ebeb8bbaa2486e307be92686ddd8ee7a",
+        "missing": "Sequence",
+        "module": "collections",
+        "names": [
+          "Sequence"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "more-itertools@4.1.0",
+    "changed": [
+      "more_itertools/more.py"
+    ],
+    "elapsed_seconds": 2.203,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "d79fb5c58a9e3cbe6a4104cae7a20e530afdf3a08759f4d478fd3a08a3dd677e",
+    "tokens": 0
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "ddb8c9f5b184024f2af36951bcfe4543ebeb8bbaa2486e307be92686ddd8ee7a",
+        "missing": "Sequence",
+        "module": "collections",
+        "names": [
+          "Sequence"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "more-itertools@4.1.0",
+    "changed": [
+      "more_itertools/more.py"
+    ],
+    "elapsed_seconds": 1.485,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "d79fb5c58a9e3cbe6a4104cae7a20e530afdf3a08759f4d478fd3a08a3dd677e",
+    "tokens": 0
+  }
+]

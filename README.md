@@ -16,39 +16,46 @@
 
 </div>
 
-参考 [Hermes Agent](https://github.com/NousResearch/hermes-agent) 从任务经验中提炼并复用技能的思路。EvoForge Agent 使用 LangGraph 编排任务，候选技能经评估和人工发布后才会用于新任务。[经验学习实验](docs/quality/evolution/README.md)。
-
-> 项目原名 ForgeFlow。为兼容已有部署，Python 导入路径仍为 `forgeflow`，环境变量前缀保持不变。历史截图和实验回执保留原名。
-
-EvoForge Agent 用 **FastAPI + LangGraph** 编排任务，**React** 展示执行过程、审批和产物，工具通过 **MCP** 接入。工作区支持延续历史对话，业务工作流支持多智能体分工。
-
-| 使用场景 | 可以检查的结果 |
-| --- | --- |
-| 修复代码缺陷 | 对照修改前后的测试，查看补丁、回归项和交付记录 |
-| 审阅与编辑文档 | 查看需求覆盖、结构和数据保留检查，预览或下载修改后的文件 |
-| 复用任务经验 | 将操作整理为 Skill 草稿，评估后由用户发布，执行时固定版本和内容哈希 |
+EvoForge Agent 可以帮你审阅文档、修复代码，并把验证过的做法留给下一次任务。设计参考了 [Hermes Agent](https://github.com/NousResearch/hermes-agent) 的经验复用思路。
 
 ## 代码修复与经验学习
 
-### 从一次真实缺陷看修复流程
+### 修好一个项目，下次能少问几次模型？
 
-EvoForge Agent 的历史版本在测试进程异常退出或缺少有效结果时，可能把失败误判为成功。对同一份源码执行 5 项独立检查，原版有 3 项失败，基线修复后仍有 2 项失败，候选补丁通过全部 5 项。这个案例展示从发现错误到提交草稿 PR 的过程。
+旧版 Python 包升级到 Python 3.11 时，可能连启动都失败。例如，旧代码从 `collections` 加载 `Mapping`，新版 Python 要到 `collections.abc` 里找。
 
-[缺陷定义](examples/evolution/verdict.json) → [生成补丁](docs/quality/evolution/replay/demo/1/0000-F/patch.diff) → [独立测试](docs/quality/evolution/replay/demo/1/0000-F/receipt.json) → [四组对照](docs/quality/evolution/replay/demo/1/report.json) → [草稿 PR #29](https://github.com/fanfanfan333/evoforge-agent/pull/29)
+我们让 Agent 处理 4 个旧项目，再给它其他项目试一试。它在 `attrdict` 和 `Werkzeug` 里向模型求助，修改后实际运行功能检查。两个项目都指向同一个新位置，它就把这个规律记下来。
 
-### 历史经验能改善新任务吗？
+下次碰到 [urllib3 1.22](docs/quality/evolution/migrations/checked/case-03.json)，Agent 先查运行环境，确认哪些名字搬了家，再生成补丁。它会保留同一行里仍然有效的导入。**有经验和没经验生成了相同的补丁，有经验时不用再问模型。**
 
-系统从历史修复记录提取规则，在新题上比较初始策略和两轮学习结果。评测前固定任务和策略，评测后同时与初始基线、已保留版本比较。两项实验均为离线策略学习，模型权重和线上流量保持不变。
+### 实际省了多少？
 
-| 独立评测 | 无历史 | 第一轮 | 第二轮 | 离线保留 |
-| --- | ---: | ---: | ---: | --- |
-| [合成单运算符错误](docs/quality/evolution/operators/README.md) · 首个补丁精确还原语法树 | 24/161 | **50/161** | 47/161 | 第一轮 |
-| [通用 Python 修复](docs/quality/evolution/adaptive/README.md) · Qwen3 4B 通过测试 | **44/60** | 44/60 | 43/60 | 基线 |
+我们在 29 个会报错的旧版开源包上测试，每个包都检查加载、常用功能和边界情况。比如解析网址时，既检查端口号，也检查没有主机名的相对路径。
 
-- **专项修复有收益。** [运算符学习器](forgeflow/experience/operator_learning.py)从 71 个已验证的修复对中学习替换规律。按预设的第二轮对基线比较，精确恢复率提升 **14.29 个百分点**，95% 配对区间为 4.97 至 22.98 个百分点。第二轮比第一轮少恢复 3 题，因此保留第一轮。该实验使用合成错误，未调用大模型。
-- **通用修复仍需验证。** [策略选择器](forgeflow/experience/adaptive_repair.py)根据源码结构选择提示策略。第二轮每解出一题的平均推理消耗从 635.70 降至 472.47 Token，但少解出 1 题，且 3 题缺少完整配对结果，未达到质量要求。
+| 处理方式 | 修好的项目 | 调用模型 |
+| --- | ---: | ---: |
+| 每次都从头找修复办法 | 27 / 29 | 28 次 |
+| 先查已学到的经验 | 27 / 29 | **0 次** |
+| 由开发者提前写好这类修复规则 | 27 / 29 | 0 次 |
 
-[离线版本选择规则](forgeflow/evaluation/learning_gate.py) · [完整评测记录](docs/quality/evolution/README.md) · [复现实验](docs/operations/evolution.md) · [无需模型复核归档](#离线复核)
+**学习的收益是少问模型，修好的项目数相同。** 前面 4 个学习任务共用了 2 次模型调用，另计。表中有 20 个项目曾用于改进工具。单看后来加入的 9 个新项目，两组都修好 7 个，模型调用从 8 次降到 0 次。另有 1 个本来就正常的项目，三种方式都没有修改它。
+
+这些项目集中在同一类 Python 导入错误。对于这种已知问题，手写规则同样有效。通用代码修复能力还没有证据表明会随使用次数提升。
+
+**怎么避免学错？** 补丁要通过全部检查才能进入本地技能草稿。复用后如果改坏了原本正常的功能，工具会丢弃这次修改。开启学习时，还会停用触发回归的旧规则，再尝试新办法。原始文件始终保留，由人决定是否应用补丁。
+
+[看学到了什么](docs/quality/evolution/migrations/checked/learned/SKILL.md) · [看逐项结果与复现步骤](docs/quality/evolution/migrations/README.md) · [离线复核](#离线复核)
+
+<details>
+<summary>其他实验和历史修复记录</summary>
+
+- 对本项目一次误判测试成功的历史缺陷，原版有 3 项检查失败，基线修复后仍有 2 项失败，候选补丁通过全部 5 项。[缺陷](examples/evolution/verdict.json) · [补丁](docs/quality/evolution/replay/demo/1/0000-F/patch.diff) · [独立测试](docs/quality/evolution/replay/demo/1/0000-F/receipt.json) · [草稿 PR #29](https://github.com/fanfanfan333/evoforge-agent/pull/29)
+- [通用 Python 修复](docs/quality/evolution/adaptive/README.md)从 60 题通过 44 题降至 43 题，继续使用原策略。
+- [人工构造的运算符错误](docs/quality/evolution/operators/README.md)共 161 题。学习前精确还原 24 题，两次学习后分别还原 50 题和 47 题。
+
+[完整评测记录](docs/quality/evolution/README.md) · [历史实验复现](docs/operations/evolution.md)
+
+</details>
 
 ## Skill 实测
 
@@ -180,7 +187,7 @@ cd evoforge-agent
 
 ### 离线复核
 
-使用 Python 3.12 创建虚拟环境。安装依赖后即可从归档回执重新计算两项实验，无需启动数据库、Docker 或模型服务。
+使用 Python 3.12 创建虚拟环境。安装依赖后可以复算实验记录，无需启动数据库、Docker 或模型服务。
 
 ```bash
 python -m venv .venv
@@ -188,10 +195,11 @@ python -m venv .venv
 source .venv/bin/activate
 # Windows PowerShell 请改用 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev,ollama]"
-python -m pytest tests/unit/test_operator_learning.py tests/unit/test_adaptive_repair.py --no-cov -q
+python -m scripts.migration_report docs/quality/evolution/migrations/checked
+python -m pytest tests/unit/test_migration_agent.py tests/unit/test_operator_learning.py tests/unit/test_adaptive_repair.py --no-cov -q
 ```
 
-预期 **15 项测试通过**。测试会核对实验计划摘要并重算报告。若要从原始数据重建预测或重新运行模型，参见[运算符实验步骤](docs/quality/evolution/operators/README.md#复核)和[通用修复实验步骤](docs/quality/evolution/adaptive/README.md#复核)。
+要在自己的代码上生成修复建议，参见[本地使用说明](docs/quality/evolution/migrations/README.md#在自己的项目上试用)。代码修复工具通过命令行运行，网页工作区不会自动应用这些规则。
 
 ### Docker Compose 启动完整工作区
 
@@ -252,13 +260,15 @@ OpenViking 需单独配置。更多集成与部署选项见[文档中心](docs/R
 
 ## 项目结构
 
+项目原名 ForgeFlow。为了兼容已有部署，Python 导入路径和环境变量前缀保持不变。历史截图与实验回执保留原名。
+
 ```text
 forgeflow/
 ├── api/            API 与任务入口
 ├── graph/          LangGraph 编排
 ├── agents/         Supervisor / Researcher / Analyzer / Executor 与工具执行桥
 ├── runtime/        工作区任务运行时（含并行委派、事件日志）
-├── skills/         技能检索、评估与版本管理
+├── skills/         技能检索、评估、版本管理与导入修复规则
 ├── memory/         任务记忆存储与召回
 ├── context/        上下文预算与 OpenViking 集成
 ├── experience/     任务经验、提示策略学习与运算符修复

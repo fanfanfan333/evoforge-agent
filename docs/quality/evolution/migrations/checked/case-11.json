@@ -1,0 +1,60 @@
+[
+  {
+    "arm": "manual",
+    "attempts": [],
+    "calls": 0,
+    "case": "toolz@0.9.0",
+    "changed": [],
+    "elapsed_seconds": 0.828,
+    "manual_calls": 0,
+    "original": {
+      "boundary": "passed",
+      "load": "passed",
+      "use": "passed"
+    },
+    "outcome": "already_passed",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "bb9c3b16345246b5ffc9e6b5f27deec4e3467573d01a5b243d08270564a016df",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [],
+    "calls": 0,
+    "case": "toolz@0.9.0",
+    "changed": [],
+    "elapsed_seconds": 0.922,
+    "original": {
+      "boundary": "passed",
+      "load": "passed",
+      "use": "passed"
+    },
+    "outcome": "already_passed",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "bb9c3b16345246b5ffc9e6b5f27deec4e3467573d01a5b243d08270564a016df",
+    "tokens": 0
+  },
+  {
+    "arm": "learned",
+    "attempts": [],
+    "calls": 0,
+    "case": "toolz@0.9.0",
+    "changed": [],
+    "elapsed_seconds": 0.907,
+    "original": {
+      "boundary": "passed",
+      "load": "passed",
+      "use": "passed"
+    },
+    "outcome": "already_passed",
+    "probes": 0,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "bb9c3b16345246b5ffc9e6b5f27deec4e3467573d01a5b243d08270564a016df",
+    "tokens": 0
+  }
+]

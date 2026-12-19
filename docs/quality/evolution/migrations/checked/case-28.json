@@ -1,0 +1,117 @@
+[
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "5d58ff5f33f7315934aefe081da78d6132f753b19bcbc1739b71861f8f6a3987",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Callable",
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "manual",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "requests-toolbelt@0.8.0",
+    "changed": [],
+    "elapsed_seconds": 3.375,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "d05649b86287f0081d5dc670634b5c7001f51fd3e1e29fdfe242e1a021b85c5a",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "5d58ff5f33f7315934aefe081da78d6132f753b19bcbc1739b71861f8f6a3987",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Callable",
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "model",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "requests-toolbelt@0.8.0",
+    "changed": [],
+    "elapsed_seconds": 4.703,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "probes": 1,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "d05649b86287f0081d5dc670634b5c7001f51fd3e1e29fdfe242e1a021b85c5a",
+    "tokens": 134
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "5d58ff5f33f7315934aefe081da78d6132f753b19bcbc1739b71861f8f6a3987",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Callable",
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "transfer",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "requests-toolbelt@0.8.0",
+    "changed": [],
+    "elapsed_seconds": 3.594,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "d05649b86287f0081d5dc670634b5c7001f51fd3e1e29fdfe242e1a021b85c5a",
+    "tokens": 0
+  }
+]

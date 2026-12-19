@@ -1,0 +1,117 @@
+[
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "d3f3f18c8c299c3349fbd56a2f434ede817543f98aa69bf9cacf9322a020a95a",
+        "missing": "Sequence",
+        "module": "collections",
+        "names": [
+          "Sequence"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "python-docx@0.8.6",
+    "changed": [
+      "docx/section.py"
+    ],
+    "elapsed_seconds": 3.156,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "e7cc92d07c97c454c3ad30e222bd8747d7705afe9bf06e17e50c6a2255b2e652",
+    "tokens": 0
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "d3f3f18c8c299c3349fbd56a2f434ede817543f98aa69bf9cacf9322a020a95a",
+        "missing": "Sequence",
+        "module": "collections",
+        "names": [
+          "Sequence"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "python-docx@0.8.6",
+    "changed": [
+      "docx/section.py"
+    ],
+    "elapsed_seconds": 2.594,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "e7cc92d07c97c454c3ad30e222bd8747d7705afe9bf06e17e50c6a2255b2e652",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "d3f3f18c8c299c3349fbd56a2f434ede817543f98aa69bf9cacf9322a020a95a",
+        "missing": "Sequence",
+        "module": "collections",
+        "names": [
+          "Sequence"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "python-docx@0.8.6",
+    "changed": [
+      "docx/section.py"
+    ],
+    "elapsed_seconds": 3.578,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "e7cc92d07c97c454c3ad30e222bd8747d7705afe9bf06e17e50c6a2255b2e652",
+    "tokens": 107
+  }
+]

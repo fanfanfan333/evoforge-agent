@@ -140,3 +140,121 @@ def test_a_second_project_extends_skill_without_overwriting_prior_symbols():
     replay = solve(src, check, model, lib, learn=True)
     assert lib.to_json() == snapshot
     assert replay.report["outcome"] == "verified"
+
+
+def test_transfer_to_unseen_member_needs_two_distinct_sources_and_runtime_proof():
+    from forgeflow.skills.import_migration import Library
+
+    issue = Failure("collections", "Iterable")
+    lib = Library()
+    for rev, key in enumerate(["Mapping", "MutableMapping"]):
+        lib.record(str(rev) * 64, Move("collections", "collections.abc", (key,)), "verified")
+        if rev == 0:
+            assert lib.infer_target(issue) is None
+    assert lib.infer_target(issue) == "collections.abc"
+    lib.record("a" * 64, Move("collections", "collections.abc", ("Mapping",)), "retired")
+    assert lib.infer_target(Failure("collections", "Mapping")) is None
+    assert lib.infer_target(Failure("other", "Iterable")) is None
+
+
+def test_runtime_verification_skips_unmoved_names_for_both_cold_and_learned():
+    from forgeflow.runtime.migration import solve
+    from forgeflow.skills.import_migration import Library
+
+    lib = Library()
+
+    def test(files):
+        ok = (
+            b"from collections import Counter" in files["a.py"]
+            and b"from collections.abc import Iterable" in files["a.py"]
+        )
+        return {
+            "check": "" if ok else "ImportError: cannot import name 'Iterable' from 'collections'"
+        }
+
+    files = {"a.py": b"from collections import Iterable, Counter\n"}
+
+    def probe(module, target, names):
+        assert target == "collections.abc" and names == ["Counter", "Iterable"]
+        return ("Iterable",)
+
+    def model(issue, names):
+        return Move("collections", "collections.abc", tuple(names)), 14
+
+    cold = solve(files, test, model, lib, learn=False, probe=probe)
+    assert cold.report["outcome"] == "verified" and cold.report["calls"] == 1
+    for rev, name in enumerate(["Mapping", "Sequence"]):
+        lib.record(str(rev) * 64, Move("collections", "collections.abc", (name,)), "verified")
+    warm = solve(files, test, model, lib, learn=False, probe=probe)
+    assert warm.files == cold.files
+    assert warm.report["calls"] == 0 and warm.report["attempts"][0]["origin"] == "transfer"
+    assert warm.report["probes"] == 1
+
+
+def test_real_receipts_include_failures_and_reject_a_changed_test_verdict(tmp_path):
+    import json
+    import shutil
+    from pathlib import Path
+
+    import pytest
+
+    from scripts.migration_report import report
+
+    base = Path("docs/quality/evolution/migrations")
+    for p in [*base.glob("*.json"), base / "learned", base / "first"]:
+        if p.is_dir():
+            shutil.copytree(p, tmp_path / p.name)
+        else:
+            shutil.copy(p, tmp_path)
+    recorded = report(tmp_path)
+    assert recorded["all"]["cold"]["verified"] == 14
+    assert recorded["all"]["learned"]["verified"] == 17
+    assert recorded["all"]["learned"]["lost"] == ["funcy@1.10"]
+    assert recorded["all"]["learned"]["accepted"] is False
+    receipt = tmp_path / "case-00.json"
+    data = json.loads(receipt.read_bytes())
+    data[0]["attempts"][-1]["result"]["use"] = "failed"
+    receipt.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="verdict"):
+        report(tmp_path)
+    data = json.loads((base / receipt.name).read_bytes())
+    manual = next(r for r in data if r["arm"] == "manual")
+    manual["attempts"][0]["origin"] = "transfer"
+    receipt.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="origin"):
+        report(tmp_path)
+
+
+def test_checked_study_pins_the_plan_and_separates_unseen_tasks():
+    import json
+    from pathlib import Path
+
+    from forgeflow.evaluation.repair import digest
+    from scripts.migration_report import report
+
+    root = Path("docs/quality/evolution/migrations")
+    for folder, expected in [
+        (root, "473e68aa2d65c850aa343b7fa3d5948d5b488678644e2f716b9f2b507b23f053"),
+        (root / "checked", "0e6578e6743e78c48f4b621bf6c92f98a4893a2a86ed92a678e05897b9fbb07f"),
+    ]:
+        recorded = report(folder)
+        assert recorded == json.loads((folder / "report.json").read_bytes())
+        assert recorded["plan_sha256"] == expected
+        assert recorded["controls"] == ["toolz@0.9.0"]
+    first = json.loads((root / "plan.json").read_bytes())
+    second = json.loads((root / "checked/plan.json").read_bytes())
+    assert first["train"] == second["train"]
+    old = {c["id"] for c in first["test"]}
+    assert {c["id"] for c in second["test"]} - old == set(second["fresh"])
+    assert not old.intersection(second["fresh"])
+    for path, sha in second["code"].items():
+        assert digest(Path(path).read_bytes()) == sha
+    assert recorded["fresh"]["learned"]["total"] == 9
+    assert recorded["fresh"]["learned"]["unresolved"] == [
+        "configparser@3.5.0",
+        "requests-toolbelt@0.8.0",
+    ]
+    assert recorded["fresh"]["learned"]["lost"] == []
+    assert recorded["all"]["cold"]["calls"] == 28
+    assert recorded["all"]["learned"]["calls"] == 0
+    assert recorded["release_eligible"] is False

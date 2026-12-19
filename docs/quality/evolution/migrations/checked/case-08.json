@@ -1,0 +1,150 @@
+[
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "b2b34ba59d1c6d534a573196c020f43983c1f6eaea324b45934d3930792f6551",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "ItemsView",
+          "KeysView",
+          "Mapping",
+          "MutableSequence",
+          "MutableSet",
+          "Sequence",
+          "Set",
+          "ValuesView"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "boltons@17.2.0",
+    "changed": [
+      "boltons/dictutils.py",
+      "boltons/iterutils.py",
+      "boltons/setutils.py",
+      "boltons/tableutils.py",
+      "boltons/urlutils.py"
+    ],
+    "elapsed_seconds": 1.563,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "40aef4bfa0f46ab834b58242b2c854d6af0a7c365fb808735dadd16ca2b44a8c",
+    "tokens": 0
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "b2b34ba59d1c6d534a573196c020f43983c1f6eaea324b45934d3930792f6551",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "ItemsView",
+          "KeysView",
+          "Mapping",
+          "MutableSequence",
+          "MutableSet",
+          "Sequence",
+          "Set",
+          "ValuesView"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "boltons@17.2.0",
+    "changed": [
+      "boltons/dictutils.py",
+      "boltons/iterutils.py",
+      "boltons/setutils.py",
+      "boltons/tableutils.py",
+      "boltons/urlutils.py"
+    ],
+    "elapsed_seconds": 2.516,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "40aef4bfa0f46ab834b58242b2c854d6af0a7c365fb808735dadd16ca2b44a8c",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "b2b34ba59d1c6d534a573196c020f43983c1f6eaea324b45934d3930792f6551",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "ItemsView",
+          "KeysView",
+          "Mapping",
+          "MutableSequence",
+          "MutableSet",
+          "Sequence",
+          "Set",
+          "ValuesView"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "boltons@17.2.0",
+    "changed": [
+      "boltons/dictutils.py",
+      "boltons/iterutils.py",
+      "boltons/setutils.py",
+      "boltons/tableutils.py",
+      "boltons/urlutils.py"
+    ],
+    "elapsed_seconds": 3.609,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "40aef4bfa0f46ab834b58242b2c854d6af0a7c365fb808735dadd16ca2b44a8c",
+    "tokens": 181
+  }
+]

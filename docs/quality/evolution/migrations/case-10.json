@@ -1,0 +1,151 @@
+[
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "5579809354ae9eea1be67dbd269f1eba22045d51dd13037ffadb62ebbc9ae105",
+        "missing": "MutableMapping",
+        "module": "collections",
+        "names": [
+          "MutableMapping"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "cachetools@2.0.1",
+    "changed": [
+      "cachetools/abc.py"
+    ],
+    "elapsed_seconds": 1.343,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "26573aaf01142eef2afeb2ea7bdae5bed2ed123874d181c3daa7032cd011e280",
+    "tokens": 0
+  },
+  {
+    "arm": "first",
+    "attempts": [
+      {
+        "candidate": "5579809354ae9eea1be67dbd269f1eba22045d51dd13037ffadb62ebbc9ae105",
+        "missing": "MutableMapping",
+        "module": "collections",
+        "names": [
+          "MutableMapping"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "cachetools@2.0.1",
+    "changed": [
+      "cachetools/abc.py"
+    ],
+    "elapsed_seconds": 1.328,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "26573aaf01142eef2afeb2ea7bdae5bed2ed123874d181c3daa7032cd011e280",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "5579809354ae9eea1be67dbd269f1eba22045d51dd13037ffadb62ebbc9ae105",
+        "missing": "MutableMapping",
+        "module": "collections",
+        "names": [
+          "MutableMapping"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "cachetools@2.0.1",
+    "changed": [
+      "cachetools/abc.py"
+    ],
+    "elapsed_seconds": 1.907,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "26573aaf01142eef2afeb2ea7bdae5bed2ed123874d181c3daa7032cd011e280",
+    "tokens": 116
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "5579809354ae9eea1be67dbd269f1eba22045d51dd13037ffadb62ebbc9ae105",
+        "missing": "MutableMapping",
+        "module": "collections",
+        "names": [
+          "MutableMapping"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "cachetools@2.0.1",
+    "changed": [
+      "cachetools/abc.py"
+    ],
+    "elapsed_seconds": 1.375,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "26573aaf01142eef2afeb2ea7bdae5bed2ed123874d181c3daa7032cd011e280",
+    "tokens": 0
+  }
+]

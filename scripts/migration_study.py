@@ -11,10 +11,11 @@ import tarfile
 import time
 import urllib.request
 import zipfile
+from functools import partial
 from pathlib import Path
 from typing import Any
 
-from forgeflow.evaluation.migration_checks import check_sources
+from forgeflow.evaluation.migration_checks import check_sources, probe_symbols
 from forgeflow.evaluation.repair import digest
 from forgeflow.runtime.migration import solve
 from forgeflow.skills.import_migration import Failure, Library, Move
@@ -78,7 +79,7 @@ CODE = [
     "forgeflow/skills/import_migration.py",
     "forgeflow/evaluation/repair.py",
 ]
-ARMS = ("cold", "first", "learned", "manual")
+ARMS = ("cold", "learned", "manual")
 
 
 def manual(issue: Failure, names: list[str]) -> tuple[Move | None, int]:
@@ -111,6 +112,7 @@ def run(plan: dict[str, Any], cache: Path, out: Path) -> None:
             lib,
             learn=arm == "train",
             limit=plan["attempts"],
+            probe=None if arm == "manual" else partial(probe_symbols, image=plan["image"]),
         )
         row = dict(
             result.report,
@@ -159,7 +161,8 @@ def main() -> None:
     p.add_argument("--image", default="forgeflow-linux-test:1214")
     p.add_argument("--run", action="store_true")
     args = p.parse_args()
-    cases = json.loads(args.suite.read_bytes())
+    supplied = json.loads(args.suite.read_bytes())
+    cases = {k: supplied[k] for k in ("train", "test", "fresh") if k in supplied}
     names = [c["inputs"][0]["name"].lower() for c in cases["train"] + cases["test"]]
     if len(set(names)) != len(names) or not cases["train"] or not cases["test"]:
         raise ValueError("overlap or empty split")

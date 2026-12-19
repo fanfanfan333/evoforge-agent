@@ -1,0 +1,135 @@
+[
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "673d8acdc08e262f3a76447cce1b1470d8909148ae60e39b4172f646d9adca64",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "ItemsView",
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "bidict@0.14.2",
+    "changed": [
+      "bidict/_abc.py",
+      "bidict/_bidict.py",
+      "bidict/_frozen.py",
+      "bidict/_ordered.py",
+      "bidict/util.py"
+    ],
+    "elapsed_seconds": 2.563,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "631f1234983d8ac4a031a85c304e1934e2533e8457cd7100cfd880e22e5dc128",
+    "tokens": 0
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "673d8acdc08e262f3a76447cce1b1470d8909148ae60e39b4172f646d9adca64",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "ItemsView",
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "bidict@0.14.2",
+    "changed": [
+      "bidict/_abc.py",
+      "bidict/_bidict.py",
+      "bidict/_frozen.py",
+      "bidict/_ordered.py",
+      "bidict/util.py"
+    ],
+    "elapsed_seconds": 3.078,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "631f1234983d8ac4a031a85c304e1934e2533e8457cd7100cfd880e22e5dc128",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "673d8acdc08e262f3a76447cce1b1470d8909148ae60e39b4172f646d9adca64",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "ItemsView",
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "bidict@0.14.2",
+    "changed": [
+      "bidict/_abc.py",
+      "bidict/_bidict.py",
+      "bidict/_frozen.py",
+      "bidict/_ordered.py",
+      "bidict/util.py"
+    ],
+    "elapsed_seconds": 3.687,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "631f1234983d8ac4a031a85c304e1934e2533e8457cd7100cfd880e22e5dc128",
+    "tokens": 123
+  }
+]

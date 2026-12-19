@@ -1,0 +1,148 @@
+[
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "67e85d466a9d365c80c244df3bd8be6fc67aa82d56bfa63ad5d9519b7a8fa168",
+        "missing": "Hashable",
+        "module": "collections",
+        "names": [
+          "Hashable"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "PyYAML@3.13",
+    "changed": [
+      "yaml/constructor.py"
+    ],
+    "elapsed_seconds": 1.547,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "passed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "831a1c5f2efb4fe711edc23fc91309033ef4e0d78a7f455568d2babd0a4e46f9",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "66b15f4554721ce6f02c8bb5ffaa8445045756c7a7650958a1334ef3b86cbed4",
+        "missing": "Hashable",
+        "module": "collections",
+        "names": [
+          "Hashable",
+          "OrderedDict"
+        ],
+        "origin": "model",
+        "outcome": "regression",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "PyYAML@3.13",
+    "changed": [],
+    "elapsed_seconds": 2.188,
+    "original": {
+      "boundary": "passed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "regression",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "831a1c5f2efb4fe711edc23fc91309033ef4e0d78a7f455568d2babd0a4e46f9",
+    "tokens": 117
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "66b15f4554721ce6f02c8bb5ffaa8445045756c7a7650958a1334ef3b86cbed4",
+        "missing": "Hashable",
+        "module": "collections",
+        "names": [
+          "Hashable",
+          "OrderedDict"
+        ],
+        "origin": "model",
+        "outcome": "regression",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "PyYAML@3.13",
+    "changed": [],
+    "elapsed_seconds": 1.875,
+    "original": {
+      "boundary": "passed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "regression",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "831a1c5f2efb4fe711edc23fc91309033ef4e0d78a7f455568d2babd0a4e46f9",
+    "tokens": 117
+  },
+  {
+    "arm": "first",
+    "attempts": [
+      {
+        "candidate": "66b15f4554721ce6f02c8bb5ffaa8445045756c7a7650958a1334ef3b86cbed4",
+        "missing": "Hashable",
+        "module": "collections",
+        "names": [
+          "Hashable",
+          "OrderedDict"
+        ],
+        "origin": "model",
+        "outcome": "regression",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "PyYAML@3.13",
+    "changed": [],
+    "elapsed_seconds": 1.828,
+    "original": {
+      "boundary": "passed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "regression",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "831a1c5f2efb4fe711edc23fc91309033ef4e0d78a7f455568d2babd0a4e46f9",
+    "tokens": 117
+  }
+]

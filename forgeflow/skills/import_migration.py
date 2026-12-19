@@ -211,6 +211,25 @@ class Library:
                 lines.append(f"- {module}.{name} -> {dest}.{name}")
         return "\n".join(lines) + "\n"
 
+    def infer_target(self, issue: Failure) -> str | None:
+        """A relocation can generalise only with independent supporting sources."""
+        evidence: dict[str, tuple[str, str]] = {}
+        blocked = set()
+        for event in self.events:
+            if event["module"] != issue.module:
+                continue
+            for name in event["names"]:
+                if event["action"] == "retired":
+                    evidence.pop(name, None)
+                    blocked.add(name)
+                else:
+                    blocked.discard(name)
+                    evidence[name] = (event["target"], event["source"])
+        if blocked or len({s for _, s in evidence.values()}) < 2:
+            return None
+        targets = {dest for dest, _ in evidence.values()}
+        return targets.pop() if len(targets) == 1 else None
+
     def recall(self, issue: Failure, available: list[str]) -> Move | None:
         current = self.active(issue.module)
         dest = current.get(issue.name)

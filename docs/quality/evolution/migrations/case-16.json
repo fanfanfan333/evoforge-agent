@@ -1,0 +1,151 @@
+[
+  {
+    "arm": "first",
+    "attempts": [
+      {
+        "candidate": "26436e0cf6f0e0ae518302ade5883d01d4215d800754bd25fa6e6116052340fa",
+        "missing": "MutableSet",
+        "module": "collections",
+        "names": [
+          "MutableSet"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "watchdog@0.9.0",
+    "changed": [
+      "watchdog/utils/bricks.py"
+    ],
+    "elapsed_seconds": 2.438,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "8a7958fe4f044af73f8b003884100350689e996be0bb112cd83b5692b18a4006",
+    "tokens": 114
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "26436e0cf6f0e0ae518302ade5883d01d4215d800754bd25fa6e6116052340fa",
+        "missing": "MutableSet",
+        "module": "collections",
+        "names": [
+          "MutableSet"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "watchdog@0.9.0",
+    "changed": [
+      "watchdog/utils/bricks.py"
+    ],
+    "elapsed_seconds": 1.281,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "8a7958fe4f044af73f8b003884100350689e996be0bb112cd83b5692b18a4006",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "26436e0cf6f0e0ae518302ade5883d01d4215d800754bd25fa6e6116052340fa",
+        "missing": "MutableSet",
+        "module": "collections",
+        "names": [
+          "MutableSet"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "watchdog@0.9.0",
+    "changed": [
+      "watchdog/utils/bricks.py"
+    ],
+    "elapsed_seconds": 1.844,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "8a7958fe4f044af73f8b003884100350689e996be0bb112cd83b5692b18a4006",
+    "tokens": 114
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "26436e0cf6f0e0ae518302ade5883d01d4215d800754bd25fa6e6116052340fa",
+        "missing": "MutableSet",
+        "module": "collections",
+        "names": [
+          "MutableSet"
+        ],
+        "origin": "skill",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "watchdog@0.9.0",
+    "changed": [
+      "watchdog/utils/bricks.py"
+    ],
+    "elapsed_seconds": 1.281,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "8a7958fe4f044af73f8b003884100350689e996be0bb112cd83b5692b18a4006",
+    "tokens": 0
+  }
+]

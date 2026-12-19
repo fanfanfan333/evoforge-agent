@@ -1,0 +1,135 @@
+[
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "d0248b0cc0098c454615ba8be969c2836757b83844f41cde15d6a2333f6f49ed",
+        "missing": "MutableMapping",
+        "module": "collections",
+        "names": [
+          "Callable",
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "requests@2.18.4",
+    "changed": [
+      "requests/cookies.py",
+      "requests/models.py",
+      "requests/sessions.py",
+      "requests/structures.py",
+      "requests/utils.py"
+    ],
+    "elapsed_seconds": 5.016,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "3968a7de61259103af6cfd11ac598de33afd52789710d1034c73f9dd5a838cac",
+    "tokens": 116
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "d0248b0cc0098c454615ba8be969c2836757b83844f41cde15d6a2333f6f49ed",
+        "missing": "MutableMapping",
+        "module": "collections",
+        "names": [
+          "Callable",
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "requests@2.18.4",
+    "changed": [
+      "requests/cookies.py",
+      "requests/models.py",
+      "requests/sessions.py",
+      "requests/structures.py",
+      "requests/utils.py"
+    ],
+    "elapsed_seconds": 4.297,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "3968a7de61259103af6cfd11ac598de33afd52789710d1034c73f9dd5a838cac",
+    "tokens": 0
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "d0248b0cc0098c454615ba8be969c2836757b83844f41cde15d6a2333f6f49ed",
+        "missing": "MutableMapping",
+        "module": "collections",
+        "names": [
+          "Callable",
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "requests@2.18.4",
+    "changed": [
+      "requests/cookies.py",
+      "requests/models.py",
+      "requests/sessions.py",
+      "requests/structures.py",
+      "requests/utils.py"
+    ],
+    "elapsed_seconds": 3.765,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "3968a7de61259103af6cfd11ac598de33afd52789710d1034c73f9dd5a838cac",
+    "tokens": 0
+  }
+]

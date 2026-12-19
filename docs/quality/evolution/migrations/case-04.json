@@ -1,0 +1,196 @@
+[
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "043cb114fa82f3bf24e73b6d3697eb3b195545f8d153bfcf673fdf1bc1624c2e",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping",
+          "MutableSequence",
+          "MutableSet",
+          "deque",
+          "namedtuple"
+        ],
+        "origin": "model",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "Jinja2@2.10",
+    "changed": [],
+    "elapsed_seconds": 2.625,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "7d473f0590a4ff63c03015ee92e7166dcf18e1e2a0c653a9d7f4610ded3f6c11",
+    "tokens": 144
+  },
+  {
+    "arm": "first",
+    "attempts": [
+      {
+        "candidate": "74b8d7480bf64566b830d5635f381a89a1072f7409e0db053ed59bb0d7431205",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "skill",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      },
+      {
+        "candidate": "b649d510e9e2ef044cf57d344f6d30cb336df5559f581b907ef6ff6a69599d04",
+        "missing": "MutableSet",
+        "module": "collections",
+        "names": [
+          "MutableSet"
+        ],
+        "origin": "model",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "Jinja2@2.10",
+    "changed": [],
+    "elapsed_seconds": 4.516,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "7d473f0590a4ff63c03015ee92e7166dcf18e1e2a0c653a9d7f4610ded3f6c11",
+    "tokens": 117
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "61d91a3a8b458db52ca2ee3ab6c55052f5cb8215efc880df01cdcb2c23961fdd",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping",
+          "MutableSequence",
+          "MutableSet"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "Jinja2@2.10",
+    "changed": [
+      "jinja2/runtime.py",
+      "jinja2/sandbox.py",
+      "jinja2/tests.py",
+      "jinja2/utils.py"
+    ],
+    "elapsed_seconds": 2.359,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "7d473f0590a4ff63c03015ee92e7166dcf18e1e2a0c653a9d7f4610ded3f6c11",
+    "tokens": 0
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "604d63140589d17b341d1c6b75eddfc3d4b8b5711a81e231149e980b89dc13ab",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping",
+          "MutableSet"
+        ],
+        "origin": "skill",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      },
+      {
+        "candidate": "46587472cf3357022132227051243b8f9846a94ced5a14376c4ce11895a3f791",
+        "missing": "MutableSequence",
+        "module": "collections",
+        "names": [
+          "MutableSequence"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "Jinja2@2.10",
+    "changed": [
+      "jinja2/runtime.py",
+      "jinja2/sandbox.py",
+      "jinja2/tests.py",
+      "jinja2/utils.py"
+    ],
+    "elapsed_seconds": 4.344,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "7d473f0590a4ff63c03015ee92e7166dcf18e1e2a0c653a9d7f4610ded3f6c11",
+    "tokens": 114
+  }
+]

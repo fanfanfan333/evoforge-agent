@@ -1,0 +1,117 @@
+[
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "a6d3eb6a1e09aad2ea6d033b8e41ba91acd9f225a80b5b49b10202e92b79f8bb",
+        "missing": "Iterable",
+        "module": "collections",
+        "names": [
+          "Iterable"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "bitstring@3.1.5",
+    "changed": [
+      "bitstring.py"
+    ],
+    "elapsed_seconds": 2.734,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "fba136696b202743cbf49a1c716daacdd8d34afee261cb2cd5b1d7beb8048895",
+    "tokens": 108
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "a6d3eb6a1e09aad2ea6d033b8e41ba91acd9f225a80b5b49b10202e92b79f8bb",
+        "missing": "Iterable",
+        "module": "collections",
+        "names": [
+          "Iterable"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "bitstring@3.1.5",
+    "changed": [
+      "bitstring.py"
+    ],
+    "elapsed_seconds": 2.469,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "fba136696b202743cbf49a1c716daacdd8d34afee261cb2cd5b1d7beb8048895",
+    "tokens": 0
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "a6d3eb6a1e09aad2ea6d033b8e41ba91acd9f225a80b5b49b10202e92b79f8bb",
+        "missing": "Iterable",
+        "module": "collections",
+        "names": [
+          "Iterable"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "bitstring@3.1.5",
+    "changed": [
+      "bitstring.py"
+    ],
+    "elapsed_seconds": 2.031,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "passed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "fba136696b202743cbf49a1c716daacdd8d34afee261cb2cd5b1d7beb8048895",
+    "tokens": 0
+  }
+]

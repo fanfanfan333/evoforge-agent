@@ -1,0 +1,120 @@
+[
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "e40b626e61cd5ccf5f0f23869b9af03bb175e74f30accc897384de384e2adf1f",
+        "missing": "MutableMapping",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "MutableMapping"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "pyparsing@2.2.0",
+    "changed": [
+      "pyparsing.py"
+    ],
+    "elapsed_seconds": 2.907,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "51bdc083aea716507f3f9d715b71aac9d471abe8823b648944f7735c33ecc951",
+    "tokens": 0
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "e40b626e61cd5ccf5f0f23869b9af03bb175e74f30accc897384de384e2adf1f",
+        "missing": "MutableMapping",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "MutableMapping"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "pyparsing@2.2.0",
+    "changed": [
+      "pyparsing.py"
+    ],
+    "elapsed_seconds": 2.25,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "51bdc083aea716507f3f9d715b71aac9d471abe8823b648944f7735c33ecc951",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "e40b626e61cd5ccf5f0f23869b9af03bb175e74f30accc897384de384e2adf1f",
+        "missing": "MutableMapping",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "MutableMapping"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "pyparsing@2.2.0",
+    "changed": [
+      "pyparsing.py"
+    ],
+    "elapsed_seconds": 3.453,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "51bdc083aea716507f3f9d715b71aac9d471abe8823b648944f7735c33ecc951",
+    "tokens": 116
+  }
+]

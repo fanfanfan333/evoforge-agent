@@ -1,0 +1,123 @@
+[
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "dbce514754e04f09e72c93c77998137c697c1691709a32a1f881ec897df22337",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "html5lib@0.999999999",
+    "changed": [
+      "html5lib/_trie/_base.py",
+      "html5lib/treebuilders/dom.py"
+    ],
+    "elapsed_seconds": 3.109,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 0,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "966f59f7ccbe3f0c5d6f1446ac372b67a5fc6feb13589d80e6177d51637f577f",
+    "tokens": 0
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "dbce514754e04f09e72c93c77998137c697c1691709a32a1f881ec897df22337",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "transfer",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "html5lib@0.999999999",
+    "changed": [
+      "html5lib/_trie/_base.py",
+      "html5lib/treebuilders/dom.py"
+    ],
+    "elapsed_seconds": 3.687,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "revision_before": "52b59ae43a87174823abb21125e89498159830b5e0ba063c20d79b1ec1561c62",
+    "source": "966f59f7ccbe3f0c5d6f1446ac372b67a5fc6feb13589d80e6177d51637f577f",
+    "tokens": 0
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "dbce514754e04f09e72c93c77998137c697c1691709a32a1f881ec897df22337",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "MutableMapping"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "html5lib@0.999999999",
+    "changed": [
+      "html5lib/_trie/_base.py",
+      "html5lib/treebuilders/dom.py"
+    ],
+    "elapsed_seconds": 4.219,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "probes": 1,
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "966f59f7ccbe3f0c5d6f1446ac372b67a5fc6feb13589d80e6177d51637f577f",
+    "tokens": 128
+  }
+]

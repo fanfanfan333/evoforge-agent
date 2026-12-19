@@ -1,0 +1,209 @@
+[
+  {
+    "arm": "first",
+    "attempts": [
+      {
+        "candidate": "d341b2466aa4732b7ec3665bdc3109c6ff1cbdb6795cd787c0092b3aaa5db408",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Mapping",
+          "Sequence"
+        ],
+        "origin": "skill",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      },
+      {
+        "candidate": "0f106283d355235cbe2a4a50d260e3dc896db84009547105ada990419dc0b786",
+        "missing": "Set",
+        "module": "collections",
+        "names": [
+          "Hashable",
+          "Iterable",
+          "Iterator",
+          "Set",
+          "defaultdict",
+          "deque"
+        ],
+        "origin": "model",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "funcy@1.10",
+    "changed": [],
+    "elapsed_seconds": 3.875,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "revision_after": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "revision_before": "7963d34f1436fd15ebd2cda29330250fa48ed2de495e09c30207d881d9fc72e1",
+    "source": "f2098ced6b090f2cd24696d4004683146e3bb107a9dbc293c04db1a5c8c0b0e7",
+    "tokens": 140
+  },
+  {
+    "arm": "cold",
+    "attempts": [
+      {
+        "candidate": "735e9d2335d62ad6056a15d2dcddf5e107eb5080e88a16c8431e6d1992bfbfd5",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Hashable",
+          "Iterable",
+          "Iterator",
+          "Mapping",
+          "Sequence",
+          "Set"
+        ],
+        "origin": "model",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "funcy@1.10",
+    "changed": [
+      "funcy/colls.py",
+      "funcy/flow.py",
+      "funcy/funcmakers.py",
+      "funcy/seqs.py",
+      "funcy/types.py"
+    ],
+    "elapsed_seconds": 2.516,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "f2098ced6b090f2cd24696d4004683146e3bb107a9dbc293c04db1a5c8c0b0e7",
+    "tokens": 143
+  },
+  {
+    "arm": "learned",
+    "attempts": [
+      {
+        "candidate": "64e5995b6eb6062bb091d1b56468d842e095d579e0232a6d182a921024e98cda",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Iterable",
+          "Mapping",
+          "Sequence"
+        ],
+        "origin": "skill",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      },
+      {
+        "candidate": "319b45f7a91d43e15ea9b7a37036176ffc2ced67f37ddcaa1a795a56c737bc50",
+        "missing": "Set",
+        "module": "collections",
+        "names": [
+          "Hashable",
+          "Iterator",
+          "Set",
+          "defaultdict",
+          "deque"
+        ],
+        "origin": "model",
+        "outcome": "failed",
+        "result": {
+          "boundary": "failed",
+          "load": "failed",
+          "use": "failed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 1,
+    "case": "funcy@1.10",
+    "changed": [],
+    "elapsed_seconds": 3.437,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "failed",
+    "revision_after": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "revision_before": "1e9f6d477e07f128bc9b1d45944f7d47d30a2763d936604238a3a0e8d2faa6cc",
+    "source": "f2098ced6b090f2cd24696d4004683146e3bb107a9dbc293c04db1a5c8c0b0e7",
+    "tokens": 134
+  },
+  {
+    "arm": "manual",
+    "attempts": [
+      {
+        "candidate": "735e9d2335d62ad6056a15d2dcddf5e107eb5080e88a16c8431e6d1992bfbfd5",
+        "missing": "Mapping",
+        "module": "collections",
+        "names": [
+          "Hashable",
+          "Iterable",
+          "Iterator",
+          "Mapping",
+          "Sequence",
+          "Set"
+        ],
+        "origin": "manual",
+        "outcome": "verified",
+        "result": {
+          "boundary": "passed",
+          "load": "passed",
+          "use": "passed"
+        },
+        "target": "collections.abc"
+      }
+    ],
+    "calls": 0,
+    "case": "funcy@1.10",
+    "changed": [
+      "funcy/colls.py",
+      "funcy/flow.py",
+      "funcy/funcmakers.py",
+      "funcy/seqs.py",
+      "funcy/types.py"
+    ],
+    "elapsed_seconds": 1.953,
+    "manual_calls": 1,
+    "original": {
+      "boundary": "failed",
+      "load": "failed",
+      "use": "failed"
+    },
+    "outcome": "verified",
+    "revision_after": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "revision_before": "ca6e3a1ed07e7bcd6ec14db0571f117d25e38e32bb4f1135b7583d0cb66dd547",
+    "source": "f2098ced6b090f2cd24696d4004683146e3bb107a9dbc293c04db1a5c8c0b0e7",
+    "tokens": 0
+  }
+]

@@ -13,6 +13,7 @@ from forgeflow.skills.import_migration import Failure, Library, Move, rewrite, s
 Files = dict[str, bytes]
 Check = Callable[[Files], dict[str, str]]
 Propose = Callable[[Failure, list[str]], tuple[Move | None, int]]
+Probe = Callable[[str, str, list[str]], tuple[str, ...]]
 
 
 @dataclass
@@ -26,7 +27,14 @@ def fingerprint(files: Files) -> str:
 
 
 def solve(
-    files: Files, check: Check, model: Propose, library: Library, *, learn: bool, limit: int = 2
+    files: Files,
+    check: Check,
+    model: Propose,
+    library: Library,
+    *,
+    learn: bool,
+    limit: int = 2,
+    probe: Probe | None = None,
 ) -> Result:
     source = fingerprint(files)
     failures = check(files)
@@ -40,6 +48,7 @@ def solve(
         source=source,
         original=before,
         calls=0,
+        probes=0,
         tokens=0,
         attempts=[],
         outcome="unsupported" if targets else "already_passed",
@@ -55,14 +64,26 @@ def solve(
         available = symbols(current, issue.module)
         if issue.name not in available:
             break
+        eligible = not retry
         move = None if retry else library.recall(issue, available)
         retry = False
         origin = "skill"
+        if probe and eligible and (target := library.infer_target(issue)):
+            origin = "transfer"
+            move = Move(issue.module, target, (issue.name,))
         if not move:
             origin = "model"
             move, cost = model(issue, available)
             report["calls"] += 1
             report["tokens"] += cost
+        if probe and move and move.module == issue.module and len(available) <= 128:
+            report["probes"] += 1
+            supported = probe(issue.module, move.target, available)
+            move = Move(issue.module, move.target, supported) if supported else None
+            if not move and origin != "model":
+                retry = True
+                report["outcome"] = "unsupported_target"
+                continue
         if (
             not move
             or move.module != issue.module
@@ -90,7 +111,7 @@ def solve(
             )
         )
         report["outcome"] = verdict
-        if origin == "skill" and (
+        if origin in ("skill", "transfer") and (
             verdict == "regression" or (verdict == "failed" and observed == failures)
         ):
             if learn and not moves:

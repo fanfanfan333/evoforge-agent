@@ -1,0 +1,161 @@
+{
+  "plan_sha256": "0e6578e6743e78c48f4b621bf6c92f98a4893a2a86ed92a678e05897b9fbb07f",
+  "training": {
+    "tokens": 246,
+    "calls": 2
+  },
+  "controls": [
+    "toolz@0.9.0"
+  ],
+  "all": {
+    "cold": {
+      "total": 29,
+      "verified": 27,
+      "calls": 28,
+      "tokens": 3415,
+      "seconds": 95.983,
+      "no_model_successes": 0,
+      "attempts": 28,
+      "probes": 28,
+      "new": [],
+      "lost": [],
+      "unresolved": [
+        "configparser@3.5.0",
+        "requests-toolbelt@0.8.0"
+      ],
+      "accepted": false
+    },
+    "learned": {
+      "total": 29,
+      "verified": 27,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 77.173,
+      "no_model_successes": 27,
+      "attempts": 28,
+      "probes": 28,
+      "new": [],
+      "lost": [],
+      "unresolved": [
+        "configparser@3.5.0",
+        "requests-toolbelt@0.8.0"
+      ],
+      "accepted": true
+    },
+    "manual": {
+      "total": 29,
+      "verified": 27,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 60.361,
+      "no_model_successes": 27,
+      "attempts": 28,
+      "probes": 0,
+      "new": [],
+      "lost": [],
+      "unresolved": [
+        "configparser@3.5.0",
+        "requests-toolbelt@0.8.0"
+      ],
+      "accepted": false
+    }
+  },
+  "release_eligible": false,
+  "fresh": {
+    "cold": {
+      "total": 9,
+      "verified": 7,
+      "calls": 8,
+      "tokens": 980,
+      "seconds": 29.967,
+      "no_model_successes": 0,
+      "attempts": 8,
+      "probes": 8,
+      "new": [],
+      "lost": [],
+      "unresolved": [
+        "configparser@3.5.0",
+        "requests-toolbelt@0.8.0"
+      ],
+      "accepted": false
+    },
+    "learned": {
+      "total": 9,
+      "verified": 7,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 24.126,
+      "no_model_successes": 7,
+      "attempts": 8,
+      "probes": 8,
+      "new": [],
+      "lost": [],
+      "unresolved": [
+        "configparser@3.5.0",
+        "requests-toolbelt@0.8.0"
+      ],
+      "accepted": true
+    },
+    "manual": {
+      "total": 9,
+      "verified": 7,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 19.814,
+      "no_model_successes": 7,
+      "attempts": 8,
+      "probes": 0,
+      "new": [],
+      "lost": [],
+      "unresolved": [
+        "configparser@3.5.0",
+        "requests-toolbelt@0.8.0"
+      ],
+      "accepted": false
+    }
+  },
+  "previous": {
+    "cold": {
+      "total": 20,
+      "verified": 20,
+      "calls": 20,
+      "tokens": 2435,
+      "seconds": 66.016,
+      "no_model_successes": 0,
+      "attempts": 20,
+      "probes": 20,
+      "new": [],
+      "lost": [],
+      "unresolved": [],
+      "accepted": false
+    },
+    "learned": {
+      "total": 20,
+      "verified": 20,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 53.047,
+      "no_model_successes": 20,
+      "attempts": 20,
+      "probes": 20,
+      "new": [],
+      "lost": [],
+      "unresolved": [],
+      "accepted": true
+    },
+    "manual": {
+      "total": 20,
+      "verified": 20,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 40.547,
+      "no_model_successes": 20,
+      "attempts": 20,
+      "probes": 0,
+      "new": [],
+      "lost": [],
+      "unresolved": [],
+      "accepted": false
+    }
+  }
+}
