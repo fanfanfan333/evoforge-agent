@@ -109,6 +109,63 @@ def replace(data: bytes, old: ast.FunctionDef, answer: str) -> bytes:
     return changed.encode()
 
 
+def character_domain(files: Files) -> Files | None:
+    """Expand a character lookup to include the case variants used by the function."""
+    for path, fn in targets(files):
+        nodes = list(ast.walk(fn))
+        if not any(
+            isinstance(n, ast.Call)
+            and isinstance(n.func, ast.Attribute)
+            and n.func.attr in {"swapcase", "lower", "upper", "casefold"}
+            for n in nodes
+        ):
+            continue
+        iterated = [n.iter for n in nodes if isinstance(n, (ast.For, ast.comprehension))]
+        for test in nodes:
+            if isinstance(test, ast.Compare):
+                iterated.extend(
+                    rhs
+                    for op, rhs in zip(test.ops, test.comparators, strict=True)
+                    if isinstance(op, (ast.In, ast.NotIn))
+                )
+        names = {n.id for n in iterated if isinstance(n, ast.Name)}
+        literals = iterated + [
+            n.value
+            for n in nodes
+            if isinstance(n, ast.Assign)
+            and any(isinstance(t, ast.Name) and t.id in names for t in n.targets)
+        ]
+        for literal in literals:
+            if not isinstance(literal, ast.Constant) or not isinstance(literal.value, str):
+                continue
+            chars = literal.value
+            if (
+                not chars.isascii()
+                or not chars.isalpha()
+                or len(chars) > 52
+                or literal.lineno != literal.end_lineno
+                or len(set(chars)) != len(chars)
+            ):
+                continue
+            extra = "".join(c for c in chars.swapcase() if c not in chars)
+            if not extra:
+                continue
+            lines = files[path].splitlines(keepends=True)
+            line = lines[literal.lineno - 1]
+            lines[literal.lineno - 1] = (
+                line[: literal.col_offset]
+                + repr(chars + extra).encode()
+                + line[literal.end_col_offset :]
+            )
+            patch = b"".join(lines)
+            try:
+                ast.parse(patch)
+            except (SyntaxError, ValueError, RecursionError):
+                continue
+            return {**files, path: patch}
+    return None
+
+
 def propose(
     files: Files, failures: dict[str, str], strategy: str, ask: Suggest
 ) -> tuple[Files | None, int]:

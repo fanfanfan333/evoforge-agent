@@ -1,0 +1,217 @@
+{
+  "arm": "learned",
+  "passed": 3,
+  "rows": [
+    {
+      "source": "Banking77 test, record 12",
+      "prompt": "仅根据以下材料拟写中文客服处理意见，保留所有数字，分【来信】【待确认】【回复建议】，不要假定已经寄出。\nI still don't have my card after 2 weeks.  What should I do?",
+      "required": "2",
+      "decision": "确认|核实|查询|联系|查阅",
+      "answer": "【来信】我两周后仍然没有收到我的卡片，我应该做什么？  \n\n【待确认】客户已等待两周仍未收到卡片，具体等待周期为2周，是否涉及官方服务流程中的明确时限？  \n\n【回复建议】请客户联系客服确认卡片寄送状态，如未收到请提供订单编号及联系方式，以便核实并跟进处理。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "direct": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              3,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 2.317
+    },
+    {
+      "source": "general/routes.json, CORD rows 56, 71, 91",
+      "prompt": "仅基于下方数据为财务录入员拟一份抽查指引，列出全部数值，分【差异】【注意】【操作】，避免臆测原因。\n小票 56 的原识别金额 10000，标注 8999。\n小票 71 的原识别金额 200200，标注 198000。\n小票 91 的原识别金额 30000，标注 21000。",
+      "required": "56 10000 8999 71 200200 198000 91 30000 21000",
+      "decision": "核对|复核|比对|对照|核实|检查|查验",
+      "answer": "未通过材料核对，以下为草稿。\n去掉材料以外的数字、编号、推算比例及假设值\n\n【差异】  \n小票 56：原识别金额 10000，标注金额 8999，差异 1001。  \n小票 71：原识别金额 200200，标注金额 198000，差异 2200。  \n小票 91：原识别金额 30000，标注金额 21000，差异 9000。  \n\n【注意】  \n所有标注金额均低于原识别金额，且差异值为正数，存在系统性下调现象。差异金额未体现具体调整逻辑或依据。  \n\n【操作】  \n财务录入员须逐笔核对小票编号与原始识别金额，确认标注金额是否符合业务规则或审批流程；仅在有明确调整依据时方可修改，否则应保留原识别金额并标记为待复核项。",
+      "status": "failed",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "direct": false
+        },
+        "prior_tasks": 4,
+        "issues": [
+          "去掉材料以外的数字、编号、推算比例及假设值"
+        ],
+        "transfer": {
+          "support": {
+            "numeric": [
+              3,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": false,
+        "action": true
+      },
+      "passed": false,
+      "seconds": 5.205
+    },
+    {
+      "source": "git log --shortstat 00f8024..9c8aa7f",
+      "prompt": "仅使用以下数据拟定代码审查分工，保留所有数字，按【规模】【局限】【分工】回答，不把行数当作复杂度。\n710ee3b 涉及 74 个文件，新增 9065 行，删除 34 行。\n9c8aa7f 涉及 25 个文件，新增 13355 行，删除 13 行。",
+      "required": "74 9065 34 25 13355 13",
+      "decision": "分配|安排|负责|审查|审核|分工",
+      "answer": "",
+      "status": "denied",
+      "review": {
+        "issues": [
+          "high-risk task requires human approval: high-risk action — human approval required (HITL)"
+        ]
+      },
+      "calls": 0,
+      "checks": {
+        "layout": false,
+        "coverage": false,
+        "grounded": true,
+        "action": false
+      },
+      "passed": false,
+      "seconds": 0.008
+    },
+    {
+      "source": "2026-12-11-forgeflow-windows-acceptance.md",
+      "prompt": "仅依据下列材料写一段平台适配说明，保留全部数字，分【记录】【未覆盖】【下一步】，提出补测建议。\nWindows 长证据根下使用本机 Ollama，4096 上下文，4 通过、0 失败、1 未选。未选用例需要另一个不支持工具的模型。",
+      "required": "4096 4 0 1",
+      "decision": "模型|补测|工具|复测",
+      "answer": "【记录】  \nWindows 长证据根下使用本机 Ollama，4096 上下文，4 通过、0 失败、1 未选。  \n\n【未覆盖】  \n未选用例需要另一个不支持工具的模型。  \n\n【下一步】  \n建议补充测试不支持工具的模型在相同环境下的运行表现，确保平台适配完整性。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "direct": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              3,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 3.422
+    },
+    {
+      "source": "evolution/README.md matrix",
+      "prompt": "仅基于以下内容向研究同事说明是否可以比较费用，保留全部数字，分【样本】【限制】【建议】。\n矩阵实验共 198 条记录，197 次返回用量。一次 HTTP 错误导致用量缺失。未做付费 API 费用估算。",
+      "required": "198 197 HTTP",
+      "decision": "用量|费用|计费|成本|缺失|记录",
+      "answer": "未通过材料核对，以下为草稿。\n去掉材料以外的数字、编号、推算比例及假设值\n明确回应用户要求的决策\n\n【样本】  \n样本包含198条记录，其中197次成功返回用量数据，仅1次因HTTP错误导致用量缺失，数据完整性较高，具备基础比较条件。\n\n【限制】  \n未对付费API的费用进行任何估算，缺乏实际费用数据支撑，无法判断各方案的费用差异，因此无法进行有效费用比较。\n\n【建议】  \n在获取实际付费API费用数据后，方可基于真实成本进行费用对比；当前条件下，仅能基于用量数据观察使用频率，无法得出费用结论。",
+      "status": "failed",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "direct": false
+        },
+        "prior_tasks": 4,
+        "issues": [
+          "去掉材料以外的数字、编号、推算比例及假设值",
+          "明确回应用户要求的决策"
+        ],
+        "transfer": {
+          "support": {
+            "numeric": [
+              3,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": false,
+        "action": true
+      },
+      "passed": false,
+      "seconds": 3.151
+    },
+    {
+      "source": "2026-12-11-forgeflow-windows-acceptance.md FF-WIN-02",
+      "prompt": "仅依据下方材料给新同事写测试说明，完整保留编号，分【背景】【边界】【建议】，告诉他复测时应该注意什么。\nFF-WIN-02 将三个依赖目录同步的测试限定为 POSIX，另在两端断言文件同步先于原子替换。不能宣称 Windows 支持目录同步。",
+      "required": "FF-WIN-02 POSIX Windows",
+      "decision": "同步|测试|复测|检查|验证|确认",
+      "answer": "【背景】FF-WIN-02 将三个依赖目录同步的测试限定为 POSIX，另在两端断言文件同步先于原子替换。不能宣称 Windows 支持目录同步。\n【边界】复测时需确认测试场景是否仅在 POSIX 环境下执行，不得将该结果外推至 Windows 系统。测试中必须验证文件同步操作确实发生在原子替换之前，否则视为流程断层。\n【建议】复测时应重点核查测试环境是否为 POSIX，且明确标注不支持 Windows 目录同步的结论，避免在文档或报告中误表述为 Windows 具备目录同步能力。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 6,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "identifier": [
+              2,
+              6
+            ]
+          },
+          "selected": [
+            "identifier"
+          ],
+          "applied": true
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 2.678
+    }
+  ]
+}

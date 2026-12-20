@@ -16,7 +16,19 @@ export function LearningFeedback({ runId, info }: {
   })
   if (info.kind === 'migration') return null
   if (info.kind === 'statistics') return <small>已按输入数据直接计算</small>
-  if (info.kind === 'brief') return <small>{info.reused ? '复用近期同一材料的报告' : `已核对标题与数字，参考了 ${info.review?.prior_tasks ?? 0} 次历史检查。建议仍需人工判断。`}</small>
+  if (info.kind === 'brief') {
+    if (info.reused) return <small>复用近期同一材料的报告</small>
+    const transfer = info.review?.transfer
+    if (transfer?.applied) {
+      const reasons = transfer.selected?.map(key => {
+        const counts = transfer.support?.[key]
+        if (!counts) return ''
+        return `此前 ${counts[1]} 份材料中有 ${counts[0]} 份${key === 'numeric' ? '数字不一致' : '遗漏标识'}`
+      }).filter(Boolean).join('，')
+      return <small>{reasons}。{info.review?.strategies?.anchored ? '本次先保留原始记录，再生成分析。' : '首次核对未通过，已重新撰写。'}建议仍需人工判断。</small>
+    }
+    return <small>已核对标题与数字，参考了 {info.review?.prior_tasks ?? 0} 次历史检查。建议仍需人工判断。</small>
+  }
 
   async function save(answer: string | null) {
     setBusy(true)

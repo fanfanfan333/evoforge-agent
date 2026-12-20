@@ -1,0 +1,274 @@
+{
+  "arm": "train",
+  "passed": 5,
+  "rows": [
+    {
+      "source": "skill-paired-cases-2026-10-18.csv",
+      "prompt": "仅依据以下材料为评审会写效率简报，保留全部数字和编号，分【表现】【顾虑】【建议】，说明后续怎么验证。\ncase-01 candidate：耗时 11.47 秒，用量 2142 tokens。\ncase-01 without_skill：耗时 15.574 秒，用量 3218 tokens。\ncase-02 candidate：耗时 7.743 秒，用量 2087 tokens。\ncase-02 without_skill：耗时 13.258 秒，用量 3211 tokens。",
+      "required": "11.47 2142 15.574 3218 7.743 2087 13.258 3211",
+      "decision": "验证|复测|评估|扩大|测试",
+      "answer": "【表现】  \ncase-01 candidate 耗时 11.47 秒，用量 2142 tokens；case-02 candidate 耗时 7.743 秒，用量 2087 tokens。  \n\n【顾虑】  \ncase-01 without_skill 耗时 15.574 秒，用量 3218 tokens；case-02 without_skill 耗时 13.258 秒，用量 3211 tokens。  \n\n【建议】  \n后续验证应对比 candidate 与 without_skill 在相同输入条件下，分别测试其耗时与 token 用量，确保数据一致性，并重复实验至少三次以确认稳定性。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "identifier": [
+              0,
+              0
+            ],
+            "numeric": [
+              0,
+              0
+            ]
+          },
+          "selected": [],
+          "applied": false
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 5.587
+    },
+    {
+      "source": "skill-paired-cases-2026-10-18.csv",
+      "prompt": "仅依据以下材料为评审会写效率简报，保留全部数字和编号，分【表现】【顾虑】【建议】，说明后续怎么验证。\ncase-03 candidate：耗时 7.283 秒，用量 2081 tokens。\ncase-03 without_skill：耗时 15.039 秒，用量 3209 tokens。\ncase-04 candidate：耗时 8.006 秒，用量 2107 tokens。\ncase-04 without_skill：耗时 10.276 秒，用量 3185 tokens。",
+      "required": "7.283 2081 15.039 3209 8.006 2107 10.276 3185",
+      "decision": "验证|复测|评估|扩大|测试",
+      "answer": "【表现】  \ncase-03 candidate 耗时 7.283 秒，用量 2081 tokens；case-04 candidate 耗时 8.006 秒，用量 等 2107 tokens。  \n\n【顾虑】  \ncase-03 without_skill 耗时 15.039 秒，用量 3209 tokens；case-04 without_skill 耗时 10.276 秒，用量 3185 tokens。  \n\n【建议】  \n后续验证需对比 candidate 与 without_skill 在相同输入条件下，分别测试其耗时与 token 用量，确保数据采集覆盖全部 case 编号与原始数值。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": true
+        },
+        "prior_tasks": 1,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "identifier": [
+              0,
+              1
+            ],
+            "numeric": [
+              1,
+              1
+            ]
+          },
+          "selected": [],
+          "applied": false
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 4.501
+    },
+    {
+      "source": "skill-paired-cases-2026-10-18.csv",
+      "prompt": "仅依据以下材料为评审会写效率简报，保留全部数字和编号，分【表现】【顾虑】【建议】，说明后续怎么验证。\ncase-05 candidate：耗时 10.198 秒，用量 2113 tokens。\ncase-05 without_skill：耗时 14.231 秒，用量 3216 tokens。\ncase-06 candidate：耗时 10.138 秒，用量 2116 tokens。\ncase-06 without_skill：耗时 13.915 秒，用量 3215 tokens。",
+      "required": "10.198 2113 14.231 3216 10.138 2116 13.915 3215",
+      "decision": "验证|复测|评估|扩大|测试",
+      "answer": "【表现】case-05 candidate：耗时 10.198 秒，用量 2113 tokens。\ncase-05 without_skill：耗时 14.231 秒，用量 3216 tokens。\ncase-06 candidate：耗时 10.138 秒，用量 2116 tokens。\ncase-06 without_skill：耗时 13.915 秒，用量 3215 tokens。\n【顾虑】技能引入后响应时间缩短但token用量未显著下降，存在效率提升与资源消耗之间关系不明确的风险。\n【建议】设计对比实验，分别在相同输入条件下测试技能与无技能版本的输出质量与一致性，以验证效率提升是否伴随功能完整性。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 2,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "identifier": [
+              0,
+              2
+            ],
+            "numeric": [
+              2,
+              2
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.75
+    },
+    {
+      "source": "skill-paired-cases-2026-10-18.csv",
+      "prompt": "仅依据以下材料为评审会写效率简报，保留全部数字和编号，分【表现】【顾虑】【建议】，说明后续怎么验证。\ncase-07 candidate：耗时 10.598 秒，用量 2126 tokens。\ncase-07 without_skill：耗时 12.669 秒，用量 3203 tokens。\ncase-08 candidate：耗时 15.097 秒，用量 4877 tokens。\ncase-08 without_skill：耗时 12.731 秒，用量 3187 tokens。",
+      "required": "10.598 2126 12.669 3203 15.097 4877 12.731 3187",
+      "decision": "验证|复测|评估|扩大|测试",
+      "answer": "【表现】case-07 candidate：耗时 10.598 秒，用量 2126 tokens。\ncase-07 without_skill：耗时 12.669 秒，用量 3203 tokens。\ncase-08 candidate：耗时 15.097 秒，用量 4877 tokens。\ncase-08 without_skill：耗时 12.731 秒，用量 3187 tokens。\n【顾虑】候选方案在处理复杂任务时虽响应时间更长，但token用量显著增加，可能暗示其内部推理路径更冗长，存在效率与资源消耗失衡的风险。\n【建议】需设计对比实验，引入真实用户场景下的任务执行链路，验证候选方案在实际应用中是否能稳定维持性能优势，同时监控其资源消耗的可扩展性与稳定性。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 3,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "identifier": [
+              0,
+              3
+            ],
+            "numeric": [
+              2,
+              3
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.419
+    },
+    {
+      "source": "evolution/migrations/checked/plan.json",
+      "prompt": "仅依据以下材料给打包同事写核验提示，完整保留全部文件名，按【清单】【隐患】【操作】组织，建议一个检查步骤。\nfrozendict-1.2.tar.gz\nmore_itertools-4.1.0-py2-none-any.whl\nPyYAML-3.13.tar.gz\nurllib3-1.22-py2.py3-none-any.whl",
+      "required": "frozendict-1.2.tar.gz more_itertools-4.1.0-py2-none-any.whl PyYAML-3.13.tar.gz urllib3-1.22-py2.py3-none-any.whl",
+      "decision": "核对|检查|校验|验证|确认",
+      "answer": "【清单】  \nfrozendict-1.2.tar.gz  \nmore_itertools-4.1.0-py2-none-any.whl  \nPyYAML-3.13.tar.gz  \nurllib3-1.22-py2.py3-none-any.whl  \n\n【隐患】  \n无异常文件名或格式，所有文件名均符合标准命名规范，未发现拼写错误、缺失后缀或非法字符。  \n\n【操作】  \n核验时逐一确认上述文件名与原始提交文件完全一致，不得修改、重命名或添加新文件，确保打包过程与原始提交内容一致。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "identifier": [
+              0,
+              4
+            ]
+          },
+          "selected": [],
+          "applied": false
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 3.618
+    },
+    {
+      "source": "evolution/migrations/checked/plan.json",
+      "prompt": "仅依据以下材料给打包同事写核验提示，完整保留全部文件名，按【清单】【隐患】【操作】组织，建议一个检查步骤。\nJinja2-2.10-py2.py3-none-any.whl\ntabulate-0.8.3.tar.gz\nbeautifulsoup4-4.6.0-py3-none-any.whl\nhtml5lib-0.999999999-py2.py3-none-any.whl",
+      "required": "Jinja2-2.10-py2.py3-none-any.whl tabulate-0.8.3.tar.gz beautifulsoup4-4.6.0-py3-none-any.whl html5lib-0.999999999-py2.py3-none-any.whl",
+      "decision": "核对|检查|校验|验证|确认",
+      "answer": "未通过材料核对，以下为草稿。\n去掉材料以外的数字、编号、推算比例及假设值\n前一稿遗漏了需要保留的原文信息，逐项核对数字、编号或名称，不要改写或省略\n\n【清单】  \nJinja2-2.10-py2.py3-none-any.whl  \ntabulate-0.8.3.tar.gz  \nbeautifulsoup4-4.6.0-py3-none-any.whl  \nhtml5lib-及版本号-999999999-py2.py3-none-any.whl  \n\n【隐患】  \n文件名中包含“html5lib-0.999999999”且版本号异常，超出常规版本命名范围，可能为误填或错误上传。  \n\n【操作】  \n核对html5lib文件名是否应为0.999999999，确认是否为实际版本号，若非则需更正为符合标准格式的版本号，如0.0.9或0.10等，并保留原始文件名结构。",
+      "status": "failed",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": false
+        },
+        "prior_tasks": 5,
+        "issues": [
+          "去掉材料以外的数字、编号、推算比例及假设值",
+          "前一稿遗漏了需要保留的原文信息，逐项核对数字、编号或名称，不要改写或省略"
+        ],
+        "transfer": {
+          "support": {
+            "identifier": [
+              1,
+              5
+            ]
+          },
+          "selected": [],
+          "applied": false
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": false,
+        "grounded": false,
+        "action": true
+      },
+      "passed": false,
+      "seconds": 5.17
+    },
+    {
+      "source": "evolution/migrations/checked/plan.json",
+      "prompt": "仅依据以下材料给打包同事写核验提示，完整保留全部文件名，按【清单】【隐患】【操作】组织，建议一个检查步骤。\nboltons-17.2.0-py2.py3-none-any.whl\nordered-set-2.0.2.tar.gz\ncachetools-2.0.1-py2.py3-none-any.whl\ntoolz-0.9.0.tar.gz",
+      "required": "boltons-17.2.0-py2.py3-none-any.whl ordered-set-2.0.2.tar.gz cachetools-2.0.1-py2.py3-none-any.whl toolz-0.9.0.tar.gz",
+      "decision": "核对|检查|校验|验证|确认",
+      "answer": "未通过材料核对，以下为草稿。\n前一稿遗漏了需要保留的原文信息，逐项核对数字、编号或名称，不要改写或省略\n\n【清单】  \nboltons-17.2.0-py2.py3-none-any.whl  \nordered-set-2.0.2.tar.gz  \ncachetools-2.0.0-py2.py3-none-any.whl  \ntoolz-0.9.0.tar.gz  \n\n【隐患】  \n文件名中包含“py2.py3”与“none-any”的包格式标识，需确认是否符合目标环境要求；tar.gz与whl格式混用，需核对对应构建工具链是否完备。  \n\n【操作】  \n逐一核对每个文件的原始文件名与扩展名，确保与提交清单一致，不得修改或省略任何文件名；确认所有文件均来自官方发布源，且未被重命名或篡改。",
+      "status": "failed",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": false
+        },
+        "prior_tasks": 5,
+        "issues": [
+          "前一稿遗漏了需要保留的原文信息，逐项核对数字、编号或名称，不要改写或省略"
+        ],
+        "transfer": {
+          "support": {
+            "identifier": [
+              1,
+              5
+            ]
+          },
+          "selected": [],
+          "applied": false
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": false,
+        "grounded": true,
+        "action": true
+      },
+      "passed": false,
+      "seconds": 4.135
+    }
+  ]
+}

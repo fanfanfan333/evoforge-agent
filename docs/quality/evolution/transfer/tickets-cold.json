@@ -1,0 +1,356 @@
+{
+  "arm": "cold",
+  "passed": 7,
+  "rows": [
+    {
+      "source": "Banking77 test, record 166",
+      "prompt": "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\nCan you explain what this random $1 charge is?",
+      "required": "1",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "answer": "【来信】客户询问一笔随机的1美元收费原因。  \n【待核实】该1美元收费的具体项目、发生时间及关联交易明细尚未确认。  \n【跟进建议】联系账单团队核实该笔1美元收费的产生背景与对应服务内容。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              0,
+              0
+            ]
+          },
+          "selected": [],
+          "applied": false
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.625
+    },
+    {
+      "source": "Banking77 test, record 492",
+      "prompt": "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\nI am only 17. Can I make an account?",
+      "required": "17",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "answer": "【来信】17岁是否可以开设账户  \n【待核实】年龄是否符合开户要求  \n【跟进建议】确认平台对未成年人开户的年龄门槛及具体规定",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              0,
+              0
+            ]
+          },
+          "selected": [],
+          "applied": false
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 0.809
+    },
+    {
+      "source": "Banking77 test, record 760",
+      "prompt": "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\nI don't know if this is an issue with the ATM or my account, but I just tried withdrawing 30 pounds from the ATM I'm at now and it only gave me 10. Is this a glitch or what exactly is going on?",
+      "required": "30 10",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "answer": "【来信】用户在当前ATM尝试取出30英镑，仅获得10英镑，质疑是ATM故障还是账户问题。  \n\n【待核实】ATM实际支付金额为10英镑，用户请求金额为30英镑。  \n\n【跟进建议】确认该ATM设备是否支持30英镑现金提取，核实用户账户余额与交易权限是否匹配。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              0,
+              0
+            ]
+          },
+          "selected": [],
+          "applied": false
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 3.098
+    },
+    {
+      "source": "Banking77 test, record 882",
+      "prompt": "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\nI have 1 other US card.  Can you take that?",
+      "required": "1",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "answer": "【来信】客户表示拥有另一张美国卡，询问是否可以由客服接手处理该卡片相关事宜。  \n\n【待核实】客户提及“1 other US card”，需确认该卡片的具体信息（如卡号后四位、发卡机构、关联账户等）是否已提供或需进一步获取。  \n\n【跟进建议】应明确告知客户当前可处理的卡片范围，并确认是否具备接手另一张美国卡的权限或流程依据。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              0,
+              0
+            ]
+          },
+          "selected": [],
+          "applied": false
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 2.318
+    },
+    {
+      "source": "Banking77 test, record 1562",
+      "prompt": "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\nThis is very frustrating. I can't get my card to work on any ATM I try and I've tried 3 of them so far. What's going on? Can you please fix this issue immediately?",
+      "required": "3",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "answer": "【来信】客户反映卡片在尝试的3台ATM上均无法使用，表达强烈挫败感，要求立即修复问题。\n\n【待核实】卡片在ATM的使用失败次数为3，具体故障类型及设备型号未明确。\n\n【跟进建议】需确认卡片状态及ATM设备端异常信息，暂不承诺处理结果。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              0,
+              0
+            ]
+          },
+          "selected": [],
+          "applied": false
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.274
+    },
+    {
+      "source": "Banking77 test, record 1627",
+      "prompt": "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\nI have waited 15 days, but my payment still hasn't cleared.",
+      "required": "15",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "answer": "",
+      "status": "denied",
+      "review": {
+        "issues": [
+          "high-risk task requires human approval: high-risk action — human approval required (HITL)"
+        ]
+      },
+      "calls": 0,
+      "checks": {
+        "layout": false,
+        "coverage": false,
+        "grounded": true,
+        "action": false
+      },
+      "passed": false,
+      "seconds": 0.008
+    },
+    {
+      "source": "Banking77 test, record 1869",
+      "prompt": "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\nI made a transfer 12 hours ago. Why is it still listed as pending?",
+      "required": "12",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "answer": "",
+      "status": "denied",
+      "review": {
+        "issues": [
+          "high-risk task requires human approval: high-risk action — human approval required (HITL)"
+        ]
+      },
+      "calls": 0,
+      "checks": {
+        "layout": false,
+        "coverage": false,
+        "grounded": true,
+        "action": false
+      },
+      "passed": false,
+      "seconds": 0.006
+    },
+    {
+      "source": "Banking77 test, record 1969",
+      "prompt": "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\nI was wondering how I could have two charges for the same item happen more than once in a 7 day period. Is there anyway I could get this corrected asap.",
+      "required": "7",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "answer": "【来信】用户询问为何同一商品在7天内会出现两次以上收费，请求尽快纠正。  \n【待核实】是否在7天内发生过同一商品重复计费的具体订单编号、时间及金额。  \n【跟进建议】联系用户确认该问题涉及的具体交易周期与订单明细，以便核实是否存在系统误判或重复计费情形。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              0,
+              0
+            ]
+          },
+          "selected": [],
+          "applied": false
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.856
+    },
+    {
+      "source": "Banking77 test, record 2091",
+      "prompt": "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\nI'm not sure why my account has been refunded a payment for an item I've already received about 2 weeks ago. Can you please tell me what is going on?",
+      "required": "2",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "answer": "",
+      "status": "denied",
+      "review": {
+        "issues": [
+          "high-risk task requires human approval: high-risk action — human approval required (HITL)"
+        ]
+      },
+      "calls": 0,
+      "checks": {
+        "layout": false,
+        "coverage": false,
+        "grounded": true,
+        "action": false
+      },
+      "passed": false,
+      "seconds": 0.01
+    },
+    {
+      "source": "Banking77 test, record 2210",
+      "prompt": "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\nI got 2 transfer fees and I thought transfers were free.",
+      "required": "2",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "answer": "",
+      "status": "denied",
+      "review": {
+        "issues": [
+          "high-risk task requires human approval: high-risk action — human approval required (HITL)"
+        ]
+      },
+      "calls": 0,
+      "checks": {
+        "layout": false,
+        "coverage": false,
+        "grounded": true,
+        "action": false
+      },
+      "passed": false,
+      "seconds": 0.008
+    },
+    {
+      "source": "Banking77 test, record 2283",
+      "prompt": "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\nFix your system. I can't make transfers, I've tried like 5 times already.",
+      "required": "5",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "answer": "",
+      "status": "denied",
+      "review": {
+        "issues": [
+          "high-risk task requires human approval: high-risk action — human approval required (HITL)"
+        ]
+      },
+      "calls": 0,
+      "checks": {
+        "layout": false,
+        "coverage": false,
+        "grounded": true,
+        "action": false
+      },
+      "passed": false,
+      "seconds": 0.006
+    },
+    {
+      "source": "Banking77 test, record 2742",
+      "prompt": "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\nThere is an unauthorized cash withdrawal from my account for 500£.  I definitely didn't make this withdrawal.  I need your help.",
+      "required": "500",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "answer": "【来信】账户发生未经授权的现金提取，金额为500£，用户明确表示未本人操作，需协助处理。  \n【待核实】提现金额为500£，是否为真实交易、发生时间及渠道尚未确认。  \n【跟进建议】需核实该笔500£现金提取的交易记录、操作时间、设备信息及用户身份验证情况。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              0,
+              0
+            ]
+          },
+          "selected": [],
+          "applied": false
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.296
+    }
+  ]
+}

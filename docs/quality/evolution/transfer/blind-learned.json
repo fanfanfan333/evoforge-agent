@@ -1,0 +1,228 @@
+{
+  "arm": "learned",
+  "passed": 4,
+  "rows": [
+    {
+      "source": "git ls-tree -r --name-only 948cf6c",
+      "prompt": "仅依据以下数据写给入职同事的阅读指南，保留所有数字，分【规模】【局限】【怎么读】，不从文件数推断工作量。\n按扩展名统计，py 有 1220 个，md 有 135 个，ts 有 73 个，tsx 有 103 个，css 有 32 个，yml 有 4 个。",
+      "required": "1220 135 73 103 32 4",
+      "decision": "读|看|先|查找|浏览",
+      "answer": "【规模】按扩展名统计，py 有 1220 个，md 有 135 个，ts 有 73 个，tsx 有 103 个，css 有 32 个，yml 有 4 个。\n【局限】文件类型分布无法反映实际工作内容的复杂性或职责边界，仅能呈现文件形式的构成，不能推断开发任务的实质或协作深度。\n【怎么读】应将每类文件视为独立的协作单元，结合文件内容与上下文判断其功能定位，重点查阅与业务逻辑相关的代码片段，而非依赖扩展名数量进行判断。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": false
+      },
+      "passed": false,
+      "seconds": 1.987
+    },
+    {
+      "source": "frontend/package.json dependencies at 948cf6c",
+      "prompt": "仅基于以下材料为前端同事写依赖升级提示，保留全部版本号和所有数字，分【当前声明】【注意】【验证】，说明能否据此判断实际安装版本。\nreact ^19.2.6，react-dom ^19.2.6，react-markdown ^9.1.0，mermaid ^11.16.1。此处是版本范围。",
+      "required": "19.2.6 9.1.0 11.16.1",
+      "decision": "安装|锁|依赖|版本|核实",
+      "answer": "【当前声明】react ^19.2.6，react-dom ^19.2.6，react-markdown ^9.1.0，mermaid ^11.16.1。此处是版本范围。\n【注意】版本范围声明无法判断实际安装版本，因包管理器可能因依赖冲突或锁定文件存在版本偏差。\n【验证】需前端同事在本地环境执行 npm ls 或 yarn list 命令，明确列出各包的精确安装版本，并与声明版本进行比对。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 6,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "identifier": [
+              2,
+              6
+            ],
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "identifier",
+            "numeric"
+          ],
+          "applied": true
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.115
+    },
+    {
+      "source": "pyproject.toml at 948cf6c",
+      "prompt": "仅根据下列内容写一则开发环境提示，保留所有数字，按【项目】【边界】【准备】组织，提醒解释器的最低要求。\nforgeflow 版本 0.1.0，要求 Python >=3.11，Ruff 行宽 100，目标 py311，许可证 Apache-2.0。",
+      "required": "0.1.0 3.11 100 py311 Apache-2.0",
+      "decision": "安装|选择|检查|确保|配置|确认",
+      "answer": "【项目】  \nforgeflow 版本 0.1.0，要求 Python >=3.11，Ruff 行宽 100，目标 py311，许可证 Apache-2.0。\n\n【边界】  \n仅在 Python 版本不低于 3.11 的环境中运行，Ruff 行宽必须严格保持为 100，不得超出或调整。\n\n【准备】  \n确保解释器满足最低要求：Python 版本不低于 3.11，且已配置 Ruff 行宽为 100，以支持 forgeflow 0.1.0 的正常运行。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": false
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.862
+    },
+    {
+      "source": "evolution/migrations/README.md 20 broken packages",
+      "prompt": "仅使用下方材料给开源项目维护者写选型意见，列出全部数值，分【实验】【取舍】【试点】，说明手写规则与学习的差异。\n同批 20 个故障项目。无经验修好 14 个，模型调用 22 次。学完 4 个任务修好 17 个，调用 7 次。手写规则修好 20 个，调用 0 次。",
+      "required": "20 14 22 4 17 7 0",
+      "decision": "试|选|验证|优先|规则",
+      "answer": "【实验】同批 20 个故障项目。无经验修好 14 个，模型调用 22 次。学完 4 个任务修好 17 个，调用 7 次。手写规则修好 20 个，调用 0 次。\n【取舍】模型调用虽提升修复效率，但零成本手写规则在无调用下实现全量修复，表明其在资源约束下具备更优可行性，应优先保留该路径。\n【试点】在保留手写规则的基础上，选取其中三个典型故障场景，结合模型调用与手写规则并行验证，观察实际修复路径的稳定性与可复现性，形成可推广的混合决策框架。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.478
+    },
+    {
+      "source": "evolution/README.md matrix C and D",
+      "prompt": "仅根据下列数据起草一次质量评审发言，列出全部数字，分【观测】【代价】【建议】，兼顾成功和回归。\n结构化编辑通过 13 题，失败 13 题，回归 5 题，未测 2 题，消耗 20084 tokens。加入经验通过 14 题，失败 11 题，回归 6 题，未测 2 题，消耗 20426 tokens。",
+      "required": "13 5 2 20084 14 11 6 20426",
+      "decision": "回归|验证|复查|对比|测试",
+      "answer": "【观测】结构化编辑通过 13 题，失败 13 题，回归 5 题，未测 2 题，消耗 20084 tokens。加入经验通过 14 题，失败 11 题，回归 6 题，未测 2 题，消耗 20426 tokens。\n【代价】在结构化编辑中，所有题目均未能通过，且存在明显回归，反映出当前模型在基础结构理解上存在系统性偏差，导致实际表现与预期严重偏离。加入经验后虽提升通过率，但失败与回归数量仍显著，表明经验引入未能有效覆盖核心认知盲区，反而在部分场景下引发新的不稳定性。\n【建议】应立即暂停当前经验注入流程，对失败与回归题目进行逐项归因分析，明确其在逻辑链条中的位置与触发条件，随后组织专项复盘会，邀请领域专家共同验证经验片段的有效性与适用边界，最终形成可验证的最小有效经验单元，作为下一轮迭代的基准输入。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 2.688
+    },
+    {
+      "source": "evolution/adaptive/README.md historical failure modes",
+      "prompt": "仅依据以下文本为测试团队拟定回归测试重点，保留全部题号和所有数字，分【记录】【疑问】【用例】，不要把原因归结为提示词。\n77 对负数返回错误，87 的排序优先级反了，91 把单词匹配写成前缀匹配，115 漏掉函数内的导入。",
+      "required": "77 87 91 115",
+      "decision": "测试|用例|覆盖|验证|检查|构造",
+      "answer": "【记录】  \n77 对负数返回错误，87 的排序优先级反了，91 把单词匹配写成前缀匹配，115 漏掉函数内的导入。  \n\n【疑问】  \n无  \n\n【用例】  \n77：输入负数，验证是否返回错误信息。  \n87：对比排序前后结果，验证排序优先级是否正确。  \n91：输入包含单词的字符串，验证是否执行单词匹配而非前缀匹配。  \n115：检查函数内部是否包含必要的导入语句。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "direct": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": false,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": false,
+      "seconds": 4.66
+    }
+  ]
+}

@@ -32,7 +32,9 @@ import hashlib
 import json
 import logging
 import uuid
+from contextlib import asynccontextmanager
 from typing import Any
+from weakref import WeakValueDictionary
 
 from forgeflow.config import get_settings
 from forgeflow.repositories.base import new_id
@@ -120,6 +122,24 @@ class RunDispatcher:
         self._sem: asyncio.Semaphore | None = None
         self._max_pending_runs = max_pending_runs
         self._admission_lock = asyncio.Lock()
+        self._readers: WeakValueDictionary[str, asyncio.Lock] = WeakValueDictionary()
+
+    @asynccontextmanager
+    async def _execution_slot(self, task: Any, ctx: Any):
+        """Queue duplicate immutable reads before taking a global worker slot."""
+        from forgeflow.runtime.workspace_reuse import identity, seconds
+
+        kind = (getattr(task, "context", None) or {}).get("_workspace_practice")
+        if kind in ("brief", "migration") and seconds():
+            # Only the scheduling key is shared. Each run rechecks current input
+            # versions, authorization, TTL and completion inside the executor.
+            token = identity(ctx, kind, task.intent, "pending")
+            lock = self._readers.setdefault(token, asyncio.Lock())
+            async with lock, self._semaphore():
+                yield
+        else:
+            async with self._semaphore():
+                yield
 
     # -- semaphore / bus ---------------------------------------------------- #
     def _limit(self) -> int:
@@ -277,7 +297,7 @@ class RunDispatcher:
         from forgeflow.runtime.orchestrator import mark_run_terminal, run_task
 
         try:
-            async with self._semaphore():
+            async with self._execution_slot(task, ctx):
                 # ``register_running`` is False: ``dispatch`` already wrote the
                 # running header synchronously so the run was addressable before
                 # this coroutine first ran.

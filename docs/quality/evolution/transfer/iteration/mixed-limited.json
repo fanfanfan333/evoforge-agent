@@ -1,0 +1,252 @@
+{
+  "mode": "mixed",
+  "clients": 8,
+  "total": 18,
+  "ok": 10,
+  "seconds": 0.482,
+  "requests_s": 37.3744,
+  "verified_s": 20.7635,
+  "median_ms": 159.13,
+  "p95_ms": 377.75,
+  "rows": [
+    {
+      "kind": "brief",
+      "prompt": "给产品负责人写一份上线评估，说明两个样本量和答对数，指出优先复查的业务。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n工单分类 60 条答对 41 条。小票识别 60 条答对 60 条。",
+      "expected": "41 60 工单 小票",
+      "action": "复查|抽查|检查|核查|排查|优先",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】小票识别表现更优，工单分类需优先复查。\n【依据】工单分类 60 条答对 41 条。小票识别 60 条答对 60 条。\n【风险】工单分类准确率偏低，可能影响业务判断可靠性。\n【建议】立即核查工单分类模型，验证业务逻辑与标注一致性。",
+      "report": {},
+      "review": null,
+      "reused": true,
+      "calls": 0,
+      "ms": 290.52
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n693 459 524",
+      "expected": "1676",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "1676",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 297.62
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-16",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "复用上次通过检查的补丁，本次未重跑测试。\n\nhep-16 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -7,5 +7,5 @@\n     >>> count_distinct_characters('Jerry')\n     4\n     \"\"\"\n-    return len(set(string))\n+    return len(set((char.lower() for char in string)))\n \n\n```",
+      "report": {
+        "source": "37fa0e5db004947b7b3fb041343bbef59c0d487b3aa4247d9a43b8b4817e0f91",
+        "candidate": "c5527fe79d6b29de2b4af64526ebf4eb35973e7fa47cefc9688415eeb78523ed",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "outcome": "verified",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        }
+      },
+      "review": null,
+      "reused": true,
+      "calls": 0,
+      "ms": 295.41
+    },
+    {
+      "kind": "brief",
+      "prompt": "为维护者写修复方案评审，列出两个结果和新增通过数，明确是否扩大测试。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n同样的 60 个缺陷，原搜索通过 11 个，按历史排序通过 13 个。",
+      "expected": "11 13 60 2",
+      "action": "扩大|扩展|增加|更多",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】通过数增至13，新增2个，不扩大测试。\n【依据】同样的 60 个缺陷，原搜索通过 11 个，按历史排序通过 13 个。\n通过数量增加2个。\n【风险】历史排序通过数可能受非可比因素影响，存在不确定性。\n【建议】保留历史排序方案，无需扩大测试。",
+      "report": {},
+      "review": null,
+      "reused": true,
+      "calls": 0,
+      "ms": 296.89
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n286 156 208",
+      "expected": "286",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "286",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 294.65
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-152",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "复用上次通过检查的补丁，本次未重跑测试。\n\nhep-152 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -1,5 +1,5 @@\n \n-def compare(game,guess):\n+def compare(game, guess):\n     \"\"\"I think we all remember that feeling when the result of some long-awaited\n     event is finally known. The feelings and thoughts you have at that moment are\n     definitely worth noting down and comparing.\n@@ -14,5 +14,5 @@\n     compare([1,2,3,4,5,1],[1,2,3,4,2,-2]) -> [0,0,0,0,3,3]\n     compare([0,5,0,0,0,4],[4,1,1,0,0,-2]) -> [4,4,1,0,0,6]\n     \"\"\"\n-    return [abs(x-y)+abs(y-x) for x,y in zip(game,guess)]\n+    return [abs(x - y) for x, y in zip(game, guess)]\n \n\n```",
+      "report": {
+        "source": "b9b5dff737db59c9b9ee1c7da279fb42807439074edb0aba9cf00a1c451cf6d6",
+        "candidate": "e7f4addf627b6838503ed6a64549e562751ce342399f2f64cad0de34dc3714d2",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "outcome": "verified",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        }
+      },
+      "review": null,
+      "reused": true,
+      "calls": 0,
+      "ms": 377.75
+    },
+    {
+      "kind": "brief",
+      "prompt": "替团队写一次实验复盘，列出两轮通过数、总数和倒退数量，给出保留意见。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n首轮 161 个任务通过 50 个，次轮相同任务通过 47 个。",
+      "expected": "161 50 47 3",
+      "action": "保留|回退|回滚",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】两轮通过数相同，总数减少，倒退数量为若干。\n【依据】首轮 161 个任务通过 50 个，次轮相同任务通过 47 个。\n通过数量减少3个。\n【风险】数据未明确任务归属，可能误判倒退真实来源。\n【建议】保留原始任务集，核查任务定义一致性。",
+      "report": {},
+      "review": null,
+      "reused": true,
+      "calls": 0,
+      "ms": 313.75
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最小值，只输出数字。\n560 321 379",
+      "expected": "321",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "321",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 313.31
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-93",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "复用上次通过检查的补丁，本次未重跑测试。\n\nhep-93 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -13,7 +13,7 @@\n     >>> encode('This is a message')\n     'tHKS KS C MGSSCGG'\n     \"\"\"\n-    vowels = \"aeiou\"\n+    vowels = 'aeiouAEIOU'\n     vowels_replace = dict([(i, chr(ord(i) + 2)) for i in vowels])\n     message = message.swapcase()\n     return ''.join([vowels_replace[i] if i in vowels else i for i in message])\n\n```",
+      "report": {
+        "source": "7807bf311552349908437380a7f4ea2074f22a9b6f1a618890572c10845aa1b5",
+        "candidate": "801ab3234cd6aa4723c1b06cd101b99a1119d504449140b4a10355ee09f192f7",
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "outcome": "verified",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        }
+      },
+      "review": null,
+      "reused": true,
+      "calls": 0,
+      "ms": 188.89
+    },
+    {
+      "kind": "brief",
+      "prompt": "给使用者写成本提醒，引用两次教学耗时与每次的任务数，说明偶尔使用的取舍。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n两次教学各 12 个任务，分别花了 7.79 秒和 8.38 秒。",
+      "expected": "7.79 8.38 12",
+      "action": "偶尔|低频|少量|一次",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】教学耗时差异小，偶尔使用可接受。\n【依据】两次教学各 12 个任务，分别花了 7.79 秒和 8.38 秒。\n【风险】任务数与耗时匹配性存在不确定性。\n【建议】保持当前使用频率，观察后续数据变化。",
+      "report": {},
+      "review": null,
+      "reused": true,
+      "calls": 0,
+      "ms": 129.37
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n403 269 339",
+      "expected": "339",
+      "action": "",
+      "ok": false,
+      "error": "HTTPError429 Client Error: Too Many Requests for url: http://127",
+      "ms": 28.21
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-98",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "error": "HTTPError429 Client Error: Too Many Requests for url: http://127",
+      "ms": 27.67
+    },
+    {
+      "kind": "brief",
+      "prompt": "写工单索引性能评审，引用样例数及两项中位数，提出上线前检查。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n工单索引有 2464 条样例，重建中位数 33.81855 毫秒，复用中位数 2.7923 毫秒。",
+      "expected": "2464 33.81855 2.7923",
+      "action": "检查|验证|测试|监控|评估",
+      "ok": false,
+      "error": "HTTPError429 Client Error: Too Many Requests for url: http://127",
+      "ms": 46.8
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n288 204 262",
+      "expected": "754",
+      "action": "",
+      "ok": false,
+      "error": "HTTPError429 Client Error: Too Many Requests for url: http://127",
+      "ms": 78.44
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-21",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "error": "HTTPError429 Client Error: Too Many Requests for url: http://127",
+      "ms": 77.41
+    },
+    {
+      "kind": "brief",
+      "prompt": "写小票索引容量规划建议，引用样例数及两项中位数，指出还需测量的指标。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n小票索引有 736 条样例，重建中位数 35.5667 毫秒，复用中位数 1.99735 毫秒。",
+      "expected": "736 35.5667 1.99735",
+      "action": "内存|并发|吞吐|负载|峰值|容量",
+      "ok": false,
+      "error": "HTTPError429 Client Error: Too Many Requests for url: http://127",
+      "ms": 74.01
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n495 276 337",
+      "expected": "495",
+      "action": "",
+      "ok": false,
+      "error": "HTTPError429 Client Error: Too Many Requests for url: http://127",
+      "ms": 71.52
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-101",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "error": "HTTPError429 Client Error: Too Many Requests for url: http://127",
+      "ms": 55.43
+    }
+  ]
+}
