@@ -7,6 +7,7 @@ import json
 import os
 import sqlite3
 import sys
+import threading
 import time
 import uuid
 from contextlib import contextmanager
@@ -16,6 +17,7 @@ from typing import Any
 
 _OWNER = uuid.uuid4().hex
 _OWNER_LOCKS: dict[str, Any] = {}
+_journal = threading.local()
 
 #: A checkpoint must stay cheap to write, so a directory input is hashed up to
 #: this many files. Beyond it the tree is reported ``unhashed`` (not resumable).
@@ -209,6 +211,8 @@ class RecoveryStore:
             namespace = hashlib.sha256(str(settings.postgres_url).encode()).hexdigest()[:16]
             path = settings.resource_store_path() / "recovery" / (namespace + ".sqlite3")
         self.path = Path(path)
+        if getattr(_journal, "path", None) == self.path:
+            return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         _lock_owner(self.path.with_name(self.path.name + "." + _OWNER + ".owner"), retain=True)
         with self.connect() as conn:
@@ -217,7 +221,28 @@ class RecoveryStore:
             )
 
     @contextmanager
+    def serve(self):
+        """Keep a WAL connection on the API thread only, until lifespan shutdown."""
+        if hasattr(_journal, "path"):
+            raise RuntimeError("A recovery journal is already active on this thread")
+        with self.connect() as conn:
+            if conn.execute("PRAGMA journal_mode=WAL").fetchone()[0] != "wal":
+                raise RuntimeError("Recovery database does not support WAL")
+            _journal.path = self.path
+            _journal.conn = conn
+            try:
+                yield
+            finally:
+                del _journal.path, _journal.conn
+
+    @contextmanager
     def connect(self):
+        # All operations below are synchronous. Each caller still gets its own
+        # transaction. A nested writer must never commit its caller's changes.
+        if getattr(_journal, "path", None) == self.path and not _journal.conn.in_transaction:
+            with _journal.conn as shared:
+                yield shared
+            return
         conn = sqlite3.connect(self.path, timeout=10)
         conn.execute("PRAGMA synchronous=FULL")
         try:

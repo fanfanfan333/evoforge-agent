@@ -24,6 +24,7 @@ from __future__ import annotations
 import json
 import math
 import re
+from functools import lru_cache
 from typing import Any
 
 __all__ = [
@@ -203,6 +204,14 @@ _ABS_PATH_PATTERN = re.compile(r"(?<![\w:./])/(?:[\w.+-]+/)+[\w.+-]*")
 _REDACTED = "***"
 
 
+@lru_cache(maxsize=16)
+def _credential_fields(names: tuple[str, ...]) -> tuple[str, ...]:
+    # Cache the attribute selection only. Values must always reflect rotation.
+    return tuple(name for name in names if any(
+        tag in name.lower() for tag in ("password", "secret", "token", "api_key", "apikey")
+    ))
+
+
 def _configured_secret_values() -> tuple[str, ...]:
     """Secret VALUES from the live settings (never logged, never returned).
 
@@ -218,10 +227,7 @@ def _configured_secret_values() -> tuple[str, ...]:
     except Exception:  # noqa: BLE001 — sanitising must never break a read
         return ()
     values: list[str] = []
-    for name in dir(settings):
-        lowered = name.lower()
-        if not any(tag in lowered for tag in ("password", "secret", "token", "api_key", "apikey")):
-            continue
+    for name in _credential_fields(tuple(dir(settings))):
         value = getattr(settings, name, None)
         if value is not None and hasattr(value, "get_secret_value"):
             value = value.get_secret_value()

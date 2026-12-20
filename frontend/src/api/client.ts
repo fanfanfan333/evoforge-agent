@@ -678,7 +678,7 @@ export type RunFinalAnswer = {
  * (additive); every field is optional so a pre-INC17 payload still types.
  */
 export type RunLLM = {
-  workspace_learning?: { kind: 'ticket' | 'receipt' | 'migration'; prediction?: string; count?: number }
+  workspace_learning?: { kind: 'ticket' | 'receipt' | 'migration' | 'brief' | 'statistics'; prediction?: string; count?: number; reused?: boolean; review?: { prior_tasks: number; strategies: Record<string, boolean> } }
   workspace_pattern?: { count: number; state: 'collecting' | 'ambiguous' | 'conflict' | 'applied'; prediction?: string }
   context_requests?: Array<{ estimated_input_tokens: number; output_reserve: number; context_capacity: number; compacted: boolean; request_hash: string; history?: { evidence_ref: string; content_hash: string } | null }>
   tool_loading?: 'direct' | 'deferred'

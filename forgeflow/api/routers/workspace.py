@@ -316,9 +316,16 @@ async def create_workspace_task(
             and user.user_id != "anonymous" and not _is_code_task(task, ctx)
             and not request.context.keys() - {"parent_run_id", "continued_from_run_id"}):
         from forgeflow.experience.transformations import recall, split_request
+        from forgeflow.runtime.grounded import calculate, contract
+        from forgeflow.runtime.orchestrator import resolve_agent_runtime_mode
         from forgeflow.runtime.workspace_learning import notebook
 
-        if split_request(task.intent):
+        standalone = not (request.context or request.session_id or parent_run_id)
+        if standalone and calculate(task.intent) is not None:
+            task.context["_workspace_practice"] = "statistics"
+        elif standalone and contract(task.intent) and resolve_agent_runtime_mode() in ("react", "llm"):
+            task.context["_workspace_practice"] = "brief"
+        elif split_request(task.intent):
             try:
                 book = await asyncio.to_thread(notebook, tenant, user.user_id)
                 pattern = await asyncio.to_thread(recall, book, task.intent)

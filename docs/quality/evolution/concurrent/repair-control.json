@@ -1,0 +1,822 @@
+{
+  "mode": "repair",
+  "clients": 8,
+  "total": 12,
+  "ok": 3,
+  "seconds": 12.086,
+  "requests_s": 0.9928,
+  "verified_s": 0.2482,
+  "median_ms": 5942.755,
+  "p95_ms": 9615.81,
+  "rows": [
+    {
+      "kind": "repair",
+      "prompt": "hep-16",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。",
+      "report": {
+        "source": "37fa0e5db004947b7b3fb041343bbef59c0d487b3aa4247d9a43b8b4817e0f91",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "unsupported",
+        "attempts": [],
+        "candidate": "37fa0e5db004947b7b3fb041343bbef59c0d487b3aa4247d9a43b8b4817e0f91",
+        "learned_edits": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 896.42
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-152",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：历史修复优先 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "b9b5dff737db59c9b9ee1c7da279fb42807439074edb0aba9cf00a1c451cf6d6",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "learned-edit",
+            "action": "Add>Sub",
+            "candidate": "44d0b672c606cc7379b9af20d349f237547d8204f61dd2f2ee825383e385c500",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Sub>Add",
+            "candidate": "4c1b1b96ceed074de2352e1dad9594211029d02daecd4bdbce12cf73c9d02cb8",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Sub>Add",
+            "candidate": "c5c099c72dabb19c02d0555777c560fb37e1760b5d1b82989b8852d3c1864baa",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "absolute-difference",
+            "candidate": "cbcadcadf16293586f8c3350b6d8294de8b5323c803c5dadce302469f1915bbd",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "absolute-difference",
+            "candidate": "4255c2ef9002559599f8834a47c4b36e6503500e7b7deb3cfb7a8eb5a49dda93",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "b9b5dff737db59c9b9ee1c7da279fb42807439074edb0aba9cf00a1c451cf6d6",
+        "learned_edits": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 4344.46
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-93",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：历史修复优先 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "7807bf311552349908437380a7f4ea2074f22a9b6f1a618890572c10845aa1b5",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "learned-edit",
+            "action": "Add>Sub",
+            "candidate": "99c8641b0fcbdf3e8e5a9c885f19ca4556fd801831d8ea6a7029afd0f4d5510a",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "c0cc8a864e90a1a5504db76a4e48c860a0f0152610f114c2e1672415539cff5a",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "77bd87e79623b336f3415373d8ef8608cee2f5f0702485691cf379dc9d5e97d4",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "7807bf311552349908437380a7f4ea2074f22a9b6f1a618890572c10845aa1b5",
+        "learned_edits": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 2819.16
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-98",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "40822a251d8301a8b8d8de225f37bae283c6ab3c8152927cfd95cdb2b499634b",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "488a887b6c5e43d2e4d5e09e1549cacd35d57fa53aa4715e26bd39b0a706bc2e",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "a00abebd7774763e5c85bd6a8b4505dd25a94587f10e62ebbc8b2d0a397b3d0d",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "stop+",
+            "candidate": "2b3ab66913739b13c5c5917ddf6d35d6736389764f169dda6b151d998e68aa11",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "stop-",
+            "candidate": "a59f9a9ecd6837f9f489c874b3e82f3a8972bd0d89ecae00d462ab1d1d9cd0b4",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "576897a3e892eaade7784ac3bdcd84d06f23b0dd5670e254cf6af0768522fdce",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "a115892242353a508193fa0b0f1a6b7ddf580720d82aa7893163f67229613ebb",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "40822a251d8301a8b8d8de225f37bae283c6ab3c8152927cfd95cdb2b499634b",
+        "learned_edits": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 5829.27
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-21",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "hep-21 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -9,5 +9,5 @@\n     \"\"\"\n     min_number = min(numbers)\n     max_number = max(numbers)\n-    return [(x - min_number) / (max_number + min_number) for x in numbers]\n+    return [(x - min_number) / ((max_number - min_number)) for x in numbers]\n \n\n```\n\n尝试顺序：历史修复优先",
+      "report": {
+        "source": "46d92b11e1c2171d6037ac5fd75008f32390172a30c393a8e730e3da78a94ca3",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "learned-edit",
+            "action": "Add>Sub",
+            "candidate": "b1cc767d67d44d3ef6f866d4d5c10c9f0dbf0ab4f4f569354467106886d646c6",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "b1cc767d67d44d3ef6f866d4d5c10c9f0dbf0ab4f4f569354467106886d646c6",
+        "learned_edits": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 4807.92
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-101",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：尝试局部修复",
+      "report": {
+        "source": "80e9786e8bfebffadf119d4a09cde4fda60e6488f6e6930cfaf378bb3eb914b4",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "Eq>NotEq",
+            "candidate": "282f8379b7d8244721a0694f9383bc0691332bfb585a9bdb59c34b0c2b9b954b",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "80e9786e8bfebffadf119d4a09cde4fda60e6488f6e6930cfaf378bb3eb914b4",
+        "learned_edits": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 5911.29
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-133",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "3b0535ff6b29c12a3371a6c4c790b9642153183fab62c320f25bf481e404f008",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "Mult>Div",
+            "candidate": "01ebd0f5e1b6df82aaac74b6c89bcad589a7309944fd0bd9e78845c606066c2a",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "6474fc9bae07c4de01d32c01d65f5e9b3573b01415726b697c2831e300329fd4",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "b0d88ac70a77d7095b2b2b825e21f13f566fa5a7efd7e90911532cfefbefbfc9",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "d3c17eb69173179a30f5ea8e3d04c36ef8fbb0f7fb6a2b17cbf4ac13901423b6",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "0ebd0e13e010095f8c53bdc448b80fbc9f7f39b6ba685dd0b354c6a52151ddc1",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "attribute:ceil",
+            "candidate": "26a14f7c9a5b10a21878682683160e1c3554c9d9ad72b7189de284a640fbaa31",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "3b0535ff6b29c12a3371a6c4c790b9642153183fab62c320f25bf481e404f008",
+        "learned_edits": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 6401.61
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-135",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "b30b4f7b5dad156d068a59a846fdc0971d61670a6765c427d21fd254bede69b3",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "Lt>LtE",
+            "candidate": "9012f64427b4a29a07fb2caa34ebfc37de816b6ec0e07c072596691639426d5d",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Lt>LtE",
+            "candidate": "5db50bdeb52536ab1cb4a86ffc7864a9c7e8bfb3eacff3e255e9c66e25d144d3",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Sub>Add",
+            "candidate": "c4e83052dbbad3dcfd1b3ebc02165f803fbb28af9ca13e5182afd8f02c8ff203",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "c91e032edd2bd77c0dd6fd267b153160ad36bc97724db32be0b1b1c35a002d60",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "6f8298c937de061274b569153f9cf55d08f5b373420ee860b7c7f10d6d9c4120",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "9a4304782eb9646305f89f58e5f3dd68a41a7282fe527b1593ebf5e1ae09f423",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "b30b4f7b5dad156d068a59a846fdc0971d61670a6765c427d21fd254bede69b3",
+        "learned_edits": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 9615.81
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-41",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "hep-41 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -12,5 +12,5 @@\n \n     This function outputs the number of such collisions.\n     \"\"\"\n-    return n**3\n+    return n**(2)\n \n\n```\n\n已更新个人修复经验。\n\n尝试顺序：尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "80aa47a7bcecb8e2e35e1cbbdc3d19edb07c03eefa9d34a76355a8078f9b20d6",
+        "original": {
+          "example_test": "passed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "5644813bc1e45510066e39f731acea58d7e8b3295477a1a9c338aa39411da7ff",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "46ae14e11ab26f7a0a21fb96bccbaa45aaf430287155a3b7528b38175a132a81",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "46ae14e11ab26f7a0a21fb96bccbaa45aaf430287155a3b7528b38175a132a81",
+        "learned_edits": 2,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 7095.17
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-88",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "hep-88 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -14,5 +14,5 @@\n     * sort_array([2, 4, 3, 0, 1, 5]) => [0, 1, 2, 3, 4, 5]\n     * sort_array([2, 4, 3, 0, 1, 5, 6]) => [6, 5, 4, 3, 2, 1, 0]\n     \"\"\"\n-    return [] if len(array) == 0 else sorted(array, reverse= (array[0]+array[-1]) % 2 != 0) \n+    return [] if len(array) == 0 else sorted(array, reverse= ((array[0] + array[-1]) % 2 == 0)) \n \n\n```\n\n经验已被其他任务更新，本次未写入。\n\n尝试顺序：历史修复优先 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "d26b23c30982d6c4e7b21240bf13390fa059380ede882a54f96d6bbe85510e1d",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "learned-edit",
+            "action": "Add>Sub",
+            "candidate": "4df2e0df161a317971df258d96a04f7286b2caf56d8b73c857cb84c247cbd332",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Eq>NotEq",
+            "candidate": "13bc2d8a7519c7f8b0238adf126804a74378e568f055905652681df678f7f722",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "NotEq>Eq",
+            "candidate": "c776fc4e8f315326ad85a7a1619b82db3efd52e80500a2b92b921bfb5544d7fd",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "c776fc4e8f315326ad85a7a1619b82db3efd52e80500a2b92b921bfb5544d7fd",
+        "learned_edits": 2,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 5974.22
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-163",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "773bebdfadf0b53938204ea78e7e624cd981a82a3d0e7e94b72446624d0190b2",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "Eq>NotEq",
+            "candidate": "9bae27fe7b47a3e83e027400afa8df3fb3393d59da6b3b0ab17082463a187c03",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Mod>FloorDiv",
+            "candidate": "e121d1989fc985d7bc835162b279be756090a08d9894ee8b0ad8e1ea24184bf8",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "extremum",
+            "candidate": "4105903000d936abef95581187adaf58ef76b390cadcab5e4ebf12bdaacab406",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "f22ea0dc2585ced162105d3a7fdba1847acffc3ffda0bd744bacd7db859f62a7",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "683b091cfebeb94558a25c282fe3fd3041e826ad6a950026a912fdc0cb13647c",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "extremum",
+            "candidate": "1c9ea64f29fcd7b939deb8829d8d024aa67a3138d8f00c8f0444677d15dc9ddd",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "773bebdfadf0b53938204ea78e7e624cd981a82a3d0e7e94b72446624d0190b2",
+        "learned_edits": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 6633.78
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-138",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：历史修复优先 → 历史修复优先 → 历史修复优先 → 历史修复优先 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "2fa1da83be26ca17c346877513eebf6b8075350fbaaa2a1b58e1649ae4ee5b52",
+        "original": {
+          "example_test": "passed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "regression",
+        "attempts": [
+          {
+            "origin": "learned-edit",
+            "action": "integer-1",
+            "candidate": "aec638babf9cae7d224b2dc8accde2316c0c88cd98b5532b35fe50ba1c16aa09",
+            "outcome": "regression",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "learned-edit",
+            "action": "integer-1",
+            "candidate": "560b9bc673dcddcb0c4e96d81bc2971cf7a04086f4f2c39a41ba8371f025901a",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "learned-edit",
+            "action": "integer-1",
+            "candidate": "539e83d32095c3980421975b1437ee48b44e6d661ce50e58434bf7ad9aac35de",
+            "outcome": "regression",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "learned-edit",
+            "action": "integer-1",
+            "candidate": "721607f9131baa03d10d62d6fab5b244cc619ed193dcce1e0023da189c740c03",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "And>Or",
+            "candidate": "01995394a82e58967fe0cf42693a50d8fa63543f0f448312bf31e924942ffda5",
+            "outcome": "regression",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Eq>NotEq",
+            "candidate": "f26eef0e95fc39797063140517e62235a6055d8cbd7083ca6213112208522652",
+            "outcome": "regression",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "2fa1da83be26ca17c346877513eebf6b8075350fbaaa2a1b58e1649ae4ee5b52",
+        "learned_edits": 2,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 7271.79
+    }
+  ]
+}

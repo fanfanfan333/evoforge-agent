@@ -15,6 +15,8 @@ export function LearningFeedback({ runId, info }: {
     enabled: info.kind === 'ticket', retry: false,
   })
   if (info.kind === 'migration') return null
+  if (info.kind === 'statistics') return <small>已按输入数据直接计算</small>
+  if (info.kind === 'brief') return <small>{info.reused ? '复用近期同一材料的报告' : `已核对标题与数字，参考了 ${info.review?.prior_tasks ?? 0} 次历史检查。建议仍需人工判断。`}</small>
 
   async function save(answer: string | null) {
     setBusy(true)

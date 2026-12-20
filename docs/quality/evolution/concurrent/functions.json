@@ -1,0 +1,2472 @@
+{
+  "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "sha": "ed5f15d789156e21222bfcd556c425a39042355c84ae1e8b058abd6a3d7f8075",
+  "totals": {
+    "old": 10,
+    "fixed": 36,
+    "adaptive": 36
+  },
+  "rows": [
+    {
+      "id": "Python/123",
+      "source": "bd9430d9c5eb58cd35b4659b827a86b09a16178a9bef93cbfb385f39e1131bdb",
+      "tokens": {},
+      "hashes": {
+        "original": "bd9430d9c5eb58cd35b4659b827a86b09a16178a9bef93cbfb385f39e1131bdb"
+      },
+      "public": [],
+      "original": "TimeoutError",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 0,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/16",
+      "source": "e64f47b92e86100c0bedaf04c3658edc2ae269f0469e5534bce7be3fb3589090",
+      "tokens": {
+        "minimal": 169,
+        "rewrite": 170
+      },
+      "hashes": {
+        "original": "e64f47b92e86100c0bedaf04c3658edc2ae269f0469e5534bce7be3fb3589090",
+        "minimal": "742d1065aa5c735fe499bcef93b92e2b4ad25e41b2fe627ace23aeb4e8178a76",
+        "rewrite": "7faed7255354e6e113887bf70ff0f69cfe4463080d1387d58edc4cf5dd1bfd34"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 0,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/152",
+      "source": "af643002e9b5bd3a1646f6eb812b3765b95770341aff77aa8c75e1450114701c",
+      "tokens": {
+        "minimal": 565,
+        "rewrite": 348
+      },
+      "hashes": {
+        "original": "af643002e9b5bd3a1646f6eb812b3765b95770341aff77aa8c75e1450114701c",
+        "minimal": "2fe7e94c3deb4e39dace8d249dc3b8b1a60149fa3d1c80aa41dc5437ca33045a",
+        "rewrite": "9ccd88282ad249c7ecdf8f70210bb6132be9ca4f780cd9e8d7c95cbd7b9345e2",
+        "edit0": "02ffb5cff02f7dbe8e0c188de4f5da85c8218c0587029da03c2ee0757a654a96",
+        "edit1": "3612e80e8c47f66b1fea0f136a49af7e4157df417d149e844b768f9c14fd584e",
+        "edit2": "afdebb536904e3e59f330f1f16bd3d6de609cb6caa46e11af047e0983c29922c",
+        "edit3": "98918079714c0bcbdc69300de0526f2156a791309720f819fb5754a9f63a2a5f",
+        "edit4": "c6962f16e9760c103e08c83f5ccde83fd7f816e6a6affbe52d739498414faff9"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 1,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/93",
+      "source": "13ec19ca763a0f54e89015b543469b178d2f071bac40200c3383bb4a01e8a54b",
+      "tokens": {
+        "minimal": 299,
+        "rewrite": 310
+      },
+      "hashes": {
+        "original": "13ec19ca763a0f54e89015b543469b178d2f071bac40200c3383bb4a01e8a54b",
+        "minimal": "5cde32f36bfdaf82a3528c622d7ecc55e5d0f1194810d7d4f3434688660dfe14",
+        "rewrite": "8fc4f212d606196d78c1e1af250a86ed28521b63a3f9204ab9ae549d78dd5e73",
+        "edit0": "65d631fedbec130171369bdf9530586e317b0fc017da4346e9de280b881bcd20",
+        "edit1": "3ba78e09e55c877c6663c33bae85bef6c3232494f6be44015202d43d671884f8",
+        "edit2": "7ea0416e8d9623e9b319567010bd73783e4cd7d5f74ac73a87d5ed2a123c85ab"
+      },
+      "public": [],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 2,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/98",
+      "source": "d8051c86170ff6775a45a219f1bf6e7ea860cb5b870d76bbf412d75c57b169e6",
+      "tokens": {
+        "minimal": 287,
+        "rewrite": 227
+      },
+      "hashes": {
+        "original": "d8051c86170ff6775a45a219f1bf6e7ea860cb5b870d76bbf412d75c57b169e6",
+        "minimal": "e0c3062224070ecb1031f79b8faa10cfc0d8d0867b545ab9c5d9fc1c66963688",
+        "rewrite": "e0c3062224070ecb1031f79b8faa10cfc0d8d0867b545ab9c5d9fc1c66963688",
+        "edit0": "d245a816400d1176c252022cd724997653261265ed1c6168c711a3c9cc1f1b5a",
+        "edit1": "642b39b2e7ed5bf69a023f963aaa346124db9af5528ceae7d7d1ca9cce70bcb8",
+        "edit2": "8d49a743378f1721b40da300ae82517abc62daadc9099467f04348fd10611b80",
+        "edit3": "45e4972813c8829ffe5ea114496eb643ef1b23bd47e61c1ab1aca2a3931749a4",
+        "edit4": "ebdc8d0e94091f0457938d13f06b492f2d5dec28e425349e1452e63756ef55db",
+        "edit5": "f538978f1c62ea779602be29f2999c6feeeadcb25922935ac28bec49cb7aff77"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 3,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/21",
+      "source": "c05028060f08bef44c54f47835a01e752a4a3dac5cbc5fca98d9ab8164e2f496",
+      "tokens": {
+        "minimal": 373,
+        "rewrite": 274
+      },
+      "hashes": {
+        "original": "c05028060f08bef44c54f47835a01e752a4a3dac5cbc5fca98d9ab8164e2f496",
+        "minimal": "0ec3147b6496bbc74983e52a795979012e14016e155b5fddc31d7687def4f45a",
+        "rewrite": "0ec3147b6496bbc74983e52a795979012e14016e155b5fddc31d7687def4f45a",
+        "edit0": "ee104a0939e97cf3628aa31b91ac41dfddce3099449d5238258fd007df0ff0b6",
+        "edit1": "eb5bcacc4b84b1011888a97b79ca6f0ae2e038013a508d0fe926e9abb1a00614",
+        "edit2": "d9d87cf90fe1099549c910f13474c12aa0596c728612ae39ed08e39b999fd591",
+        "edit3": "fc386b7bbae5f5c70e484bc1fef2b944e7cb53e24c6f564e2e20728c78008d1d",
+        "edit4": "aac7c6c340125ff526fc4a88f6bfdb1a80972527ae57e698b9dc3a7b0e277ab6",
+        "edit5": "f56cca68d0b13047b238e8905d34bc2f17fd73c64f15551676605d5b6bc2ed26"
+      },
+      "public": [
+        "minimal",
+        "rewrite",
+        "edit2"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed",
+        "edit2": "passed"
+      },
+      "history": 4,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": "edit2",
+        "ok": true
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/101",
+      "source": "395d71b139eaa25763857ccadb5beabbe6502ddfa2a03956e7c9216c2a52c290",
+      "tokens": {
+        "minimal": 404,
+        "rewrite": 270
+      },
+      "hashes": {
+        "original": "395d71b139eaa25763857ccadb5beabbe6502ddfa2a03956e7c9216c2a52c290",
+        "minimal": "dc7d285fb0fd28c6a09b4d69cc9374d2530fa422828976bd42296578f747e9c5",
+        "rewrite": "602e778601954f2e273e9e054f29763357a7fc07692957d423904bc2ebd82b1e",
+        "edit0": "7ce78dd74506878b711f8589e2a142d928e943f219f25cca0c36cef9e4b5e88a"
+      },
+      "public": [
+        "minimal"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed"
+      },
+      "history": 5,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/133",
+      "source": "db6d95a451ad7a68322a657f04cddd1b291bc37dc659b9dc43c2e179fe724e61",
+      "tokens": {
+        "minimal": 296,
+        "rewrite": 366
+      },
+      "hashes": {
+        "original": "db6d95a451ad7a68322a657f04cddd1b291bc37dc659b9dc43c2e179fe724e61",
+        "rewrite": "01b6c75b2784a54dd77898cdc6044e65c96b463d56bc4587676095f18ea619fc",
+        "edit0": "a43dfb7d0e66727e490ec57ae856a72107988000d9b53ff11b17f7e8e8fcaf73",
+        "edit1": "a24431caa01da58286c84922ac41a036f4d54b507c52bc923d5f13489d64450c",
+        "edit2": "f73a5615192ba656c22095a32415e6cbc66e78e2c3e41d0b3102da80909c1b20",
+        "edit3": "1a9db9d565a9608a11b2b0817aafdf9123ee111d5dd17e800701cfac2a82ecbe",
+        "edit4": "7b86f2ca845481e3e8439bcb4bd8ea6818093e86c052eee210992861485da1c1",
+        "edit5": "93f12bc6767dad382ab91981c0872f156df5b0873e99e585728408deefa809b9"
+      },
+      "public": [
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "rewrite": "passed"
+      },
+      "history": 6,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "rewrite",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "rewrite",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/135",
+      "source": "34fe97466118d2177e309adf662a11f59931730fa1c9c3a39ddf72ac2e1c0f15",
+      "tokens": {
+        "minimal": 274,
+        "rewrite": 267
+      },
+      "hashes": {
+        "original": "34fe97466118d2177e309adf662a11f59931730fa1c9c3a39ddf72ac2e1c0f15",
+        "minimal": "07b9d5986f6255d383e26923c7c6b21c622eaba841fa3fd18d2959f3baddd423",
+        "rewrite": "fcb32dab5fc0c95785046503ddc42a5c36703be5d47a8a4b76e445ccc843b8c8",
+        "edit0": "016ffb2d741a138b75a3bb4886d0413ddbaada5650871c107e5d75b5689b6ad5",
+        "edit1": "a692381143b34ce7ac9faf0887aed01d1863fa2ae44e6a611f44e7b2128d68a7",
+        "edit2": "bd36e0c366270d3a3685ad8467859721d5b877e26a532e98e740d6a6b674e772",
+        "edit3": "3eb466d66e7ff7686ff707c89fe3cf9603903f561e8c9e3d211a7db7a7983f47",
+        "edit4": "975a5d78c1882f43d5a5309de7677dc8777578b35a38a0aa11b09b52d7345c21",
+        "edit5": "8ccdcc32ef31887cb691775ed60893a3d96a28a90a00c788961e1bd5e38f2b13"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 7,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/41",
+      "source": "944ba17683aaf0b714daba0f77c4c02372f6200e1d6b92fabebcc0ec790ec817",
+      "tokens": {},
+      "hashes": {
+        "original": "944ba17683aaf0b714daba0f77c4c02372f6200e1d6b92fabebcc0ec790ec817"
+      },
+      "public": [],
+      "original": "",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 8,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/88",
+      "source": "b467bdc68944a72600e3c30fc17eda0c2ac90c82abc23e158d31ef492914f4a9",
+      "tokens": {
+        "minimal": 341,
+        "rewrite": 365
+      },
+      "hashes": {
+        "original": "b467bdc68944a72600e3c30fc17eda0c2ac90c82abc23e158d31ef492914f4a9",
+        "minimal": "7ce472eef77367657a797d34c7eef01cba1785dee0493373953eb708e39ab93b",
+        "rewrite": "a25cdc64b3d2e106375d8c4e4b810c76b7963f45d52e1b1f66ce74508b568e90",
+        "edit0": "f02967deed7171de653ceab33a8b88d87df71b0c1831c5b070734572aa7d8ef3",
+        "edit1": "2929cc4ac70a6bb49fe49029b42b94b63ac6f1428b29c1c75670114e299dd913",
+        "edit2": "6501fc862470d1bd9f18e8f0783b23fa29d482e872d023ddb2bd3e9c2302b534",
+        "edit3": "44140899fd1a1bbcd561b57a4783fd1247c7f3062e6643a047cd104b0c0361b8",
+        "edit4": "b67ff0acd73150055de9895832b51586a77221946bd0502b0bb6e83e94c36635",
+        "edit5": "9c73e5ad94f8608b1f01e59173c9dc5af015fb2f087fc879a588154320190260"
+      },
+      "public": [
+        "minimal",
+        "rewrite",
+        "edit1"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed",
+        "edit1": "passed"
+      },
+      "history": 8,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": "edit1",
+        "ok": true
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/163",
+      "source": "abb07a46b571112c383dd29315e3b9aa8fecd478e829a6128fffcef14d7a52e2",
+      "tokens": {
+        "minimal": 276,
+        "rewrite": 304
+      },
+      "hashes": {
+        "original": "abb07a46b571112c383dd29315e3b9aa8fecd478e829a6128fffcef14d7a52e2",
+        "minimal": "fd79e99844637fcd6fb8440f978809194fd3e673a469b28f9e765e295dc01029",
+        "rewrite": "32abfd0568f40d120ef71b42a2bd2a303a145c8faa079b9a0cd2a9f4732ddb40",
+        "edit0": "2aaa2b66ef29fd899d861d483f4df2376e6f853f444ed131915258135d3f9a6e",
+        "edit1": "68c184a1046cbad58bae74e0ac310268f589c7714c77716231812359d51205fe",
+        "edit2": "6d54f047f16b162123e951e8f96fccd2f301a14d25d0a05a480a95e792f14074",
+        "edit3": "b30f8e2b9d7e1ebd4c86f4b16d82cc8a01832957b473f8015b261e7ae9ae187d",
+        "edit4": "362fdcc430b2e9073df0263156bf3278648452590d579936f22becb793e31da2",
+        "edit5": "31f759d229858fac1614de176432382adf94d18d233020c0d138b25b626615e3"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 9,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/138",
+      "source": "dbb35675d15184159cede3bced546d2271b347bb94b268180eb9d664c10526c0",
+      "tokens": {},
+      "hashes": {
+        "original": "dbb35675d15184159cede3bced546d2271b347bb94b268180eb9d664c10526c0"
+      },
+      "public": [],
+      "original": "",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 10,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/127",
+      "source": "438d945b62aac34138dd564ec5308e14c20ab8af9758d22195f0bac59d1738be",
+      "tokens": {
+        "minimal": 559,
+        "rewrite": 589
+      },
+      "hashes": {
+        "original": "438d945b62aac34138dd564ec5308e14c20ab8af9758d22195f0bac59d1738be",
+        "edit0": "6ee19d283ec23932f5e6affc7d30e45f986d248f614875c2cc582096cafaa686",
+        "edit1": "cf563341c5e121c228714f99d7edd6fe2a0e132c5d8af6aac92bd0c28f18e9e5",
+        "edit2": "2acf302e018d4686183e4553eeca8d3e21c5faef3e507bc92ec72580286e9bc8",
+        "edit3": "86191613a05a12ec06cecf95e8d0693705cb01577936d390af35b67e4597a435",
+        "edit4": "dd343cdba19be01b56079606374b63d33e01f1eed132086cccbfbc45f4d2db5c",
+        "edit5": "b220496e7567effebc13e753f7c324ed0468a267eb780df7353b2d88ad6541df"
+      },
+      "public": [],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 10,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/50",
+      "source": "17c76e0f159e608a6bf75a0d7d68423ad32d36e5f560f8ddd4779d1dc84c7c0f",
+      "tokens": {},
+      "hashes": {
+        "original": "17c76e0f159e608a6bf75a0d7d68423ad32d36e5f560f8ddd4779d1dc84c7c0f"
+      },
+      "public": [],
+      "original": "",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 11,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/18",
+      "source": "67e5e5f209313ae0e3ebdb7c5964af7b63d4e4fc153418848a8045b4ff741b5a",
+      "tokens": {
+        "minimal": 258,
+        "rewrite": 287
+      },
+      "hashes": {
+        "original": "67e5e5f209313ae0e3ebdb7c5964af7b63d4e4fc153418848a8045b4ff741b5a",
+        "minimal": "3b6695eb0aa4a207081a6a32c0044d37fd3463d63409333ea9fc1593ba78f4f2",
+        "rewrite": "359df06643170fc9fa79216a666775208385ffe468796d66b4481d9e25823546",
+        "edit0": "40bd55e477c447eafcdfa11a354c5c5e7c57ebe075ed3e31fbfbc5688786c692",
+        "edit1": "ab93658a808fcd22faffddcff68c10723fd29fb4345874fd122839d7beacb483",
+        "edit2": "dbe3eb61c75396f70e68403ad9d8f77f126ffc0f1654bd2ceb0db01ba1641efb",
+        "edit3": "7de928b49e8811b6ede3d777cfc0a9a8025413877ad6487701bf5d8d5ce93017",
+        "edit4": "68a4fa913c325e0060a9e597b453adadd801be6dbbe0226636368c32b55fd279",
+        "edit5": "33e6c6e58d7a27b0594b729724bc14cbc8253571679181f5b5a936b5e296c4a3"
+      },
+      "public": [
+        "minimal",
+        "rewrite",
+        "edit0",
+        "edit5"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed",
+        "edit0": "passed",
+        "edit5": "passed"
+      },
+      "history": 11,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": "edit0",
+        "ok": true
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/37",
+      "source": "6f3cc0c1472bb7bf0b5b96b46b76068f5904d9cac61e3a5a6b8f4dc164781028",
+      "tokens": {
+        "minimal": 445,
+        "rewrite": 336
+      },
+      "hashes": {
+        "original": "6f3cc0c1472bb7bf0b5b96b46b76068f5904d9cac61e3a5a6b8f4dc164781028",
+        "minimal": "6f3cc0c1472bb7bf0b5b96b46b76068f5904d9cac61e3a5a6b8f4dc164781028",
+        "rewrite": "6f3cc0c1472bb7bf0b5b96b46b76068f5904d9cac61e3a5a6b8f4dc164781028",
+        "edit0": "eebba02512325c1b81227a873a06a1a8617464b1c52ab9123aea2ad74c8687f9",
+        "edit1": "aefc657d2811c8fe1522d82fa28ad1d4064153edcfc14cfaf3ebf75c8f0de381",
+        "edit2": "a3e1dc7ee9d1c695a47a86241f7ead5f18d72728e3ad9218c94b213211050e3b",
+        "edit3": "1c24fa6e9a570136c5c4d9bbd0cc819b410f501469b6fa4d3d63513f08549d00",
+        "edit4": "3f274a21bf00af4c438508f35be81ada8e161ae0c1450cbba5ecd1c2b93d7dd1",
+        "edit5": "3601848f08b2567f314cc1f439fcf3ca0dcab2c9f2634181108cc6a913875f9d"
+      },
+      "public": [],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 12,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/155",
+      "source": "8915354f83f7a4f4be19f1f08c9ed8b05eb219de2619c799ec119d73284de11e",
+      "tokens": {
+        "minimal": 313,
+        "rewrite": 268
+      },
+      "hashes": {
+        "original": "8915354f83f7a4f4be19f1f08c9ed8b05eb219de2619c799ec119d73284de11e",
+        "minimal": "abb1be579d0e2760cc3774f20adc08bb10b2b2272e854452ea390fab3237b0f3",
+        "rewrite": "9da38fca549c8bb0b145f331e322ef743d8568afa741a24109e451eb0e04dd64",
+        "edit0": "6c37663654504ac656f4885b6397a31cf4a0ef9b51a562d0e2d8daffe49f5318",
+        "edit1": "9117d2944855e47e8012011674a4444d9170cb8d99d85eaa7e5829f229d01707",
+        "edit2": "45d35d1c425d8f53046a05cba880422a1bb72ea47043f10b550d86f953d94964",
+        "edit3": "44e2afe4d0431ca038a5615e27c8660b5b602326b93cb8f3ecf55f284108103f",
+        "edit4": "bd72aa73963c316f3420b1864f09ea2ae0975aa2390ae004d5a95c911499a0e0",
+        "edit5": "5b064c318f08478697f72b0dbd7b34a5bb69c0f84da704f5fbaec180fa377c1a"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 13,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/104",
+      "source": "31889f5fe8a8fbc4f305cb5cd19affd27a6f7ad0eb0676c2179abb840a9eacb9",
+      "tokens": {
+        "minimal": 398,
+        "rewrite": 287
+      },
+      "hashes": {
+        "original": "31889f5fe8a8fbc4f305cb5cd19affd27a6f7ad0eb0676c2179abb840a9eacb9",
+        "minimal": "9f7da95e15a84ad001932abdb335bdbd4100574d00c0476f14fc26788b13c57f",
+        "rewrite": "07dc1de6c1976a7fa19458a5e412f36f5f9266d57778349393fa90233f8c8559",
+        "edit0": "1f5ed1e6a9fbab3f80a311abddf3b2e5eecc9454cfecb58f23e262123635c250",
+        "edit1": "f28408ae2d769c6593968936c8a75e8dad718f116e7db7ace68f284c747bf012",
+        "edit2": "25ad32f94714801f05b9231439788e53cbbe1c92b9450209931e43ef4fc31246",
+        "edit3": "1a55e24d0f7b6df2da74a84ce2c50419cc3fdd8de98f7c5847dc5dddbfd7948d",
+        "edit4": "ba6a88b7d5b38dd6b8249899c0eb3ffa00e7a0c24701b3ab75b732cb11b84055",
+        "edit5": "a054ad24e92c84df209516da69e0c08fdeed937b1be25e17c826a7da057cec3b"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 14,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/45",
+      "source": "39dd6c956ba34c2e23630639e68cdb0cf3878ff46d9ea197c26cb72a6fe37121",
+      "tokens": {
+        "minimal": 173,
+        "rewrite": 143
+      },
+      "hashes": {
+        "original": "39dd6c956ba34c2e23630639e68cdb0cf3878ff46d9ea197c26cb72a6fe37121",
+        "minimal": "1591c29996fd7f84ba5b740b90c77d8e59b7124a82a6e0e13e6122a6b10a93be",
+        "rewrite": "d717ae879a4c4943b5d93348f9cdc6dceea3104d2a39cf175782e42daf4a206f",
+        "edit0": "c648e023e8c9eef7665a474528d2db8f12ac736d7b8263c35d0c657c362ff395",
+        "edit1": "3591f95e988b44e0176c591a3b4e3353e837200673fcfeb88094195dfc1c48df"
+      },
+      "public": [
+        "minimal",
+        "rewrite",
+        "edit0"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed",
+        "edit0": "passed"
+      },
+      "history": 15,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": "edit0",
+        "ok": true
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/148",
+      "source": "69300ca98b533b7a3a5a356fa689fcd995bcd0dd705781debcb5cf1934dd9bc6",
+      "tokens": {
+        "minimal": 749,
+        "rewrite": 548
+      },
+      "hashes": {
+        "original": "69300ca98b533b7a3a5a356fa689fcd995bcd0dd705781debcb5cf1934dd9bc6",
+        "minimal": "6d86e8886575d78990414a7d4281a93a37d16ffcb1de3ad295b3218be67c62b2",
+        "rewrite": "0532bf8eee0275fa1722a86f02d3f339b091c183b483cbb0dd1a61499e0a7cdf",
+        "edit0": "40b7923cd662c4780926d1ffcbe0d77397960630898063d2bd2fe35211185783",
+        "edit1": "0b5f2cdd2083fc86ede12ef421cbabd614013c7db0c699bee515075d2e4f054e",
+        "edit2": "57c66a2f56e91b6ee3a21114384038fb95650a4423b49ed9d8819cbac3ad3660",
+        "edit3": "4bf961ae8e44ce6c83ffcc27c4966bfc8db9c725092ef6ca42254ee4b2d7860d",
+        "edit4": "5e6aed85a7bba2508f9986648c932c6bb47434d3fafa6c2a353122d4a6433d8e",
+        "edit5": "9c74128e5ea2b1a96ea3b24d24b42cc9424ae4d781db1e88864521fc936f6b99"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 16,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/137",
+      "source": "24fce1856cfcf36c9427fee084fe25d3d3aa0654d2dc22169db3a64e9a985b02",
+      "tokens": {
+        "minimal": 377,
+        "rewrite": 385
+      },
+      "hashes": {
+        "original": "24fce1856cfcf36c9427fee084fe25d3d3aa0654d2dc22169db3a64e9a985b02",
+        "minimal": "ffdae56e9eadcef17be65109d3eb0a9f253f819f14ee579965ccb4123b245741",
+        "rewrite": "0939c1f959fc700cc0db44910fefb63a436bdcf48052560eb18d343c3bb30b5a",
+        "edit0": "7fbbbf864e6ea2ebcfa38fbf4af9722de256ca4d72e44ed31139409b0733d287",
+        "edit1": "1d2a9b2c09364c2f887eceebd26f370fec753037ee841732052d06e7ce6416e0"
+      },
+      "public": [
+        "minimal"
+      ],
+      "original": "ValueError",
+      "full": {
+        "original": "ValueError",
+        "minimal": "passed"
+      },
+      "history": 17,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/131",
+      "source": "a0877452368857d25a4bccc0c02d5a38346c56fdb1da340d17c889bd09292c55",
+      "tokens": {
+        "minimal": 355,
+        "rewrite": 270
+      },
+      "hashes": {
+        "original": "a0877452368857d25a4bccc0c02d5a38346c56fdb1da340d17c889bd09292c55",
+        "minimal": "8ab8ae77ff07aa9821801e868de8f78c9011181c24617a3278dcff021202d086",
+        "rewrite": "d58d190ef3b3aaf79e98da5ff2056e8353a09e56f5d3de423117430d01f7b6f0",
+        "edit0": "1043e2219e0202cc96afebffd0501b93910ddd87f3c2a77b32073bcd1f3b6190",
+        "edit1": "393e252151b3e63ed302e9b61e39fa1c3986842306a7b73df106a2661ae326c3",
+        "edit2": "04e8a7e031b8b982958e90c1e40f3618395636da12c101be572156e8b9c54abe",
+        "edit3": "79e9bf248468db45df1d0ff5a03a919ee755e9762492ca8ddbc1615201b86d5f",
+        "edit4": "d9fc22d1fa1c2ef26cc925628f53c94e9770caecc175561693d89e81feacebe3",
+        "edit5": "008162cda5b35560db4fedf7254753113983b468153cb63de38b7bcef671a1b4"
+      },
+      "public": [
+        "minimal"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed"
+      },
+      "history": 18,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/159",
+      "source": "f8ab075a744b68c416b53fdfab018ac0dba989097fda5d132cb2cada8be9defa",
+      "tokens": {
+        "minimal": 709,
+        "rewrite": 442
+      },
+      "hashes": {
+        "original": "f8ab075a744b68c416b53fdfab018ac0dba989097fda5d132cb2cada8be9defa",
+        "minimal": "692787cba14a1485a1e734ac731369e63f226a47329d93442a2d9b60134006c5",
+        "rewrite": "8c24a91f1c420d05a48c58a31a5d894c04c56ae6553c261f2a8c977f5cf6b607",
+        "edit0": "3efce7aa3c1084f6593aba4ea1abcde66073afe4bed1a6f7a0cafca974bf3ff9",
+        "edit1": "99a62af84901b5a0ccec5aadb7d079d2720bc2c7d28ad5d9f31f9951ff06d8a6",
+        "edit2": "954b6b0d58d0695606825f865d4d31bbae648443e26db13c6594cdfe39fe6279",
+        "edit3": "359d0f51ebb441b42a1624d8cfd96ccb7f24cc69c969f423a33e4638b036c8d8",
+        "edit4": "21a4d0bf64f30e3413352a5a0a360dbc8df50d8b7f9fab8a35f66e528c15eaa9",
+        "edit5": "975f045fbd2401bc85331ad44048f4e2e94dd490a904ecb26cc21833c364e885"
+      },
+      "public": [],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 19,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/146",
+      "source": "c97ec8b00594ec3ba78f363b1dd1d26b3d5667098475858356d6dcf94206fe37",
+      "tokens": {
+        "minimal": 366,
+        "rewrite": 380
+      },
+      "hashes": {
+        "original": "c97ec8b00594ec3ba78f363b1dd1d26b3d5667098475858356d6dcf94206fe37",
+        "minimal": "9ce07d74d9574cb8bceb4cd3d33a828ef666346e8fc9bc294c94c6ff672fc67b",
+        "rewrite": "e98bd517cbff91e8b977525d623b4717213c34a8061715fce6774d84945bc7d9",
+        "edit0": "a96ec5f9403c65b9d221548bb9484b99cf8cb118a933de3ec3d5ade1661e68bc",
+        "edit1": "e2d6c232ed04b07a6a967b503d38999efcf8df1e5a9cb5a20dbac231b4ccff99",
+        "edit2": "fc5da3349ddc66232ad2b0437d93ce7aaa900ba0f48782b3ad168c097e331047",
+        "edit3": "4de751f07f94f31a121a65f2393d7c2db8dcf456114a1188f5b906d17489e7e9",
+        "edit4": "0f0a6acee14fb40d1d079205610f4945268d9a39b52bdf303acfe560e3b62df1",
+        "edit5": "04e83c66996a22e1281831ec91e81db67b1fb311f31cddd235d0caedc55110e5"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 20,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/143",
+      "source": "0be19517f5f9f2b3043a4b068a4cd17b4d0ae1f0ad067ce2f155964cc8ab22f3",
+      "tokens": {
+        "minimal": 534,
+        "rewrite": 419
+      },
+      "hashes": {
+        "original": "0be19517f5f9f2b3043a4b068a4cd17b4d0ae1f0ad067ce2f155964cc8ab22f3",
+        "minimal": "4a071ff05bd5ce5ce3cdf9c0d5578e3723b0398c56ff554291236300bd88e2c2",
+        "edit0": "3ebbceab539a3e3ba66ecd502979c68026a724e40e889c095c4829f20607bca6",
+        "edit1": "bb5f434ed1ef98e6dc5fca2b3840103934a19c0ac78ad5b41aff5cb04a68908c",
+        "edit2": "7e34b57f45af38a3f24194926d36a8d1dc5d0ceef26e697c67ce7e32740feaf4",
+        "edit3": "5a5cf7570b11c389ad74c2d175fbe91445b174a8856a75159d1987b9e9fca9a3",
+        "edit4": "130f02d81d99e2a056bdcedef9315bb0ed69bb28846034e320f10b6afbd49865",
+        "edit5": "e8c6943d61a788d1c59bcb6e95956e36174aa9464e011f85145fb5049767e5a2"
+      },
+      "public": [
+        "minimal"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed"
+      },
+      "history": 21,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/70",
+      "source": "b1e38ed894888d2d1b02bbfcdf80a953b40d113a7225e17f9d5bb51aada599c0",
+      "tokens": {
+        "minimal": 394,
+        "rewrite": 323
+      },
+      "hashes": {
+        "original": "b1e38ed894888d2d1b02bbfcdf80a953b40d113a7225e17f9d5bb51aada599c0",
+        "minimal": "6d00e89b9428eb4860113ca2002856424913337134f34a5a7e4ddee7d7d950e4",
+        "rewrite": "09e72bc60fede31a5f98c400f2fbfe40c851f845fe424da3e0cb8eaf4a30c547",
+        "edit0": "f2bac5c50a0ab4dbae486182c7fdf9ba0681962c4c5c4743455849ce6165db0b",
+        "edit1": "9aca6ec322c3fe24843c2bf814ef3cc0cc7efd4cc6b0264c9240c942732bd44b",
+        "edit2": "a208725bac601f53d28ae04c3f299dbee20ec023acac1719ce595931b4e4d6ed",
+        "edit3": "a6503cfd12b178e2504ac054ed581042bd1ec5c04cc37c593280264ddfd90986",
+        "edit4": "550710c4684f619cb0b021c00fdf4dd89e159dc373dbc24b5dfdcade5f5a2066"
+      },
+      "public": [
+        "rewrite",
+        "edit0"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "rewrite": "AssertionError",
+        "edit0": "passed"
+      },
+      "history": 22,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": "edit0",
+        "ok": true
+      },
+      "fixed": {
+        "selected": "rewrite",
+        "ok": false
+      },
+      "adaptive": {
+        "selected": "rewrite",
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/149",
+      "source": "c43b40fd10d00479febf75ab68f8abb516e7db4cdb05c9219fee7f535d7bb91c",
+      "tokens": {},
+      "hashes": {
+        "original": "c43b40fd10d00479febf75ab68f8abb516e7db4cdb05c9219fee7f535d7bb91c"
+      },
+      "public": [],
+      "original": "",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 23,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/126",
+      "source": "22e1c012c021262fadabdd2154d09867aad9d274ead2eaa6f082d1222c3e729d",
+      "tokens": {
+        "minimal": 455,
+        "rewrite": 471
+      },
+      "hashes": {
+        "original": "22e1c012c021262fadabdd2154d09867aad9d274ead2eaa6f082d1222c3e729d",
+        "minimal": "6ef49ce3f9d2674c1ae041a8112cd1ebde36a7cccda1043b3cde56247a1aaa65",
+        "rewrite": "0b1ee20c638c5934a5db326b912d1af1b18dcf332624aa9d5b0535b555bc5396",
+        "edit0": "84228fef16844c94192e1daf4ed9e79c3bd8a80836d24eb83d1dfabdb2c39ae1",
+        "edit1": "5b3a0768aa9360df7637faf532c71fed27ba5294c6e5ed11ee6c5c316b097765",
+        "edit2": "b9a976c82504ca4218ef5414aeaf1f231de54638da03241c23e1f62754280c63",
+        "edit3": "9a0d4cd34b47ab7e63819c1d1979417efa8e9ab115a03556ff224a158d32468f",
+        "edit4": "497312f63e610153f8c6d347bacc310be5f090b60734a3b9658443aff120f823",
+        "edit5": "635d035fa34e70edd455b070278590fbb5940b778e4126275158a5df7c41994e"
+      },
+      "public": [],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 23,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/102",
+      "source": "f045059b9cc7c9bfa9b25b8c82d1faf6839ce970cfc4f1c31736d6add4f47ade",
+      "tokens": {
+        "minimal": 345,
+        "rewrite": 293
+      },
+      "hashes": {
+        "original": "f045059b9cc7c9bfa9b25b8c82d1faf6839ce970cfc4f1c31736d6add4f47ade",
+        "minimal": "359c3bbb7cd12aa72866d7d00b0664fb88460f8a360ec42ce8786db89c4ff220",
+        "rewrite": "1ef2a18d3d4f75a92ffa484338847b4e50d4e981eb1068ee9227e6469d474d7e",
+        "edit0": "f891dd39e7d035845ac3b2c3771f64e8570622b8507cc539531de45dd8c3f535",
+        "edit1": "79df770c60717ef18b75f875608f0813f2f82cd44ee3c9a39ab8aa0ea031c471",
+        "edit2": "424553d01e360f6d181984092b8ed8321e567a623c48681c6b23ca27383a25a4",
+        "edit3": "7a6c240d88f133f1b2130bab2b5dc31b69f52fd7d7c8f8295cb766d47a78a86b",
+        "edit4": "be9131753542c91bb877d5881760dc9784c43c8946bcb348e6ab3c69e834ef81",
+        "edit5": "0e23f83832d899c21da4a65ee8089fcf1c465ab555b3df5efbb1cec1b0779559"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 24,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/42",
+      "source": "cf5a775cc811befee9b202d58d104e75dc342f0d23cf53d4a0de7e59ebe2d4bf",
+      "tokens": {
+        "minimal": 313,
+        "rewrite": 214
+      },
+      "hashes": {
+        "original": "cf5a775cc811befee9b202d58d104e75dc342f0d23cf53d4a0de7e59ebe2d4bf",
+        "minimal": "2a6e4ab6d9fd333d4e5e217a0330cbbda1aaed4b8ee96f6318563c8924f02f3f",
+        "rewrite": "2a6e4ab6d9fd333d4e5e217a0330cbbda1aaed4b8ee96f6318563c8924f02f3f",
+        "edit0": "6b7cb7fb479a0a334c443ab695dd54b40a100af3d90e95f71ea790271414088f",
+        "edit1": "d9e2a3ff38f69da553d624bda43ab4939e39f4d60497db4888e02938445f7d66",
+        "edit2": "a6bbd9c50bccd0715cdaf15ab49662c08f0751d7e939aaba95a37b0e0dbca655"
+      },
+      "public": [
+        "minimal",
+        "rewrite",
+        "edit2"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed",
+        "edit2": "passed"
+      },
+      "history": 25,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": "edit2",
+        "ok": true
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/34",
+      "source": "1c3796a7eb6b9dcf3ab0723d3f4375ac2018a5188c6d2e6b5335c472e40b31d4",
+      "tokens": {
+        "minimal": 232,
+        "rewrite": 167
+      },
+      "hashes": {
+        "original": "1c3796a7eb6b9dcf3ab0723d3f4375ac2018a5188c6d2e6b5335c472e40b31d4",
+        "minimal": "ba8d57921114b24c3928efa08978fc3d4c148c87fff6dbea86f029a8aff9e93e",
+        "rewrite": "ba8d57921114b24c3928efa08978fc3d4c148c87fff6dbea86f029a8aff9e93e"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 26,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/27",
+      "source": "000f428406537b79c1a04c152781a178c08aa6cb6abf594d486fa41001162299",
+      "tokens": {
+        "minimal": 138,
+        "rewrite": 178
+      },
+      "hashes": {
+        "original": "000f428406537b79c1a04c152781a178c08aa6cb6abf594d486fa41001162299",
+        "minimal": "8b15d50099606aaae7718c51f5ef121af7876411e00459da4ec998f6d7112b7f",
+        "rewrite": "790584efd8ea37c2f75d7bc6fea03c30fe9d06df7b6e76e4a730a94eb1e0f26e",
+        "edit0": "0305e0d1d09b54400b62a891901463f671ebd986322ee8050d55c5c439c44f41"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 27,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/89",
+      "source": "1e2cfbfeaa0ec240738c5e0e8dd309a277c6a1fe90283e8b31a22238169d93f1",
+      "tokens": {},
+      "hashes": {
+        "original": "1e2cfbfeaa0ec240738c5e0e8dd309a277c6a1fe90283e8b31a22238169d93f1"
+      },
+      "public": [],
+      "original": "",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 28,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/140",
+      "source": "a02059e2dc58729deb3e17637293f384ff7200e39f85db9450971a6bf1294691",
+      "tokens": {},
+      "hashes": {
+        "original": "a02059e2dc58729deb3e17637293f384ff7200e39f85db9450971a6bf1294691"
+      },
+      "public": [],
+      "original": "",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 28,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/28",
+      "source": "82ae4583a0ee9a5a57c6ff31467ccb7890bf91895f24072ff087840eeb3c1ad7",
+      "tokens": {
+        "minimal": 145,
+        "rewrite": 146
+      },
+      "hashes": {
+        "original": "82ae4583a0ee9a5a57c6ff31467ccb7890bf91895f24072ff087840eeb3c1ad7",
+        "minimal": "82ae4583a0ee9a5a57c6ff31467ccb7890bf91895f24072ff087840eeb3c1ad7",
+        "rewrite": "82ae4583a0ee9a5a57c6ff31467ccb7890bf91895f24072ff087840eeb3c1ad7"
+      },
+      "public": [],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 28,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/145",
+      "source": "8372561092d5e29d81722888c74c8c8cf4728e32dad37382cd5076dee05eea48",
+      "tokens": {
+        "minimal": 452,
+        "rewrite": 327
+      },
+      "hashes": {
+        "original": "8372561092d5e29d81722888c74c8c8cf4728e32dad37382cd5076dee05eea48",
+        "edit0": "b96553c201a79f21d15094da9bc89b21b4a0bea0383287d2c35c2ae8397fec6e",
+        "edit1": "7552b40c3bbf5c87e0191bf0244c614155d2c1e68849e191c892fefadad80e4d",
+        "edit2": "5b47d817896a154617e6a95096d0c1de221d7b941fba1e59e54ef37a85f2a9b8",
+        "edit3": "ddfed2a9148f95da453d3e63e00b2b35d02aefe8bfc22268ac3c56e3220c5db6",
+        "edit4": "da41af2aada7f2d16cf2a22c1edcab45e9ef87d64b21d8e8caea2f203dfb3928",
+        "edit5": "525f488cd43f83d38e62df2e7e6178be0b31fa807d1d3a76d9dce321a5cf0c62"
+      },
+      "public": [
+        "edit1"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "edit1": "AssertionError"
+      },
+      "history": 29,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": "edit1",
+        "ok": false
+      },
+      "fixed": {
+        "selected": "edit1",
+        "ok": false
+      },
+      "adaptive": {
+        "selected": "edit1",
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/134",
+      "source": "20940a582b7cdd7a4c095efae05553e33d92900d22da26e3ded953541d670ba9",
+      "tokens": {
+        "minimal": 286,
+        "rewrite": 301
+      },
+      "hashes": {
+        "original": "20940a582b7cdd7a4c095efae05553e33d92900d22da26e3ded953541d670ba9",
+        "minimal": "13ed82ade5d8b5505d963fdfbdfad13b24ccf0e1c02d14db39e6dfc4090e8a96",
+        "rewrite": "b0f619d6cdf8423e77f28ed3a1a418ddce3d8502dbbe3357c6169f1fd929314c",
+        "edit0": "395dc1c3777f892df85a81f98962163e5c18f7293b9616847fd6d7529920de4b",
+        "edit1": "dfb97d11a60d945ebe53240337cb4f725ab70d9329eb1362313f678bba039242",
+        "edit2": "7407053fc33e1998ddfaa244d6d633bb76a5e2141c93a33fb9da67b724bc37f9",
+        "edit3": "e309ce290c788d99be3ac59c3351d95a2cb324844c5b94b4e14868901c281763",
+        "edit4": "a17d23077c214c45351e9ae2112b3df8b829d9beea58708077e9ede2d4a8f24d",
+        "edit5": "4d5dd5cd4cce88e6a42546cb2e82c9bd739a3e62375755f89d82e1f5d637b1c2"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "AssertionError"
+      },
+      "history": 30,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/122",
+      "source": "0e169c4ea6e5ab3086fccd4c67b1a7c4a26d5c57de694f81d3d579d52d531299",
+      "tokens": {
+        "minimal": 251,
+        "rewrite": 252
+      },
+      "hashes": {
+        "original": "0e169c4ea6e5ab3086fccd4c67b1a7c4a26d5c57de694f81d3d579d52d531299",
+        "minimal": "730fd87aa22f238a178fba8f983b515f47913a337d3a7f83915ffd089519aea3",
+        "rewrite": "730fd87aa22f238a178fba8f983b515f47913a337d3a7f83915ffd089519aea3",
+        "edit0": "890365fed1cb19ea56b3c6c92257d735765572a7c94994625a8674d7db6b4ff5",
+        "edit1": "2d1751fbe37dd57e43d1663310892f3dc496909a18f380acbe8e6dadd37ea98f",
+        "edit2": "fc0eb949679de937e6383405106d941fc18bcbd72d819020a465cc737b7c95a3"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 31,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/141",
+      "source": "55ab251e5c41cf25b888c2aa555e71505b99bb3974afbf68efe5b2f3c7492164",
+      "tokens": {},
+      "hashes": {
+        "original": "55ab251e5c41cf25b888c2aa555e71505b99bb3974afbf68efe5b2f3c7492164"
+      },
+      "public": [],
+      "original": "",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 32,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/113",
+      "source": "a5198638a511220feadb973a0a93edac86ea51f87a3fe4a619f2a4e4a2537644",
+      "tokens": {
+        "minimal": 597,
+        "rewrite": 429
+      },
+      "hashes": {
+        "original": "a5198638a511220feadb973a0a93edac86ea51f87a3fe4a619f2a4e4a2537644",
+        "minimal": "f4a6b62e770860ad91d963f10487701edeb8afdc4f38f18cdaaa920d0027fc0e",
+        "rewrite": "568870fcd1f8218d25361ff99aae34867ec46950971156cd34e71ceac629b4ea",
+        "edit0": "89bbdb3f6756e34989f27ddbd32c44d87223af3e9a8da4cff832a36798dd5cf1",
+        "edit1": "7640d8f7d36941d7ca7f79c33c51715ad9935019961d23118f3e640128045f9a",
+        "edit2": "e4f5a3026cc96b3ae25038acee908ffd28e5015f5718a3263d065d3cc817d5f5",
+        "edit3": "49c98d30d4bd36cc2c469d7b9a174b50ba937bad9b0badd3168ecaea4e6b6dd5",
+        "edit4": "7145a846178f8145368e570190825502fd1e59918d3b1b51f337c9523aba9178",
+        "edit5": "455a98900a615f0bbe04739eb6cace11272ad64f8f3a67dca66f7cec15df69cd"
+      },
+      "public": [],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 32,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/47",
+      "source": "517ec450f5842010bba8c808d6c4b2535ccaafa1e1e48f024d5310a00719b36a",
+      "tokens": {
+        "minimal": 343,
+        "rewrite": 273
+      },
+      "hashes": {
+        "original": "517ec450f5842010bba8c808d6c4b2535ccaafa1e1e48f024d5310a00719b36a",
+        "minimal": "2b9367bca9c3922033ed62134f646bb2bba399f7bc2d22fb55059320ce99b7dc",
+        "rewrite": "a86f9c7ea8d6c054fe697dbde7cdfada4d04801762e3a35ab6845ea25fb40bd9",
+        "edit0": "8bc39990afe55ef0b2ee0a257945884f8b281e50bb43f66b6bdec75477bd5d89",
+        "edit1": "572610ed9763dac4d895a0e3530d1423cb68cd50ad3355135d85c0a9e12c3050",
+        "edit2": "2efda020324b5905cab1fe48b67148614157d1468aed74f6b433491b32be3a1a",
+        "edit3": "620752a2cb22ba442583132b800126720a989a250456c04846c939d5e59ad0ac",
+        "edit4": "8c459acbd0533caf18e38dcadcfd65f7ec57d95611881c010bbf5934940387df",
+        "edit5": "af3f129b90a93bdbb5598c1e190042061c778845beb43471c785caf41e727e9e"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "IndexError",
+      "full": {
+        "original": "IndexError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 33,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/147",
+      "source": "f17bb04c43a8152ea863cdb84a5a5ec3d778ed7a595b8ba0fb6feb99b5ee090b",
+      "tokens": {
+        "minimal": 590,
+        "rewrite": 436
+      },
+      "hashes": {
+        "original": "f17bb04c43a8152ea863cdb84a5a5ec3d778ed7a595b8ba0fb6feb99b5ee090b",
+        "minimal": "6aab1be896bb1747cc321dda34509d837485e33f2968e63a0ead84d9f1425f7a",
+        "rewrite": "9e00e606523e9d74fe20ac0c0cc0cf4c06fe345fd2fbb27b56304f5bd76c381d",
+        "edit0": "e82bc96e65eb103cebd5e184c8bb9806c0af74233a9046418d2c0697b0368dc0",
+        "edit1": "5cc32cda69cbab08c51d27c688bb387bf347aa6aa7edcfa767bd298344202a87",
+        "edit2": "8c6cf6b49cbb53c17ae8583402e104dc4a0cba55608c95717668d0ae8643e7c8",
+        "edit3": "4dc030e37c77d551beb1f920699114315f005b24bec637b9810d0bcad97f6447",
+        "edit4": "728c16d4f6d1796b34cbe85b68d54960b61e76ff941d2c1388131d7e6f2258a2",
+        "edit5": "54ae65b80d987ece9c58a91bc6bd7b5b57677f2aa53283aaa60bd8c628574b14"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 34,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/112",
+      "source": "a79e8288afce5f855a7859503cd8c0db90071447ff7c8eca291640cb6865b39c",
+      "tokens": {
+        "minimal": 296,
+        "rewrite": 297
+      },
+      "hashes": {
+        "original": "a79e8288afce5f855a7859503cd8c0db90071447ff7c8eca291640cb6865b39c",
+        "minimal": "9e7c98cdfa8817edd2f94dee438036301ac1ac6a9c3201870ddebbdfc412e3d3",
+        "rewrite": "a07b0fbf1505f6d485d4db253b45a12b1d2b30bcc07bc252c72bf3971a43bf44",
+        "edit0": "1d1da889c5c1d687af45f81ea329e934b614876a022ffe0ef1bcce56a95de865",
+        "edit1": "1a755c130bece6f341ca4bc28db224c875a5c3bab8019c70739b3221b56eb068",
+        "edit2": "b49ebff9171526fbb0c8d6334e4746051a021761151e3d0513e9201bd96c3aae"
+      },
+      "public": [
+        "minimal",
+        "edit0"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "edit0": "passed"
+      },
+      "history": 35,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": "edit0",
+        "ok": true
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/33",
+      "source": "560e487761f2c324801749da0deb2fcba8d40b05502789e940452b50c5926461",
+      "tokens": {
+        "minimal": 443,
+        "rewrite": 308
+      },
+      "hashes": {
+        "original": "560e487761f2c324801749da0deb2fcba8d40b05502789e940452b50c5926461",
+        "minimal": "a3516f5a65ed3e2233153c7defc1425a81f1ce58ccfb7933b3de6f2ef1c6300c",
+        "rewrite": "08be0840a8be95f8f6461b5ca2361bb51f157ae2cb0d421a1f4335dd15d0d262"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 36,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/49",
+      "source": "83d7075a8b95cdc868a4ecb1149bbba91a77af3e88cddfb5d00de41297f6836f",
+      "tokens": {
+        "minimal": 248,
+        "rewrite": 266
+      },
+      "hashes": {
+        "original": "83d7075a8b95cdc868a4ecb1149bbba91a77af3e88cddfb5d00de41297f6836f",
+        "minimal": "4ce4b75359cf76d51e622cd32e9530263f199bdcf96564db4a073e07fc9b3c68",
+        "edit0": "88d1862ba4c7c4e3750fa10a2bb2121f31948165f9150c4e585505a0da9c6bca",
+        "edit1": "ab9ffe99cc3942bcc9d31634bfdec1f60f3a3dcc964e38c51d94a2d6ab573c01",
+        "edit2": "9083d7fa1068629c4872ec95a22b3c7a834f019eaad9255265f27d4e183090ba",
+        "edit3": "9eb628eb8085058b68d6f5a5fe9bf9e04fc206a392c021b0eafdcaaac64c33b7",
+        "edit4": "76232270e1bdd19703cb2cb2a3b297dee3a9033dcb9ad88a66ea20dfa11fd8af",
+        "edit5": "df5b9e2cc0fa684ebfedfa1b4671d5f1b9ad709edfb584a944de6776016eb17e"
+      },
+      "public": [
+        "minimal",
+        "edit2"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "edit2": "passed"
+      },
+      "history": 37,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": "edit2",
+        "ok": true
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/19",
+      "source": "d59b8df8d94b6442dd7de6430df8ea12a2df6f559435bea1860bb7dd828bd7d6",
+      "tokens": {
+        "minimal": 351,
+        "rewrite": 373
+      },
+      "hashes": {
+        "original": "d59b8df8d94b6442dd7de6430df8ea12a2df6f559435bea1860bb7dd828bd7d6",
+        "minimal": "f9cbd4e873ae542c58a760d5ad53fdcf3ece10086f043bf2106a07d133b16010",
+        "rewrite": "b7f3253a7c98dce4067649423324bceacc493f2a700529f78043570009358141",
+        "edit0": "f744cbc08e722e6ce5174f5f1ff7e264fd56a9ca2f1b93fa777ebc196f9b0bdf",
+        "edit1": "282d00ef19e7099d25a0abc72d7ad58a9e13b617de9e21e1746d93e083495de1",
+        "edit2": "55f9039e6b2501b7e00db9985a0e014d6e3ea732026fc879b7e305f6dc042423",
+        "edit3": "b466ffb59fccc6855c14b461ebb582870284c27867f426d05e8a32719acf4883",
+        "edit4": "3311d71da64328833ac3a4b3fcd6234c5c69b2622c5f9906f84094882c14f9d7",
+        "edit5": "432d3140ad5afcd11bf22d8989647c40d0939ccb480772164ded63ce05ddefce"
+      },
+      "public": [],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 38,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/139",
+      "source": "de4e69cef13c93c9229d42b8f026c7d76863a37dd298e8a4db0643dc09cbb1b2",
+      "tokens": {
+        "minimal": 265,
+        "rewrite": 278
+      },
+      "hashes": {
+        "original": "de4e69cef13c93c9229d42b8f026c7d76863a37dd298e8a4db0643dc09cbb1b2",
+        "minimal": "86c9515c8d62c69fa4a097b582d202be8ec941929f35284d85759b8acb059cb6",
+        "rewrite": "95108efcf8adc0c8d9f1184f10324ead2682e0f0e614a9acd4dd8f72859c2c8b",
+        "edit0": "b9ee76604c02e25c059985a252c3607f6594a92f244e47070f08b77bcdda55ef",
+        "edit1": "b5d9fc2e3e5937f48a878a96c3cead7b17859cd315ed1c1ddb6e25d615b55081",
+        "edit2": "5a4a3569251bf79828bc8b15ea9d2d8b12b9589b1a60fa91361a2876c64e6d54",
+        "edit3": "b42951b532e2d2c7fdd020d5069f05538abee9ac0bd19261e7884132c9afa53e",
+        "edit4": "4416cb7949402b7c6d7a05f898e70e22e0e78bb0622afb5adde311abcbf6209f",
+        "edit5": "8525a6097f68146b8ef51b04335d529b64f7d83b8261006ab5358d3e2b30077a"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 39,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/125",
+      "source": "7c7403527aa892a48d1cd59f2c174b8b8e90c6280d6fb3b04fcaaf162c763d35",
+      "tokens": {
+        "minimal": 452,
+        "rewrite": 323
+      },
+      "hashes": {
+        "original": "7c7403527aa892a48d1cd59f2c174b8b8e90c6280d6fb3b04fcaaf162c763d35",
+        "minimal": "140bba82204c975312fb040f2aaf6ee6ebacae7ef18df8ba4a359ac8de5c279f",
+        "rewrite": "ba434a3e3085853a43a8491ae33f6a5983fdb81111bef4acaf7d412c499fa029",
+        "edit0": "cd10e8304f51c4cd9a99ae16d3c74c46a4774182c5d500619498770c05bfb05a",
+        "edit1": "2fded7694a7b9a7d4bf9292e9ce746ec17901a720d13413d881df4e991492a3b",
+        "edit2": "4c1cc9c2526609ff58773f4e1e1bd0b676172ea46c8518015beca04619f58d9f",
+        "edit3": "62e5533ec465d7f737939afb107f9ae4798c855c81bdf00004028705ded288b2",
+        "edit4": "fd109403ceb3c47becf99cee8a8fe49be0edf5703236cec1c9bedbc071fe7b1f",
+        "edit5": "efb34bf992f0389ca0c9a989fe283d84ef760c0644f528cde2fd64b3f88aed04"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "AssertionError",
+        "rewrite": "AssertionError"
+      },
+      "history": 40,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": false
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/130",
+      "source": "1f1cfb171c82cb0690b823ec16049dc183f4ed1015bc0735ab177d4e766f4d7c",
+      "tokens": {
+        "minimal": 722,
+        "rewrite": 1168
+      },
+      "hashes": {
+        "original": "1f1cfb171c82cb0690b823ec16049dc183f4ed1015bc0735ab177d4e766f4d7c",
+        "minimal": "e869a25426918481c8695b77d3471873b43d656a85ffea876c928d391ce0a46a",
+        "edit0": "c33a373e96ade8be191a55eebdb55bea5c13d899ba0f46bdf58758cc42aa401b",
+        "edit1": "78ff02e8448e0b3827f36d1b346ed06e81a95c2e18bacf4d6290ad11ca110f3b",
+        "edit2": "eee33ba408a72860797bac07005552d545be46a71a2914de0de28f18bcb03953",
+        "edit3": "96abcfce69f3dc26a6c45072a2c4b13c2c610496dfa4a60a9954d86317452714",
+        "edit4": "74c77819df45353c2944b0fcca1b558e8b00da53ffe1c60b7b26a4ec0c7cf23f",
+        "edit5": "e63f6de2925ad0cbe890c97ad848ed08c519402b8fc772cccff38aaeec582f66"
+      },
+      "public": [],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 41,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/26",
+      "source": "afd86bcd220327a1931f52e68503ebf7381462fd321d42ae4f3ca097a78d0ff7",
+      "tokens": {
+        "minimal": 275,
+        "rewrite": 223
+      },
+      "hashes": {
+        "original": "afd86bcd220327a1931f52e68503ebf7381462fd321d42ae4f3ca097a78d0ff7",
+        "rewrite": "dafeca47d8647d82bb31bf11e734c1f7553687f9d52d392bbf0e095e3f2e5d59",
+        "edit0": "c9a86c35009868d8f617e6ee51097304b1d222e93b37f56a0ca2fa9c190fbe01",
+        "edit1": "6870edd2077b71df3d6fa604da0aa09e1dae0bce04d029765cd77dc2616210ef",
+        "edit2": "f50c7bebde6226f5bbe9da42ea4dadcbba495e4cbfecf11a2a03459f90eed40b"
+      },
+      "public": [
+        "edit0",
+        "edit1"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "edit0": "passed",
+        "edit1": "passed"
+      },
+      "history": 42,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": "edit0",
+        "ok": true
+      },
+      "fixed": {
+        "selected": "edit0",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "edit0",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/162",
+      "source": "f351d5e906188bb27f6bc92f99a89e3bb147ca91800bd2e0764fd85459bf7f22",
+      "tokens": {
+        "minimal": 198,
+        "rewrite": 203
+      },
+      "hashes": {
+        "original": "f351d5e906188bb27f6bc92f99a89e3bb147ca91800bd2e0764fd85459bf7f22"
+      },
+      "public": [],
+      "original": "TypeError",
+      "full": {
+        "original": "TypeError"
+      },
+      "history": 43,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/157",
+      "source": "438df6ce208b645b3897d1cc8068aa732ec93b3893c65431eeed19b6da7171d7",
+      "tokens": {},
+      "hashes": {
+        "original": "438df6ce208b645b3897d1cc8068aa732ec93b3893c65431eeed19b6da7171d7"
+      },
+      "public": [],
+      "original": "",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 44,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/156",
+      "source": "3a720c3bd90c8ce45a2b9291283152803d2dd7a3dff2d7e1b2d66f5546d8b01b",
+      "tokens": {},
+      "hashes": {
+        "original": "3a720c3bd90c8ce45a2b9291283152803d2dd7a3dff2d7e1b2d66f5546d8b01b"
+      },
+      "public": [],
+      "original": "TimeoutError",
+      "full": {
+        "original": "TimeoutError"
+      },
+      "history": 44,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/69",
+      "source": "78f98c9d44b91dd10411de05a60fdcbaae3a7188f5db3014cc607e0478981d1b",
+      "tokens": {
+        "minimal": 528,
+        "rewrite": 381
+      },
+      "hashes": {
+        "original": "78f98c9d44b91dd10411de05a60fdcbaae3a7188f5db3014cc607e0478981d1b",
+        "minimal": "c481a9384f643a20de3163ae3e5a4325511cccb258a3c7e453427f2f08b33ef0",
+        "rewrite": "190f53e4a18f2211dab0d2b0430a40f8af0afd679ea52ae967538b131b5f53fb",
+        "edit0": "9ef765720f487479e15f022bf1326e9fa1e16a11e502492b024def1edded016b",
+        "edit1": "b592969e870ddf8cb42057a434926aa7a2856a58305588cd1acabf2197d51b04",
+        "edit2": "dda84f19658b56fef9c30312dc189159b0ec4b25dcd237e2f49c8add426d4431",
+        "edit3": "892c0627fafb32f93263e2b08ea4f0476b04b9e946b6e56f26340aefa19c396b",
+        "edit4": "740d62470e437d919529de8b2d788456ac7c26cb2b3db0475e81ed7b2dba535a",
+        "edit5": "11167a22bf05e5935d6f1bee98317f069873b8268bce08d3f4a854087ce0dee2"
+      },
+      "public": [
+        "edit4"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "edit4": "passed"
+      },
+      "history": 44,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": "edit4",
+        "ok": true
+      },
+      "fixed": {
+        "selected": "edit4",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "edit4",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/35",
+      "source": "7d8cb07df603396b2c5bc81d0d832e694834a6a2524096bbb6cd7968d635938a",
+      "tokens": {
+        "minimal": 300,
+        "rewrite": 231
+      },
+      "hashes": {
+        "original": "7d8cb07df603396b2c5bc81d0d832e694834a6a2524096bbb6cd7968d635938a",
+        "minimal": "66c88d9136bd8e14e5fe27291cfecf38178042a371fa99cc67ce0bf17f25735e",
+        "rewrite": "dc609eb63810887b5f9541f7894cf5cb9664ee503645e18a4890851da34ef330",
+        "edit0": "871cfdbbe474c02fba1bd2cd1de2a87f6821c3f91b553e29a2e1b342fd65b31c",
+        "edit1": "90cfaf5d35bc4e30b1eb8e9d030209c00a14c61918c9fcf4026197b9880c28ce",
+        "edit2": "78e64b70150e9037295d9ab209020fb11c6c6bbf6f18be46b32a7b3c8a62dd8b"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 45,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/108",
+      "source": "3f73515a6b66a6822a7d061412cf44e1bea2fa637e27cfe5347f15f24fff030e",
+      "tokens": {
+        "minimal": 494,
+        "rewrite": 392
+      },
+      "hashes": {
+        "original": "3f73515a6b66a6822a7d061412cf44e1bea2fa637e27cfe5347f15f24fff030e",
+        "edit0": "4636c0477f1c22ba3bdebdce6440904d7a5f43e5e4af1b584aae1417ed65bd94",
+        "edit1": "7543d7f7ea315bbdbb3639be4e762cc6d48f98d239e84b834c376b0de27ee1ef",
+        "edit2": "e473a91f8ff3f128f80075da4a32981aa4e45cf9254902bc18cc052f08739f45",
+        "edit3": "72b3e99bffa0bb0651f25f8f7ef9ad91fb16aa846afd9bb81b146b7d815e1aec",
+        "edit4": "8d936cb9d977891797a09f7aa103380fead0682b851f54d67a95506463412cf6",
+        "edit5": "03503f1c743686dcce1962b308893b75324e9f561253a7dac2da9ba0749058ec"
+      },
+      "public": [],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError"
+      },
+      "history": 46,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": null,
+        "ok": false
+      },
+      "adaptive": {
+        "selected": null,
+        "ok": false
+      }
+    },
+    {
+      "id": "Python/73",
+      "source": "677bd54f78889f5d9fd43ee3e0cdf02c28bb3159f8f602d45176df34bd19b4aa",
+      "tokens": {
+        "minimal": 315,
+        "rewrite": 318
+      },
+      "hashes": {
+        "original": "677bd54f78889f5d9fd43ee3e0cdf02c28bb3159f8f602d45176df34bd19b4aa",
+        "minimal": "28d61abe2bb7e2b2a7085ef0c3140ce822505e7519577272c47e7739eddd27bb",
+        "rewrite": "0bf26a9a67416a576279609c71d8271e5163a6101a647b07e13fe039dee49539",
+        "edit0": "33524e8260b5fcebaff8d957624673c6d7d822e0c2cd8d2179d2d53e8525f0ad",
+        "edit1": "2c07ef6b32ffaf11bae063d6029ebe1a98fbed188e14af50f486e5da19c81c27",
+        "edit2": "d830f07d5d5087dddf8d20dfd2da755292ebd7b48ebbf3b80b5eb4474b53a770",
+        "edit3": "b2168e696b20bedf07dfdca4227eee7fbc654a5205af4ae9581c72619b0cc995",
+        "edit4": "168cfe1ae90bc0d49609b352b79e1fb2f512a65eedd96c180ba906d5c3b1c7da",
+        "edit5": "86c6395065b23ac03c3320b3e2d9603db8c5b7519df601a389b6528318c2436a"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 47,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/40",
+      "source": "39e203082ffa9a3e9f01abab38867bec2b2bf5a5a152f13a2a60ce16213b4ad2",
+      "tokens": {
+        "minimal": 356,
+        "rewrite": 357
+      },
+      "hashes": {
+        "original": "39e203082ffa9a3e9f01abab38867bec2b2bf5a5a152f13a2a60ce16213b4ad2",
+        "minimal": "ab74e6d0dcdd35748a1ccc29c3869977cdfe4bf3611e7dc976be442c410bfa4c",
+        "rewrite": "ab74e6d0dcdd35748a1ccc29c3869977cdfe4bf3611e7dc976be442c410bfa4c",
+        "edit0": "fd5bbb7b4195244ad1adda3b122c9871fa2d30f0dcb4f330be250559259835a9",
+        "edit1": "b5d343469744c96cf4257bcb747d67dd0e7d403963d110a3526a25212f783497",
+        "edit2": "6151e6810e077f66335240b712d165ff7aaf6fc9822090d1c08692b498e68e43",
+        "edit3": "4fbded42dbccf9947380880145cb3b12867779ee11cab8d6e3e3022514f1cc81",
+        "edit4": "80dfeb50b71a11ae5e129637455a270e17a180483409fa9706d05104018befe8",
+        "edit5": "cc68a5d0eabbbdf3437b46f9f49fd69127cc5201cb9b6c678eb5bac34069af7e"
+      },
+      "public": [
+        "minimal",
+        "rewrite",
+        "edit3"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed",
+        "edit3": "AssertionError"
+      },
+      "history": 48,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": "edit3",
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    },
+    {
+      "id": "Python/2",
+      "source": "b074ddb6cac23f74111452ab03210fd197d04314d3ac073a7c48eda331d0e176",
+      "tokens": {
+        "minimal": 254,
+        "rewrite": 186
+      },
+      "hashes": {
+        "original": "b074ddb6cac23f74111452ab03210fd197d04314d3ac073a7c48eda331d0e176",
+        "minimal": "62ce50d0fbd4bc4c8edb6e340c386d8653d849288da73f18f2be4f4d24c668cb",
+        "rewrite": "62ce50d0fbd4bc4c8edb6e340c386d8653d849288da73f18f2be4f4d24c668cb",
+        "edit0": "a873e0b58ba17ce14b2fd19e0d20f3cafa0a07269f9de1f0b35952d7bf4f7633",
+        "edit1": "70411666547c2343b63a013eb6625691be7d69f168d15ae1672660d0f2feae5f"
+      },
+      "public": [
+        "minimal",
+        "rewrite"
+      ],
+      "original": "AssertionError",
+      "full": {
+        "original": "AssertionError",
+        "minimal": "passed",
+        "rewrite": "passed"
+      },
+      "history": 49,
+      "order": [
+        "minimal",
+        "rewrite"
+      ],
+      "old": {
+        "selected": null,
+        "ok": false
+      },
+      "fixed": {
+        "selected": "minimal",
+        "ok": true
+      },
+      "adaptive": {
+        "selected": "minimal",
+        "ok": true
+      }
+    }
+  ]
+}

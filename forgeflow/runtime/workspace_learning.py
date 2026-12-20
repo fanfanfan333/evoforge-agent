@@ -38,12 +38,54 @@ def projects(role: str) -> dict[str, Path]:
     }
 
 
-def migrate(path: Path, before: str, run_id: str) -> tuple[str, dict[str, Any], str]:
+Snapshot = tuple[dict[str, bytes], dict[str, bytes], dict[str, str], str]
+
+
+def load_project(path: Path) -> Snapshot:
+    from scripts.migration_agent import pin_image
+
+    def sources(folder: Path) -> dict[str, bytes]:
+        return {
+            p.relative_to(folder).as_posix(): p.read_bytes()
+            for p in folder.rglob("*.py")
+            if not p.is_symlink() and p.resolve().is_relative_to(path.resolve())
+        }
+
+    files = sources(path / "src")
+    deps = sources(path / "deps")
+    checks = json.loads((path / "checks.json").read_bytes())
+    image = pin_image(os.environ.get("FF_WORKSPACE_IMAGE", "python:3.11-slim"))
+    return files, deps, checks, image
+
+
+def version(snapshot: Snapshot) -> str:
+    from forgeflow.runtime.migration import fingerprint
+    from scripts.migration_agent import MODEL
+
+    files, deps, checks, image = snapshot
+    return json.dumps(
+        [
+            fingerprint(files),
+            fingerprint(deps),
+            checks,
+            image,
+            MODEL,
+            os.getenv("FF_WORKSPACE_FUNCTION_REPAIR"),
+        ]
+    )
+
+
+def migrate(
+    path: Path, before: str, run_id: str, book: Notebook, snapshot: Snapshot
+) -> tuple[str, dict[str, Any], str]:
     from forgeflow.evaluation.migration_checks import check_sources, probe_symbols
+    from forgeflow.experience.strategy import rank, record
     from forgeflow.runtime.dispatcher import is_run_cancelled
     from forgeflow.runtime.execution_budget import current_budget
+    from forgeflow.runtime.function_repair import local_model
+    from forgeflow.runtime.migration import fingerprint
     from forgeflow.runtime.verified_repairs import recover
-    from scripts.migration_agent import MODEL, patch, pin_image, propose
+    from scripts.migration_agent import MODEL, patch, propose
 
     def consume(kind: str) -> None:
         if is_run_cancelled(run_id):
@@ -63,19 +105,33 @@ def migrate(path: Path, before: str, run_id: str) -> tuple[str, dict[str, Any], 
         consume("tool")
         return probe_symbols(module, target, names, image=image)
 
-    def sources(folder: Path) -> dict[str, bytes]:
-        return {
-            p.relative_to(folder).as_posix(): p.read_bytes()
-            for p in folder.rglob("*.py")
-            if not p.is_symlink() and p.resolve().is_relative_to(path.resolve())
-        }
+    files, deps, checks, image = snapshot
 
-    files = sources(path / "src")
-    deps = sources(path / "deps")
-    checks = json.loads((path / "checks.json").read_bytes())
-    image = pin_image(os.environ.get("FF_WORKSPACE_IMAGE", "python:3.11-slim"))
-    result, updated = recover(files, check, ask, before, probe)
+    def suggest(prompt: str) -> tuple[str, int]:
+        consume("model")
+        try:
+            return local_model(prompt, num_ctx=get_settings().ollama_num_ctx)
+        except (OSError, KeyError, ValueError):
+            return "", 0
+
+    enabled = os.getenv("FF_WORKSPACE_FUNCTION_REPAIR") == "1"
+    subject = fingerprint(files)
+    order, count = (
+        rank(book, "function", subject, ("minimal", "rewrite")) if book and enabled else ([], 0)
+    )
+    result, updated = recover(
+        files,
+        check,
+        ask,
+        before,
+        probe,
+        suggest=suggest if enabled else None,
+        order=tuple(order),
+    )
     report = result.report
+    report["prior_tasks"] = count
+    if enabled and book and not is_run_cancelled(run_id):
+        record(book, "function", subject, run_id, report["strategies"])
     report["image"] = image
     report["model"] = MODEL if report["calls"] else None
     if report["outcome"] == "verified":
@@ -92,19 +148,57 @@ def migrate(path: Path, before: str, run_id: str) -> tuple[str, dict[str, Any], 
 
 async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]], list[str]]:
     from forgeflow.runtime.dispatcher import is_run_cancelled
+    from forgeflow.runtime.workspace_reuse import identity, previous, remember, seconds
 
     kind = task.context["_workspace_practice"]
     info: dict[str, Any] = {"kind": kind}
     errors = []
-    if kind == "pattern":
+
+    token = ""
+    prior = None
+    if kind == "migration":
+        project = projects(ctx.role).get(task.intent)
+        if not project:
+            raise ValueError("项目不可用")
+        path = project
+        snapshot = await asyncio.to_thread(load_project, path)
+        if seconds():
+            token = identity(ctx, kind, task.intent, await asyncio.to_thread(version, snapshot))
+    elif kind == "brief" and seconds():
+        settings = get_settings()
+        token = identity(
+            ctx, kind, task.intent, json.dumps([settings.llm_provider, settings.ollama_model])
+        )
+    if token:
+        prior = await previous(token, ctx, kind)
+    if prior:
+        answer, info = prior
+    elif kind == "pattern":
         answer = task.context["_workspace_pattern"]["prediction"]
+    elif kind == "statistics":
+        from forgeflow.runtime.grounded import calculate
+
+        value = calculate(task.intent)
+        if value is None:
+            raise ValueError("无法核算")
+        answer = value
+    elif kind == "brief":
+        from forgeflow.runtime.grounded import write
+
+        book = await asyncio.to_thread(notebook, ctx.tenant_id, ctx.user_id)
+        answer, review = await write(
+            task.intent, book, run_id, task.context.setdefault("llm_usage", [])
+        )
+        info["review"] = review
+        if review["issues"]:
+            errors.extend(review["issues"])
+            answer = "未通过材料核对，以下为草稿。\n" + "\n".join(errors) + "\n\n" + answer
     elif kind == "migration":
         book = await asyncio.to_thread(notebook, ctx.tenant_id, ctx.user_id)
-        path = projects(ctx.role).get(task.intent)
-        if not path:
-            raise ValueError("项目不可用")
         before = await asyncio.to_thread(book.history)
-        answer, report, updated = await asyncio.to_thread(migrate, path, before, run_id)
+        answer, report, updated = await asyncio.to_thread(
+            migrate, path, before, run_id, book, snapshot
+        )
         info["report"] = report
         if report["outcome"] not in ("verified", "already_passed"):
             errors.append(answer)
@@ -121,6 +215,7 @@ async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]
             "transfer": "相似项目经验",
             "learned-edit": "历史修复优先",
             "search": "尝试局部修复",
+            "function": "模型修复函数",
         }
         origins = [sources.get(a["origin"], a["origin"]) for a in report["attempts"]]
         if origins:
@@ -135,6 +230,8 @@ async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]
         info.update(prediction=prediction, count=count)
         title = "工单类别" if kind == "ticket" else "小票总额"
         answer = f"{title}：{prediction or '无法判断，请补充正确答案'}\n\n本次可用经验 {count} 条。"
+    if token and not errors and not prior and not is_run_cancelled(run_id):
+        remember(token, run_id, answer)
     task.context["llm_runtime"] = {
         "final_answer": {"text": answer, "iteration": 1},
         **({"workspace_learning": info} if kind != "pattern" else {}),

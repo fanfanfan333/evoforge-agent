@@ -4664,6 +4664,10 @@ async def _run_task(
 
         runtime_mode = "deterministic"
         steps, errors = await execute(task, ctx, run_id)
+        practice_info = task.context["llm_runtime"].get("workspace_learning", {})
+        if (task.context["_workspace_practice"] == "brief" and not practice_info.get("reused")
+                or practice_info.get("report", {}).get("calls")):
+            runtime_mode = "llm"
     elif graph is not None and hasattr(graph, "ainvoke"):
         runtime_mode = "graph"
         steps, errors = await _execute_graph(graph, task, ctx, bus, run_id)

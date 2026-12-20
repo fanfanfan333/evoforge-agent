@@ -46,9 +46,16 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    import os
+    from contextlib import ExitStack
+
     from forgeflow.runtime.instance_lock import api_instance_lock
 
-    with api_instance_lock(get_settings().resource_store_path()):
+    with api_instance_lock(get_settings().resource_store_path()), ExitStack() as stack:
+        if os.environ.get("FF_RECOVERY_WAL") == "1":
+            from forgeflow.runtime.recovery import RecoveryStore
+
+            stack.enter_context(RecoveryStore().serve())
         async with _application_lifespan(app):
             yield
 

@@ -6,12 +6,20 @@ import json
 from typing import Any
 
 from forgeflow.experience.edit_search import History, candidates, optional_import
+from forgeflow.runtime.function_repair import Suggest, propose
 from forgeflow.runtime.migration import Check, Files, Probe, Propose, Result, fingerprint, solve
 from forgeflow.skills.import_migration import Library
 
 
 def recover(
-    files: Files, check: Check, model: Propose, before: str, probe: Probe
+    files: Files,
+    check: Check,
+    model: Propose,
+    before: str,
+    probe: Probe,
+    *,
+    suggest: Suggest | None = None,
+    order: tuple[str, ...] = ("minimal", "rewrite"),
 ) -> tuple[Result, str]:
     library = Library.from_json(before)
     history: History = json.loads(before).get("edits", {})
@@ -25,6 +33,7 @@ def recover(
     attempted = {initial}
     trace: list[dict[str, Any]] = []
     steps: list[str] = []
+    trials: dict[str, bool] = {}
     calls = tokens = probes = 0
     current = files
     outcome = "unsupported" if any(errors.values()) else "already_passed"
@@ -76,6 +85,46 @@ def recover(
         guard = next((edit for e in errors.values() if (edit := optional_import(current, e))), None)
         if guard:
             edits = [guard]
+        elif (
+            suggest
+            and not trials
+            and any(
+                e and not e.startswith(("ImportError", "ModuleNotFoundError", "SyntaxError"))
+                for e in errors.values()
+            )
+        ):
+            for strategy in order:
+                changed_tree, cost = propose(current, errors, strategy, suggest)
+                if not cost:
+                    break
+                calls += 1
+                tokens += cost
+                trials[strategy] = False
+                if not changed_tree or fingerprint(changed_tree) in attempted:
+                    trace.append(dict(origin="function", action=strategy, outcome="rejected"))
+                    continue
+                checked = evaluate(changed_tree)
+                outcome = (
+                    "regression"
+                    if regression(checked)
+                    else ("failed" if any(checked.values()) else "verified")
+                )
+                trace.append(
+                    dict(
+                        origin="function",
+                        action=strategy,
+                        candidate=fingerprint(changed_tree),
+                        outcome=outcome,
+                        result={k: "failed" if v else "passed" for k, v in checked.items()},
+                    )
+                )
+                if outcome == "verified":
+                    trials[strategy] = True
+                    current = changed_tree
+                    break
+            if outcome == "verified":
+                break
+            edits = candidates(current, history)
         elif any(
             e.startswith(
                 ("AssertionError", "TypeError", "ValueError", "IndexError", "ZeroDivisionError")
@@ -133,5 +182,6 @@ def recover(
             attempts=trace,
             candidate=fingerprint(current),
             learned_edits=len(history),
+            strategies=trials,
         ),
     ), updated

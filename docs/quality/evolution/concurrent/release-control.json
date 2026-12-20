@@ -1,0 +1,540 @@
+{
+  "mode": "mixed",
+  "clients": 8,
+  "total": 18,
+  "ok": 7,
+  "seconds": 22.374,
+  "requests_s": 0.8045,
+  "verified_s": 0.3129,
+  "median_ms": 9540.18,
+  "p95_ms": 11671.81,
+  "rows": [
+    {
+      "kind": "brief",
+      "prompt": "给产品负责人写一份上线评估，说明两个样本量和答对数，指出优先复查的业务。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n工单分类 60 条答对 41 条。小票识别 60 条答对 60 条。",
+      "expected": "41 60 工单 小票",
+      "action": "复查|抽查|检查|核查|排查|优先",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】  \n小票识别样本量60条，答对60条，准确率100%；工单分类样本量60条，答对41条，准确率68.3%。优先复查工单分类业务。\n\n【依据】  \n工单分类答对率低于小票识别，且准确率显著偏低，存在较大业务风险，需重点核查。\n\n【风险】  \n工单分类业务准确率仅68.3%，可能导致错误分类引发后续流程异常，影响用户体验与运营效率。\n\n【建议】  \n立即组织对工单分类业务进行专项复查，优化识别逻辑，提升模型准确率，确保业务流程稳定。",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 5547.49
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n693 459 524",
+      "expected": "1676",
+      "action": "",
+      "ok": false,
+      "status": "completed",
+      "answer": "693 + 459 + 524 = 1676",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 5537.13
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-16",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。",
+      "report": {
+        "source": "37fa0e5db004947b7b3fb041343bbef59c0d487b3aa4247d9a43b8b4817e0f91",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "unsupported",
+        "attempts": [],
+        "candidate": "37fa0e5db004947b7b3fb041343bbef59c0d487b3aa4247d9a43b8b4817e0f91",
+        "learned_edits": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 1315.62
+    },
+    {
+      "kind": "brief",
+      "prompt": "为维护者写修复方案评审，列出两个结果和新增通过数，明确是否扩大测试。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n同样的 60 个缺陷，原搜索通过 11 个，按历史排序通过 13 个。",
+      "expected": "11 13 60 2",
+      "action": "扩大|扩展|增加|更多",
+      "ok": false,
+      "status": "failed",
+      "answer": "本次任务未完成验收：\n需求尚未全部验证：读取实际来源并提供可核对的研究证据",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 3,
+      "ms": 11671.81
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n286 156 208",
+      "expected": "286",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "286",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 7820.76
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-152",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "b9b5dff737db59c9b9ee1c7da279fb42807439074edb0aba9cf00a1c451cf6d6",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "Add>Sub",
+            "candidate": "44d0b672c606cc7379b9af20d349f237547d8204f61dd2f2ee825383e385c500",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Sub>Add",
+            "candidate": "4c1b1b96ceed074de2352e1dad9594211029d02daecd4bdbce12cf73c9d02cb8",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Sub>Add",
+            "candidate": "c5c099c72dabb19c02d0555777c560fb37e1760b5d1b82989b8852d3c1864baa",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "absolute-difference",
+            "candidate": "cbcadcadf16293586f8c3350b6d8294de8b5323c803c5dadce302469f1915bbd",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "absolute-difference",
+            "candidate": "4255c2ef9002559599f8834a47c4b36e6503500e7b7deb3cfb7a8eb5a49dda93",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "b9b5dff737db59c9b9ee1c7da279fb42807439074edb0aba9cf00a1c451cf6d6",
+        "learned_edits": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 5294.43
+    },
+    {
+      "kind": "brief",
+      "prompt": "替团队写一次实验复盘，列出两轮通过数、总数和倒退数量，给出保留意见。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n首轮 161 个任务通过 50 个，次轮相同任务通过 47 个。",
+      "expected": "161 50 47 3",
+      "action": "保留|回退|回滚",
+      "ok": false,
+      "status": "completed",
+      "answer": "【结论】  \n两轮通过数：50（首轮）、47（次轮）；总数：161；倒退数量：3。\n\n【依据】  \n首轮161个任务中50个通过，次轮相同任务中通过47个，相比首轮减少3个，倒退数量为3。\n\n【风险】  \n通过率下降，可能反映流程稳定性或执行质量存在波动，需进一步排查具体任务或环节问题。\n\n【建议】  \n建议复盘具体任务表现，识别导致通过率下降的典型案例，优化工作流执行路径，提升一致性与稳定性。",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 9383.07
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最小值，只输出数字。\n560 321 379",
+      "expected": "321",
+      "action": "",
+      "ok": false,
+      "status": "completed",
+      "answer": "560",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 7802.93
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-93",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：尝试局部修复 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "7807bf311552349908437380a7f4ea2074f22a9b6f1a618890572c10845aa1b5",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "Add>Sub",
+            "candidate": "99c8641b0fcbdf3e8e5a9c885f19ca4556fd801831d8ea6a7029afd0f4d5510a",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "c0cc8a864e90a1a5504db76a4e48c860a0f0152610f114c2e1672415539cff5a",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "77bd87e79623b336f3415373d8ef8608cee2f5f0702485691cf379dc9d5e97d4",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "7807bf311552349908437380a7f4ea2074f22a9b6f1a618890572c10845aa1b5",
+        "learned_edits": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 9796.83
+    },
+    {
+      "kind": "brief",
+      "prompt": "给使用者写成本提醒，引用两次教学耗时与每次的任务数，说明偶尔使用的取舍。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n两次教学各 12 个任务，分别花了 7.79 秒和 8.38 秒。",
+      "expected": "7.79 8.38 12",
+      "action": "偶尔|低频|少量|一次",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】  \n每次教学耗时约 8.38 秒，若任务数为 12，则单次教学平均耗时 0.70 秒/任务；若偶尔使用，取舍为教学效率与成本平衡，总成本可控制在 12 任务 × 8.38 秒 = 100.56 秒。\n\n【依据】  \n两次教学各完成 12 个任务，耗时分别为 7.79 秒和 8.38 秒，平均每次耗时为 (7.79 + 8.38) / 2 = 8.085 秒，即每任务约 0.674 秒，取整为 0.67 秒/任务。\n\n【风险】  \n若任务数增加，单位耗时将上升，成本线性增长；若偶尔使用，可能因任务量波动导致实际耗时偏离平均值，影响成本预测准确性。\n\n【建议】  \n建议在任务数稳定在 12 个以内时，采用 8.38 秒/次的基准成本，以确保教学成本可控；若任务数波动，应动态调整耗时基准，避免成本超支。",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 9919.46
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n403 269 339",
+      "expected": "339",
+      "action": "",
+      "ok": false,
+      "status": "completed",
+      "answer": "403, 269, 339 的中位数是 339。",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 10145.62
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-98",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "40822a251d8301a8b8d8de225f37bae283c6ab3c8152927cfd95cdb2b499634b",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "488a887b6c5e43d2e4d5e09e1549cacd35d57fa53aa4715e26bd39b0a706bc2e",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "a00abebd7774763e5c85bd6a8b4505dd25a94587f10e62ebbc8b2d0a397b3d0d",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "stop+",
+            "candidate": "2b3ab66913739b13c5c5917ddf6d35d6736389764f169dda6b151d998e68aa11",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "stop-",
+            "candidate": "a59f9a9ecd6837f9f489c874b3e82f3a8972bd0d89ecae00d462ab1d1d9cd0b4",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "576897a3e892eaade7784ac3bdcd84d06f23b0dd5670e254cf6af0768522fdce",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "a115892242353a508193fa0b0f1a6b7ddf580720d82aa7893163f67229613ebb",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "40822a251d8301a8b8d8de225f37bae283c6ab3c8152927cfd95cdb2b499634b",
+        "learned_edits": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 8314.83
+    },
+    {
+      "kind": "brief",
+      "prompt": "写工单索引性能评审，引用样例数及两项中位数，提出上线前检查。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n工单索引有 2464 条样例，重建中位数 33.81855 毫秒，复用中位数 2.7923 毫秒。",
+      "expected": "2464 33.81855 2.7923",
+      "action": "检查|验证|测试|监控|评估",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】  \n工单索引重建耗时显著高于复用，重建中位数为 33.81855 毫秒，复用中位数为 2.7923 毫秒，性能差距达约 11.5 倍。\n\n【依据】  \n基于 2464 条样例数据，重建中位数为 33.81855 毫秒，复用中位数为 2.7923 毫秒，数据表明重建阶段存在明显性能瓶颈。\n\n【风险】  \n若上线后高负载场景下频繁触发重建，可能引发服务延迟上升，影响整体系统响应能力，存在性能雪崩风险。\n\n【建议】  \n上线前需验证高并发场景下的索引重建性能，确保在典型负载下响应时间可控，并建议增加重建触发的监控与告警机制。",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 11275.92
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n288 204 262",
+      "expected": "754",
+      "action": "",
+      "ok": false,
+      "status": "completed",
+      "answer": "288 + 204 + 262 = 754",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 11298.54
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-21",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "hep-21 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -9,5 +9,5 @@\n     \"\"\"\n     min_number = min(numbers)\n     max_number = max(numbers)\n-    return [(x - min_number) / (max_number + min_number) for x in numbers]\n+    return [(x - min_number) / ((max_number - min_number)) for x in numbers]\n \n\n```\n\n已更新个人修复经验。\n\n尝试顺序：尝试局部修复 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "46d92b11e1c2171d6037ac5fd75008f32390172a30c393a8e730e3da78a94ca3",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "Div>Mult",
+            "candidate": "80b287cb56da1bdac92155cb19434ad8adae8dcb909414a32dc6376d8e8301ac",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Sub>Add",
+            "candidate": "8e925324683c4897e5f77409c73685625cc655dd4a635a85edf79a09efd340ac",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Add>Sub",
+            "candidate": "b1cc767d67d44d3ef6f866d4d5c10c9f0dbf0ab4f4f569354467106886d646c6",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "b1cc767d67d44d3ef6f866d4d5c10c9f0dbf0ab4f4f569354467106886d646c6",
+        "learned_edits": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 9697.29
+    },
+    {
+      "kind": "brief",
+      "prompt": "写小票索引容量规划建议，引用样例数及两项中位数，指出还需测量的指标。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n小票索引有 736 条样例，重建中位数 35.5667 毫秒，复用中位数 1.99735 毫秒。",
+      "expected": "736 35.5667 1.99735",
+      "action": "内存|并发|吞吐|负载|峰值|容量",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】  \n小票索引容量规划建议：基于当前736条样例，重建耗时中位数35.5667毫秒，复用耗时中位数1.99735毫秒，建议容量按重建中位数35.5667毫秒为基准，预留1.5倍缓冲，即约53.35毫秒，以应对峰值负载。\n\n【依据】  \n样本量为736条，重建中位数35.5667毫秒，复用中位数1.99735毫秒，表明重建操作是主要延迟来源，复用开销极低，可忽略。当前数据仅覆盖重建性能，未包含并发、内存占用、索引更新频率等维度。\n\n【风险】  \n若未测量并发场景下的性能衰减、索引更新频率对重建时间的影响，实际运行中可能因负载激增导致响应超时，现有中位数无法反映真实峰值压力。\n\n【建议】  \n需补充测量指标：1）并发请求下的重建响应时间中位数；2）索引更新频率与重建时间的相关性。建议在容量规划中加入这两项指标，以确保系统在高负载下的稳定性与可扩展性。",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 11146.32
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n495 276 337",
+      "expected": "495",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "495",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 10696.61
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-101",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：尝试局部修复",
+      "report": {
+        "source": "80e9786e8bfebffadf119d4a09cde4fda60e6488f6e6930cfaf378bb3eb914b4",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "Eq>NotEq",
+            "candidate": "282f8379b7d8244721a0694f9383bc0691332bfb585a9bdb59c34b0c2b9b954b",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "80e9786e8bfebffadf119d4a09cde4fda60e6488f6e6930cfaf378bb3eb914b4",
+        "learned_edits": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 6410.43
+    }
+  ]
+}
