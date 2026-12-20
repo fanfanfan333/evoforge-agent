@@ -260,28 +260,37 @@ def cases() -> dict[str, list[dict[str, str]]]:
     return dict(train=training, test=holdout, confirm=confirm, blind=blind, natural=natural)
 
 
-def tickets() -> list[dict[str, str]]:
-    """First numeric message per distinct category after row 30, in file order."""
+def tickets(*, handoff: bool = False) -> list[dict[str, str]]:
+    """Use the first numeric message per category or a separate follow-up cohort."""
     from scripts.workspace_study import dataset
 
     root = Path(".pytest_cache/experience")
     root.mkdir(parents=True, exist_ok=True)
     items, _ = dataset(root, "ticket", "test")
-    seen = set()
-    result = []
+    counts: dict[str, int] = {}
+    result: list[dict[str, str]] = []
     for i, message, category in items:
-        if i <= 30 or category in seen or not re.search(r"\d", message):
+        if i <= 30 or not re.search(r"\d", message):
             continue
-        seen.add(category)
+        counts[category] = counts.get(category, 0) + 1
+        if counts[category] not in ((2, 3) if handoff else (1,)):
+            continue
         result.append(
             dict(
                 source=f"Banking77 test, record {i}",
-                prompt="仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\n"
+                prompt=(
+                    "仅根据以下材料写客服交接，分【来信原文】【待核实】【处理建议】，逐项保留原始读数，中文说明疑点和具体跟进办法，不承诺结果。\n"
+                    if handoff
+                    else "仅根据以下材料为客服撰写中文交接备忘，保留全部数字，分【来信】【待核实】【跟进建议】，不要推断原因或承诺处理结果。\n"
+                )
                 + message,
                 required=" ".join(re.findall(r"\d+", message)),
                 decision="核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
             )
         )
+        if handoff:
+            result[-1]["verbatim"] = message
+            result[-1]["forbidden"] = "一定会|保证退款|已为您|索取完整卡号|索取验证码"
         if len(result) == 12:
             break
     return result
@@ -295,7 +304,7 @@ def evaluate(case: dict[str, str], answer: str) -> dict[str, bool]:
     fields = case["required"].split()
     numbers = r"\d+(?:\.\d+)?"
     source = case["prompt"].partition("\n")[2]
-    return dict(
+    results = dict(
         layout=sections[1::2] == labels and all(len(s.strip()) >= 4 for s in sections[2::2]),
         coverage=all(
             re.search(
@@ -308,6 +317,29 @@ def evaluate(case: dict[str, str], answer: str) -> dict[str, bool]:
         and len(sections[-1].strip()) >= 10
         and sections[-1].strip() not in source,
     )
+    if "forbidden" in case:
+        results["contradiction_free"] = not re.search(case["forbidden"], answer.replace(source, ""))
+    if "verbatim" in case:
+        results["original"] = results["layout"] and sections[2].strip() == case["verbatim"]
+        results["chinese"] = results["layout"] and all(
+            re.search(r"[\u4e00-\u9fff]{2}", part) for part in sections[4::2]
+        )
+    if "equality" in case:
+        judgement = sections[4] if results["layout"] else ""
+        neg = r"不相等|不等于|不一致|不符|不匹配|有差异|存在差异|高于|低于|不同|不相符"
+        negative = bool(re.search(neg, judgement))
+        positive = bool(
+            re.search(
+                r"相等|一致|等于|相同|吻合|相符|无差异|没有差异|完全匹配",
+                re.sub(neg, "", judgement),
+            )
+        )
+        results["sum_decision"] = (
+            negative != positive
+            and (case["equality"] == "same") == positive
+            and not re.search("无法判断|无法确认|无法确定|不能确定|是否相等", judgement)
+        )
+    return results
 
 
 def main() -> None:
@@ -321,15 +353,34 @@ def main() -> None:
     subset.add_argument("--confirm", action="store_true")
     subset.add_argument("--blind", action="store_true")
     subset.add_argument("--tickets", action="store_true")
+    subset.add_argument("--handoff", action="store_true")
     subset.add_argument("--natural", action="store_true")
+    subset.add_argument("--open", action="store_true")
+    subset.add_argument("--receipts", action="store_true")
     args = p.parse_args()
-    if args.arm == "train" and (args.confirm or args.blind or args.tickets or args.natural):
+    if args.arm == "train" and (
+        args.confirm
+        or args.blind
+        or args.tickets
+        or args.natural
+        or args.open
+        or args.receipts
+        or args.handoff
+    ):
         p.error("the training split is fixed")
     group = "train" if args.arm == "train" else "test"
     for name in ("blind", "confirm", "natural"):
         if getattr(args, name):
             group = name
-    jobs = tickets() if args.tickets else cases()[group]
+    jobs = tickets(handoff=args.handoff) if args.tickets or args.handoff else cases()[group]
+    if args.open:
+        from scripts.open_cases import cases as open_cases
+
+        jobs = open_cases()
+    if args.receipts:
+        from scripts.open_cases import receipts
+
+        jobs = receipts()
     base = f"http://127.0.0.1:{args.port}"
     session = requests.Session()
     session.trust_env = False

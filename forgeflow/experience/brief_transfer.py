@@ -93,3 +93,31 @@ def recall(book: Notebook, spec: Preservation) -> dict[str, Any]:
         if failures >= 2 and failures * 3 >= len(history):
             selected.append(name)
     return dict(support=support, selected=selected)
+
+
+def prior_conflicts(book: Notebook, source: str, features: set[str]) -> dict[str, list[int]]:
+    """Independent of user-specified headings, domains and exact transcription requests."""
+    if not features:
+        return {}
+    with closing(sqlite3.connect(book.path)) as db:
+        rows = [
+            json.loads(row[0])
+            for row in db.execute(
+                "SELECT data FROM samples WHERE kind=? AND fingerprint<>? ORDER BY rowid DESC LIMIT 64",
+                ("strategy/claims-v1", key(source)),
+            )
+        ]
+    selected = {}
+    for feature in sorted(features):
+        # Assisted successes say nothing about the unassisted error rate.
+        # Both kinds consume the same window so stale evidence expires.
+        assisted = "assisted/" + feature
+        recent = [row for row in rows if feature in row or assisted in row][:16]
+        history = [row[feature] for row in recent if feature in row]
+        guarded = [row[assisted] for row in recent if assisted in row]
+        if len(guarded) >= 4 and guarded[:4].count(False) >= 2:
+            continue
+        failures = history.count(False)
+        if failures >= 2 and failures * 3 >= len(history):
+            selected[feature] = [failures, len(history)]
+    return selected

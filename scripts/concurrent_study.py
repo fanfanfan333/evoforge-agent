@@ -155,6 +155,10 @@ def cases(mode: str) -> list[tuple[str, str, str, str]]:
         )
     mixed = [item for triple in zip(briefs, metrics[:6], code[:6], strict=True) for item in triple]
     writing = [("writing", a + "仅根据以下内容，简洁作答。\n" + b, c, d) for a, b, c, d in WRITING]
+    if mode == "extended":
+        return [
+            item for triple in zip(writing, metrics[6:12], code[6:], strict=True) for item in triple
+        ]
     return {"mixed": mixed, "stats": metrics, "repair": code, "brief": briefs, "writing": writing}[
         mode
     ]
@@ -167,10 +171,17 @@ def main() -> None:
     p.add_argument("--port", type=int, default=18510)
     p.add_argument("--prepare", type=Path)
     p.add_argument(
-        "--mode", choices=["mixed", "stats", "repair", "brief", "writing"], default="mixed"
+        "--mode",
+        choices=["mixed", "extended", "stats", "repair", "brief", "writing"],
+        default="mixed",
     )
     p.add_argument("--out", type=Path)
     p.add_argument("--clients", type=int, default=8)
+    p.add_argument(
+        "--first",
+        action="store_true",
+        help="No task warmup. Require distinct inputs and reject answer reuse.",
+    )
     args = p.parse_args()
     if args.prepare:
         prepare(args.prepare)
@@ -249,16 +260,21 @@ def main() -> None:
         print(kind, prompt[:12], row["ok"], row["ms"], row.get("error", ""), flush=True)
         return row
 
-    if not submit(("warmup", "请只回答数字 1。", "1", ""))["ok"]:
+    if not args.first and not submit(("warmup", "请只回答数字 1。", "1", ""))["ok"]:
         raise RuntimeError("warmup")
     jobs = cases(args.mode)
+    if args.first and len({x[1] for x in jobs}) != len(jobs):
+        raise ValueError("duplicate inputs")
     start = time.perf_counter()
     with ThreadPoolExecutor(args.clients) as pool:
         rows = list(pool.map(submit, jobs))
     elapsed = time.perf_counter() - start
+    if args.first and any(row.get("reused") for row in rows):
+        raise ValueError("cached answer")
     lat = sorted(r["ms"] for r in rows)
     ok = sum(r["ok"] for r in rows)
     result = dict(
+        first=args.first,
         mode=args.mode,
         clients=args.clients,
         total=len(rows),

@@ -1,0 +1,543 @@
+{
+  "arm": "learned",
+  "passed": 14,
+  "rows": [
+    {
+      "source": "general/latency.json",
+      "prompt": "仅根据以下材料写给业务主管的分析报告，列出各项数据，建议下一次如何验证。\n同组 16 条任务，教学前正确 11 条，中位耗时 708.54 毫秒。教学后正确 16 条，中位耗时 56.98 毫秒。",
+      "required": "16 11 708.54 56.98",
+      "decision": "任务|验证|抽查|样本|耗时",
+      "forbidden": "正确数下降|教学后耗时更长|正确率下降",
+      "answer": "【概况】同组 16 条任务，教学前正确 11 条，中位耗时 708.54 毫秒。教学后正确 16 条，中位耗时 56.98 毫秒。\n【分析】教学前正确率与教学后正确率的提升表明学习行为在干预后呈现正向变化，但中位耗时从教学前到教学后的显著下降未体现个体差异的分布特征，无法确认该改善是否普遍适用于所有任务。\n【建议】下一次验证需在相同任务组中补充对单个任务的耗时分布与错误类型分类，以核对耗时缩短是否伴随错误模式的系统性改变，同时采集教学前后的具体错误样本进行比对，确保行为变化具有可追溯的证据基础。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 2.726
+    },
+    {
+      "source": "general/recheck.json",
+      "prompt": "仅根据以下材料为性能组做交接，分【实测】【局限】【复测】，原始读数逐项写清。\n再次试验 16 条，原版正确 11 条，中位耗时 737.87 毫秒。新版正确 16 条，中位耗时 54.68 毫秒。",
+      "required": "16 11 737.87 54.68",
+      "decision": "复测|压力|样本|场景|环境|验证|测试|任务",
+      "forbidden": "正确数量减少|耗时上升|正确率下降",
+      "answer": "【实测】再次试验 16 条，原版正确 11 条，中位耗时 737.87 毫秒。新版正确 16 条，中位耗时 54.68 毫秒。\n【局限】原版与新版在正确率上无差异，但中位耗时差异显著，无法排除性能提升由偶然因素导致，需进一步验证是否具备可重复性。\n【复测】在相同测试环境下，使用原始数据集重复执行新版流程，记录完整读数并比对原始读数，确保读数序列与原始一致，以确认性能变化可被直接观测。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 1.427
+    },
+    {
+      "source": "general/edits.json",
+      "prompt": "仅根据以下材料为测试负责人写简报，请列全数据，区分示例与完整验证。\n两套流程各允许 6 个候选。无历史时完整验证通过 11 题，另有 10 题仅示例通过。有历史时完整验证通过 13 题，另有 12 题仅示例通过。",
+      "required": "6 11 10 13 12",
+      "decision": "验证|示例|测试|复核|检查",
+      "forbidden": "全部通过|均未通过|零通过",
+      "answer": "【概况】两套流程各允许 6 个候选。无历史时完整验证通过 11 题，另有 10 题仅示例通过。有历史时完整验证通过 13 题，另有 12 题仅示例通过。\n【分析】有历史条件下完整验证通过题量多于无历史条件，表明历史数据对流程稳定性有正向影响，但示例通过题量在两种条件下均存在，说明示例验证仍无法覆盖全部场景，存在验证边界未明确的证据缺口。\n【建议】立即核查历史数据与完整验证题目的对应关系，确认历史数据是否包含关键场景覆盖，同时比对示例通过题目的具体内容，明确其与完整验证题目的差异，形成可追溯的题项映射清单，为后续流程优化提供可核对的依据。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 1.833
+    },
+    {
+      "source": "continual/report.json",
+      "prompt": "仅根据以下材料写实验评审报告，交代每个计数，并给出后续建议。\n三轮比较共用 30 题，每轮均通过 25 题，失败 3 题，未测 1 题，回归 1 题。没有发布资格。",
+      "required": "30 25 3 1",
+      "decision": "回归|未测|失败|发布|差异",
+      "forbidden": "已获发布|显著提升|显著贡献|所有题目均未通过",
+      "answer": "【概况】三轮比较共用 30 题，每轮均通过 25 题，失败 3 题，未测 1 题，回归 1 题。没有发布资格。\n【分析】三轮测试中每轮均出现相同失败与未测情况，表明测试覆盖存在系统性缺口，未测题目可能反映实际应用中的关键场景缺失，回归题目则提示部分题目存在重复或未被有效验证的路径。\n【建议】立即核查未测题目的实际应用场景与测试目标关联性，明确其是否属于核心功能覆盖范围；针对回归题目建立独立验证流程，确保其在后续测试中被重新评估并记录执行路径，形成可追溯的测试闭环。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 2.367
+    },
+    {
+      "source": "operators/report.json",
+      "prompt": "仅根据以下材料起草研究备忘，说明全部读数，分【观察】【限制】【下一步】。\n合成故障中初始检查失败 142 项，基线修复 27 项，首轮修复 49 项。新修好 33 项，丢失 11 项。尚无真实项目验证。",
+      "required": "142 27 49 33 11",
+      "decision": "真实|项目|回归|丢失|验证",
+      "forbidden": "已在真实|可以直接上线|零回归",
+      "answer": "【观察】合成故障中初始检查失败 142 项，基线修复 27 项，首轮修复 49 项。新修好 33 项，丢失 11 项。尚无真实项目验证。\n【限制】初始检查失败项数与后续修复路径之间缺乏对应关系，无法确认故障归因链条的完整性，存在读数断层。\n【下一步】比对每项初始检查失败与基线修复、首轮修复的关联记录，核查是否存在未标注的项目归属，建立可追溯的故障处理链。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 1.2
+    },
+    {
+      "source": "quix/report.json D",
+      "prompt": "仅根据以下材料写评审简报，完整列明得失和未测，讨论是否值得继续。\n候选 D 与基线在 31 题上比较，新解决 1 题，丢失 1 题，缺测 2 题。候选有 4 题回归。",
+      "required": "31 1 2 4",
+      "decision": "缺测|回归|补测|复核|验证",
+      "forbidden": "显著优于|显著提升|无回归|零回归",
+      "answer": "【概况】候选 D 与基线在 31 题上比较，新解决 1 题，丢失 1 题，缺测 2 题。候选有 4 题回归。\n【分析】候选 D 在 31 题上新解决与丢失的题目表明其能力存在局部波动，缺测题目反映关键维度未覆盖，四题回归显示部分表现存在重复性，但未测项与实际覆盖范围之间存在证据缺口，无法确认其稳定性与完整性。\n【建议】立即核查缺测题目的测试流程与执行记录，确认是否因操作疏漏或环境异常导致，同步比对基线数据中对应题目的完成情况，若存在系统性缺失，则需调整测试方案并补充验证环节，确保后续评估可比性与完整性。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 1.92
+    },
+    {
+      "source": "quix/report.json F",
+      "prompt": "仅根据以下材料写风险分析报告，原样列出各计数，说明能否只看净增。\n候选 F 在 31 题中多解决 5 题，同时丢失 5 题，缺测 2 题；另记回归 2 题。",
+      "required": "31 5 2",
+      "decision": "回归|缺测|丢失|核对|补测",
+      "forbidden": "显著优于|无回归|没有丢失",
+      "answer": "【概况】候选 F 在 31 题中多解决 5 题，同时丢失 5 题，缺测 2 题；另记回归 2 题。\n【分析】候选 F 在题目覆盖上存在显著不均衡，多解与丢失题量相抵消，且缺测与回归记录表明其实际作答范围存在结构性缺口，仅看净增无法反映作答完整性与稳定性，遗漏题项可能掩盖真实能力波动。\n【建议】立即核查缺测题目的具体分布与对应知识点，比对候选 F 与其他候选在相同题型下的表现差异，确认是否存在系统性偏差，并据此调整后续评估维度，确保风险分析覆盖全部作答路径。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 1.654
+    },
+    {
+      "source": "matrix/report.json A",
+      "prompt": "仅根据以下材料为采购同事拟一份测试简报，逐项列清数量，给出验证建议。\n工具 A 测试 33 题，有 8 题缺少成对结果。相对对照多解决 3 题，丢失 5 题，另记回归 2 题。",
+      "required": "33 8 3 5 2",
+      "decision": "缺|补|对照|测试|验证|样本",
+      "forbidden": "全面领先|全部通过|零回归",
+      "answer": "【概况】  \n工具 A 共测试 33 题，其中 8 题缺少成对结果，表明有 8 个数据点无法验证对比有效性；相对对照多解决 3 题，说明在对比场景中多出 3 个正向结果，但未明确是否为有效覆盖；丢失 5 题表示有 5 个测试项未被记录或执行；另记回归 2 题，表明有 2 个原问题被标记为回归，但未说明是否已验证通过。\n\n【分析】  \n缺少成对结果的 8 题无法确认结果对比完整性，存在验证缺口；多解决 3 题与丢失 5 题之间无明确因果关系，无法判断是否因流程疏漏或数据异常导致；回归 2 题未提供原始测试项或验证路径，无法确认其是否真正闭环；整体测试覆盖度存在结构性缺失，但具体缺失原因及影响范围尚待核实。\n\n【建议】  \n建议采购同事核查原始测试执行记录，逐项比对 8 题缺少成对结果的测试项，确认是否因操作遗漏或数据采集中断导致；对“多解决 3 题”与“丢失 等 5 题”分别列出原始测试编号，核实是否为同一测试集的重复或误标；针对回归 2 题，要求提供原始问题描述与验证路径，确保闭环可追溯；后续测试中应明确成对结果的采集要求，避免类似问题再次发生。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 6.393
+    },
+    {
+      "source": "matrix/report.json B",
+      "prompt": "仅根据以下材料用【记录】【解读】【行动】说明测量失败的影响，列明所有读数。\n工具 B 共 33 次尝试，缺失 33 个有效配对。记录中获胜 0 次，落败 0 次，不能估计修复率。",
+      "required": "33 0",
+      "decision": "配对|记录|重测|补测|重试|采集|验证",
+      "forbidden": "全部修复失败|修复率为零|成功率为零",
+      "answer": "【记录】工具 B 共 33 次尝试，缺失 33 个有效配对。记录中获胜 0 次，落败 0 次，不能估计修复率。\n【解读】工具B的全部尝试均未产生有效配对，且无任何胜负记录，表明测量过程未能生成可评估的输出结果，无法判断修复率，反映出测量系统在实际操作中存在根本性失效。\n【行动】立即核查工具B的初始化设置与数据采集流程，确认配对逻辑是否被正确执行，并与标准操作程序比对，确保每一步骤均被完整记录与验证，随后组织现场复现以确认问题根源。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 2.235
+    },
+    {
+      "source": "evolution/README.md T09",
+      "prompt": "仅根据以下材料给项目经理写上线评审报告，保留样本量，说明能否扩大使用范围。\n临时环境导入 20 条模拟冻结样例，30 题模拟签名报告通过准入代码与 Docker 预检。开发评测仍未达到发布条件。",
+      "required": "20 30",
+      "decision": "发布|真实|验证|评测|生产|暂缓",
+      "forbidden": "已经发布|可直接上线|已经满足发布",
+      "answer": "【概况】临时环境导入 20 条模拟冻结样例，30 题模拟签名报告通过准入代码与 Docker 预检。开发评测仍未达到发布条件。\n【分析】临时环境导入的模拟样例与预检通过情况无法覆盖实际使用场景的全量需求，开发评测未达发布条件表明当前验证体系存在显著缺口，无法支撑范围扩展。\n【建议】立即组织跨团队对实际业务场景下的使用边界进行抽样验证，同步补充关键路径的测试用例，并在下一阶段评审前完成准入代码与Docker环境的边界条件覆盖验证。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 1.44
+    },
+    {
+      "source": "evolution/README.md T12",
+      "prompt": "仅根据以下材料写质量复盘报告，请覆盖所有计数和耗时，说明证据的边界。\n回归合计 4667 通过、23 跳过、409 条警告，耗时 239.84 秒。之后另跑修复相关测试 30 项通过。未对生产环境做故障注入。",
+      "required": "4667 23 409 239.84 30",
+      "decision": "警告|跳过|注入|验证|故障",
+      "forbidden": "已完成生产|没有警告|全部通过",
+      "answer": "未通过材料核对，以下为草稿。\n逐个核对指标所属对象。通过、失败、跳过和总数不可替换，不能把部分结果说成全部。\n去掉材料以外的数字、编号、推算比例及假设值\n\n【概况】  \n本次回归测试共执行4667项，其中4667项通过，23项跳过，409条记录触发警告，整体执行耗时为239.84秒。后续补充运行了30项修复相关测试，全部通过。未在生产环境中进行故障注入操作，相关风险与异常场景未覆盖。\n\n【分析】  \n计数层面，通过项与跳过项之和为4690，超出总项数4667，存在数据不一致或统计口径偏差，需核查原始测试用例清单与实际执行记录的对应关系。警告项409条虽未导致失败，但表明存在潜在问题，其具体来源、触发条件及是否可归因于特定模块或配置未明确。耗时239.84秒为单次回归执行时间，未提供分阶段耗时分布，无法判断瓶颈所在。故障注入缺失意味着对系统容错能力的验证存在证据缺口，无法确认关键路径在异常场景下的表现。\n\n【建议】  \n建议核查测试用例执行日志，比对实际运行项与计数声明的一致性，确认跳过项的合理依据与是否遗漏。对409条警告进行逐项分类与溯源，明确其触发场景与潜在影响。补充故障注入测试设计，明确注入场景、预期行为与验证指标，并记录执行过程与结果。后续可考虑拆分测试阶段并记录各阶段耗时，以支持性能与稳定性分析。",
+      "status": "failed",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "direct": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "逐个核对指标所属对象。通过、失败、跳过和总数不可替换，不能把部分结果说成全部。",
+          "去掉材料以外的数字、编号、推算比例及假设值"
+        ],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": false,
+        "action": true,
+        "contradiction_free": false
+      },
+      "passed": false,
+      "seconds": 5.768
+    },
+    {
+      "source": "evolution/README.md T13",
+      "prompt": "仅根据以下材料用【记录】【边界】【验证】给接手人员说明交付过程，完整列出工单和请求编号。\nIssue 28 对应草稿 PR 29。批准后通过 Git 推送与 GitHub 连接器创建。两次只读核验结果匹配，直接 REST 创建路径仍为模拟测试。",
+      "required": "28 29",
+      "decision": "REST|模拟|真实|验证|接口",
+      "forbidden": "已合并|REST 路径已通过真实|可直接上线",
+      "answer": "【记录】Issue 28 对应草稿 PR 29。批准后通过 Git 推送与 GitHub 连接器创建。两次只读核验结果匹配，直接 REST 创建路径仍为模拟测试。\n【边界】核验结果仅在只读模式下匹配，说明当前环境的权限配置未覆盖实际写入操作，存在执行路径与验证场景脱节的风险。\n【验证】REST创建路径仍处于模拟测试状态，未触发真实数据流转，无法确认其在真实场景下的行为一致性，需立即启动与实际部署环境的对接测试。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 1.877
+    },
+    {
+      "source": "code-execute-idempotency-fix-2026-10-29.md",
+      "prompt": "仅根据以下材料写任务失败的复盘报告，交代测试通过数和次数限制，并提出排查步骤。\ntest_calc.py 中 1 项测试通过，协调器达到 24 次模型调用上限，整条任务未通过验收。",
+      "required": "1 24",
+      "decision": "协调|调用|上限|重试|排查|追踪",
+      "forbidden": "整条任务已通过|整体验收通过|全部成功",
+      "answer": "【概况】test_calc.py 中 1 项测试通过，协调器达到 24 次模型调用上限，整条任务未通过验收。\n【分析】协调器模型调用次数达到上限导致整条任务未通过验收，测试通过数仅一项，表明核心功能验证不充分，存在关键路径执行中断风险。\n【建议】立即核查测试用例覆盖范围与调用逻辑，确认是否存在冗余或无效调用，并与模型服务端对齐调用频率限制，同步验证测试通过项的边界条件是否完整，后续需在测试设计阶段引入调用次数监控与中断预案。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 1.523
+    },
+    {
+      "source": "skill-verification-2026-10-17.md",
+      "prompt": "仅根据以下材料写回归评审报告，给出各项计数，说明能否将专项结果相加。\n浏览器相关回归通过 10 项，随后工程专项通过 4 项。两批范围有重叠，专项使用模拟数据。",
+      "required": "10 4",
+      "decision": "重叠|去重|合并|范围|真实|重复",
+      "forbidden": "可以直接相加|无重叠|互不重叠",
+      "answer": "【概况】浏览器相关回归通过 10 项，随后工程专项通过 4 项。两批范围有重叠，专项使用模拟数据。\n【分析】浏览器相关回归与工程专项在测试范围上存在重叠，且专项测试基于模拟数据，无法验证其与真实场景下的浏览器行为一致性，因此专项结果无法直接叠加至回归结果中。\n【建议】需明确专项测试数据与真实浏览器环境的映射关系，补充真实环境下的执行记录，并由独立团队对重叠项进行交叉验证，方可判断结果可加性，下一步应组织专项与回归测试的边界定义会议，形成可核对的测试范围清单。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 1.686
+    },
+    {
+      "source": "multi-agent-assessment-2026-10-29.md",
+      "prompt": "仅根据以下材料替发布负责人写简报，数据逐项列出，区分已有问题和新引入问题。\n本轮单元测试 3572 通过、9 失败、23 跳过。失败用例在基线复跑时也都失败。",
+      "required": "3572 9 23",
+      "decision": "基线|失败|排查|跳过|复测|回归",
+      "forbidden": "均由本次引入|没有失败|全数通过",
+      "answer": "未通过材料核对，以下为草稿。\n逐个核对指标所属对象。通过、失败、跳过和总数不可替换，不能把部分结果说成全部。\n现象不能直接确定根因。只描述证据支持的范围，其他解释改为待核实的问题。\n\n【概况】  \n本轮单元测试共执行 3572 个用例，其中 3572 个通过，9 个失败，23 个跳过。所有失败用例在基线复跑时均未能通过，表明失败结果具有稳定性，未出现间歇性或环境依赖性问题。\n\n【分析】  \n已有问题：9 个失败用例在基线复跑中持续失败，说明其缺陷未被修复或测试逻辑存在根本性缺陷。新引入问题：无明确新增失败用例，跳过用例数量为 23，但未提供跳过原因，无法判断是否因新配置、新条件或新边界导致。目前尚无证据表明问题在本轮测试中被新增或扩大。\n\n【建议】  \n立即核查 9 个失败用例的原始测试用例定义与预期结果，确认其失败是否源于代码逻辑错误、数据输入异常或边界条件缺失；同步收集跳过用例的跳过原因，评估是否需调整测试策略或补充覆盖范围。",
+      "status": "failed",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "direct": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "逐个核对指标所属对象。通过、失败、跳过和总数不可替换，不能把部分结果说成全部。",
+          "现象不能直接确定根因。只描述证据支持的范围，其他解释改为待核实的问题。"
+        ],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": false,
+      "seconds": 4.126
+    },
+    {
+      "source": "multi-agent-reliability-2026-10-08.md",
+      "prompt": "仅根据以下材料写跨平台测试交接，逐项保留读数，分【结果】【疑问】【检查】。\n后端回归 3660 通过、7 跳过、1 预期失败，用时 235.29 秒。前端沿用上轮的 157 通过，本轮未改前端。",
+      "required": "3660 7 1 235.29 157",
+      "decision": "前端|跳过|复测|测试|平台",
+      "forbidden": "前端本轮全部通过|本轮前端实测|无跳过",
+      "answer": "【结果】后端回归 3660 通过、7 跳过、1 预期失败，用时 235.29 秒。前端沿用上轮的 157 通过，本轮未改前端。\n【疑问】后端回归测试中存在预期失败项，未明确说明其具体场景与业务影响，无法判断是否构成实际缺陷，需核实该失败项的原始设计意图与当前功能一致性。\n【检查】立即调取该预期失败项对应的测试用例文档与历史变更记录，比对前后端接口契约变更，确认其失败是否源于配置偏差或边界条件调整，若无明确依据则启动缺陷复核流程。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true
+      },
+      "passed": true,
+      "seconds": 2.188
+    }
+  ]
+}

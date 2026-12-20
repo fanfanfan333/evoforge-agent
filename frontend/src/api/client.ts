@@ -686,6 +686,7 @@ export type RunLLM = {
     review?: {
       prior_tasks: number
       strategies: Record<string, boolean>
+      safeguards?: Record<string, [number, number]>
       transfer?: { applied?: boolean; selected?: string[]; support?: Record<string, [number, number]> }
     }
   }

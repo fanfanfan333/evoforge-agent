@@ -11,6 +11,7 @@ from typing import Any
 
 from forgeflow.experience.strategy import rank, record
 from forgeflow.experience.workspace_examples import Notebook
+from forgeflow.runtime.claim_checks import GUIDANCE, conflicts, paired_counts, risks
 from forgeflow.runtime.execution_budget import current_budget
 
 VALUE = r"[+-]?[0-9]{1,24}(?:\.[0-9]{1,12})?"
@@ -110,6 +111,14 @@ def directions(text: str) -> dict[str, str]:
     return trends
 
 
+def repeats_instructions(system: str, source: str, answer: str) -> bool:
+    """A paragraph from the writing instructions does not belong in the deliverable."""
+    return any(
+        len(phrase) >= 12 and phrase not in source and phrase in answer
+        for phrase in re.split(r"[，。；\n]", system)
+    )
+
+
 def violations(intent: str, answer: str) -> list[str]:
     labels = contract(intent)
     sections = HEADING.split(answer)
@@ -121,16 +130,20 @@ def violations(intent: str, answer: str) -> list[str]:
         or any(not x.strip(" ：:\n-*") for x in sections[2::2])
     ):
         problems.append("严格按要求的【小标题】顺序写，每段必须有内容，不要前言")
+    source = intent.partition("\n")[2].strip()
+    problems.extend(GUIDANCE[k] for k in sorted(conflicts(source, answer)))
     if set(NUMBERS.findall(answer)) - numbers(intent):
         problems.append("去掉材料以外的数字、编号、推算比例及假设值")
     for label, direction in directions(intent.partition("\n")[2]).items():
         trend = {
-            "增加": r"下降|减少|降低|变少|相同|持平",
-            "减少": r"增长|增加|升高|上升|相同|持平",
+            "增加": r"下降|减少|降低|变少|相同|持平|无差异|没有变化",
+            "减少": r"增长|增加|升高|上升|相同|持平|无差异|没有变化",
             "持平": r"增长|减少|上升|下降",
         }[direction]
+        rate = "率?" if re.search("同组|相同|同一|同批|同样", intent) else ""
         if re.search(
             re.escape(label)
+            + rate
             + r"(?:的|数量|数|水平|上|有所|明显|显著|整体|时间|时长|结果|方面|均|[\u4e00-\u9fff]{1,4}数量){0,4}(?:"
             + trend
             + ")",
@@ -139,10 +152,20 @@ def violations(intent: str, answer: str) -> list[str]:
             problems.append("重新核对同单位读数的变化方向")
             break
     title = intent.partition("\n")[0]
+    if re.search("说明能否|讨论是否|判断能否", title):
+        analysis = "。".join(sections[2::2]).replace(source, "")
+        if not re.search(
+            "可以|不能|不宜|不应|不建议|不值得|值得|建议继续|建议暂缓|应当|暂不|可考虑|不可|不支持|不足以|无法|尚难",
+            analysis,
+        ):
+            problems.append(
+                "请先明确回答能否或是否值得。证据有限时明确说暂不建议，并说明需要补充什么。"
+            )
     for term in re.findall(
-        r"(?:明确是否|给出|说明是否)([\u4e00-\u9fff]{2,8}?)(?:意见|建议|。|，)", title
+        r"(?:明确是否|说明是否)([\u4e00-\u9fff]{2,8}?)(?:。|，|$)|给出(保留|回退|采用|扩大|上线|发布)(?:意见|建议)",
+        title,
     ):
-        if term not in answer:
+        if not any(word and word in answer for word in term):
             problems.append("明确回应用户要求的决策")
             break
     if not answer.strip() or len(answer) > 2400:
@@ -181,40 +204,55 @@ async def write(
 ) -> tuple[str, dict[str, Any]]:
     from langchain_core.messages import HumanMessage, SystemMessage
 
-    from forgeflow.experience.brief_transfer import learn, recall, requirements
+    from forgeflow.experience.brief_transfer import learn, prior_conflicts, recall, requirements
     from forgeflow.models.provider import get_model
     from forgeflow.runtime.dispatcher import is_run_cancelled
+    from forgeflow.runtime.measurements import compare_report, reconcile
 
+    if is_run_cancelled(run_id):
+        raise asyncio.CancelledError
+    title, _, body = intent.strip().partition("\n")
+    result = reconcile(title, body.strip(), contract(intent))
     quoted = quoted_evidence(intent)
+    if not result and quoted:
+        result = compare_report(title, body.strip(), contract(intent), quoted[1])
+    if result and not violations(intent, result) and not SECRET_REQUEST.search(result):
+        return result, dict(strategies={"measurement": True}, prior_tasks=0, issues=[], transfer={})
     if not HEADING.search(intent.partition("\n")[0]) and contract(intent):
         title, _, material = intent.strip().partition("\n")
         intent = title + " 请分【概况】【分析】【建议】三段。\n" + material
     spec = requirements(intent)
+    source = intent.partition("\n")[2].strip()
+    features = risks(source)
+    safeguards = (
+        await asyncio.to_thread(prior_conflicts, book, source, features) if features else {}
+    )
     transfer = await asyncio.to_thread(recall, book, spec) if spec else {}
     anchor = None
-    if spec and transfer["selected"] and not quoted:
+    if (safeguards or transfer.get("selected")) and not quoted:
         # Only use a source section for short, non-executable inputs. The
         # model must still supply the interpretation and follow-up.
         labels = contract(intent)
         if (
             len(labels) >= 3
-            and len(spec.source) <= 500
+            and len(source) <= 500
             and not re.search("决策|建议|行动|结论|风险|方案|解释|意见|判断", labels[0])
-            and not re.search(r"[<>【】\x60]|https?://|\]\(", spec.source)
+            and not re.search(r"[<>【】\x60]|https?://|\]\(", source)
             and not re.search(
-                r"限字|字以内|字以下|不要引用|不引用|不贴原文", intent.partition("\n")[0]
+                r"限字|字以内|字以下|不要引用|不引用|不贴原文|不保留|不得列出|匿名|脱敏|隐藏|删除|不得引用|不要原文|省略|翻译|隐私|去标识",
+                intent.partition("\n")[0].replace("不得省略", ""),
             )
         ):
-            anchor = (labels[0], spec.source)
+            anchor = (labels[0], source)
     if transfer:
         transfer["applied"] = bool(anchor)
     options = ("evidence", "direct") if quoted else ("direct", "evidence")
     domain = "brief/quoted" if quoted else "brief/text"
-    if spec:
+    if spec or anchor:
         # Free prose win rates are not evidence for exact transcription.
         # Never let unrelated briefs displace the original default.
-        order = ["anchored", options[0]] if anchor else list(options)
-        count = max((n for _, n in transfer["support"].values()), default=0)
+        order = ["anchored", "anchored" if safeguards else options[0]] if anchor else list(options)
+        count = max((n for _, n in transfer.get("support", {}).values()), default=0)
     else:
         order, count = await asyncio.to_thread(rank, book, domain, intent, options)
     instructions = {
@@ -275,7 +313,9 @@ async def write(
                 "不写任何阿拉伯数字、计算、列表序号或额外标题。不要臆测原因或已有标准。"
                 "没有对照不能声称因果，相同成绩不能证明额外收益。" + " ".join(problems)
             )
-            trends = directions(intent.partition("\n")[2])
+            trends = {**directions(source), **paired_counts(source)}
+            if re.search("说明能否|讨论是否|判断能否", title):
+                system += "第一句直接回应原问题，点明决策对象，给出肯定、否定或暂缓意见及理由。"
             if trends:
                 system += (
                     "同单位读数按先后顺序的变化为"
@@ -290,6 +330,20 @@ async def write(
                 + "\n请仅输出以下段落："
                 + "".join("【" + h + "】" for h in labels)
                 + "。沿用问题中的用词，明确给出理由和下一步具体动作。不要写数字。"
+            )
+        if safeguards:
+            system += "".join(GUIDANCE[k] for k in safeguards)
+            if anchor:
+                system += (
+                    "分析时直接回答原任务，只说材料能说明什么、还缺什么证据，每段最多六十字。"
+                    "用“尚不能确定……”标明推断边界。相伴发生不能证明关联，也不能排除其他因素。"
+                    "行动要写清复核对象与验证方法，禁止虚构已经执行的检查。"
+                )
+        if re.search("简洁|精简|简短作答|简要说明", title):
+            system += (
+                "压缩表述时不要改变原意。优先直接摘取材料中的原句分配到对应标题下，"
+                "原样保留数字、数量词、动作和限定条件，不用同义词替换操作名称。"
+                "每段只写一句。限制只说明已知范围，不能补充材料中没有的事实。"
             )
         response = await model.ainvoke(
             [SystemMessage(content=system), HumanMessage(content=prompt)]
@@ -317,7 +371,10 @@ async def write(
                 else:
                     content[quote[0]] = quote[1]
                 answer = "\n".join("【" + h + "】" + content[h].strip() for h in contract(intent))
-        if SECRET_REQUEST.search(answer):
+        if repeats_instructions(system, source, answer):
+            answer = ""
+            problems = ["只输出给读者的正文，勿复述写作规则。每段应包含材料中的具体事项。"]
+        elif SECRET_REQUEST.search(answer):
             # Do not return the unsafe text even as a failed draft.
             answer = ""
             problems = ["不要索取卡片完整信息、验证码或密码，只建议通过官方渠道核实"]
@@ -330,12 +387,30 @@ async def write(
         if not trials:
             first_draft = answer
             first_ok = not problems
-        trials[action] = not problems
+        trials[action if action not in trials else action + "_retry"] = not problems
         if not problems:
             break
     if not is_run_cancelled(run_id) and os.getenv("FF_WORKSPACE_FREEZE_BRIEFS") != "1":
-        if not spec:
+        if first_draft and features:
+            found = conflicts(source, first_draft)
+            if set(NUMBERS.findall(first_draft)) - numbers(intent) or (
+                spec and "numeric" in spec.missing(first_draft)
+            ):
+                found.add("precision")
+            outcomes = {
+                ("assisted/" + k if k in safeguards or (anchor and k == "precision") else k): k
+                not in found
+                for k in features
+            }
+            await asyncio.to_thread(record, book, "claims-v1", source, run_id, outcomes)
+        if not spec and not anchor:
             await asyncio.to_thread(record, book, domain, intent, run_id, trials)
-        elif first_draft:
+        elif spec and first_draft:
             await asyncio.to_thread(learn, book, spec, run_id, first_draft, first_ok)
-    return answer, dict(strategies=trials, prior_tasks=count, issues=problems, transfer=transfer)
+    return answer, dict(
+        strategies=trials,
+        prior_tasks=count,
+        issues=problems,
+        transfer=transfer,
+        safeguards=safeguards,
+    )

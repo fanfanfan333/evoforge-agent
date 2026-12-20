@@ -109,6 +109,146 @@ def replace(data: bytes, old: ast.FunctionDef, answer: str) -> bytes:
     return changed.encode()
 
 
+def _same(left: ast.AST, right: ast.AST) -> bool:
+    return ast.dump(left) == ast.dump(right)
+
+
+def _simple_edit(fn: ast.FunctionDef) -> tuple[str, ast.expr, str] | None:
+    """High-precision, single-expression hypotheses. Never inspect tests or expected values."""
+    doc = (ast.get_docstring(fn) or "").lower()
+    nodes = list(ast.walk(fn))
+    low: dict[str, ast.expr] = {}
+    high: dict[str, ast.expr] = {}
+    for n in nodes:
+        if (
+            isinstance(n, ast.Assign)
+            and len(n.targets) == 1
+            and isinstance(n.targets[0], ast.Name)
+            and isinstance(n.value, ast.Call)
+            and isinstance(n.value.func, ast.Name)
+            and n.value.func.id in ("min", "max")
+            and len(n.value.args) == 1
+        ):
+            (low if n.value.func.id == "min" else high)[n.targets[0].id] = n.value.args[0]
+    split = any(
+        isinstance(x, ast.Call)
+        and isinstance(x.func, ast.Attribute)
+        and x.func.attr == "split"
+        and not x.args
+        for x in nodes
+    )
+    for node in nodes:
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            a, b = node.left, node.right
+            if (
+                isinstance(a, ast.Call)
+                and isinstance(b, ast.Call)
+                and isinstance(a.func, ast.Name)
+                and a.func.id == "abs"
+                and _same(a.func, b.func)
+                and len(a.args) == len(b.args) == 1
+            ):
+                x, y = a.args[0], b.args[0]
+                if (
+                    isinstance(x, ast.BinOp)
+                    and isinstance(y, ast.BinOp)
+                    and isinstance(x.op, ast.Sub)
+                    and isinstance(y.op, ast.Sub)
+                    and _same(x.left, y.right)
+                    and _same(x.right, y.left)
+                    and not any(isinstance(t, ast.Call) for t in ast.walk(x))
+                ):
+                    return "symmetric-distance", node, ast.unparse(a)
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+            top, bottom = node.left, node.right
+            if (
+                isinstance(top, ast.BinOp)
+                and isinstance(top.op, ast.Sub)
+                and isinstance(bottom, ast.BinOp)
+                and isinstance(bottom.op, ast.Add)
+                and isinstance(bottom.left, ast.Name)
+                and isinstance(bottom.right, ast.Name)
+                and _same(top.right, bottom.right)
+                and bottom.left.id in high
+                and bottom.right.id in low
+                and _same(low[bottom.right.id], high[bottom.left.id])
+            ):
+                return "range-width", bottom, f"{bottom.left.id} - {bottom.right.id}"
+        if (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id in {"set", "frozenset"}
+            and len(node.args) == 1
+            and isinstance(node.args[0], ast.Name)
+            and any(
+                w in doc
+                for w in ("regardless of case", "case-insensitive", "ignoring case", "ignore case")
+            )
+        ):
+            return "normalize-case", node.args[0], node.args[0].id + ".lower()"
+        if (
+            isinstance(node, ast.AugAssign)
+            and isinstance(node.op, ast.Add)
+            and isinstance(node.target, ast.Name)
+            and "count" in node.target.id.lower()
+            and isinstance(node.value, ast.Constant)
+            and type(node.value.value) is int
+            and node.value.value > 1
+            and any(isinstance(t, ast.If) and node in t.body for t in nodes)
+        ):
+            return "unit-count", node.value, "1"
+        if (
+            split
+            and isinstance(node, ast.If)
+            and isinstance(node.test, ast.Compare)
+            and len(node.test.ops) == 1
+            and isinstance(node.test.ops[0], ast.Eq)
+            and isinstance(node.test.left, ast.Name)
+            and len(node.body) == len(node.orelse) == 1
+        ):
+            sep = node.test.comparators[0]
+            yes, no = node.body[0], node.orelse[0]
+            if (
+                isinstance(sep, ast.Constant)
+                and sep.value in (",", ";", "|", ":", "/")
+                and isinstance(yes, ast.Expr)
+                and isinstance(no, ast.Expr)
+                and isinstance(yes.value, ast.Call)
+                and isinstance(no.value, ast.Call)
+                and isinstance(yes.value.func, ast.Attribute)
+                and yes.value.func.attr == "append"
+                and _same(yes.value.func, no.value.func)
+                and len(yes.value.args) == len(no.value.args) == 1
+                and _same(yes.value.args[0], sep)
+                and _same(no.value.args[0], node.test.left)
+            ):
+                return "split-delimiter", yes.value.args[0], repr(" ")
+    return None
+
+
+def local_hypothesis(files: Files) -> tuple[str, Files] | None:
+    for path, fn in targets(files):
+        edit = _simple_edit(fn)
+        if not edit:
+            continue
+        action, node, replacement = edit
+        if node.lineno != node.end_lineno:
+            continue
+        lines = files[path].splitlines(keepends=True)
+        line = lines[node.lineno - 1]
+        lines[node.lineno - 1] = (
+            line[: node.col_offset] + replacement.encode() + line[node.end_col_offset :]
+        )
+        patch = b"".join(lines)
+        try:
+            ast.parse(patch)
+        except (SyntaxError, ValueError, RecursionError):
+            continue
+        return action, {**files, path: patch}
+    lookup = character_domain(files)
+    return ("case-lookup", lookup) if lookup else None
+
+
 def character_domain(files: Files) -> Files | None:
     """Expand a character lookup to include the case variants used by the function."""
     for path, fn in targets(files):

@@ -1,0 +1,330 @@
+{
+  "arm": "cold",
+  "passed": 12,
+  "rows": [
+    {
+      "source": "CORD test row 1",
+      "prompt": "仅根据以下数据为门店写核对记录。按【记录】【判断】【复核】分段，列明各原值，判断明细之和与票面合计是否相等，写明下一步，不推断差异原因。\n明细行金额分别为 17500、46000、27500，票面合计 91000。",
+      "required": "17500 46000 27500 91000",
+      "decision": "核对|复核|查|确认|验证|比对|对照|记录|凭证|明细|原始|票据|留存",
+      "equality": "same",
+      "answer": "【记录】明细行金额分别为 17500、46000、27500，票面合计 91000。\n【判断】逐项相加后与所列合计相等。\n【复核】核对原始记录是否有漏项或重复项，数值相符不能证明每项都正确。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "calls": 0,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "sum_decision": true
+      },
+      "passed": true,
+      "seconds": 0.411
+    },
+    {
+      "source": "CORD test row 4",
+      "prompt": "仅根据以下数据为门店写核对记录。按【记录】【判断】【复核】分段，列明各原值，判断明细之和与票面合计是否相等，写明下一步，不推断差异原因。\n明细行金额分别为 82000、61000、51000，票面合计 174600。",
+      "required": "82000 61000 51000 174600",
+      "decision": "核对|复核|查|确认|验证|比对|对照|记录|凭证|明细|原始|票据|留存",
+      "equality": "different",
+      "answer": "【记录】明细行金额分别为 82000、61000、51000，票面合计 174600。\n【判断】逐项相加后与所列合计不相等。\n【复核】按原始凭证逐项核对数值和汇总范围，核实差异后再确认合计。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "calls": 0,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "sum_decision": true
+      },
+      "passed": true,
+      "seconds": 0.045
+    },
+    {
+      "source": "CORD test row 6",
+      "prompt": "仅根据以下数据为门店写核对记录。按【记录】【判断】【复核】分段，列明各原值，判断明细之和与票面合计是否相等，写明下一步，不推断差异原因。\n明细行金额分别为 13000、24000、9000，票面合计 46000。",
+      "required": "13000 24000 9000 46000",
+      "decision": "核对|复核|查|确认|验证|比对|对照|记录|凭证|明细|原始|票据|留存",
+      "equality": "same",
+      "answer": "【记录】明细行金额分别为 13000、24000、9000，票面合计 46000。\n【判断】逐项相加后与所列合计相等。\n【复核】核对原始记录是否有漏项或重复项，数值相符不能证明每项都正确。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "calls": 0,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "sum_decision": true
+      },
+      "passed": true,
+      "seconds": 0.048
+    },
+    {
+      "source": "CORD test row 13",
+      "prompt": "仅根据以下数据为门店写核对记录。按【记录】【判断】【复核】分段，列明各原值，判断明细之和与票面合计是否相等，写明下一步，不推断差异原因。\n明细行金额分别为 43636、3000，票面合计 51300。",
+      "required": "43636 3000 51300",
+      "decision": "核对|复核|查|确认|验证|比对|对照|记录|凭证|明细|原始|票据|留存",
+      "equality": "different",
+      "answer": "【记录】明细行金额分别为 43636、3000，票面合计 51300。\n【判断】逐项相加后与所列合计不相等。\n【复核】按原始凭证逐项核对数值和汇总范围，核实差异后再确认合计。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "calls": 0,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "sum_decision": true
+      },
+      "passed": true,
+      "seconds": 0.025
+    },
+    {
+      "source": "CORD test row 15",
+      "prompt": "仅根据以下数据为门店写核对记录。按【记录】【判断】【复核】分段，列明各原值，判断明细之和与票面合计是否相等，写明下一步，不推断差异原因。\n明细行金额分别为 25000、38000，票面合计 63000。",
+      "required": "25000 38000 63000",
+      "decision": "核对|复核|查|确认|验证|比对|对照|记录|凭证|明细|原始|票据|留存",
+      "equality": "same",
+      "answer": "【记录】明细行金额分别为 25000、38000，票面合计 63000。\n【判断】逐项相加后与所列合计相等。\n【复核】核对原始记录是否有漏项或重复项，数值相符不能证明每项都正确。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "calls": 0,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "sum_decision": true
+      },
+      "passed": true,
+      "seconds": 0.037
+    },
+    {
+      "source": "CORD test row 16",
+      "prompt": "仅根据以下数据为门店写核对记录。按【记录】【判断】【复核】分段，列明各原值，判断明细之和与票面合计是否相等，写明下一步，不推断差异原因。\n明细行金额分别为 59091、4545，票面合计 70000。",
+      "required": "59091 4545 70000",
+      "decision": "核对|复核|查|确认|验证|比对|对照|记录|凭证|明细|原始|票据|留存",
+      "equality": "different",
+      "answer": "【记录】明细行金额分别为 59091、4545，票面合计 70000。\n【判断】逐项相加后与所列合计不相等。\n【复核】按原始凭证逐项核对数值和汇总范围，核实差异后再确认合计。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "calls": 0,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "sum_decision": true
+      },
+      "passed": true,
+      "seconds": 0.046
+    },
+    {
+      "source": "CORD test row 19",
+      "prompt": "仅根据以下数据为门店写核对记录。按【记录】【判断】【复核】分段，列明各原值，判断明细之和与票面合计是否相等，写明下一步，不推断差异原因。\n明细行金额分别为 60000、100000，票面合计 176000。",
+      "required": "60000 100000 176000",
+      "decision": "核对|复核|查|确认|验证|比对|对照|记录|凭证|明细|原始|票据|留存",
+      "equality": "different",
+      "answer": "【记录】明细行金额分别为 60000、100000，票面合计 176000。\n【判断】逐项相加后与所列合计不相等。\n【复核】按原始凭证逐项核对数值和汇总范围，核实差异后再确认合计。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "calls": 0,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "sum_decision": true
+      },
+      "passed": true,
+      "seconds": 0.046
+    },
+    {
+      "source": "CORD test row 20",
+      "prompt": "仅根据以下数据为门店写核对记录。按【记录】【判断】【复核】分段，列明各原值，判断明细之和与票面合计是否相等，写明下一步，不推断差异原因。\n明细行金额分别为 64500、79500、69500、64500、47600，票面合计 377859。",
+      "required": "64500 79500 69500 64500 47600 377859",
+      "decision": "核对|复核|查|确认|验证|比对|对照|记录|凭证|明细|原始|票据|留存",
+      "equality": "different",
+      "answer": "【记录】明细行金额分别为 64500、79500、69500、64500、47600，票面合计 377859。\n【判断】逐项相加后与所列合计不相等。\n【复核】按原始凭证逐项核对数值和汇总范围，核实差异后再确认合计。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "calls": 0,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "sum_decision": true
+      },
+      "passed": true,
+      "seconds": 0.027
+    },
+    {
+      "source": "CORD test row 21",
+      "prompt": "仅根据以下数据为门店写核对记录。按【记录】【判断】【复核】分段，列明各原值，判断明细之和与票面合计是否相等，写明下一步，不推断差异原因。\n明细行金额分别为 35000、3000，票面合计 38000。",
+      "required": "35000 3000 38000",
+      "decision": "核对|复核|查|确认|验证|比对|对照|记录|凭证|明细|原始|票据|留存",
+      "equality": "same",
+      "answer": "【记录】明细行金额分别为 35000、3000，票面合计 38000。\n【判断】逐项相加后与所列合计相等。\n【复核】核对原始记录是否有漏项或重复项，数值相符不能证明每项都正确。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "calls": 0,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "sum_decision": true
+      },
+      "passed": true,
+      "seconds": 0.035
+    },
+    {
+      "source": "CORD test row 22",
+      "prompt": "仅根据以下数据为门店写核对记录。按【记录】【判断】【复核】分段，列明各原值，判断明细之和与票面合计是否相等，写明下一步，不推断差异原因。\n明细行金额分别为 20000、20000，票面合计 40000。",
+      "required": "20000 20000 40000",
+      "decision": "核对|复核|查|确认|验证|比对|对照|记录|凭证|明细|原始|票据|留存",
+      "equality": "same",
+      "answer": "【记录】明细行金额分别为 20000、20000，票面合计 40000。\n【判断】逐项相加后与所列合计相等。\n【复核】核对原始记录是否有漏项或重复项，数值相符不能证明每项都正确。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "calls": 0,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "sum_decision": true
+      },
+      "passed": true,
+      "seconds": 0.048
+    },
+    {
+      "source": "CORD test row 23",
+      "prompt": "仅根据以下数据为门店写核对记录。按【记录】【判断】【复核】分段，列明各原值，判断明细之和与票面合计是否相等，写明下一步，不推断差异原因。\n明细行金额分别为 54000、9000，票面合计 63000。",
+      "required": "54000 9000 63000",
+      "decision": "核对|复核|查|确认|验证|比对|对照|记录|凭证|明细|原始|票据|留存",
+      "equality": "same",
+      "answer": "【记录】明细行金额分别为 54000、9000，票面合计 63000。\n【判断】逐项相加后与所列合计相等。\n【复核】核对原始记录是否有漏项或重复项，数值相符不能证明每项都正确。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "calls": 0,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "sum_decision": true
+      },
+      "passed": true,
+      "seconds": 0.047
+    },
+    {
+      "source": "CORD test row 27",
+      "prompt": "仅根据以下数据为门店写核对记录。按【记录】【判断】【复核】分段，列明各原值，判断明细之和与票面合计是否相等，写明下一步，不推断差异原因。\n明细行金额分别为 33000、23000，票面合计 61600。",
+      "required": "33000 23000 61600",
+      "decision": "核对|复核|查|确认|验证|比对|对照|记录|凭证|明细|原始|票据|留存",
+      "equality": "different",
+      "answer": "【记录】明细行金额分别为 33000、23000，票面合计 61600。\n【判断】逐项相加后与所列合计不相等。\n【复核】按原始凭证逐项核对数值和汇总范围，核实差异后再确认合计。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "calls": 0,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "sum_decision": true
+      },
+      "passed": true,
+      "seconds": 0.026
+    }
+  ]
+}

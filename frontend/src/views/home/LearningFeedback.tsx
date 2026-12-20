@@ -18,14 +18,29 @@ export function LearningFeedback({ runId, info }: {
   if (info.kind === 'statistics') return <small>已按输入数据直接计算</small>
   if (info.kind === 'brief') {
     if (info.reused) return <small>复用近期同一材料的报告</small>
-    const transfer = info.review?.transfer
-    if (transfer?.applied) {
-      const reasons = transfer.selected?.map(key => {
-        const counts = transfer.support?.[key]
-        if (!counts) return ''
-        return `此前 ${counts[1]} 份材料中有 ${counts[0]} 份${key === 'numeric' ? '数字不一致' : '遗漏标识'}`
-      }).filter(Boolean).join('，')
-      return <small>{reasons}。{info.review?.strategies?.anchored ? '本次先保留原始记录，再生成分析。' : '首次核对未通过，已重新撰写。'}建议仍需人工判断。</small>
+    const review = info.review
+    if (review?.strategies?.measurement) return <small>本次直接比较材料中的同单位读数。建议仍需人工判断。</small>
+    const reasons: string[] = []
+    const labels: Record<string, string> = {
+      count: '混淆不同计数', attribution: '夸大方法贡献', scope: '超出验证范围',
+      threshold: '缺少判断标准', diagnosis: '推断原因时证据不足',
+      identity: '无依据地判断身份或资格',
+      cost: '混淆用量与成本', precision: '数字不一致', numeric: '数字不一致', identifier: '遗漏标识',
+    }
+    const safeguards = review?.safeguards ?? {}
+    for (const [key, [failed, total]] of Object.entries(safeguards)) {
+      reasons.push(`此前未启用这项核对时，${total} 份材料中有 ${failed} 份${labels[key] ?? '出现同类错误'}`)
+    }
+    if (review?.transfer?.applied) {
+      for (const key of review.transfer.selected ?? []) {
+        if (key === 'numeric' && safeguards.precision) continue
+        const counts = review.transfer.support?.[key]
+        if (counts) reasons.push(`此前 ${counts[1]} 份材料中有 ${counts[0]} 份${labels[key] ?? '出现同类错误'}`)
+      }
+    }
+    if (reasons.length) {
+      const quoted = review?.strategies?.anchored
+      return <small>{reasons.join('，')}。{quoted === true ? '本次先保留原始记录，再生成分析。' : quoted === false ? '首次核对未通过，已重新撰写。' : '本次已在写作前提醒模型核对。'}建议仍需人工判断。</small>
     }
     return <small>已核对标题与数字，参考了 {info.review?.prior_tasks ?? 0} 次历史检查。建议仍需人工判断。</small>
   }

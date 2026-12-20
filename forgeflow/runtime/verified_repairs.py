@@ -6,7 +6,7 @@ import json
 from typing import Any
 
 from forgeflow.experience.edit_search import History, candidates, optional_import
-from forgeflow.runtime.function_repair import Suggest, character_domain, propose
+from forgeflow.runtime.function_repair import Suggest, local_hypothesis, propose
 from forgeflow.runtime.migration import Check, Files, Probe, Propose, Result, fingerprint, solve
 from forgeflow.skills.import_migration import Library
 
@@ -93,10 +93,12 @@ def recover(
                 for e in errors.values()
             )
         ):
-            lookup = character_domain(current)
-            for strategy in ("case-lookup", *order) if lookup else order:
-                if strategy == "case-lookup":
-                    changed_tree = lookup
+            lookup = local_hypothesis(current)
+            changed_tree: Files | None
+            for strategy in (lookup[0], *order) if lookup else order:
+                local = lookup is not None and strategy == lookup[0]
+                if local and lookup:
+                    changed_tree = lookup[1]
                 else:
                     changed_tree, cost = propose(current, errors, strategy, suggest)
                     if not cost:
@@ -115,7 +117,7 @@ def recover(
                 )
                 trace.append(
                     dict(
-                        origin="search" if strategy == "case-lookup" else "function",
+                        origin="search" if local else "function",
                         action=strategy,
                         candidate=fingerprint(changed_tree),
                         outcome=outcome,

@@ -284,14 +284,19 @@ async def _application_lifespan(app: FastAPI):
     except Exception as exc:  # noqa: BLE001 — housekeeping must never block startup
         logger.warning("workspace startup reconciliation skipped: %s", exc)
 
-    logger.info("EvoForge Agent API ready")
     import asyncio
 
     from forgeflow.context.viking_sync import worker as viking_worker
+    from forgeflow.evaluation.workspace_checks import start_checks, stop_checks
 
+    await asyncio.to_thread(start_checks)
+    logger.info("EvoForge Agent API ready")
     viking_task = asyncio.create_task(viking_worker()) if settings.openviking_sync_enabled else None
     mcp_discovery_task = asyncio.create_task(maintain_discovery())
-    yield
+    try:
+        yield
+    finally:
+        await asyncio.to_thread(stop_checks)
 
     mcp_discovery_task.cancel()
     await asyncio.gather(mcp_discovery_task, return_exceptions=True)

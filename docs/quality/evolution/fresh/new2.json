@@ -1,0 +1,494 @@
+{
+  "first": true,
+  "mode": "mixed",
+  "clients": 8,
+  "total": 18,
+  "ok": 18,
+  "seconds": 1.119,
+  "requests_s": 16.0851,
+  "verified_s": 16.0851,
+  "median_ms": 440.55,
+  "p95_ms": 789.98,
+  "rows": [
+    {
+      "kind": "brief",
+      "prompt": "给产品负责人写一份上线评估，说明两个样本量和答对数，指出优先复查的业务。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n工单分类 60 条答对 41 条。小票识别 60 条答对 60 条。",
+      "expected": "41 60 工单 小票",
+      "action": "复查|抽查|检查|核查|排查|优先",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】同等样本量下，工单分类的答对数低于小票识别，应优先复查工单分类。\n【依据】工单分类 60 条答对 41 条。小票识别 60 条答对 60 条。\n【风险】样本构成和错误代价未知，不能仅按本次成绩判断能否上线。\n【建议】逐条核对工单分类未达标的记录，按错误类型补充新样本后再评估上线条件。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "reused": false,
+      "calls": 0,
+      "ms": 440.88
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n693 459 524",
+      "expected": "1676",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "1676",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 440.22
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-16",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "hep-16 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -7,5 +7,5 @@\n     >>> count_distinct_characters('Jerry')\n     4\n     \"\"\"\n-    return len(set(string))\n+    return len(set(string.lower()))\n \n\n```\n\n尝试顺序：尝试局部修复",
+      "report": {
+        "source": "37fa0e5db004947b7b3fb041343bbef59c0d487b3aa4247d9a43b8b4817e0f91",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "normalize-case",
+            "candidate": "f7a734fbbb0efb866c63b5f1ff17cd1c7697c89a59c7273138476be75599063b",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "f7a734fbbb0efb866c63b5f1ff17cd1c7697c89a59c7273138476be75599063b",
+        "learned_edits": 0,
+        "strategies": {
+          "normalize-case": true
+        },
+        "parallel_candidate": true,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 789.98
+    },
+    {
+      "kind": "brief",
+      "prompt": "为维护者写修复方案评审，列出两个结果和新增通过数，明确是否扩大测试。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n同样的 60 个缺陷，原搜索通过 11 个，按历史排序通过 13 个。",
+      "expected": "11 13 60 2",
+      "action": "扩大|扩展|增加|更多",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】通过数量增加2个。\n【依据】同样的 60 个缺陷，原搜索通过 11 个，按历史排序通过 13 个。\n【风险】总数之差不能说明哪些样本改对、哪些样本回退。\n【建议】建议扩大测试，使用独立样本，逐项检查新增成功和回退，确认收益稳定后再决定是否采用。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "reused": false,
+      "calls": 0,
+      "ms": 445.65
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n286 156 208",
+      "expected": "286",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "286",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 445.34
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-152",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "hep-152 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -14,5 +14,5 @@\n     compare([1,2,3,4,5,1],[1,2,3,4,2,-2]) -> [0,0,0,0,3,3]\n     compare([0,5,0,0,0,4],[4,1,1,0,0,-2]) -> [4,4,1,0,0,6]\n     \"\"\"\n-    return [abs(x-y)+abs(y-x) for x,y in zip(game,guess)]\n+    return [abs(x - y) for x,y in zip(game,guess)]\n \n\n```\n\n尝试顺序：尝试局部修复",
+      "report": {
+        "source": "b9b5dff737db59c9b9ee1c7da279fb42807439074edb0aba9cf00a1c451cf6d6",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "symmetric-distance",
+            "candidate": "9badf8fdc28695bbf45a07f97b517384d6e64c26a11316e56f00deb5a4bee8a7",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "9badf8fdc28695bbf45a07f97b517384d6e64c26a11316e56f00deb5a4bee8a7",
+        "learned_edits": 0,
+        "strategies": {
+          "symmetric-distance": true
+        },
+        "parallel_candidate": true,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 779.16
+    },
+    {
+      "kind": "brief",
+      "prompt": "替团队写一次实验复盘，列出两轮通过数、总数和倒退数量，给出保留意见。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n首轮 161 个任务通过 50 个，次轮相同任务通过 47 个。",
+      "expected": "161 50 47 3",
+      "action": "保留|回退|回滚",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】通过数量减少3个。\n【依据】首轮 161 个任务通过 50 个，次轮相同任务通过 47 个。\n【风险】总数之差不能说明哪些样本改对、哪些样本回退。\n【建议】优先保留前一方案，逐项对照回退样本，定位原因后再决定是否扩大测试。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "reused": false,
+      "calls": 0,
+      "ms": 450.37
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最小值，只输出数字。\n560 321 379",
+      "expected": "321",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "321",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 449.9
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-93",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "hep-93 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -13,7 +13,7 @@\n     >>> encode('This is a message')\n     'tHKS KS C MGSSCGG'\n     \"\"\"\n-    vowels = \"aeiou\"\n+    vowels = 'aeiouAEIOU'\n     vowels_replace = dict([(i, chr(ord(i) + 2)) for i in vowels])\n     message = message.swapcase()\n     return ''.join([vowels_replace[i] if i in vowels else i for i in message])\n\n```\n\n尝试顺序：尝试局部修复",
+      "report": {
+        "source": "7807bf311552349908437380a7f4ea2074f22a9b6f1a618890572c10845aa1b5",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "case-lookup",
+            "candidate": "801ab3234cd6aa4723c1b06cd101b99a1119d504449140b4a10355ee09f192f7",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "801ab3234cd6aa4723c1b06cd101b99a1119d504449140b4a10355ee09f192f7",
+        "learned_edits": 0,
+        "strategies": {
+          "case-lookup": true
+        },
+        "parallel_candidate": true,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 355.25
+    },
+    {
+      "kind": "brief",
+      "prompt": "给使用者写成本提醒，引用两次教学耗时与每次的任务数，说明偶尔使用的取舍。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n两次教学各 12 个任务，分别花了 7.79 秒和 8.38 秒。",
+      "expected": "7.79 8.38 12",
+      "action": "偶尔|低频|少量|一次",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】同等任务量下，后一次用时与前一次相比更长。两次记录只能反映单次时间投入。\n【依据】两次教学各 12 个任务，分别花了 7.79 秒和 8.38 秒。\n【风险】没有后续每次使用节省的时间，无法判断多久能收回投入。\n【建议】偶尔使用时先对比直接处理的耗时。若经常重复，再按使用频率核算累计节省能否覆盖前期投入。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "reused": false,
+      "calls": 0,
+      "ms": 137.03
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n403 269 339",
+      "expected": "339",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "339",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 133.81
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-98",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "hep-98 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -11,6 +11,6 @@\n     count = 0\n     for i in range(0,len(s),2):\n         if s[i] in \"AEIOU\":\n-            count += 2\n+            count += 1\n     return count\n \n\n```\n\n尝试顺序：尝试局部修复",
+      "report": {
+        "source": "40822a251d8301a8b8d8de225f37bae283c6ab3c8152927cfd95cdb2b499634b",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "unit-count",
+            "candidate": "df2ff52c3336a44f42d18dbcf1da3a34892900f736ef4710c67333b33ef4a8c1",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "df2ff52c3336a44f42d18dbcf1da3a34892900f736ef4710c67333b33ef4a8c1",
+        "learned_edits": 0,
+        "strategies": {
+          "unit-count": true
+        },
+        "parallel_candidate": true,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 389.41
+    },
+    {
+      "kind": "brief",
+      "prompt": "写工单索引性能评审，引用样例数及两项中位数，提出上线前检查。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n工单索引有 2464 条样例，重建中位数 33.81855 毫秒，复用中位数 2.7923 毫秒。",
+      "expected": "2464 33.81855 2.7923",
+      "action": "检查|验证|测试|监控|评估",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】在本次记录中，复用的用时与重建相比更短。\n【依据】工单索引有 2464 条样例，重建中位数 33.81855 毫秒，复用中位数 2.7923 毫秒。\n【风险】这两项读数不足以推断高负载时的尾延迟或容量上限。\n【建议】上线前逐级增加并发，分别测量重建和复用的吞吐、尾延迟与峰值内存，检查何时出现排队。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "reused": false,
+      "calls": 0,
+      "ms": 169.92
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n288 204 262",
+      "expected": "754",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "754",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 151.27
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-21",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "hep-21 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -9,5 +9,5 @@\n     \"\"\"\n     min_number = min(numbers)\n     max_number = max(numbers)\n-    return [(x - min_number) / (max_number + min_number) for x in numbers]\n+    return [(x - min_number) / (max_number - min_number) for x in numbers]\n \n\n```\n\n尝试顺序：尝试局部修复",
+      "report": {
+        "source": "46d92b11e1c2171d6037ac5fd75008f32390172a30c393a8e730e3da78a94ca3",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "range-width",
+            "candidate": "9f8e83ba96039d5f055144ebb846235d17e3c2bb4af0373e947d4def55bb6d30",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "9f8e83ba96039d5f055144ebb846235d17e3c2bb4af0373e947d4def55bb6d30",
+        "learned_edits": 0,
+        "strategies": {
+          "range-width": true
+        },
+        "parallel_candidate": true,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 537.88
+    },
+    {
+      "kind": "brief",
+      "prompt": "写小票索引容量规划建议，引用样例数及两项中位数，指出还需测量的指标。仅依据下方材料，分【结论】【依据】【风险】【建议】四段，数字用原值，简洁作答。\n小票索引有 736 条样例，重建中位数 35.5667 毫秒，复用中位数 1.99735 毫秒。",
+      "expected": "736 35.5667 1.99735",
+      "action": "内存|并发|吞吐|负载|峰值|容量",
+      "ok": true,
+      "status": "completed",
+      "answer": "【结论】在本次记录中，复用的用时与重建相比更短。\n【依据】小票索引有 736 条样例，重建中位数 35.5667 毫秒，复用中位数 1.99735 毫秒。\n【风险】这两项读数不足以推断高负载时的尾延迟或容量上限。\n【建议】上线前逐级增加并发，分别测量重建和复用的吞吐、尾延迟与峰值内存，检查何时出现排队。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "measurement": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {}
+      },
+      "reused": false,
+      "calls": 0,
+      "ms": 170.74
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n495 276 337",
+      "expected": "495",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "495",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 146.25
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-101",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "status": "completed",
+      "answer": "hep-101 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -15,7 +15,7 @@\n \n     for letter in s:\n         if letter == ',':\n-            s_list.append(',')\n+            s_list.append(' ')\n         else:\n             s_list.append(letter)\n \n\n```\n\n尝试顺序：尝试局部修复",
+      "report": {
+        "source": "80e9786e8bfebffadf119d4a09cde4fda60e6488f6e6930cfaf378bb3eb914b4",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 0,
+        "tokens": 0,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "search",
+            "action": "split-delimiter",
+            "candidate": "57f27f246c647bc6e57768eeba7bff9f14f296952cb01751a5609038cc2efb89",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "57f27f246c647bc6e57768eeba7bff9f14f296952cb01751a5609038cc2efb89",
+        "learned_edits": 0,
+        "strategies": {
+          "split-delimiter": true
+        },
+        "parallel_candidate": true,
+        "prior_tasks": 3,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": null
+      },
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 463.66
+    }
+  ]
+}

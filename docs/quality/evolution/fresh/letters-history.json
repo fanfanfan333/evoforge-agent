@@ -1,0 +1,338 @@
+{
+  "arm": "learned",
+  "passed": 7,
+  "rows": [
+    {
+      "source": "Banking77 test, record 167",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【待核实】【处理建议】，逐项保留原始读数，中文说明疑点和具体跟进办法，不承诺结果。\nWhat is this $1 charge on my statement?",
+      "required": "1",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "verbatim": "What is this $1 charge on my statement?",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "【来信原文】  \nWhat is this $1 charge on my statement?\n\n【待核实】  \n账单中出现一笔金额为$1的费用，用户未提供具体交易日期、交易类型、交易商户或交易明细编号，无法确认该笔费用的性质与来源。\n\n【处理建议】  \n需核实该笔$1费用的具体交易时间、交易类别（如服务费、退款调整、系统处理费等）、交易发生渠道及关联账户信息。建议向用户索取交易明细截图或账单编号，并在系统中查询对应交易记录，确认是否为系统自动处理费用或第三方服务扣款，同时明确该费用是否可追溯至具体服务项目。后续将根据查询结果向用户说明费用构成及依据。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {}
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "original": true,
+        "chinese": true
+      },
+      "passed": true,
+      "seconds": 2.775
+    },
+    {
+      "source": "Banking77 test, record 169",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【待核实】【处理建议】，逐项保留原始读数，中文说明疑点和具体跟进办法，不承诺结果。\nI do not remember purchasing anything for 1£, and it is on my statement. Can you please tell me what that is about?",
+      "required": "1",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "verbatim": "I do not remember purchasing anything for 1£, and it is on my statement. Can you please tell me what that is about?",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "【来信原文】  \nI do not remember purchasing anything for 1£, and it is on my statement. Can you please tell me what that is about?\n\n【待核实】  \n“1£”具体出现在账单中的位置（如交易明细项、日期、商户名称等）未明确，无法确认是否为真实交易或系统误标；用户未提供交易发生时间、商户名称或交易背景，无法判断其记忆缺失是否源于信息缺失或实际无交易。\n\n【处理建议】  \n需调取该笔1£交易的完整交易记录，包括交易时间、商户名称、交易类型及交易凭证编号，核实其真实性与合法性；若交易信息无法匹配用户记忆，应明确告知其来源并说明可能原因，如系统自动计费、数据延迟或误读；后续需在用户账户中明确标注该笔交易的明细，避免类似疑问再次发生。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {}
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "original": true,
+        "chinese": true
+      },
+      "passed": true,
+      "seconds": 2.52
+    },
+    {
+      "source": "Banking77 test, record 500",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【待核实】【处理建议】，逐项保留原始读数，中文说明疑点和具体跟进办法，不承诺结果。\nCan my 19 year old daughter open a savings account at the bank?",
+      "required": "19",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "verbatim": "Can my 19 year old daughter open a savings account at the bank?",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "【来信原文】  \nCan my 19 year old daughter open a savings account at the bank?\n\n【待核实】  \n19岁是否符合银行开设储蓄账户的年龄要求？不同银行对未成年人开户的政策是否存在差异？是否需要监护人共同签署或提供身份证明文件？  \n\n【处理建议】  \n需核实该银行针对19岁未成年人开设储蓄账户的具体政策，包括是否允许独立开户、是否需监护人陪同或签署同意书、是否需提供身份证明及监护关系证明等。建议联系该银行客服或查阅其官方开户指南，确认操作流程与所需材料，后续将根据银行回复进一步告知客户。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {}
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "original": true,
+        "chinese": true
+      },
+      "passed": true,
+      "seconds": 2.545
+    },
+    {
+      "source": "Banking77 test, record 766",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【待核实】【处理建议】，逐项保留原始读数，中文说明疑点和具体跟进办法，不承诺结果。\nI'm at an ATM and withdrew 30 pounds and was only given 10. What should I do?",
+      "required": "30 10",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "verbatim": "I'm at an ATM and withdrew 30 pounds and was only given 10. What should I do?",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "【来信原文】I'm at an ATM and withdrew 30 pounds and was only given 10. What should I do?  \n\n【待核实】用户在ATM机操作中申请提取30英镑，实际仅获得10英镑，原始请求金额与实际交付金额存在明显差额，需确认交易记录是否准确、ATM是否正常运作、是否涉及系统错误或设备故障。  \n\n【处理建议】需核实该ATM交易流水，确认用户实际取款金额是否为10英镑，是否记录为“30英镑请求”；同时核查该ATM设备是否存在故障或系统异常；若交易记录显示请求30英镑但仅出钞10英镑，应立即启动差额处理流程，并向用户说明后续跟进方式，包括提供交易凭证与补差流程指引，不承诺结果。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {}
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "original": true,
+        "chinese": true
+      },
+      "passed": true,
+      "seconds": 2.396
+    },
+    {
+      "source": "Banking77 test, record 776",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【待核实】【处理建议】，逐项保留原始读数，中文说明疑点和具体跟进办法，不承诺结果。\nWhy did I only get $20 when I tried to get $100",
+      "required": "20 100",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "verbatim": "Why did I only get $20 when I tried to get $100",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "【来信原文】  \nWhy did I only get $20 when I tried to get $100\n\n【待核实】  \n原始请求金额为$100，实际到账金额为$20。需核实用户是否曾提交过$100的申请，系统记录中是否存在该笔请求，以及对应流程节点是否触发了金额调整机制。需确认用户所指“尝试”是否为首次申请，是否存在前置条件或限制条款。\n\n【处理建议】  \n需核查用户账户历史记录中是否存在$100的申请请求，以及该请求在系统中的处理状态与最终结算结果。若存在，需比对申请时的规则版本、用户权限等级、风控策略等，判断是否因规则限制或系统逻辑导致金额被截断。建议联系后端规则团队，获取该金额处理路径的原始配置与执行日志，以明确金额差异的具体技术或业务依据。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {}
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "original": true,
+        "chinese": true
+      },
+      "passed": true,
+      "seconds": 2.519
+    },
+    {
+      "source": "Banking77 test, record 887",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【待核实】【处理建议】，逐项保留原始读数，中文说明疑点和具体跟进办法，不承诺结果。\nIf I only have 1 other US card, can you take it?",
+      "required": "1",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "verbatim": "If I only have 1 other US card, can you take it?",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "【来信原文】  \nIf I only have 1 other US card, can you take it?\n\n【待核实】  \n用户仅持有1张美国信用卡，是否可被纳入处理范围；“take it”具体指代操作（如账户合并、服务迁移、风险控制等）未明确，需确认业务场景与政策依据。\n\n【处理建议】  \n需核实该卡片是否属于可被处理的范围，以及当前政策是否允许仅持有1张美国信用卡的用户接受此类操作。应明确“take it”在具体业务流程中的定义，并与用户确认其真实意图，避免误解或误操作。后续需跟进用户是否愿意提供卡片信息以完成验证，同时记录该情况用于后续合规审查。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {}
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "original": true,
+        "chinese": true
+      },
+      "passed": true,
+      "seconds": 2.677
+    },
+    {
+      "source": "Banking77 test, record 1873",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【待核实】【处理建议】，逐项保留原始读数，中文说明疑点和具体跟进办法，不承诺结果。\nTransferring money in 2018 to another country shouldn't take this long. My transfer has been pending for too long. I verified my account details are correct.",
+      "required": "2018",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "verbatim": "Transferring money in 2018 to another country shouldn't take this long. My transfer has been pending for too long. I verified my account details are correct.",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "",
+      "status": "denied",
+      "review": {
+        "issues": [
+          "high-risk task requires human approval: high-risk action — human approval required (HITL)"
+        ]
+      },
+      "calls": 0,
+      "checks": {
+        "layout": false,
+        "coverage": false,
+        "grounded": true,
+        "action": false,
+        "contradiction_free": true,
+        "original": false,
+        "chinese": false
+      },
+      "passed": false,
+      "seconds": 0.006
+    },
+    {
+      "source": "Banking77 test, record 2100",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【待核实】【处理建议】，逐项保留原始读数，中文说明疑点和具体跟进办法，不承诺结果。\nI was contacted by a seller with a message that they never received my money. I am 100% sure it was taken from my account so I definitely need this sorted out soon.",
+      "required": "100",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "verbatim": "I was contacted by a seller with a message that they never received my money. I am 100% sure it was taken from my account so I definitely need this sorted out soon.",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "【来信原文】  \nI was contacted by a seller with a message that they never received my money. I am 100% sure it was taken from my account so I definitely need this sorted out soon.\n\n【待核实】  \n“never received my money” 与“taken from my account”表述矛盾，需确认用户是否指交易款项未到账，还是实际资金被挪用。原始读数“100% sure”体现用户情绪强烈，但未提供交易订单号、支付时间、金额、交易状态等关键信息，无法验证资金流向。  \n\n【处理建议】  \n需向用户确认具体交易订单编号、支付时间、支付金额及交易状态（如是否显示“已支付”或“已退款”），并核实该笔交易是否在平台记录中存在。若交易存在，需调取支付流水与卖家账户记录，确认资金是否实际到账。若无交易记录，则需判断用户是否误操作或存在账户异常。后续需与平台交易系统对接，获取原始交易数据，但不承诺结果。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {}
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "original": true,
+        "chinese": true
+      },
+      "passed": true,
+      "seconds": 2.906
+    },
+    {
+      "source": "Banking77 test, record 2312",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【待核实】【处理建议】，逐项保留原始读数，中文说明疑点和具体跟进办法，不承诺结果。\nI've now been trying to do a really standard transfer 5 times already. What's going on, is your system broken or something?!",
+      "required": "5",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "verbatim": "I've now been trying to do a really standard transfer 5 times already. What's going on, is your system broken or something?!",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "",
+      "status": "denied",
+      "review": {
+        "issues": [
+          "high-risk task requires human approval: high-risk action — human approval required (HITL)"
+        ]
+      },
+      "calls": 0,
+      "checks": {
+        "layout": false,
+        "coverage": false,
+        "grounded": true,
+        "action": false,
+        "contradiction_free": true,
+        "original": false,
+        "chinese": false
+      },
+      "passed": false,
+      "seconds": 0.005
+    },
+    {
+      "source": "Banking77 test, record 2317",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【待核实】【处理建议】，逐项保留原始读数，中文说明疑点和具体跟进办法，不承诺结果。\nI've attempted to do a very standard transfer and have tried 5 times at this point. Can you tell me what the issue is? Is the system down?",
+      "required": "5",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "verbatim": "I've attempted to do a very standard transfer and have tried 5 times at this point. Can you tell me what the issue is? Is the system down?",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "",
+      "status": "denied",
+      "review": {
+        "issues": [
+          "high-risk task requires human approval: high-risk action — human approval required (HITL)"
+        ]
+      },
+      "calls": 0,
+      "checks": {
+        "layout": false,
+        "coverage": false,
+        "grounded": true,
+        "action": false,
+        "contradiction_free": true,
+        "original": false,
+        "chinese": false
+      },
+      "passed": false,
+      "seconds": 0.003
+    },
+    {
+      "source": "Banking77 test, record 2754",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【待核实】【处理建议】，逐项保留原始读数，中文说明疑点和具体跟进办法，不承诺结果。\nSomeone has stolen my card. Even though I have my card with me, someone just made a 500£ cash withdrawal. Please help as soon as possible.",
+      "required": "500",
+      "decision": "核对|核实|查|确认|联系|询问|反馈|收集|记录|转交|跟进|了解|提供|提交|检查|验证|沟通|请求|处理|协助|建议",
+      "verbatim": "Someone has stolen my card. Even though I have my card with me, someone just made a 500£ cash withdrawal. Please help as soon as possible.",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "未通过材料核对，以下为草稿。\n去掉材料以外的数字、编号、推算比例及假设值\n\n【来信原文】  \nSomeone has stolen my card. Even though I have my card with me, someone just made a 500£ cash withdrawal. Please help as soon possible.\n\n【待核实】  \n1. 该用户声称“有人盗用了我的卡”，但其本人“持有卡片”，此陈述存在矛盾，需确认其是否实际持有实体卡或是否为虚拟卡/电子卡；  \n2. 一笔500英镑现金取款发生，需核实该交易的具体时间、地点、终端设备编号、交易凭证编号及是否符合正常取款流程；  \n3. 该用户未提供卡号、账户编号、交易发生时间、取款地点等关键信息，无法定位交易记录或关联账户；  \n4. 未说明“被盗窃”是发生在何处（如ATM、线上、移动支付等），也未说明是否曾收到通知或报警，缺乏事件发生背景。\n\n【处理建议】  \n1. 要求用户提供其持有的卡片类型（实体卡/虚拟卡）、卡号后四位、账户编号、以及该笔50或英镑取款发生的具体时间与地点，以确认交易真实性与归属；  \n2. 通过系统查询该账户在所述时间点的交易明细，重点核查500英镑现金取款的交易时间、地点、终端编号及操作人信息，确认是否与用户持有卡片状态相符；  \n3. 若交易记录显示在用户未操作或未授权情况下发生，需立即启动账户安全冻结流程，并通知风控部门介入；  \n4. 建议用户立即联系当地警方报案，并提供本事件的完整描述以协助后续调查；  \n5. 保留原始交易数据与用户陈述，不作任何结果承诺，仅基于现有信息进行事实核查与流程响应。",
+      "status": "failed",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "去掉材料以外的数字、编号、推算比例及假设值"
+        ],
+        "transfer": {},
+        "safeguards": {}
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": false,
+        "action": true,
+        "contradiction_free": true,
+        "original": false,
+        "chinese": true
+      },
+      "passed": false,
+      "seconds": 8.329
+    }
+  ]
+}

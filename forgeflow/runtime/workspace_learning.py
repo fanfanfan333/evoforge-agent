@@ -6,6 +6,7 @@ import asyncio
 import json
 import os
 import re
+from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -19,7 +20,7 @@ def notebook(tenant: str, owner: str) -> Notebook:
     return Notebook(get_settings().resource_store_path() / "workspace-learning", tenant, owner)
 
 
-def projects(role: str) -> dict[str, Path]:
+def projects(role: str, name: str | None = None) -> dict[str, Path]:
     # This directory is provisioned by the operator, outside of any writable workspace.
     configured = os.getenv("FF_WORKSPACE_MIGRATIONS")
     if not configured or not check_code_permission(role, "code.execute"):
@@ -30,7 +31,8 @@ def projects(role: str) -> dict[str, Path]:
     return {
         p.name: p
         for p in sorted(root.iterdir())
-        if re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.@-]{0,79}", p.name)
+        if (name is None or p.name == name)
+        and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.@-]{0,79}", p.name)
         and p.resolve().parent == root
         and (p / "src").is_dir()
         and (p / "checks.json").is_file()
@@ -42,7 +44,7 @@ Snapshot = tuple[dict[str, bytes], dict[str, bytes], dict[str, str], str]
 
 
 def load_project(path: Path) -> Snapshot:
-    from scripts.migration_agent import pin_image
+    from forgeflow.evaluation.workspace_checks import workspace_image
 
     def sources(folder: Path) -> dict[str, bytes]:
         return {
@@ -54,7 +56,7 @@ def load_project(path: Path) -> Snapshot:
     files = sources(path / "src")
     deps = sources(path / "deps")
     checks = json.loads((path / "checks.json").read_bytes())
-    image = pin_image(os.environ.get("FF_WORKSPACE_IMAGE", "python:3.11-slim"))
+    image = workspace_image()
     return files, deps, checks, image
 
 
@@ -78,11 +80,12 @@ def version(snapshot: Snapshot) -> str:
 def migrate(
     path: Path, before: str, run_id: str, book: Notebook, snapshot: Snapshot
 ) -> tuple[str, dict[str, Any], str]:
-    from forgeflow.evaluation.migration_checks import check_sources, probe_symbols
+    from forgeflow.evaluation.migration_checks import probe_symbols
+    from forgeflow.evaluation.workspace_checks import can_overlap, check_sources
     from forgeflow.experience.strategy import rank, record
     from forgeflow.runtime.dispatcher import is_run_cancelled
     from forgeflow.runtime.execution_budget import current_budget
-    from forgeflow.runtime.function_repair import local_model
+    from forgeflow.runtime.function_repair import local_hypothesis, local_model
     from forgeflow.runtime.migration import fingerprint
     from forgeflow.runtime.verified_repairs import recover
     from scripts.migration_agent import MODEL, patch, propose
@@ -97,8 +100,26 @@ def migrate(
         consume("model")
         return propose(issue, names)
 
+    pending: Future[dict[str, str]] | None = None
+    predicted: dict[str, bytes] | None = None
+
     def check(tree: dict[str, bytes]) -> dict[str, str]:
+        nonlocal pending, predicted
+        if pending is not None and tree == predicted:
+            if is_run_cancelled(run_id):
+                raise asyncio.CancelledError
+            future, pending = pending, None
+            return future.result()
         consume("tool")
+        # A syntax-only edit can be tested alongside the original. Both executions
+        # are billed here. Only recover() can accept the edit after checking both.
+        if tree is files and enabled and can_overlap(image):
+            budget = current_budget.get()
+            spare = not budget or budget.tool_calls + budget.reserved_tool_calls < budget.tool_limit
+            if spare and (hypothesis := local_hypothesis(files)):
+                consume("tool")
+                predicted = hypothesis[1]
+                pending = executor.submit(check_sources, {**deps, **predicted}, checks, image)
         return check_sources({**deps, **tree}, checks, image)
 
     def probe(module: str, target: str, names: list[str]) -> tuple[str, ...]:
@@ -119,16 +140,18 @@ def migrate(
     order, count = (
         rank(book, "function", subject, ("minimal", "rewrite")) if book and enabled else ([], 0)
     )
-    result, updated = recover(
-        files,
-        check,
-        ask,
-        before,
-        probe,
-        suggest=suggest if enabled else None,
-        order=tuple(order),
-    )
+    with ThreadPoolExecutor(max_workers=1, thread_name_prefix="check-candidate") as executor:
+        result, updated = recover(
+            files,
+            check,
+            ask,
+            before,
+            probe,
+            suggest=suggest if enabled else None,
+            order=tuple(order),
+        )
     report = result.report
+    report["parallel_candidate"] = predicted is not None
     report["prior_tasks"] = count
     if enabled and book and not is_run_cancelled(run_id):
         record(book, "function", subject, run_id, report["strategies"])
@@ -157,7 +180,7 @@ async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]
     token = ""
     prior = None
     if kind == "migration":
-        project = projects(ctx.role).get(task.intent)
+        project = projects(ctx.role, task.intent).get(task.intent)
         if not project:
             raise ValueError("项目不可用")
         path = project

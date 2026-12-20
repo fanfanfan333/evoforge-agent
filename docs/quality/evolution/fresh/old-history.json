@@ -1,0 +1,436 @@
+{
+  "arm": "learned",
+  "passed": 8,
+  "rows": [
+    {
+      "source": "evolution/adaptive/report.json",
+      "prompt": "仅使用下方数据写模型路线决策备忘，列出全部数值，说明成功与成本的取舍，分【结果】【取舍】【下一步】。\n同样的 60 题。\nbaseline 通过 44 题，消耗 27971 tokens。\ncompact 通过 41 题，消耗 17673 tokens。\nreproduce_first 通过 44 题，消耗 21818 tokens。",
+      "required": "60 44 27971 41 17673 21818",
+      "decision": "选|优先|采用|考虑|对比|验证",
+      "answer": "【结果】同样的 60 题。\nbaseline 通过 44 题，消耗 27971 tokens。\ncompact 通过 41 题，消耗 17673 tokens。\nreproduce_first 通过 44 题，消耗 21818 tokens。\n【取舍】在通过题量相同的情况下，compact 模型以更低的 token 消耗实现更高效运行，表明其在成本控制上具备优势，但题量略低于 baseline 与 reproduce_first，反映出在覆盖完整性的取舍上存在缺口。\n【下一步】立即核查 compact 模型在未通过题目的具体表现，比对 baseline 与 reproduce_first 的解题路径差异，确认是否存在特定题型的系统性短板，并据此调整模型路线的验证范围与测试重点。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.597
+    },
+    {
+      "source": "evolution/general/index.json",
+      "prompt": "仅根据以下内容替运维写容量评审，保留所有数字和原始精度。分【读数】【局限】【上线前】，提出待测的负载问题。\n工单样例 2464 条，重建累计 2236.678 毫秒，复用累计 200.108 毫秒。\n小票样例 736 条，重建累计 2416.687 毫秒，复用累计 158.438 毫秒。",
+      "required": "2464 2236.678 200.108 736 2416.687 158.438",
+      "decision": "压力|负载|并发|吞吐|峰值|压测",
+      "answer": "【读数】工单样例 2464 条，重建累计 2236.678 毫秒，复用累计 200.108 毫秒。\n小票样例 736 条，重建累计 2416.687 毫秒，复用累计 158.438 毫秒。\n【局限】小票与工单的重建耗时差异显著，表明两类业务在数据恢复路径上存在结构性差异，当前容量模型未区分业务类型导致评估失真。\n【上线前】需针对小票业务单独提取重建链路，比对复用与重建的调用分布，验证是否存在隐性数据依赖或缓存穿透，后续应基于实际调用链路构建差异化负载场景进行压力测试。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.444
+    },
+    {
+      "source": "evolution/concurrent/repair-check.json + repair-control.json",
+      "prompt": "仅依据下方材料向负责人说明代码工具是否值得升级，保留全部数字，按【对比】【代价】【行动】分段。\n原版 12 个缺陷通过 3 个，耗时 12.086 秒，尾延迟 9615.81 毫秒。\n新版同批通过 11 个，耗时 17.648 秒，尾延迟 15212.45 毫秒。",
+      "required": "12 3 12.086 9615.81 11 17.648 15212.45",
+      "decision": "升级|试用|评估|验证|优化|灰度",
+      "answer": "未通过材料核对，以下为草稿。\n逐个核对指标所属对象。通过、失败、跳过和总数不可替换，不能把部分结果说成全部。\n去掉材料以外的数字、编号、推算比例及假设值\n重新核对同单位读数的变化方向\n\n【对比】  \n原版处理12个缺陷通过3个，耗时12.086秒，尾延迟9615.81毫秒；新版同批通过11个，耗时17.648秒，尾延迟15212.45毫秒。缺陷通过数量减少1个（12→11），耗时增加5.562秒，尾延迟增加5596.64毫秒。\n\n【代价】  \n在相同缺陷批次下，新版工具通过缺陷数减少，运行耗时与尾延迟均上升，未体现效率提升，反而在关键指标上劣于原版，存在性能退化风险。\n\n【行动】  \n建议暂停升级决策，复核新版工具在缺陷覆盖完整性与响应延迟稳定性上的测试数据，确认是否存在配置偏差或边界场景遗漏，必要时回滚至原版并开展对比性压力测试。",
+      "status": "failed",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "direct": false
+        },
+        "prior_tasks": 4,
+        "issues": [
+          "逐个核对指标所属对象。通过、失败、跳过和总数不可替换，不能把部分结果说成全部。",
+          "去掉材料以外的数字、编号、推算比例及假设值",
+          "重新核对同单位读数的变化方向"
+        ],
+        "transfer": {
+          "support": {
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": false,
+        "action": true
+      },
+      "passed": false,
+      "seconds": 3.719
+    },
+    {
+      "source": "evolution/concurrent/release-control.json + release-upgrade.json",
+      "prompt": "仅基于以下数据拟一份面向客户的性能说明，分【测量】【注意】【下一步】，不得省略任何数字，说明能否对外承诺。\n并发客户端 8 个，混合请求 18 个。\n旧版耗时 22.374 秒，达标 7 个，尾延迟 11671.81 毫秒。\n新版耗时 17.018 秒，达标 16 个，尾延迟 13232.71 毫秒。",
+      "required": "8 18 22.374 7 11671.81 17.018 16 13232.71",
+      "decision": "承诺|验证|复测|压测|确认",
+      "answer": "【测量】并发客户端 8 个，混合请求 18 个。\n旧版耗时 22.374 秒，达标 7 个，尾延迟 11671.81 毫秒。\n新版耗时 17.018 秒，达标 16 个，尾延迟 13232.71 毫秒。\n【注意】尾延迟从11671.81毫秒上升至13232.71毫秒，虽整体耗时缩短，但最长响应时间延长，无法确认服务稳定性与用户体验的实质性提升，存在承诺风险。\n【下一步】立即核查尾延迟增长是否与特定请求类型或客户端行为相关，结合混合请求分布数据进行分场景分析，并与客户确认其业务场景中对响应时间的容忍阈值，形成可验证的性能承诺依据。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 2.236
+    },
+    {
+      "source": "evolution/general/routes.json",
+      "prompt": "仅依据以下数据给客服主管写培训重点，保留所有数字，按【情况】【风险】【建议】分段。\n工单测试 77 条，学习前正确 27 条，学习后正确 36 条。其中 16 条改对，7 条改错。\n小票测试 95 条，正确数由 92 提升至 95。",
+      "required": "77 27 36 16 7 95 92",
+      "decision": "复核|核查|检查|人工|抽查|培训",
+      "answer": "【情况】工单测试 77 条，学习前正确 27 条，学习后正确 36 条。其中 16 条改对，7 条改错。\n小票测试 95 条，正确数由 92 提升至 95。\n【风险】学习后工单正确率提升但存在改错情况，表明部分员工对关键问题的理解仍存在偏差，可能影响实际服务中的判断准确性。\n【建议】针对改错的工单案例开展专项复盘，逐条比对原始问题与处理路径，明确错误发生节点，组织现场模拟演练并由主管亲自点评，确保理解一致。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": false
+      },
+      "passed": false,
+      "seconds": 1.322
+    },
+    {
+      "source": "evolution/concurrent/functions.json",
+      "prompt": "仅根据以下材料写算法实验复盘，保留全部数值和题号，分【观察】【解释】【后续】，区分方法变化与排序贡献。\n评测共 60 题，局部搜索通过 10 题，固定顺序与自适应排序都通过 36 题。\n新增通过 27 题，回退 1 题，回退题号 Python/70。",
+      "required": "60 10 36 27 1 Python/70",
+      "decision": "排序|对照|比较|验证",
+      "answer": "【观察】  \n在60题评测中，局部搜索通过10题，固定顺序与自适应排序各通过36题。新增通过27题，回退1题（题号Python/70）。  \n\n【解释】  \n固定顺序与自适应排序均通过36题，其通过数量相同，无法区分二者在提升通过率上的方法贡献；局部搜索通过10题，显著低于其他两种方法，但未提供其与排序策略的对比基准，无法判断其性能差异是否源于方法变化或排序贡献。新增通过27题与回退1题的差异，仅能反映单个题目的结果变化，无法推断方法调整对整体表现的因果影响。现有数据中未体现不同方法在相同题组或条件下的表现对比，无法确认排序策略对通过率的独立贡献。  \n\n【后续】  \n需补充在相同题组下，固定顺序与自适应排序在相同输入条件下的表现对比数据，以明确排序策略的贡献；同时需验证局部搜索在特定题型或条件下的表现是否可被其他方法覆盖，以判断其方法差异是否源于算法设计而非排序机制。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "direct": true
+        },
+        "prior_tasks": 6,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "identifier": [
+              0,
+              6
+            ],
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 2,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 4.684
+    },
+    {
+      "source": "git log 3bafbcf..948cf6c and prior commits",
+      "prompt": "仅使用下方材料写给代码审阅者的交接，保留每个提交编号，按【变化】【关注点】【检查顺序】分段。\n9c8aa7f 引入工作区反馈学习。\n3bafbcf 加入普通对话变换和多步骤修复。\n948cf6c 支持函数修复、报告核对和并发测量。",
+      "required": "9c8aa7f 3bafbcf 948cf6c",
+      "decision": "先|顺序|逐|依次|检查",
+      "answer": "【变化】9c8aa7f 引入工作区反馈学习。\n3bafbcf 加入普通对话变换和多步骤修复。\n948cf6c 支持函数修复、报告核对和并发测量。\n【关注点】工作区反馈学习的引入可能影响现有对话流程的稳定性，需确认其与普通对话变换在实际交互中的协同行为是否引发异常响应。\n【检查顺序】优先在真实用户会话中观察反馈学习模块触发后对话路径的偏移情况，比对包含和不包含该功能的会话轨迹，验证是否存在未预期的上下文断裂或信息丢失。下一步具体动作是选取典型场景进行端到端会话回放，并记录用户意图与系统响应的匹配度。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 6,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "identifier": [
+              0,
+              6
+            ]
+          },
+          "selected": [],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 2.336
+    },
+    {
+      "source": "forgeflow/runtime/workspace_learning.py + api/main.py + runtime/workspace_reuse.py",
+      "prompt": "仅根据以下文本写配置核对单，保留全部配置项名称及数值。分【选项】【风险】【验证】，指出哪些场景不适合复用。\nFF_WORKSPACE_FUNCTION_REPAIR=1 启用本地模型函数修复。\nFF_RECOVERY_WAL=1 在本地数据库复用连接。\nFF_WORKSPACE_REUSE_SECONDS=300 允许短时间复用已完成结果，复用补丁不重新跑测试。",
+      "required": "FF_WORKSPACE_FUNCTION_REPAIR FF_RECOVERY_WAL FF_WORKSPACE_REUSE_SECONDS 300",
+      "decision": "测试|验证|重跑",
+      "answer": "【选项】FF_WORKSPACE_FUNCTION_REPAIR=1 启用本地模型函数修复。\nFF_RECOVERY_WAL=1 在本地数据库复用连接。\nFF_WORKSPACE_REUSE_SECONDS=300 允许短时间复用已完成结果，复用补丁不重新跑测试。\n【风险】本地数据库连接复用可能引入未同步的事务状态，导致数据一致性不可控，尤其在多任务并发场景下存在隐性错误风险。\n【验证】需核查复用连接时的事务隔离级别配置与实际执行流程是否匹配，确认是否存在跨会话状态污染的实测案例，若无实测记录则应暂停复用并启动隔离环境验证。下一步具体动作是建立独立测试环境，模拟并发操作下连接复用的边界行为，记录异常响应与数据偏差。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 6,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "identifier": [
+              0,
+              6
+            ]
+          },
+          "selected": [],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.663
+    },
+    {
+      "source": "2026-12-11-forgeflow-result-limits.md",
+      "prompt": "仅依据以下材料写一条变更公告，按【修复】【覆盖】【限制】分段，完整保留编号和所有数字，说明浏览器验证边界。\nFF-RESULT-01 原版两个有遮盖场景的浏览器断言失败。\nWindows Chromium 回归 21/21，最终提示文案专项 3/3，相关后端 59/59。浏览器使用固定夹具。",
+      "required": "FF-RESULT-01 21/21 3/3 59/59",
+      "decision": "夹具|真实|覆盖",
+      "answer": "【修复】FF-RESULT-01 原版两个有遮盖场景的浏览器断言失败。\nWindows Chromium 回归 21/21，最终提示文案专项 3/3，相关后端 59/59。浏览器使用固定夹具。\n【覆盖】原版两个有遮盖场景的浏览器断言失败，表明现有验证边界未涵盖遮盖状态下的交互路径，需明确补充遮盖场景的验证覆盖范围。\n【限制】浏览器使用固定夹具，限制了实际使用场景的多样性与边界条件的可变性，无法反映真实环境中的动态遮挡行为，需引入可变夹具以扩展验证边界。  \n下一步具体动作：在验证方案中增加可变遮挡条件的测试用例，并同步更新边界定义文档以明确遮盖状态下的输入与响应规范。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 6,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "identifier": [
+              0,
+              6
+            ],
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 1.775
+    },
+    {
+      "source": "evolution/concurrent/writing-control.json + writing-final.json",
+      "prompt": "仅根据以下数据为编辑写复核计划，分【现象】【疑问】【抽查办法】，列出全部数字，指出自动评分的不足。\n写作样本 6 份，前后均通过 4 份。\n旧版用时 9.671 秒，新版用时 8.064 秒。评分依赖词表。",
+      "required": "6 4 9.671 8.064",
+      "decision": "人工|抽查|同义|复核|审阅",
+      "answer": "【现象】写作样本 6 份，前后均通过 4 份。\n旧版用时 9.671 秒，新版用时 8.064 秒。评分依赖词表。\n【疑问】评分依赖词表可能无法覆盖写作中动态表达的多样性，导致对语言创新或个性化表达的误判，尤其在样本内容未明确标注时存在判断盲区。\n【抽查办法】从6份样本中选取未被自动评分覆盖的边界案例，由人工复核其语言特征与词表匹配度，形成可比对的判例库，后续用于优化词表边界与评分逻辑。",
+      "status": "completed",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 4,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              2,
+              4
+            ]
+          },
+          "selected": [
+            "numeric"
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            3,
+            7
+          ]
+        }
+      },
+      "calls": 1,
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true
+      },
+      "passed": true,
+      "seconds": 2.148
+    }
+  ]
+}

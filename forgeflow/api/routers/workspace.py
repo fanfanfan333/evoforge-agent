@@ -171,7 +171,7 @@ async def create_workspace_task(
                 or len(request.intent) > 12000 or user.user_id == "anonymous"
                 or request.context.keys() - {"learning_task", "continued_from_run_id", "parent_run_id"}):
             raise HTTPException(422, "请选择单项任务并输入纯文本")
-        if mode == "migration" and request.intent not in projects(user.role):
+        if mode == "migration" and request.intent not in projects(user.role, request.intent):
             raise HTTPException(403, "仅能执行已授权的项目")
         if mode == "receipt":
             try:
