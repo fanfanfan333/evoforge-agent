@@ -25,6 +25,27 @@ class Pair:
     values: tuple[tuple[str, ...], tuple[str, ...]]
     winner: str
     metric: str
+    direction: str
+
+    def split_decision(self, title: str, headings: list[str]) -> tuple[str, str] | None:
+        """Only fill a pure comparison when a separate question is explicitly requested."""
+        if not self.winner or len(headings) != 3:
+            return None
+        selection = re.search(
+            re.escape(headings[1])
+            + r"段([^，。；]+)[，。；]"
+            + re.escape(headings[2])
+            + r"段([^。；]+)[。；]?$",
+            title,
+        )
+        if not selection or not re.search("是否|能否|可否", selection[2]):
+            return None
+        ask = selection[1]
+        if not re.search("先写|先点名|开头|起首", ask) or self.metric not in ask:
+            return None
+        if re.search("理由|解释|并|原因|计算|差值|分别|建议|及|不要|禁止", ask):
+            return None
+        return f"{self.winner}的{self.metric}{self.direction}。", selection[2]
 
     def reversed(self, judgement: str) -> bool:
         if not self.winner:
@@ -83,7 +104,9 @@ def detect(title: str, source: str) -> Pair | None:
     if any(not re.fullmatch(r"[\w-]{1,20}", name) for name in names):
         return None
     a, b = names
-    if len(a) == len(b) == 1 and common and not common[-1].isspace() and len(common) >= 3:
+    if all(re.fullmatch("[A-Za-z]+", name) for name in heads):
+        a, b = heads
+    elif len(a) == len(b) == 1 and common and not common[-1].isspace() and len(common) >= 3:
         a, b = a + common[-1], b + common[-1]
     if a in right or b in left or a in b or b in a:
         return None
@@ -94,7 +117,8 @@ def detect(title: str, source: str) -> Pair | None:
         first, last = Decimal(x[i]), Decimal(y[i])
         if first != last:
             winner = a if (first > last) == higher else b
-    return Pair((a, b), (x, y), winner, metric)
+    direction = RANK.findall(title)[0] if winner else ""
+    return Pair((a, b), (x, y), winner, metric, "较" + direction if direction else "")
 
 
 def observe(
