@@ -45,7 +45,10 @@ class Pair:
 
 def _column(title: str, left: str, right: str) -> tuple[int, str, bool] | None:
     """Require a uniquely named metric. Exclude ranges, approximations and mismatched units."""
-    ranks = list(RANK.finditer(title))
+    # A later question about whether another measure can be inferred is not
+    # part of the requested ranking.
+    focus_title = re.split("能否|是否|可否", title)[0]
+    ranks = list(RANK.finditer(focus_title))
     if len(ranks) != 1 or re.search("约|预估|至少|最多|区间|[<>≤≥%]|负数", left + right):
         return None
     rank = ranks[0]
@@ -80,6 +83,8 @@ def detect(title: str, source: str) -> Pair | None:
     if any(not re.fullmatch(r"[\w-]{1,20}", name) for name in names):
         return None
     a, b = names
+    if len(a) == len(b) == 1 and common and not common[-1].isspace() and len(common) >= 3:
+        a, b = a + common[-1], b + common[-1]
     if a in right or b in left or a in b or b in a:
         return None
     winner = metric = ""
