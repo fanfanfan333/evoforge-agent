@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import time
 import urllib.request
 from collections.abc import Sequence
@@ -743,6 +744,16 @@ def _parse_openai_response(data: dict) -> ChatResult:
             }
         )
     usage = data.get("usage") or {}
+    metadata: dict[str, Any] = {"model_name": data.get("model", "")}
+    timings = data.get("timings")
+    if choices[0].get("finish_reason") is not None:
+        metadata["finish_reason"] = choices[0].get("finish_reason")
+    if isinstance(timings, dict):
+        metadata["inference"] = {
+            k: timings[k]
+            for k in ("prompt_n", "prompt_ms", "predicted_n", "predicted_ms", "cache_n")
+            if isinstance(timings.get(k), (int, float))
+        }
     message = AIMessage(
         content=wire.get("content") or "",
         tool_calls=tool_calls,
@@ -751,7 +762,7 @@ def _parse_openai_response(data: dict) -> ChatResult:
             "output_tokens": usage.get("completion_tokens", 0),
             "total_tokens": usage.get("total_tokens", 0),
         },
-        response_metadata={"model_name": data.get("model", "")},
+        response_metadata=metadata,
     )
     return ChatResult(generations=[ChatGeneration(message=message)])
 
@@ -769,6 +780,7 @@ class OpenAICompatibleChatModel(BaseChatModel):
     base_url: str
     api_key: SecretStr = Field(..., repr=False)
     timeout_seconds: float = 60.0
+    local_batching: bool = False
 
     @property
     def _llm_type(self) -> str:
@@ -796,6 +808,12 @@ class OpenAICompatibleChatModel(BaseChatModel):
             "model": self.model,
             "messages": [_openai_message(message) for message in messages],
         }
+        if self.local_batching:
+            payload.update(temperature=0, seed=42, cache_prompt=False)
+            if "max_tokens" in kwargs:
+                payload["max_tokens"] = kwargs["max_tokens"]
+            if kwargs.get("json_object"):
+                payload["response_format"] = {"type": "json_object"}
         tools = kwargs.get("tools")
         if tools:
             payload["tools"] = _openai_tools(list(tools))
@@ -896,6 +914,9 @@ def _build_openai_compatible(settings: Settings, strong: bool) -> BaseChatModel:
             "from requests or config files."
         )
     model_name = (os.environ.get("OPENAI_COMPATIBLE_MODEL") or "").strip() or "gpt-4o-mini"
+    local = os.environ.get("FF_LOCAL_BATCHING") == "1"
+    if local and not re.fullmatch(r"http://127\.0\.0\.1:[1-9][0-9]{0,4}/v1/?", base_url):
+        raise OpenAICompatibleConfigurationError("local batching requires http://127.0.0.1:PORT/v1")
     raw_timeout = (os.environ.get("OPENAI_COMPATIBLE_TIMEOUT_SECONDS") or "").strip()
     timeout_seconds = 60.0
     if raw_timeout:
@@ -919,6 +940,7 @@ def _build_openai_compatible(settings: Settings, strong: bool) -> BaseChatModel:
         "base_url": base_url.rstrip("/"),
         "api_key": SecretStr(api_key),
         "timeout_seconds": timeout_seconds,
+        "local_batching": local,
     })
 
 

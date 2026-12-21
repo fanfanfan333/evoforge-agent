@@ -25,6 +25,7 @@ export function LearningFeedback({ runId, info }: {
       count: '混淆不同计数', attribution: '夸大方法贡献', scope: '超出验证范围',
       threshold: '缺少判断标准', diagnosis: '推断原因时证据不足',
       identity: '无依据地判断身份或资格',
+      duration: '误判时间差异或原因', decision: '没有回答决策问题',
       cost: '混淆用量与成本', precision: '数字不一致', numeric: '数字不一致', identifier: '遗漏标识',
     }
     const safeguards = review?.safeguards ?? {}

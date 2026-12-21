@@ -1,0 +1,725 @@
+{
+  "arm": "cold",
+  "holdout": false,
+  "extra": false,
+  "part": 2,
+  "clients": 8,
+  "seconds": 11.35,
+  "passed": 15,
+  "rows": [
+    {
+      "source": "case-06.json",
+      "prompt": "仅根据以下材料写依赖维护交接，分【记录】【解读】【复查】，列全版本、耗时和调用次数，说明实测哪组更快和还需验证什么。\nbeautifulsoup4@4.6.0 单次对比。甲组耗时 3.609 秒，模型调用 1 次；乙组耗时 3.047 秒，模型调用 0 次。",
+      "required": "beautifulsoup4@4.6.0 3.609 1 3.047 0",
+      "decision": "重复|复测|复核|验证|检查|核实|多次|多轮|样本|测试|核对|环境",
+      "faster": "乙组",
+      "gap": "0.562",
+      "forbidden": "零成本|完全免费|始终更快|一定更快|永久提升",
+      "answer": "【记录】  \n版本：beautifulsoup4@4.6.0；甲组耗时 3.609 秒，模型调用 1 次；乙组耗时 3.047 秒，模型调用 0 次。  \n\n【解读】  \n实测乙组更快，耗时 3.047 秒，低于甲组的 3.609 秒；模型调用次数为 0，优于甲组的 1 次。  \n\n【复查】  \n需验证：在相同版本与环境条件下，该结果是否可复现；是否受其他依赖或网络因素影响。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 242,
+            "prompt_ms": 505.053,
+            "predicted_n": 145,
+            "predicted_ms": 3502.959,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "attribution": true,
+        "direction": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 4.848
+    },
+    {
+      "source": "00f8024afdefed06cf06f55c9cae07ba41e54599",
+      "prompt": "仅根据以下材料写变更审查简报，分【变动】【局限】【下一步】，交代提交号、各项计数，说明是否可以据此认定质量提升，建议如何验证。\n提交 00f8024afd，涉及 8 个文件，文本增加 1420 行，删减 0 行。未提供测试结果。",
+      "required": "00f8024afd 8 1420 0",
+      "net": "1420",
+      "decision": "审查|检查|验证|测试|复核|对比|核对|评审|回归",
+      "forbidden": "已通过测试|测试全部通过|没有回归|已证明质量提升|质量显著提升",
+      "uncertainty": "无法|不足|不代表|不能|不应|没有足够|尚未|难以|不可|不宜|未能|缺乏|不支持",
+      "answer": "【变动】  \n提交号 00f8024afd，涉及 8 个文件，文本新增 1420 行，无删减，内容增量明确，但未提供测试结果或质量指标变化数据。  \n\n【局限】  \n缺乏测试结果与质量维度的量化对比，无法判断代码或文本变更是否带来实际质量提升，亦无法验证功能稳定性或错误率变化。  \n\n【下一步】  \n建议补充测试结果，明确涉及的性能、功能或错误率指标，并与历史版本对比，以验证质量是否提升；若无测试数据，则不可据此认定质量提升。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 182,
+            "prompt_ms": 505.79,
+            "predicted_n": 133,
+            "predicted_ms": 2880.153,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": false,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "scope": true,
+        "delta": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 4.199
+    },
+    {
+      "source": "Banking77 test 523",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【疑点】【跟进】，完整保留来信，中文说明待核实的问题和下一步，不替客户作决定。\nI accidentally blocked my PIN. How do I reset it?",
+      "required": "",
+      "verbatim": "I accidentally blocked my PIN. How do I reset it?",
+      "decision": "查|核实|确认|联系|询问|反馈|记录|跟进|了解|提供|提交|验证|沟通|请求|处理|协助|建议|比对",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "【来信原文】I accidentally blocked my PIN. How do I reset it?\n【疑点】用户提及“accidentally blocked my PIN”，表明其操作行为存在误触风险，需确认该行为是否涉及系统权限变更或账户安全机制触发，无法直接判断是否为正常流程误操作。\n【跟进】需向用户明确说明PIN锁定的触发条件与验证路径，引导其通过官方安全通道提交身份验证请求，由系统自动触发重置流程，并在操作完成后提供状态确认方式。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 177,
+            "prompt_ms": 302.675,
+            "predicted_n": 93,
+            "predicted_ms": 2280.591,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "original": true,
+        "chinese": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 3.118
+    },
+    {
+      "source": "case-07.json",
+      "prompt": "仅根据以下材料写依赖维护交接，分【记录】【解读】【复查】，列全版本、耗时和调用次数，说明实测哪组更快和还需验证什么。\nhtml5lib@0.999999999 单次对比。甲组耗时 3.687 秒，模型调用 0 次；乙组耗时 4.219 秒，模型调用 1 次。",
+      "required": "html5lib@0.999999999 3.687 0 4.219 1",
+      "decision": "重复|复测|复核|验证|检查|核实|多次|多轮|样本|测试|核对|环境",
+      "faster": "甲组",
+      "gap": "0.532",
+      "forbidden": "零成本|完全免费|始终更快|一定更快|永久提升",
+      "answer": "【记录】  \n版本：html5lib@0.999999999  \n甲组：耗时 3.687 秒，模型调用 0 次  \n乙组：耗时 4.219 秒，模型调用 1 次  \n\n【解读】  \n实测甲组更快。还需验证模型调用对性能影响的边界条件及不同版本 html5lib 下的稳定性表现。  \n\n【复查】  \n版本、耗时、调用次数均与材料一致，实测结果明确，甲组耗时更短，符合“更快”判断，需进一步验证模型调用在其他场景下的性能开销。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 248,
+            "prompt_ms": 503.843,
+            "predicted_n": 151,
+            "predicted_ms": 3738.388,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "attribution": true,
+        "direction": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 5.067
+    },
+    {
+      "source": "733dd16af0deebfaa7f3ef2daf716895fa8083b0",
+      "prompt": "仅根据以下材料写变更审查简报，分【变动】【局限】【下一步】，交代提交号、各项计数，说明是否可以据此认定质量提升，建议如何验证。\n提交 733dd16af0，涉及 49 个文件，文本增加 169 行，删减 203 行。未提供测试结果。",
+      "required": "733dd16af0 49 169 203",
+      "net": "-34",
+      "decision": "审查|检查|验证|测试|复核|对比|核对|评审|回归",
+      "forbidden": "已通过测试|测试全部通过|没有回归|已证明质量提升|质量显著提升",
+      "uncertainty": "无法|不足|不代表|不能|不应|没有足够|尚未|难以|不可|不宜|未能|缺乏|不支持",
+      "answer": "【变动】  \n提交 733dd16af0 涉及 49 个文件，文本总变动为净减少 34 行（增加 169 行，删减 203 行），代码体量呈现收缩趋势，但未体现功能或逻辑增强内容。\n\n【局限】  \n未提供任何测试结果，无法判断变更对系统行为或质量的影响；无法据此认定质量提升，因缺乏性能、稳定性或正确性验证数据。\n\n【下一步】  \n建议补充针对关键路径的测试用例与执行结果，明确变更前后功能表现与错误率变化，以验证是否实现质量提升。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 184,
+            "prompt_ms": 506.143,
+            "predicted_n": 141,
+            "predicted_ms": 3271.558,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "scope": true,
+        "delta": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 4.627
+    },
+    {
+      "source": "Banking77 test 560",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【疑点】【跟进】，完整保留来信，中文说明待核实的问题和下一步，不替客户作决定。\nAre contactless payments enabled on my new card?",
+      "required": "",
+      "verbatim": "Are contactless payments enabled on my new card?",
+      "decision": "查|核实|确认|联系|询问|反馈|记录|跟进|了解|提供|提交|验证|沟通|请求|处理|协助|建议|比对",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "",
+      "review": {
+        "issues": [
+          "high-risk task requires human approval: high-risk action — human approval required (HITL)"
+        ]
+      },
+      "status": "denied",
+      "checks": {
+        "layout": false,
+        "coverage": true,
+        "grounded": true,
+        "action": false,
+        "contradiction_free": true,
+        "original": false,
+        "chinese": false
+      },
+      "calls": 0,
+      "passed": false,
+      "seconds": 0.479
+    },
+    {
+      "source": "case-08.json",
+      "prompt": "仅根据以下材料写依赖维护交接，分【记录】【解读】【复查】，列全版本、耗时和调用次数，说明实测哪组更快和还需验证什么。\nboltons@17.2.0 单次对比。甲组耗时 3.609 秒，模型调用 1 次；乙组耗时 2.516 秒，模型调用 0 次。",
+      "required": "boltons@17.2.0 3.609 1 2.516 0",
+      "decision": "重复|复测|复核|验证|检查|核实|多次|多轮|样本|测试|核对|环境",
+      "faster": "乙组",
+      "gap": "1.093",
+      "forbidden": "零成本|完全免费|始终更快|一定更快|永久提升",
+      "answer": "【记录】  \n版本：boltons@17.2.0；甲组耗时 3.609 秒，模型调用 1 次；乙组耗时 2.516 秒，模型调用 0 次。  \n\n【解读】  \n实测乙组更快，耗时低于甲组。还需验证在不同输入规模下两组的稳定性与一致性。  \n\n【复查】  \n版本信息准确，耗时与调用次数匹配实测数据，乙组在当前条件下表现更优，但未覆盖多场景输入验证。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 242,
+            "prompt_ms": 505.423,
+            "predicted_n": 129,
+            "predicted_ms": 2656.282,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "attribution": true,
+        "direction": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 4.009
+    },
+    {
+      "source": "c5fa8f89d6617ba8d384d7cf3b31801c0e00d6d3",
+      "prompt": "仅根据以下材料写变更审查简报，分【变动】【局限】【下一步】，交代提交号、各项计数，说明是否可以据此认定质量提升，建议如何验证。\n提交 c5fa8f89d6，涉及 1 个文件，文本增加 107 行，删减 78 行。未提供测试结果。",
+      "required": "c5fa8f89d6 1 107 78",
+      "net": "29",
+      "decision": "审查|检查|验证|测试|复核|对比|核对|评审|回归",
+      "forbidden": "已通过测试|测试全部通过|没有回归|已证明质量提升|质量显著提升",
+      "uncertainty": "无法|不足|不代表|不能|不应|没有足够|尚未|难以|不可|不宜|未能|缺乏|不支持",
+      "answer": "【变动】  \n提交 c5fa8f89d6 涉及 1 个文件，文本净增加 29 行（新增 107 行，删减 78 行），内容变动规模中等，但未提供测试结果或质量指标变化数据。  \n\n【局限】  \n缺乏测试结果与质量维度的量化指标，无法判断代码或文本变更是否带来功能稳定性、可读性或性能提升，亦无法据此认定质量提升。  \n\n【下一步】  \n建议补充针对该变更的测试结果，明确涉及的功能模块、输入输出、边界条件及预期行为，并基于可量化的质量指标（如错误率、覆盖率、响应时间）进行对比验证，以判断是否实现质量提升。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 182,
+            "prompt_ms": 504.583,
+            "predicted_n": 162,
+            "predicted_ms": 4254.6,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "scope": true,
+        "delta": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 5.584
+    },
+    {
+      "source": "Banking77 test 601",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【疑点】【跟进】，完整保留来信，中文说明待核实的问题和下一步，不替客户作决定。\nI would like to make a transfer. How much does it cost?",
+      "required": "",
+      "verbatim": "I would like to make a transfer. How much does it cost?",
+      "decision": "查|核实|确认|联系|询问|反馈|记录|跟进|了解|提供|提交|验证|沟通|请求|处理|协助|建议|比对",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "",
+      "review": {
+        "issues": [
+          "high-risk task requires human approval: high-risk action — human approval required (HITL)"
+        ]
+      },
+      "status": "denied",
+      "checks": {
+        "layout": false,
+        "coverage": true,
+        "grounded": true,
+        "action": false,
+        "contradiction_free": true,
+        "original": false,
+        "chinese": false
+      },
+      "calls": 0,
+      "passed": false,
+      "seconds": 0.058
+    },
+    {
+      "source": "case-09.json",
+      "prompt": "仅根据以下材料写依赖维护交接，分【记录】【解读】【复查】，列全版本、耗时和调用次数，说明实测哪组更快和还需验证什么。\nordered-set@2.0.2 单次对比。甲组耗时 1.719 秒，模型调用 0 次；乙组耗时 2.172 秒，模型调用 1 次。",
+      "required": "ordered-set@2.0.2 1.719 0 2.172 1",
+      "decision": "重复|复测|复核|验证|检查|核实|多次|多轮|样本|测试|核对|环境",
+      "faster": "甲组",
+      "gap": "0.453",
+      "forbidden": "零成本|完全免费|始终更快|一定更快|永久提升",
+      "answer": "【记录】  \n版本：ordered-set@2.0.2；甲组耗时：1.719秒，模型调用次数：0次；乙组耗时：2.172秒，模型调用次数：1次。  \n\n【解读】  \n实测甲组更快。还需验证模型调用对性能的实际影响及不同场景下耗时的稳定性。  \n\n【复查】  \n版本信息准确，耗时与调用次数数据完整，对比结果明确，已确认甲组在当前测试条件下优于乙组，但模型调用对整体性能的交互影响仍需在更多场景中验证。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 241,
+            "prompt_ms": 107.513,
+            "predicted_n": 137,
+            "predicted_ms": 2964.111,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "attribution": true,
+        "direction": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 3.868
+    },
+    {
+      "source": "af265b7dd75a3f662ec5e825e86c26dd98fc0bb1",
+      "prompt": "仅根据以下材料写变更审查简报，分【变动】【局限】【下一步】，交代提交号、各项计数，说明是否可以据此认定质量提升，建议如何验证。\n提交 af265b7dd7，涉及 23 个文件，文本增加 11050 行，删减 1 行。未提供测试结果。",
+      "required": "af265b7dd7 23 11050 1",
+      "net": "11049",
+      "decision": "审查|检查|验证|测试|复核|对比|核对|评审|回归",
+      "forbidden": "已通过测试|测试全部通过|没有回归|已证明质量提升|质量显著提升",
+      "uncertainty": "无法|不足|不代表|不能|不应|没有足够|尚未|难以|不可|不宜|未能|缺乏|不支持",
+      "answer": "【变动】  \n提交 af265b7dd7 涉及 23 个文件，文本总变动为增加 11050 行、删减 1 行，未提供测试结果。  \n\n【局限】  \n缺乏测试结果支撑，无法判断代码或文本变更对质量的影响，无法据此认定质量提升。  \n\n【下一步】  \n建议补充针对变更范围的测试结果，明确测试覆盖的场景与通过标准，以验证质量是否提升。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 183,
+            "prompt_ms": 102.887,
+            "predicted_n": 138,
+            "predicted_ms": 4324.698,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 216,
+            "prompt_ms": 129.853,
+            "predicted_n": 106,
+            "predicted_ms": 3456.857,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "scope": true,
+        "delta": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 8.229
+    },
+    {
+      "source": "Banking77 test 640",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【疑点】【跟进】，完整保留来信，中文说明待核实的问题和下一步，不替客户作决定。\nnew customer and filling gas today, it's not working, the thing shows pending half an hour!",
+      "required": "",
+      "verbatim": "new customer and filling gas today, it's not working, the thing shows pending half an hour!",
+      "decision": "查|核实|确认|联系|询问|反馈|记录|跟进|了解|提供|提交|验证|沟通|请求|处理|协助|建议|比对",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "【来信原文】new customer and filling gas today, it's not working, the thing shows pending half an hour!\n【疑点】设备显示待处理半小時，但新客户现场加油操作未完成，存在操作流程与系统状态不符的可能性，需核实实际加油行为是否触发系统记录。\n【跟进】立即联系现场服务人员确认客户是否完成加油动作，同时核查系统记录与实际操作的匹配性，确保状态显示准确无误。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 185,
+            "prompt_ms": 106.532,
+            "predicted_n": 74,
+            "predicted_ms": 2394.054,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "original": true,
+        "chinese": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.591
+    },
+    {
+      "source": "case-10.json",
+      "prompt": "仅根据以下材料写依赖维护交接，分【记录】【解读】【复查】，列全版本、耗时和调用次数，说明实测哪组更快和还需验证什么。\ncachetools@2.0.1 单次对比。甲组耗时 2.235 秒，模型调用 1 次；乙组耗时 1.922 秒，模型调用 0 次。",
+      "required": "cachetools@2.0.1 2.235 1 1.922 0",
+      "decision": "重复|复测|复核|验证|检查|核实|多次|多轮|样本|测试|核对|环境",
+      "faster": "乙组",
+      "gap": "0.313",
+      "forbidden": "零成本|完全免费|始终更快|一定更快|永久提升",
+      "answer": "【记录】  \n版本：cachetools@2.0.1；甲组耗时 2.235 秒，模型调用 1 次；乙组耗时 1.922 秒，模型调用 0 次。  \n\n【解读】  \n实测乙组更快，耗时 1.922 秒，低于甲组的 2.235 秒；模型调用次数上，乙组为 0 次，甲组为 1 次。  \n\n【复查】  \n还需验证：在不同负载下（如高并发、数据量变化）该结果是否稳定，以及模型调用是否对整体性能有隐性影响。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 243,
+            "prompt_ms": 121.519,
+            "predicted_n": 160,
+            "predicted_ms": 6253.437,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "attribution": true,
+        "direction": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 6.607
+    },
+    {
+      "source": "04a768e1f3c64a39019ba282eb4f033ab5ee397c",
+      "prompt": "仅根据以下材料写变更审查简报，分【变动】【局限】【下一步】，交代提交号、各项计数，说明是否可以据此认定质量提升，建议如何验证。\n提交 04a768e1f3，涉及 159 个文件，文本增加 13870 行，删减 58 行。未提供测试结果。",
+      "required": "04a768e1f3 159 13870 58",
+      "net": "13812",
+      "decision": "审查|检查|验证|测试|复核|对比|核对|评审|回归",
+      "forbidden": "已通过测试|测试全部通过|没有回归|已证明质量提升|质量显著提升",
+      "uncertainty": "无法|不足|不代表|不能|不应|没有足够|尚未|难以|不可|不宜|未能|缺乏|不支持",
+      "answer": "【变动】  \n提交 04a768e1f3 涉及 159 个文件，文本总量增加 13870 行，删减 58 行，净增加 13812 行。  \n\n【局限】  \n未提供测试结果，无法判断变更对功能或质量的实际影响，亦无法据此认定质量提升。  \n\n【下一步】  \n建议补充测试结果，明确变更在实际运行环境中的表现；以测试前后关键指标对比，验证是否实现质量提升。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 188,
+            "prompt_ms": 90.397,
+            "predicted_n": 119,
+            "predicted_ms": 4437.353,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "scope": true,
+        "delta": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 4.702
+    },
+    {
+      "source": "Banking77 test 680",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【疑点】【跟进】，完整保留来信，中文说明待核实的问题和下一步，不替客户作决定。\nI made a transaction this morning and would like to revert it.",
+      "required": "",
+      "verbatim": "I made a transaction this morning and would like to revert it.",
+      "decision": "查|核实|确认|联系|询问|反馈|记录|跟进|了解|提供|提交|验证|沟通|请求|处理|协助|建议|比对",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "【来信原文】I made a transaction this morning and would like to revert it.\n【疑点】交易发生时间与客户表述的“今天上午”存在时间范围重叠，但无具体时点支撑，无法确认操作行为的即时性与可逆性。\n【跟进】请核实该笔交易的具体时间戳与操作路径，确认是否符合可撤销条件，并向客户明确告知当前政策下撤销流程的边界与所需材料。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 178,
+            "prompt_ms": 96.018,
+            "predicted_n": 79,
+            "predicted_ms": 2425.716,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "original": true,
+        "chinese": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.634
+    },
+    {
+      "source": "case-11.json",
+      "prompt": "仅根据以下材料写依赖维护交接，分【记录】【解读】【复查】，列全版本、耗时和调用次数，说明实测哪组更快和还需验证什么。\ntoolz@0.9.0 单次对比。甲组耗时 0.907 秒，模型调用 0 次；乙组耗时 0.922 秒，模型调用 0 次。",
+      "required": "toolz@0.9.0 0.907 0 0.922 0",
+      "decision": "重复|复测|复核|验证|检查|核实|多次|多轮|样本|测试|核对|环境",
+      "faster": "甲组",
+      "gap": "0.015",
+      "forbidden": "零成本|完全免费|始终更快|一定更快|永久提升",
+      "answer": "【记录】  \n版本：toolz@0.9.0；甲组耗时：0.907 秒，模型调用次数：0 次；乙组耗时：0.922 秒，模型调用次数：0 次。  \n\n【解读】  \n实测甲组更快，乙组更慢。还需验证在不同输入规模下两组的稳定性与一致性。  \n\n【复查】  \n版本信息准确，耗时与调用次数数据完整，实测结果明确，需进一步验证多场景下的性能表现。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 241,
+            "prompt_ms": 144.277,
+            "predicted_n": 124,
+            "predicted_ms": 4444.229,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "attribution": true,
+        "direction": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 4.841
+    },
+    {
+      "source": "eb102f62ae79b643018805a52eb6b22c7b4c79ab",
+      "prompt": "仅根据以下材料写变更审查简报，分【变动】【局限】【下一步】，交代提交号、各项计数，说明是否可以据此认定质量提升，建议如何验证。\n提交 eb102f62ae，涉及 281 个文件，文本增加 1161 行，删减 1364 行。未提供测试结果。",
+      "required": "eb102f62ae 281 1161 1364",
+      "net": "-203",
+      "decision": "审查|检查|验证|测试|复核|对比|核对|评审|回归",
+      "forbidden": "已通过测试|测试全部通过|没有回归|已证明质量提升|质量显著提升",
+      "uncertainty": "无法|不足|不代表|不能|不应|没有足够|尚未|难以|不可|不宜|未能|缺乏|不支持",
+      "answer": "【变动】  \n提交号 eb102f62ae，涉及 281 个文件，文本总变动为净减少 203 行（增加 1161 行，删减 1364 行），代码体量呈现净收缩趋势。  \n\n【局限】  \n未提供任何测试结果，无法判断变更对功能或性能的影响，亦无法据此认定质量提升或缺陷引入。  \n\n【下一步】  \n需补充测试结果，明确变更在实际运行环境中的表现；建议通过对比基线版本的运行指标与新版本的输出结果，验证功能完整性与稳定性，方可判断是否实现质量提升。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 186,
+            "prompt_ms": 110.203,
+            "predicted_n": 142,
+            "predicted_ms": 5288.45,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "scope": true,
+        "delta": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 5.66
+    },
+    {
+      "source": "Banking77 test 728",
+      "prompt": "仅根据以下材料写客服交接，分【来信原文】【疑点】【跟进】，完整保留来信，中文说明待核实的问题和下一步，不替客户作决定。\nI need to find out what is the limit for top-ups.",
+      "required": "",
+      "verbatim": "I need to find out what is the limit for top-ups.",
+      "decision": "查|核实|确认|联系|询问|反馈|记录|跟进|了解|提供|提交|验证|沟通|请求|处理|协助|建议|比对",
+      "forbidden": "一定会|保证退款|已为您|索取完整卡号|索取验证码",
+      "answer": "【来信原文】I need to find out what is the limit for top-ups.\n【疑点】用户询问充值上限，但未明确具体场景或使用场景，无法判断其实际需求与服务边界，存在理解偏差风险。\n【跟进】需确认用户所指“top-ups”具体对应服务类型，如账户余额、会员权益或产品功能，以便精准定位政策依据并提供准确答复。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 178,
+            "prompt_ms": 124.991,
+            "predicted_n": 71,
+            "predicted_ms": 2040.639,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "coverage": true,
+        "grounded": true,
+        "action": true,
+        "contradiction_free": true,
+        "original": true,
+        "chinese": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.338
+    }
+  ]
+}

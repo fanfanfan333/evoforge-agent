@@ -1,0 +1,87 @@
+"""Run a private llama.cpp server with continuous batching and no prompt reuse."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import subprocess
+from pathlib import Path
+
+
+def command(
+    server: Path, model: Path, port: int, slots: int, context: int, alias: str
+) -> list[str]:
+    if not 1 <= slots <= 64 or not 1024 <= port <= 65535 or context < 1024:
+        raise ValueError("invalid slot count, port or context")
+    if not alias.strip() or not model.is_file() or not server.is_file():
+        raise ValueError("provide a local server, GGUF file and model alias")
+    return [
+        str(server.resolve()),
+        "--model",
+        str(model.resolve()),
+        "--alias",
+        alias,
+        "--host",
+        "127.0.0.1",
+        "--port",
+        str(port),
+        "--offline",
+        "--no-webui",
+        "--no-slots",
+        "--no-context-shift",
+        "--no-cache-prompt",
+        "--cache-ram",
+        "0",
+        "--parallel",
+        str(slots),
+        "--ctx-size",
+        str(context * slots),
+        "--cont-batching",
+        "--flash-attn",
+        "on",
+        "--cache-type-k",
+        "q8_0",
+        "--cache-type-v",
+        "q8_0",
+        "--reasoning",
+        "off",
+        "--log-verbosity",
+        "3",
+    ]
+
+
+def environment(backend: Path | None = None) -> dict[str, str]:
+    key = os.environ.get("OPENAI_COMPATIBLE_API_KEY", "").strip()
+    if not key or "," in key:
+        raise ValueError("set a dedicated local OPENAI_COMPATIBLE_API_KEY")
+    env = dict(os.environ, LLAMA_API_KEY=key)
+    if backend:
+        if not backend.is_file():
+            raise ValueError("backend library missing")
+        env["GGML_BACKEND_PATH"] = str(backend.resolve())
+        env["PATH"] = str(backend.resolve().parent) + os.pathsep + env.get("PATH", "")
+    return env
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--server", type=Path, required=True)
+    p.add_argument("--model", type=Path, required=True)
+    p.add_argument("--backend", type=Path)
+    p.add_argument("--port", type=int, default=11517)
+    p.add_argument("--slots", type=int, default=8)
+    p.add_argument("--context", type=int, default=2048, help="tokens per slot")
+    args = p.parse_args()
+    cmd = command(
+        args.server,
+        args.model,
+        args.port,
+        args.slots,
+        args.context,
+        os.environ["OPENAI_COMPATIBLE_MODEL"],
+    )
+    subprocess.run(cmd, env=environment(args.backend), check=True)
+
+
+if __name__ == "__main__":
+    main()

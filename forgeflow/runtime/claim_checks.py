@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from decimal import Decimal
 
 OUTCOME = r"通过|成功|失败|回归|跳过|未测|答对|合格|完成|修复|修好|正确|错误|达标|未选"
 AGE = re.compile(r"\d+\s*(?:岁|[- ]?years?[- ]old\b)", re.I)
@@ -20,6 +21,8 @@ LIMIT = re.compile(
 )
 
 GUIDANCE = {
+    "duration": "按相同单位逐一比较各对象的时间，单次观测不能证明耗时差异的原因。",
+    "decision": "明确回应原问题，给出判断和证据不足的具体原因。",
     "count": "逐个核对指标所属对象。通过、失败、跳过和总数不可替换，不能把部分结果说成全部。",
     "attribution": "相同成绩不能证明某种方法有额外贡献。明确说明现有对照不能区分的因素。",
     "scope": "说明未测范围，不能把局部验证说成已上线、已核准或覆盖全部场景。",
@@ -57,8 +60,130 @@ def paired_counts(source: str) -> dict[str, str]:
     return changes
 
 
+def check_net_change(source: str, answer: str) -> tuple[str, bool]:
+    """Remove only verified net claims from literal checking. Reject a wrong sign even for a known number."""
+    additions = re.findall(r"(?:增加|新增)\s*(\d{1,15})\s*(行|项|件|条|个|笔|人)", source)
+    removals = re.findall(r"(?:删减|删除|移除|减少)\s*(\d{1,15})\s*(行|项|件|条|个|笔|人)", source)
+    if len(additions) != 1 or len(removals) != 1 or additions[0][1] != removals[0][1]:
+        return answer, False
+    if re.search("预计|计划|假设|约|至少|至多|上限|净增|净减", source):
+        return answer, False
+    net = int(additions[0][0]) - int(removals[0][0])
+    wrong = False
+    unit = additions[0][1]
+    # A labelled diff pair has the same meaning as added and removed counts.
+    if unit == "行":
+        answer = re.sub(
+            rf"(?<![\d.])\+{additions[0][0]}\s*行\s*[、,，/]\s*-{removals[0][0]}\s*行",
+            " ",
+            answer,
+        )
+
+    def validate(match: re.Match[str]) -> str:
+        nonlocal wrong
+        value = int(match[2])
+        if match[1].startswith("减"):
+            value = -value
+        if value != net or (match[1][0] in "增减" and match[2].startswith("-")):
+            wrong = True
+            return match[0]
+        return " "
+
+    pattern = r"净(增加?|减少?|变化|变动)(?:量)?(?:为|是)?\s*([+-]?\d{1,16})\s*" + additions[0][1]
+    return re.sub(pattern, validate, answer), wrong
+
+
+MILLISECONDS = {"秒": 1000, "毫秒": 1, "ms": 1, "s": 1000, "分钟": 60000, "小时": 3600000}
+
+
+def _durations(source: str) -> tuple[str, str, Decimal] | None:
+    """Two distinct named subjects and one observation each. Do not compare mismatched metrics."""
+    readings = re.findall(
+        r"(?:^|[。；，\n])\s*([\w-]{1,15}?)\s*(响应时间|耗时|用时|延迟)\s*(?:为|是)?\s*"
+        r"(\d{1,12}(?:\.\d{1,8})?)\s*(毫秒|秒|分钟|小时|ms|s)(?=[，；。\s]|$)",
+        source,
+    )
+    if len(readings) != 2 or re.search(
+        "约|区间|至少|至多|不超过|估计|预计|目标|预算|如果|假设", source
+    ):
+        return None
+    (a, metric, x, u), (b, other, y, v) = readings
+    if a in b or b in a or metric != other:
+        return None
+    first, last = Decimal(x) * MILLISECONDS[u], Decimal(y) * MILLISECONDS[v]
+    if first == last:
+        return None
+    return (a, b, last - first) if first < last else (b, a, first - last)
+
+
+def duration_order(source: str) -> tuple[str, str] | None:
+    pair = _durations(source)
+    return pair[:2] if pair else None
+
+
+def check_derived_numbers(source: str, answer: str) -> tuple[str, bool]:
+    literal, wrong = check_net_change(source, answer)
+    pair = _durations(source)
+    if pair is None:
+        return literal, wrong
+
+    def validate(match: re.Match[str]) -> str:
+        nonlocal wrong
+        if Decimal(match[1]) * MILLISECONDS[match[2]] == pair[2]:
+            return " "
+        wrong = True
+        return match[0]
+
+    gap = r"(?:相差|差异|差值|时间差)(?:为|是)?\s*(\d{1,12}(?:\.\d{1,10})?)\s*(毫秒|秒|分钟|小时|ms|s)(?![a-zA-Z/])"
+    return re.sub(gap, validate, literal), wrong
+
+
+def duration_conflict(source: str, answer: str) -> bool:
+    order = duration_order(source)
+    if not order:
+        return False
+    fast, slow = map(re.escape, order)
+    for clause in re.split(r"[。；，！？\n]", answer):
+        if re.search("是否|未必|无法|不能|不代表|并非|假设|未能|没有证据|不一定|需验证", clause):
+            continue
+        # In "A 比 B 更快", B is the object of the comparison. Matching "B 更快"
+        # separately reverses the statement.
+        for name, other, opposite in (
+            (slow, fast, "快|短|低|少"),
+            (fast, slow, "慢|长|高|多"),
+        ):
+            if re.search(
+                rf"(?<!比)(?<!相较)(?<!相对)(?<!相比于){name}"
+                + rf"(?:的)?(?:耗时|用时|延迟|响应时间)?(?:比{other}|相对{other})?(?:明显|显著|更|较|最|要|还|稍|略){{0,3}}(?:{opposite})(?!于)",
+                clause,
+            ):
+                return True
+    if re.search("因为|由于|导致|证实|归因|源于", source):
+        return False
+    for clause in re.split(r"[。；，\n]", answer):
+        if re.search(
+            r"(?:源于|归因于|原因是|说明其).{0,12}(?:路径|逻辑|实现|配置|资源|调用|流程|策略|缓存)",
+            clause,
+        ) and not re.search(
+            "不归因|不能|未必|并非|无法|是否|可能|推测|假设|尚不|待验证|难以", clause
+        ):
+            return True
+    for sentence in re.split(r"[。；\n]", answer):
+        for cause in re.finditer(
+            r"(?:因(?:为)?|由于)[^，]{0,12}(?:调用|使用|启用|省去|减少).{0,14}"
+            r"(?:更快|更慢|更短|更长|提速|加速|耗时增加|耗时减少)",
+            sentence,
+        ):
+            context = sentence[: cause.start()].rsplit("，", 1)[-1] + cause[0]
+            if not re.search("是否|可能|无法|不能|并非|未必|假设|待验证", context):
+                return True
+    return False
+
+
 def risks(source: str) -> set[str]:
     result = set()
+    if duration_order(source):
+        result.add("duration")
     if AGE.search(source):
         result.add("identity")
     if counts(source):
@@ -88,6 +213,18 @@ def conflicts(source: str, answer: str) -> set[str]:
         source,
     ) and not re.search(r"(?:原版|旧版|新版|之后|次轮)\s*(?:测试|共|有)?\s*\d+", source)
     errors = set()
+    for topic in ("边界", "性能", "兼容性", "回归", "安全性", "功能"):
+        if (
+            re.search(rf"(?:测试|验证|覆盖)(?:了)?[^。；\n]{{0,16}}{topic}", source)
+            and not re.search(rf"(?:未|没有|不含|除外|不包括)[^。；\n]{{0,16}}{topic}", source)
+            and re.search(
+                rf"(?:未涉及|未做|未覆盖|没有进行|未测试|未验证)(?:功能)?{topic}(?:情况|验证|测试|检查|[，。；\n]|$)",
+                answer,
+            )
+        ):
+            errors.add("scope")
+    if duration_conflict(source, answer):
+        errors.add("duration")
     if (
         AGE.search(source)
         and not re.search(r"未成年|已成年|\bminor\b|\badult\b|未满|法定年龄", source, re.I)

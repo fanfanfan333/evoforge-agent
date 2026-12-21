@@ -68,6 +68,13 @@ def replace(data: bytes, old: ast.FunctionDef, answer: str) -> bytes:
         raise ValueError("changed function interface")
     # Only transplant the body. Preserve imports, neighbours, original signature and docstring.
     body = fn.body[int(ast.get_docstring(fn) is not None) :]
+    prefix = int(ast.get_docstring(old) is not None)
+    # Keep unconditional imports from the original scope. The model may have
+    # repeated them verbatim or followed the no-import instruction.
+    while prefix < len(old.body) and isinstance(old.body[prefix], (ast.Import, ast.ImportFrom)):
+        if body and ast.dump(body[0]) == ast.dump(old.body[prefix]):
+            body = body[1:]
+        prefix += 1
     if not body:
         raise ValueError("empty body")
     for node in ast.walk(ast.Module(body=body, type_ignores=[])):
@@ -99,7 +106,7 @@ def replace(data: bytes, old: ast.FunctionDef, answer: str) -> bytes:
             "breakpoint",
         }:
             raise ValueError("unsafe proposal")
-    old.body = old.body[: int(ast.get_docstring(old) is not None)] + body
+    old.body = old.body[:prefix] + body
     lines = data.decode().splitlines(keepends=True)
     lines[old.lineno - 1 : old.end_lineno] = [
         textwrap.indent(ast.unparse(old), " " * old.col_offset) + "\n"

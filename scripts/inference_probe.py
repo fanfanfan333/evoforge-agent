@@ -1,0 +1,64 @@
+"""Measure fixed-length model decoding separately from end-to-end workspace tasks."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Any
+
+import requests
+
+from scripts.open_cases import cases
+
+
+def decode(prompt: str, port: int) -> dict[str, Any]:
+    start = time.perf_counter()
+    with requests.Session() as client:
+        client.trust_env = False
+        response = client.post(
+            f"http://127.0.0.1:{port}/v1/chat/completions",
+            headers={"Authorization": "Bearer " + os.environ["OPENAI_COMPATIBLE_API_KEY"]},
+            json={
+                "model": os.environ["OPENAI_COMPATIBLE_MODEL"],
+                "cache_prompt": False,
+                "temperature": 0,
+                "max_tokens": 80,
+                "messages": [{"role": "user", "content": prompt}],
+            },
+            timeout=100,
+            allow_redirects=False,
+        )
+        response.raise_for_status()
+        data = response.json()
+    usage, timings = data["usage"], data["timings"]
+    if not (
+        timings["cache_n"] == usage["prompt_tokens_details"]["cached_tokens"] == 0
+        and timings["predicted_n"] == usage["completion_tokens"] == 80
+    ):
+        raise ValueError("expected zero cached tokens and exactly 80 generated tokens")
+    return dict(seconds=round(time.perf_counter() - start, 3), usage=usage, timings=timings)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=11517)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    prompts = [row["prompt"] for row in cases()]
+    if len(prompts) != 16 or len(set(prompts)) != 16:
+        raise ValueError("need 16 distinct requests")
+    start = time.perf_counter()
+    with ThreadPoolExecutor(16) as pool:
+        rows = list(pool.map(lambda p: decode(p, args.port), prompts))
+    elapsed = round(time.perf_counter() - start, 4)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(dict(seconds=elapsed, rows=rows), indent=2), encoding="utf-8")
+    print(elapsed)
+
+
+if __name__ == "__main__":
+    main()

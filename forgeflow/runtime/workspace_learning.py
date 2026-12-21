@@ -98,6 +98,10 @@ def migrate(
 
     def ask(issue: Any, names: list[str]) -> tuple[Any, int]:
         consume("model")
+        if parallel:
+            from forgeflow.runtime.local_inference import migrate_import
+
+            return migrate_import(issue, names, inference)
         return propose(issue, names)
 
     pending: Future[dict[str, str]] | None = None
@@ -127,9 +131,15 @@ def migrate(
         return probe_symbols(module, target, names, image=image)
 
     files, deps, checks, image = snapshot
+    parallel = os.environ.get("FF_LOCAL_BATCHING") == "1"
+    inference: list[dict[str, Any]] = []
 
     def suggest(prompt: str) -> tuple[str, int]:
         consume("model")
+        if parallel:
+            from forgeflow.runtime.local_inference import complete
+
+            return complete(prompt, inference)
         try:
             return local_model(prompt, num_ctx=get_settings().ollama_num_ctx)
         except (OSError, KeyError, ValueError):
@@ -156,7 +166,12 @@ def migrate(
     if enabled and book and not is_run_cancelled(run_id):
         record(book, "function", subject, run_id, report["strategies"])
     report["image"] = image
-    report["model"] = MODEL if report["calls"] else None
+    report["model"] = (
+        (os.environ.get("OPENAI_COMPATIBLE_MODEL") if parallel else MODEL)
+        if report["calls"] else None
+    )
+    if parallel:
+        report["inference"] = inference
     if report["outcome"] == "verified":
         diff = patch(files, result.files)
         answer = (

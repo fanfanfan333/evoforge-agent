@@ -245,6 +245,13 @@ def main() -> None:
                 else:
                     valid = text == expected
                 more = info.get("workspace_learning", {})
+                if args.first and os.getenv("FF_LOCAL_BATCHING") == "1":
+                    measurements = (report or more.get("review") or {}).get("inference", [])
+                    calls = info.get("execution_budget", {}).get("model_calls", 0)
+                    if len(measurements) != calls or any(
+                        m.get("cache_n") != 0 or m.get("predicted_n", 0) < 1 for m in measurements
+                    ):
+                        raise RuntimeError("missing or cached inference")
                 row.update(
                     status=data["status"],
                     ok=data["status"] == "completed" and valid,
