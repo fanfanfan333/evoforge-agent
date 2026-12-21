@@ -174,21 +174,30 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--clients", type=int, default=8)
-    parser.add_argument("--part", type=int, choices=(1, 2), required=True)
+    parser.add_argument("--part", type=int, choices=range(1, 9), required=True)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--holdout", action="store_true")
     group.add_argument("--extra", action="store_true")
+    group.add_argument("--unseen", action="store_true")
     parser.add_argument("--arm", choices=("cold", "learned"), required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    jobs = tasks(args.holdout, args.extra)
-    size = 18 if args.extra else 36
-    if args.extra and args.part != 1:
-        parser.error("--extra has only one part")
+    if args.unseen:
+        from scripts.unseen_domains import score as judge
+        from scripts.unseen_domains import verified
+
+        jobs, size, batch = verified(), 128, 16
+        if args.out.exists():
+            parser.error("refusing to overwrite an unseen evaluation")
+    else:
+        jobs, size, batch = tasks(args.holdout, args.extra), 18 if args.extra else 36, 18
+        judge = score
+    if args.part * batch > size:
+        parser.error("part is outside the selected evaluation")
     if len(jobs) != size or len({r["prompt"].split("\n", 1)[1] for r in jobs}) != size:
         raise ValueError(f"expected {size} distinct sources")
     # Respect the default account admission limit. Use a separate first batch per part.
-    jobs = jobs[:18] if args.part == 1 else jobs[18:]
+    jobs = jobs[(args.part - 1) * batch : args.part * batch]
     base = f"http://127.0.0.1:{args.port}"
     with requests.Session() as s:
         s.trust_env = False
@@ -244,7 +253,7 @@ def main() -> None:
                         for item in measurements
                     ):
                         raise ValueError("missing or cached inference")
-            checks = score(case, answer)
+            checks = judge(case, answer)
             passed = status == "completed" and all(checks.values())
             print(case["source"][:16], passed, status, flush=True)
             return dict(
@@ -265,6 +274,7 @@ def main() -> None:
         arm=args.arm,
         holdout=args.holdout,
         extra=args.extra,
+        unseen=args.unseen,
         part=args.part,
         clients=args.clients,
         seconds=round(time.perf_counter() - start, 3),
