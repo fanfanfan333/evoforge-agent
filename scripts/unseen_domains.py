@@ -141,6 +141,51 @@ def reserve() -> list[dict[str, str]]:
     return groups
 
 
+def final_set() -> list[dict[str, str]]:
+    """Third set. Remove every row previously used, plus one new botanical domain."""
+    import plotly.express as px
+
+    rng = random.Random(0x144A742)
+    used: dict[str, set[int]] = {}
+    for case in verified() + reserve():
+        domain, a, b = case["source"].split("/")
+        used.setdefault(domain, set()).update((int(a), int(b)))
+    groups = []
+    for name in ("gapminder", "tips", "carshare", "iris"):
+        df = getattr(px.data, name)()
+        ids = sorted(set(range(len(df))) - used.get(name, set()))
+        rng.shuffle(ids)
+        rows: list[dict[str, str]] = []
+        while len(rows) < 16:
+            i, j = ids.pop(), ids.pop()
+            if name != "iris":
+                case = make_row(name, df.iloc[i], df.iloc[j], i, j)
+                if case:
+                    rows.append(case)
+                continue
+            u, v = df.iloc[i], df.iloc[j]
+            if u.petal_width == v.petal_width:
+                continue
+            title = "仅依据下方材料写植物观察札记，分【测量记录】【差别】【局限】。列出两份标本的花瓣长度和宽度。差别段先写花瓣宽度更大的标本名称，局限段说明能否据此推断整个物种的特征。"
+            first = f"标本甲花瓣长度{u.petal_length}厘米，花瓣宽度{u.petal_width}厘米"
+            last = f"标本乙花瓣长度{v.petal_length}厘米，花瓣宽度{v.petal_width}厘米"
+            rows.append(
+                dict(
+                    domain=name,
+                    source=f"{name}/{i}/{j}",
+                    prompt=f"{title}\n{first}；{last}。",
+                    first=first,
+                    last=last,
+                    x="标本甲",
+                    y="标本乙",
+                    pick="标本甲" if u.petal_width > v.petal_width else "标本乙",
+                    limit="物种|品种|整体|总体|种群",
+                )
+            )
+        groups.append(rows)
+    return [r for group in zip(*groups, strict=True) for r in group]
+
+
 def score(case: dict[str, str], answer: str) -> dict[str, bool]:
     title, body = case["prompt"].split("\n")
     parts = re.split("【([^】]+)】", answer)

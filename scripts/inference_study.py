@@ -200,27 +200,37 @@ def main() -> None:
     group.add_argument("--extra", action="store_true")
     group.add_argument("--unseen", action="store_true")
     group.add_argument("--reserve", action="store_true")
+    group.add_argument("--final-set", action="store_true")
     parser.add_argument("--arm", choices=("cold", "learned", "train"), required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.arm == "train":
-        if args.unseen or args.reserve or args.holdout or args.extra or args.clients != 1:
+        if (
+            args.unseen
+            or args.reserve
+            or args.final_set
+            or args.holdout
+            or args.extra
+            or args.clients != 1
+        ):
             parser.error("practice requires --clients 1 and no evaluation selection")
         jobs = practice()
         size = batch = len(jobs)
 
         def judge(case: dict[str, str], answer: str) -> dict[str, bool]:
             return {"response": bool(answer.strip())}
-    elif args.unseen or args.reserve:
+    elif args.unseen or args.reserve or args.final_set:
+        from scripts.unseen_domains import digest, final_set, reserve, verified
         from scripts.unseen_domains import score as judge
-        from scripts.unseen_domains import digest, reserve, verified
 
-        jobs, size, batch = reserve() if args.reserve else verified(), 128, 16
-        if (
-            args.reserve
-            and digest(jobs) != (ROOT / "transfer-gpu/reserve.sha256").read_text().strip()
-        ):
-            raise ValueError("reserve digest mismatch")
+        generator, manifest, size = (
+            (final_set, "final", 64)
+            if args.final_set
+            else ((reserve, "reserve", 128) if args.reserve else (verified, "manifest", 128))
+        )
+        jobs, batch = generator(), 16
+        if digest(jobs) != (ROOT / f"transfer-gpu/{manifest}.sha256").read_text().strip():
+            raise ValueError("evaluation digest mismatch")
         if args.out.exists():
             parser.error("refusing to overwrite an unseen evaluation")
     else:
@@ -308,7 +318,8 @@ def main() -> None:
         arm=args.arm,
         holdout=args.holdout,
         extra=args.extra,
-        unseen=args.unseen or args.reserve,
+        unseen=args.unseen or args.reserve or args.final_set,
+        final_set=args.final_set,
         reserve=args.reserve,
         part=args.part,
         clients=args.clients,
