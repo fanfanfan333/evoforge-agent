@@ -414,8 +414,6 @@ async def run_events(run_id: str, request: Request, tenant: str = Depends(resolv
 _DONE_FRAME: str = "data: [DONE]\n\n"
 #: token 子流排空的兜底上限（收尾确定性：最终答案 token 帧必须先于 ``[DONE]``）。
 _TOKEN_DRAIN_TIMEOUT_SECONDS: float = 2.0
-#: 等待 executor 打开 token 通道的轮询间隔（仅真 provider 会真正打开）。
-_TOKEN_OPEN_POLL_SECONDS: float = 0.01
 
 
 async def _merged_run_stream(
@@ -439,6 +437,7 @@ async def _merged_run_stream(
     registry = get_token_registry()
     out: asyncio.Queue[str | None] = asyncio.Queue()
     bus_finished = asyncio.Event()
+    token_ready = asyncio.Event()
     #: 出口正在被关闭（客户端断开 / ``aclose``）。用于区分 bus 的**真**终帧与
     #: ``events.py::RunEventBus.stream`` 在 **finally 里 yield** 的 ``[DONE]``：
     #: 取消时该 finally 会**补吐一帧** DONE（作为值返回，而非异常）——若据它判定
@@ -447,12 +446,7 @@ async def _merged_run_stream(
 
     async def _pump_tokens() -> None:
         """转发 token 帧；通道可能尚未打开 ⇒ 有界等待，bus 结束即不再等待。"""
-        token = registry.get(run_id)
-        while token is None and not bus_finished.is_set():
-            # 真 provider 的通道由 executor 在 run() 内打开；mock 档永不打开，
-            # 故 bus 一结束立即返回（不拖慢 mock SSE，字节级不变）。
-            await asyncio.sleep(_TOKEN_OPEN_POLL_SECONDS)
-            token = registry.get(run_id)
+        token = await registry.wait_for_open(run_id, token_ready)
         if token is None:
             return
         async for frame in token.frames():
@@ -477,6 +471,7 @@ async def _merged_run_stream(
             if natural:
                 # 仅**自然**终态才置 ``bus_finished``（= run 已终态，供 release 判定）。
                 bus_finished.set()
+                token_ready.set()
                 # 收尾确定性：等 token 子流排空（≤2s 兜底）再放行 ``[DONE]``。
                 try:
                     await asyncio.wait_for(

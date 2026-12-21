@@ -832,6 +832,25 @@ class OpenAICompatibleChatModel(BaseChatModel):
     def _endpoint(self) -> str:
         return f"{self.base_url.rstrip('/')}/chat/completions"
 
+    def _loopback(self, payload: dict[str, Any]) -> ChatResult:
+        """Single request to the private batch server. No proxy, redirect or shared client."""
+        import http.client
+
+        port = _local_port(self.base_url)
+        client = http.client.HTTPConnection("127.0.0.1", port, timeout=self.timeout_seconds)
+        try:
+            body = json.dumps(payload, ensure_ascii=False).encode()
+            client.request("POST", "/v1/chat/completions", body=body, headers=self._headers())
+            with client.getresponse() as response:
+                if response.status != 200:
+                    raise OpenAICompatibleError(f"local inference returned HTTP {response.status}")
+                data = json.loads(response.read())
+        except (OSError, ValueError, http.client.HTTPException) as exc:
+            raise OpenAICompatibleError(f"local inference failed ({type(exc).__name__})") from None
+        finally:
+            client.close()
+        return _parse_openai_response(data)
+
     def _raise_for_status(self, status_code: int) -> None:
         if status_code >= 400:
             raise OpenAICompatibleError(
@@ -845,6 +864,10 @@ class OpenAICompatibleChatModel(BaseChatModel):
         run_manager: Any = None,
         **kwargs: Any,
     ) -> ChatResult:
+        if self.local_batching:
+            import asyncio
+
+            return await asyncio.to_thread(self._loopback, self._payload(messages, stop, kwargs))
         import httpx
 
         payload = self._payload(messages, stop, kwargs)
@@ -869,6 +892,8 @@ class OpenAICompatibleChatModel(BaseChatModel):
         run_manager: Any = None,
         **kwargs: Any,
     ) -> ChatResult:
+        if self.local_batching:
+            return self._loopback(self._payload(messages, stop, kwargs))
         import httpx
 
         payload = self._payload(messages, stop, kwargs)
@@ -885,6 +910,13 @@ class OpenAICompatibleChatModel(BaseChatModel):
             ) from None
         self._raise_for_status(response.status_code)
         return _parse_openai_response(response.json())
+
+
+def _local_port(url: str) -> int:
+    match = re.fullmatch(r"http://127\.0\.0\.1:([1-9][0-9]{0,4})/v1/?", url)
+    if not match or int(match[1]) > 65535:
+        raise OpenAICompatibleConfigurationError("local batching requires http://127.0.0.1:PORT/v1")
+    return int(match[1])
 
 
 def _build_openai_compatible(settings: Settings, strong: bool) -> BaseChatModel:
@@ -915,8 +947,8 @@ def _build_openai_compatible(settings: Settings, strong: bool) -> BaseChatModel:
         )
     model_name = (os.environ.get("OPENAI_COMPATIBLE_MODEL") or "").strip() or "gpt-4o-mini"
     local = os.environ.get("FF_LOCAL_BATCHING") == "1"
-    if local and not re.fullmatch(r"http://127\.0\.0\.1:[1-9][0-9]{0,4}/v1/?", base_url):
-        raise OpenAICompatibleConfigurationError("local batching requires http://127.0.0.1:PORT/v1")
+    if local:
+        _local_port(base_url)
     raw_timeout = (os.environ.get("OPENAI_COMPATIBLE_TIMEOUT_SECONDS") or "").strip()
     timeout_seconds = 60.0
     if raw_timeout:

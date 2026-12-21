@@ -473,6 +473,10 @@ from forgeflow.api.routers import (
 )
 
 app.include_router(auth.router, prefix="/auth", tags=["Auth"])
+# These disjoint prefixes serve submission, streaming and final reads. Match
+# them before constructing the lazy route contexts for unrelated endpoints.
+app.include_router(workspace.router, prefix="/workspace", tags=["Workspace"])
+app.include_router(runs.router, prefix="/runs", tags=["Runs"])
 app.include_router(marketplace.router, prefix="/marketplace", tags=["Marketplace"])
 app.include_router(workspaces.router, prefix="/workspaces", tags=["Workspaces"])
 app.include_router(workflows.router, prefix="/workflows", tags=["Workflows"])
@@ -485,7 +489,6 @@ app.include_router(audit.router, prefix="/audit", tags=["Audit"])
 
 # --- AgentFlow hubs (docs/sop/02-ARCHITECTURE.md §4.1) ---
 app.include_router(tasks.router, prefix="/tasks", tags=["Tasks"])
-app.include_router(runs.router, prefix="/runs", tags=["Runs"])
 # A5 slice 1 — durable task queue: enqueue now, a worker runs it.
 app.include_router(queue_router.router, prefix="/queue", tags=["Queue"])
 # A5 slice 3 — inbound webhooks: management under /queue (JWT+RBAC,
@@ -530,11 +533,6 @@ app.include_router(documents.router, prefix="/documents", tags=["Documents"])
 # INC25 W2 — code-plane approval closure (approve / reject). "重新分析" reuses the
 # existing POST /runs/{id}/replan. Routes gated in rbac/policies.py.
 app.include_router(codeplane.router, prefix="/codeplane", tags=["Code Plane"])
-# INC32 ADR-06 — the workspace BFF: async dispatch (POST /workspace/tasks) +
-# session surface (GET /workspace/sessions[/{id}]). Gated by the two new
-# ("POST"/"GET", "/workspace") entries in rbac/policies.py (no existing entry
-# changed). Live in the same app so it shares the in-process event bus + run store.
-app.include_router(workspace.router, prefix="/workspace", tags=["Workspace"])
 # INC46 T21 — the HITL pause-for-human primitive: list waiting actions +
 # resolve one. Gated by the additive ("GET"/"POST", "/pending-actions") RBAC
 # entries in rbac/policies.py (no existing entry changed; UNMAPPED stays 0).

@@ -164,6 +164,23 @@ def cases(mode: str) -> list[tuple[str, str, str, str]]:
     ]
 
 
+def accepted(case: tuple[str, str, str, str], text: str, report: dict[str, Any]) -> bool:
+    """Same acceptance rules for the live runner and archived first-request gate."""
+    kind, prompt, expected, action = case
+    if kind == "repair":
+        return report.get("outcome") == "verified" and "failed" in report["original"].values()
+    if kind in ("brief", "writing"):
+        return (
+            all(
+                re.search(r"(?<![\d.])" + re.escape(word) + r"(?!\d)", text)
+                for word in expected.split()
+            )
+            and all(x in text for x in re.findall(r"【(.*?)】", prompt))
+            and bool(re.search(action, text))
+        )
+    return text == expected
+
+
 def main() -> None:
     import requests
 
@@ -228,22 +245,7 @@ def main() -> None:
                 info = data.get("llm") or {}
                 text = (info.get("final_answer") or {}).get("text", "").strip()
                 report = info.get("workspace_learning", {}).get("report", {})
-                if kind == "repair":
-                    valid = (
-                        report.get("outcome") == "verified"
-                        and "failed" in report["original"].values()
-                    )
-                elif kind in ("brief", "writing"):
-                    valid = (
-                        all(
-                            re.search(r"(?<![\d.])" + re.escape(word) + r"(?!\d)", text)
-                            for word in expected.split()
-                        )
-                        and all(x in text for x in re.findall(r"【(.*?)】", prompt))
-                        and bool(re.search(action, text))
-                    )
-                else:
-                    valid = text == expected
+                valid = accepted(case, text, report)
                 more = info.get("workspace_learning", {})
                 if args.first and os.getenv("FF_LOCAL_BATCHING") == "1":
                     measurements = (report or more.get("review") or {}).get("inference", [])

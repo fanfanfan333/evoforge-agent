@@ -282,6 +282,7 @@ class TokenStreamRegistry:
 
     def __init__(self, *, max_runs: int = _MAX_RUNS) -> None:
         self._streams: dict[str, RunTokenStream] = {}
+        self._waiting: dict[str, set[asyncio.Event]] = {}
         self._max_runs = max(1, int(max_runs))
 
     def open(self, run_id: str) -> RunTokenStream:
@@ -292,7 +293,23 @@ class TokenStreamRegistry:
         self._evict_if_needed()
         stream = RunTokenStream(run_id)
         self._streams[run_id] = stream
+        for ready in self._waiting.get(run_id, ()):
+            ready.set()
         return stream
+
+    async def wait_for_open(self, run_id: str, ready: asyncio.Event) -> RunTokenStream | None:
+        """The caller also signals ready when its event bus ends without a token stream."""
+        if (stream := self.get(run_id)) is not None:
+            return stream
+        waiters = self._waiting.setdefault(run_id, set())
+        waiters.add(ready)
+        try:
+            await ready.wait()
+            return self.get(run_id)
+        finally:
+            waiters.discard(ready)
+            if not waiters:
+                del self._waiting[run_id]
 
     def get(self, run_id: str) -> RunTokenStream | None:
         return self._streams.get(run_id)
