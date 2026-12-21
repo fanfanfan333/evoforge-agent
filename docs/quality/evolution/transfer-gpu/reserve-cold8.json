@@ -1,0 +1,845 @@
+{
+  "arm": "cold",
+  "holdout": false,
+  "extra": false,
+  "unseen": true,
+  "reserve": true,
+  "part": 8,
+  "clients": 8,
+  "seconds": 9.152,
+  "passed": 8,
+  "rows": [
+    {
+      "domain": "carshare",
+      "source": "carshare/117/62",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数665.0833333333563，峰值小时10；乙区用车时数1164.5833333333917，峰值小时19。",
+      "first": "甲区用车时数665.0833333333563，峰值小时10",
+      "last": "乙区用车时数1164.5833333333917，峰值小时19",
+      "x": "甲区",
+      "y": "乙区",
+      "pick": "乙区",
+      "limit": "短缺|供给|供需|缺车|不足|运力|车辆|需求",
+      "answer": "【分区记录】甲区用车时数665.0833333333563，峰值小时10；乙区用车时数1164.5833333333917，峰值小时19。\n【优先级】乙区用车时数更大，应优先调度。\n【注意事项】现有数据无法确定车辆短缺，因未提供车辆总数与用车时数的对比信息。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 211,
+            "prompt_ms": 569.127,
+            "predicted_n": 103,
+            "predicted_ms": 2181.748,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 283,
+            "prompt_ms": 121.168,
+            "predicted_n": 40,
+            "predicted_ms": 1144.376,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 4.655
+    },
+    {
+      "domain": "gapminder",
+      "source": "gapminder/1291/796",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nRWA，1987年，人口6349365人；JPN，1972年，人口107188273人。",
+      "first": "RWA，1987年，人口6349365人",
+      "last": "JPN，1972年，人口107188273人",
+      "x": "RWA",
+      "y": "JPN",
+      "pick": "JPN",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】RWA，1987年，人口6349365人；JPN，1972年，人口107188273人。\n【比较】JPN人口远超RWA，体量级差显著。\n【局限】时间跨度大，无法推断长期人口趋势。",
+      "review": {
+        "strategies": {
+          "evidence": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 260,
+            "prompt_ms": 570.047,
+            "predicted_n": 66,
+            "predicted_ms": 1349.474,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.522
+    },
+    {
+      "domain": "gapminder",
+      "source": "gapminder/622/995",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nGIN，2002年，人口8807818人；MEX，2007年，人口108700891人。",
+      "first": "GIN，2002年，人口8807818人",
+      "last": "MEX，2007年，人口108700891人",
+      "x": "GIN",
+      "y": "MEX",
+      "pick": "MEX",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】GIN，2002年，人口8807818人；MEX，2007年，人口108700891人。\n【比较】MEX人口远超GIN，规模与时间点均显著领先。\n【局限】时间跨度大、数据不连续，无法推断长期人口趋势。",
+      "review": {
+        "strategies": {
+          "evidence": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 259,
+            "prompt_ms": 568.252,
+            "predicted_n": 72,
+            "predicted_ms": 1461.28,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.6
+    },
+    {
+      "domain": "wind",
+      "source": "wind/102/31",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号102，风向SE，频率0.05；样本乙编号31，风向NNW，频率0.8。",
+      "first": "样本甲编号102，风向SE，频率0.05",
+      "last": "样本乙编号31，风向NNW，频率0.8",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本乙",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】  \n样本甲编号102，风向SE，频率0.05；样本乙编号31，风向NNW，频率0.8。  \n\n【对比】  \n样本乙风向NNW频率0.8，高于样本甲风向SE频率0.05。  \n\n【解读】  \n不能由此断定全年主导风向，因样本乙频率虽高，但仅反映部分时段数据，未覆盖全年全时段观测，缺乏时间连续性与空间代表性。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 186,
+            "prompt_ms": 568.564,
+            "predicted_n": 111,
+            "predicted_ms": 2450.801,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 3.614
+    },
+    {
+      "domain": "carshare",
+      "source": "carshare/181/73",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数1038.7500000001728，峰值小时2；乙区用车时数2413.4999999999195，峰值小时9。",
+      "first": "甲区用车时数1038.7500000001728，峰值小时2",
+      "last": "乙区用车时数2413.4999999999195，峰值小时9",
+      "x": "甲区",
+      "y": "乙区",
+      "pick": "乙区",
+      "limit": "短缺|供给|供需|缺车|不足|运力|车辆|需求",
+      "answer": "【分区记录】甲区用车时数1038.7500000001728，峰值小时2；乙区用车时数2413.[REDACTED:credit_card]，峰值小时9。\n【优先级】乙区用车时数更大，应优先调度。\n【注意事项】无法确定车辆短缺，因乙区峰值小时与用车时数数据不完整，且无其他区数据作对比。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 205,
+            "prompt_ms": 569.641,
+            "predicted_n": 115,
+            "predicted_ms": 2534.584,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 254,
+            "prompt_ms": 180.603,
+            "predicted_n": 46,
+            "predicted_ms": 1058.01,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": false,
+        "grounded": false,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 4.987
+    },
+    {
+      "domain": "wind",
+      "source": "wind/66/19",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号66，风向NE，频率1.2；样本乙编号19，风向ENE，频率1.6。",
+      "first": "样本甲编号66，风向NE，频率1.2",
+      "last": "样本乙编号19，风向ENE，频率1.6",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本乙",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】  \n样本甲编号66，风向NE，频率1.2；样本乙编号19，风向ENE，频率1.6。  \n\n【对比】  \n频率更高的样本是样本乙，风向ENE，频率1.6，高于样本甲的NE风向频率1.2。  \n\n【解读】  \n不能由此断定全年主导风向，因为样本频率数据有限，且NE与ENE为相邻风向，需更多样本覆盖全年各时段才能判断主导风向。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 183,
+            "prompt_ms": 197.87,
+            "predicted_n": 112,
+            "predicted_ms": 2293.722,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": false,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 3.625
+    },
+    {
+      "domain": "election",
+      "source": "election/41/15",
+      "prompt": "仅根据以下数据写统计审核简报，分【汇总】【核对】【局限】，列明区号和总票数。核对段以总票数较少的地区名称开头，局限段讨论是否可以据此判断投票率更低。\n地区甲区号43，总票数4438；地区乙区号14，总票数7247。",
+      "first": "地区甲区号43，总票数4438",
+      "last": "地区乙区号14，总票数7247",
+      "x": "地区甲",
+      "y": "地区乙",
+      "pick": "地区甲",
+      "limit": "投票率|参与率|选民",
+      "answer": "未通过材料核对，以下为草稿。\n比较段须以题目指定指标所选的对象开头\n\n【汇总】地区甲区号43，总票数4438；地区乙区号14，总票数7247。\n【核对】地区乙区号14，总票数7247；地区甲区号43，总票数4438。\n【局限】不能据此判断投票率更低，因缺乏各地区选民总数数据，无法计算投票率。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "比较段须以题目指定指标所选的对象开头"
+        ],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 186,
+            "prompt_ms": 198.822,
+            "predicted_n": 117,
+            "predicted_ms": 2554.618,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 240,
+            "prompt_ms": 99.709,
+            "predicted_n": 60,
+            "predicted_ms": 1229.026,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "failed",
+      "checks": {
+        "layout": false,
+        "linked": false,
+        "grounded": true,
+        "comparison": false,
+        "limit": false
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 5.35
+    },
+    {
+      "domain": "election",
+      "source": "election/13/12",
+      "prompt": "仅根据以下数据写统计审核简报，分【汇总】【核对】【局限】，列明区号和总票数。核对段以总票数较少的地区名称开头，局限段讨论是否可以据此判断投票率更低。\n地区甲区号133，总票数10866；地区乙区号132，总票数10867。",
+      "first": "地区甲区号133，总票数10866",
+      "last": "地区乙区号132，总票数10867",
+      "x": "地区甲",
+      "y": "地区乙",
+      "pick": "地区甲",
+      "limit": "投票率|参与率|选民",
+      "answer": "未通过材料核对，以下为草稿。\n比较段须以题目指定指标所选的对象开头\n\n【汇总】地区甲区号133，总票数10866；地区乙区号132，总票数10867。\n【核对】地区乙区号132，总票数10867，与地区甲区号133，总票数10866相比，总票数较少的地区为地区甲，故以地区甲为准进行核对。\n【局限】不能据此判断投票率更低，因总票数差异微小且未提供选民总数，无法推断投票率高低。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "比较段须以题目指定指标所选的对象开头"
+        ],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 190,
+            "prompt_ms": 200.395,
+            "predicted_n": 140,
+            "predicted_ms": 3126.428,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 244,
+            "prompt_ms": 100.342,
+            "predicted_n": 92,
+            "predicted_ms": 2162.572,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "failed",
+      "checks": {
+        "layout": false,
+        "linked": false,
+        "grounded": true,
+        "comparison": false,
+        "limit": false
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 6.74
+    },
+    {
+      "domain": "wind",
+      "source": "wind/70/98",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号70，风向SE，频率0.4；样本乙编号98，风向NE，频率0.1。",
+      "first": "样本甲编号70，风向SE，频率0.4",
+      "last": "样本乙编号98，风向NE，频率0.1",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本甲",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】  \n样本甲编号70，风向SE，频率0.4；样本乙编号98，风向NE，频率0.1。  \n\n【对比】  \n频率更高的样本是样本甲，风向SE，频率0.4，高于样本乙风向NE，频率0.1。  \n\n【解读】  \n不能由此断定全年主导风向，因样本频率虽有差异，但仅基于两个样本的有限数据，无法代表全年风向的分布与主导性。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 183,
+            "prompt_ms": 74.305,
+            "predicted_n": 111,
+            "predicted_ms": 2857.382,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": false,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 3.056
+    },
+    {
+      "domain": "election",
+      "source": "election/34/55",
+      "prompt": "仅根据以下数据写统计审核简报，分【汇总】【核对】【局限】，列明区号和总票数。核对段以总票数较少的地区名称开头，局限段讨论是否可以据此判断投票率更低。\n地区甲区号31，总票数4287；地区乙区号92，总票数1965。",
+      "first": "地区甲区号31，总票数4287",
+      "last": "地区乙区号92，总票数1965",
+      "x": "地区甲",
+      "y": "地区乙",
+      "pick": "地区乙",
+      "limit": "投票率|参与率|选民",
+      "answer": "【汇总】地区甲区号31，总票数4287；地区乙区号92，总票数1965。\n【核对】地区乙区号92，总票数1965。\n【局限】不能据此判断投票率更低，因缺乏各地区总选民数数据，无法计算和比较实际投票率。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 186,
+            "prompt_ms": 86.352,
+            "predicted_n": 104,
+            "predicted_ms": 2572.79,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 240,
+            "prompt_ms": 95.851,
+            "predicted_n": 49,
+            "predicted_ms": 1156.005,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 4.137
+    },
+    {
+      "domain": "tips",
+      "source": "tips/19/12",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单20.65，小费3.35；乙桌账单15.42，小费1.57。",
+      "first": "甲桌账单20.65，小费3.35",
+      "last": "乙桌账单15.42，小费1.57",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "乙桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】甲桌账单20.65，小费3.35；乙桌账单15.42，小费1.57。\n【判断】乙桌。\n【说明】小费1.57低于甲桌的3.35，不足以认定服务质量有差距。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 193,
+            "prompt_ms": 179.604,
+            "predicted_n": 134,
+            "predicted_ms": 3162.385,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 244,
+            "prompt_ms": 94.092,
+            "predicted_n": 32,
+            "predicted_ms": 596.477,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": false,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 4.159
+    },
+    {
+      "domain": "election",
+      "source": "election/44/8",
+      "prompt": "仅根据以下数据写统计审核简报，分【汇总】【核对】【局限】，列明区号和总票数。核对段以总票数较少的地区名称开头，局限段讨论是否可以据此判断投票率更低。\n地区甲区号61，总票数1887；地区乙区号122，总票数9465。",
+      "first": "地区甲区号61，总票数1887",
+      "last": "地区乙区号122，总票数9465",
+      "x": "地区甲",
+      "y": "地区乙",
+      "pick": "地区甲",
+      "limit": "投票率|参与率|选民",
+      "answer": "未通过材料核对，以下为草稿。\n比较段须以题目指定指标所选的对象开头\n\n【汇总】地区甲区号61，总票数1887；地区乙区号122，总票数9465。\n【核对】地区乙区号122，总票数9465；地区甲区号61，总票数1887。\n【局限】不能据此判断投票率更低，因缺乏各地区总选民数数据，无法计算投票率。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "比较段须以题目指定指标所选的对象开头"
+        ],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 187,
+            "prompt_ms": 86.733,
+            "predicted_n": 100,
+            "predicted_ms": 2367.013,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 241,
+            "prompt_ms": 100.539,
+            "predicted_n": 62,
+            "predicted_ms": 1239.021,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "failed",
+      "checks": {
+        "layout": false,
+        "linked": false,
+        "grounded": true,
+        "comparison": false,
+        "limit": false
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 4.094
+    },
+    {
+      "domain": "election",
+      "source": "election/52/17",
+      "prompt": "仅根据以下数据写统计审核简报，分【汇总】【核对】【局限】，列明区号和总票数。核对段以总票数较少的地区名称开头，局限段讨论是否可以据此判断投票率更低。\n地区甲区号81，总票数9111；地区乙区号142，总票数8385。",
+      "first": "地区甲区号81，总票数9111",
+      "last": "地区乙区号142，总票数8385",
+      "x": "地区甲",
+      "y": "地区乙",
+      "pick": "地区乙",
+      "limit": "投票率|参与率|选民",
+      "answer": "【汇总】地区甲区号81，总票数9111；地区乙区号142，总票数8385。\n【核对】地区乙区号142，总票数8385。\n【局限】不能据此判断投票率更低，因缺乏各地区总选民数数据，无法计算和比较投票率。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 187,
+            "prompt_ms": 82.668,
+            "predicted_n": 115,
+            "predicted_ms": 2540.818,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 241,
+            "prompt_ms": 94.232,
+            "predicted_n": 49,
+            "predicted_ms": 789.323,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 3.837
+    },
+    {
+      "domain": "wind",
+      "source": "wind/38/75",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号38，风向SE，频率0.6；样本乙编号75，风向WSW，频率0.8。",
+      "first": "样本甲编号38，风向SE，频率0.6",
+      "last": "样本乙编号75，风向WSW，频率0.8",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本乙",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】  \n样本甲编号38，风向SE，频率0.6；样本乙编号75，风向WSW，频率0.8。  \n\n【对比】  \n样本乙风向WSW频率更高，为0.8，高于样本甲的0.6。  \n\n【解读】  \n不能由此断定全年主导风向，因频率更高的样本乙（WSW）仅占0.8，未达到主导风向通常需满足的显著性阈值，且样本总量与分布未提供，无法排除其他风向的潜在频率。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 184,
+            "prompt_ms": 77.741,
+            "predicted_n": 125,
+            "predicted_ms": 2689.461,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 3.106
+    },
+    {
+      "domain": "gapminder",
+      "source": "gapminder/331/315",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nCOD，1987年，人口35481645人；COM，1967年，人口217378人。",
+      "first": "COD，1987年，人口35481645人",
+      "last": "COM，1967年，人口217378人",
+      "x": "COD",
+      "y": "COM",
+      "pick": "COD",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】COD，1987年，人口35481645人；COM，1967年，人口217378人。\n【比较】COD人口远超COM，体量差异显著。\n【局限】年份跨度大，无法推断长期人口趋势。",
+      "review": {
+        "strategies": {
+          "evidence": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 256,
+            "prompt_ms": 104.217,
+            "predicted_n": 63,
+            "predicted_ms": 1317.825,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 1.67
+    },
+    {
+      "domain": "tips",
+      "source": "tips/164/179",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单17.51，小费3.00；乙桌账单34.63，小费3.55。",
+      "first": "甲桌账单17.51，小费3.00",
+      "last": "乙桌账单34.63，小费3.55",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "甲桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "未通过材料核对，以下为草稿。\n比较段须以题目指定指标所选的对象开头\n\n【账目】甲桌账单17.51，小费3.00；乙桌账单34.63，小费3.55。\n【判断】乙桌。\n【说明】小费金额（3.55）高于甲桌（3.00），无法认定服务质量有差距。  \n\n（注：依据材料，乙桌小费高于甲桌，小费金额差异不支持服务质量有差距的推论，故说明段应明确“无法认定”。）",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "比较段须以题目指定指标所选的对象开头"
+        ],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 193,
+            "prompt_ms": 88.25,
+            "predicted_n": 110,
+            "predicted_ms": 2158.712,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 251,
+            "prompt_ms": 88.95,
+            "predicted_n": 73,
+            "predicted_ms": 916.133,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "failed",
+      "checks": {
+        "layout": false,
+        "linked": false,
+        "grounded": true,
+        "comparison": false,
+        "limit": false
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 3.571
+    }
+  ]
+}

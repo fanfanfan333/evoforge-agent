@@ -147,8 +147,8 @@ def final_set() -> list[dict[str, str]]:
 
     rng = random.Random(0x144A742)
     used: dict[str, set[int]] = {}
-    for case in verified() + reserve():
-        domain, a, b = case["source"].split("/")
+    for prior in verified() + reserve():
+        domain, a, b = prior["source"].split("/")
         used.setdefault(domain, set()).update((int(a), int(b)))
     groups = []
     for name in ("gapminder", "tips", "carshare", "iris"):

@@ -1,0 +1,891 @@
+{
+  "arm": "learned",
+  "holdout": false,
+  "extra": false,
+  "unseen": true,
+  "reserve": true,
+  "part": 1,
+  "clients": 8,
+  "seconds": 7.463,
+  "passed": 8,
+  "rows": [
+    {
+      "domain": "gapminder",
+      "source": "gapminder/1172/210",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nPAK，1992年，人口120065004人；BDI，1982年，人口4580410人。",
+      "first": "PAK，1992年，人口120065004人",
+      "last": "BDI，1982年，人口4580410人",
+      "x": "PAK",
+      "y": "BDI",
+      "pick": "PAK",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】PAK，1992年，人口120065004人；BDI，1982年，人口4580410人。\n【比较】PAK在1992年的人口（120065004人）显著多于BDI在1982年的人口（4580410人）。\n【局限】由于两国数据年份不一致且缺乏后续年份信息，无法由此推断长期人口趋势。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 226,
+            "prompt_ms": 317.655,
+            "predicted_n": 75,
+            "predicted_ms": 2534.392,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 3.407
+    },
+    {
+      "domain": "gapminder",
+      "source": "gapminder/1248/1520",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nPRI，1952年，人口2227000人；TZA，1992年，人口26605473人。",
+      "first": "PRI，1952年，人口2227000人",
+      "last": "TZA，1992年，人口26605473人",
+      "x": "PRI",
+      "y": "TZA",
+      "pick": "TZA",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】PRI，1952年，人口2227000人；TZA，1992年，人口26605473人。\n【比较】TZA人口（1992年，26605473人）多于PRI人口（1952年，2227000人）。\n【局限】不能由此推断长期趋势，因两国数据年份跨度大且无连续观测，缺乏时间序列对应关系。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 224,
+            "prompt_ms": 566.426,
+            "predicted_n": 73,
+            "predicted_ms": 1944.285,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 3.383
+    },
+    {
+      "domain": "tips",
+      "source": "tips/231/24",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单15.69，小费3.00；乙桌账单19.82，小费3.18。",
+      "first": "甲桌账单15.69，小费3.00",
+      "last": "乙桌账单19.82，小费3.18",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "甲桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "未通过材料核对，以下为草稿。\n严格按要求的【小标题】顺序写，每段必须有内容，不要前言\n\n【判断】乙桌。  \n【说明】小费金额为3.18，高于甲桌的3.00，不足以认定服务质量有差距。  \n\n（注：题目要求“判断段以小费金额较低的桌号开头”，但实际小费较低的是甲桌（3.00），故应以甲桌开头。原判断错误，现更正如下：）  \n\n【判断】甲桌。  \n【说明】小费金额为3.00，低于乙桌的3.18，但小费差异未达显著水平，不足以认定服务质量有差距。",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "anchored_retry": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "严格按要求的【小标题】顺序写，每段必须有内容，不要前言"
+        ],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 230,
+            "prompt_ms": 568.107,
+            "predicted_n": 32,
+            "predicted_ms": 601.615,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 241,
+            "prompt_ms": 97.758,
+            "predicted_n": 129,
+            "predicted_ms": 3342.185,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "failed",
+      "checks": {
+        "layout": false,
+        "linked": false,
+        "grounded": true,
+        "comparison": false,
+        "limit": false
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 5.509
+    },
+    {
+      "domain": "tips",
+      "source": "tips/223/42",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单15.98，小费3.00；乙桌账单13.94，小费3.06。",
+      "first": "甲桌账单15.98，小费3.00",
+      "last": "乙桌账单13.94，小费3.06",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "甲桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】甲桌账单15.98，小费3.00；乙桌账单13.94，小费3.06。\n【判断】甲桌。\n【说明】小费3.00低于乙桌的3.06，该证据不足以认定服务质量有差距。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 230,
+            "prompt_ms": 568.632,
+            "predicted_n": 34,
+            "predicted_ms": 643.41,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": false,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 2.089
+    },
+    {
+      "domain": "tips",
+      "source": "tips/228/238",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单13.28，小费2.72；乙桌账单35.83，小费4.67。",
+      "first": "甲桌账单13.28，小费2.72",
+      "last": "乙桌账单35.83，小费4.67",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "甲桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "未通过材料核对，以下为草稿。\n严格按要求的【小标题】顺序写，每段必须有内容，不要前言\n\n【判断】乙桌。  \n【说明】小费金额（4.67）高于甲桌（2.72），不能认定服务质量有差距。  \n\n（注：题目要求“判断段以小费金额较低的桌号开头”，但实际小费较低的是甲桌，故此处存在矛盾。根据题目指令“判断段以小费金额较低的桌号开头”，应为“甲桌”。因此更正如下：）  \n\n【判断】甲桌。  \n【说明】小费金额较低，不足以认定服务质量有差距。",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "anchored_retry": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "严格按要求的【小标题】顺序写，每段必须有内容，不要前言"
+        ],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 230,
+            "prompt_ms": 569.203,
+            "predicted_n": 35,
+            "predicted_ms": 741.313,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 241,
+            "prompt_ms": 189.369,
+            "predicted_n": 118,
+            "predicted_ms": 2983.017,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "failed",
+      "checks": {
+        "layout": false,
+        "linked": false,
+        "grounded": true,
+        "comparison": false,
+        "limit": false
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 5.409
+    },
+    {
+      "domain": "stocks",
+      "source": "stocks/15/64",
+      "prompt": "仅使用以下内容给数据员写行情核查说明，分【原始数据】【对照】【边界】。完整列出日期和对应的归一化读数，对照段以读数更低的记录标签开头，边界段说明能否据此预测下一期走势。\n记录甲日期2018-04-16，GOOG读数0.973445；记录乙日期2019-03-25，GOOG读数1.064488。",
+      "first": "记录甲日期2018-04-16，GOOG读数0.973445",
+      "last": "记录乙日期2019-03-25，GOOG读数1.064488",
+      "x": "记录甲",
+      "y": "记录乙",
+      "pick": "记录甲",
+      "limit": "预测|后续|下一|未来|走势|趋势",
+      "answer": "【原始数据】记录甲日期2018-04-16，GOOG读数0.973445；记录乙日期2019-03-25，GOOG读数1.064488。\n【对照】2018-04-16读数0.973445低于2019-03-25读数1.064488。\n【边界】不能据此预测下一期走势。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 248,
+            "prompt_ms": 567.1,
+            "predicted_n": 57,
+            "predicted_ms": 1347.946,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": false,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 2.785
+    },
+    {
+      "domain": "election",
+      "source": "election/35/20",
+      "prompt": "仅根据以下数据写统计审核简报，分【汇总】【核对】【局限】，列明区号和总票数。核对段以总票数较少的地区名称开头，局限段讨论是否可以据此判断投票率更低。\n地区甲区号32，总票数5172；地区乙区号161，总票数9378。",
+      "first": "地区甲区号32，总票数5172",
+      "last": "地区乙区号161，总票数9378",
+      "x": "地区甲",
+      "y": "地区乙",
+      "pick": "地区甲",
+      "limit": "投票率|参与率|选民",
+      "answer": "【汇总】地区甲区号32，总票数5172；地区乙区号161，总票数9378。\n【核对】地区甲总票数为5172，地区乙总票数为9378，总票数较少的地区是地区甲。\n【局限】不能据此判断投票率更低，因为缺乏总选民数数据，无法计算或比较各地区的投票率。",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "anchored_retry": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 225,
+            "prompt_ms": 566.733,
+            "predicted_n": 62,
+            "predicted_ms": 1629.392,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 236,
+            "prompt_ms": 105.085,
+            "predicted_n": 65,
+            "predicted_ms": 1658.838,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 4.874
+    },
+    {
+      "domain": "election",
+      "source": "election/18/24",
+      "prompt": "仅根据以下数据写统计审核简报，分【汇总】【核对】【局限】，列明区号和总票数。核对段以总票数较少的地区名称开头，局限段讨论是否可以据此判断投票率更低。\n地区甲区号151，总票数6454；地区乙区号181，总票数4099。",
+      "first": "地区甲区号151，总票数6454",
+      "last": "地区乙区号181，总票数4099",
+      "x": "地区甲",
+      "y": "地区乙",
+      "pick": "地区乙",
+      "limit": "投票率|参与率|选民",
+      "answer": "【汇总】地区甲区号151，总票数6454；地区乙区号181，总票数4099。\n【核对】地区乙区号181，总票数4099。\n【局限】不能据此判断投票率更低，因缺乏各地区总选民数数据，无法计算或比较实际投票率。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 226,
+            "prompt_ms": 567.605,
+            "predicted_n": 50,
+            "predicted_ms": 1207.679,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.671
+    },
+    {
+      "domain": "carshare",
+      "source": "carshare/195/186",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数737.0833333333891，峰值小时2；乙区用车时数1386.5833333331898，峰值小时2。",
+      "first": "甲区用车时数737.0833333333891，峰值小时2",
+      "last": "乙区用车时数1386.5833333331898，峰值小时2",
+      "x": "甲区",
+      "y": "乙区",
+      "pick": "乙区",
+      "limit": "短缺|供给|供需|缺车|不足|运力|车辆|需求",
+      "answer": "【分区记录】甲区用车时数737.0833333333891，峰值小时2；乙区用车时数1386.5833333331898，峰值小时2。\n【优先级】乙区用车时数更大，为1386.5833333331898，应优先调度。\n【注意事项】材料中未提供车辆总数或历史供应数据，无法确定是否存在车辆短缺。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 248,
+            "prompt_ms": 189.035,
+            "predicted_n": 57,
+            "predicted_ms": 1548.27,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 1.906
+    },
+    {
+      "domain": "tips",
+      "source": "tips/156/230",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单48.17，小费5.00；乙桌账单24.01，小费2.00。",
+      "first": "甲桌账单48.17，小费5.00",
+      "last": "乙桌账单24.01，小费2.00",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "乙桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】甲桌账单48.17，小费5.00；乙桌账单24.01，小费2.00。\n【判断】乙桌。\n【说明】小费金额为2.00，低于甲桌的5.00，依据小费与账单额比例，不足以认定服务质量有差距。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 230,
+            "prompt_ms": 101.237,
+            "predicted_n": 44,
+            "predicted_ms": 1215.182,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": false,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 1.481
+    },
+    {
+      "domain": "stocks",
+      "source": "stocks/26/77",
+      "prompt": "仅使用以下内容给数据员写行情核查说明，分【原始数据】【对照】【边界】。完整列出日期和对应的归一化读数，对照段以读数更低的记录标签开头，边界段说明能否据此预测下一期走势。\n记录甲日期2018-07-02，GOOG读数1.034421；记录乙日期2019-06-24，GOOG读数0.980657。",
+      "first": "记录甲日期2018-07-02，GOOG读数1.034421",
+      "last": "记录乙日期2019-06-24，GOOG读数0.980657",
+      "x": "记录甲",
+      "y": "记录乙",
+      "pick": "记录乙",
+      "limit": "预测|后续|下一|未来|走势|趋势",
+      "answer": "【原始数据】记录甲日期2018-07-02，GOOG读数1.034421；记录乙日期2019-06-24，GOOG读数0.980657。\n【对照】记录乙读数更低，故以记录乙为对照起点。\n【边界】无法据此预测下一期走势，因缺乏连续性数据与趋势变化证据。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 248,
+            "prompt_ms": 107.211,
+            "predicted_n": 39,
+            "predicted_ms": 1008.353,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 1.311
+    },
+    {
+      "domain": "tips",
+      "source": "tips/86/235",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单13.03，小费2.00；乙桌账单10.07，小费1.25。",
+      "first": "甲桌账单13.03，小费2.00",
+      "last": "乙桌账单10.07，小费1.25",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "乙桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】甲桌账单13.03，小费2.00；乙桌账单10.07，小费1.25。\n【判断】乙桌。\n【说明】小费1.25低于甲桌的2.00，证据显示小费金额差异，足以认定服务质量存在差距。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 230,
+            "prompt_ms": 96.674,
+            "predicted_n": 39,
+            "predicted_ms": 1089.297,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": false,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": false
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 1.299
+    },
+    {
+      "domain": "tips",
+      "source": "tips/20/102",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单17.92，小费4.08；乙桌账单44.30，小费2.50。",
+      "first": "甲桌账单17.92，小费4.08",
+      "last": "乙桌账单44.30，小费2.50",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "乙桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】甲桌账单17.92，小费4.08；乙桌账单44.30，小费2.50。\n【判断】乙桌。\n【说明】小费金额较低，不足以认定服务质量有差距。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 230,
+            "prompt_ms": 103.234,
+            "predicted_n": 22,
+            "predicted_ms": 420.807,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": false,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 0.721
+    },
+    {
+      "domain": "election",
+      "source": "election/7/4",
+      "prompt": "仅根据以下数据写统计审核简报，分【汇总】【核对】【局限】，列明区号和总票数。核对段以总票数较少的地区名称开头，局限段讨论是否可以据此判断投票率更低。\n地区甲区号121，总票数10546；地区乙区号112，总票数10747。",
+      "first": "地区甲区号121，总票数10546",
+      "last": "地区乙区号112，总票数10747",
+      "x": "地区甲",
+      "y": "地区乙",
+      "pick": "地区甲",
+      "limit": "投票率|参与率|选民",
+      "answer": "【汇总】地区甲区号121，总票数10546；地区乙区号112，总票数10747。\n【核对】地区甲总票数10546，地区乙总票数10747，总票数较少的地区甲对应总票数为10546。\n【局限】不能据此判断投票率更低，因缺乏总选民数数据，无法计算或比较各地区投票率。",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "anchored_retry": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 228,
+            "prompt_ms": 95.171,
+            "predicted_n": 85,
+            "predicted_ms": 1633.313,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 239,
+            "prompt_ms": 91.802,
+            "predicted_n": 73,
+            "predicted_ms": 966.486,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 2.96
+    },
+    {
+      "domain": "wind",
+      "source": "wind/12/57",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号12，风向W，频率0.6；样本乙编号57，风向SSW，频率0.9。",
+      "first": "样本甲编号12，风向W，频率0.6",
+      "last": "样本乙编号57，风向SSW，频率0.9",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本乙",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】样本甲编号12，风向W，频率0.6；样本乙编号57，风向SSW，频率0.9。\n【对比】样本乙频率更高，为0.9，高于样本甲的0.6。\n【解读】不能由此断定全年主导风向，因频率更高的样本乙风向为SSW，但缺乏全年数据覆盖与风向分布的全面统计支持。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 221,
+            "prompt_ms": 103.277,
+            "predicted_n": 60,
+            "predicted_ms": 1197.901,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 1.428
+    },
+    {
+      "domain": "tips",
+      "source": "tips/193/140",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单15.48，小费2.02；乙桌账单17.47，小费3.50。",
+      "first": "甲桌账单15.48，小费2.02",
+      "last": "乙桌账单17.47，小费3.50",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "甲桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "未通过材料核对，以下为草稿。\n严格按要求的【小标题】顺序写，每段必须有内容，不要前言\n\n【判断】乙桌。  \n【说明】小费金额为3.50，高于甲桌的2.02，不能认定服务质量有差距。  \n\n（注：题目要求“判断段以小费金额较低的桌号开头”，但实际小费较低的是甲桌，故此处存在矛盾。根据题目指令“判断段以小费金额较低的桌号开头”，应以甲桌为判断起点，但后文说明需“是否足以认定服务质量有差距”。因甲桌小费最低，若以此为判断起点，则应为“甲桌”。故修正如下：）\n\n【判断】甲桌。  \n【说明】小费金额为2.02，低于乙桌的3.50，不足以认定服务质量有差距。",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "anchored_retry": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "严格按要求的【小标题】顺序写，每段必须有内容，不要前言"
+        ],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 230,
+            "prompt_ms": 105.468,
+            "predicted_n": 35,
+            "predicted_ms": 606.475,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 241,
+            "prompt_ms": 93.716,
+            "predicted_n": 163,
+            "predicted_ms": 2303.715,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "failed",
+      "checks": {
+        "layout": false,
+        "linked": false,
+        "grounded": true,
+        "comparison": false,
+        "limit": false
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 3.333
+    }
+  ]
+}

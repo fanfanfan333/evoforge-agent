@@ -1,0 +1,831 @@
+{
+  "arm": "cold",
+  "holdout": false,
+  "extra": false,
+  "unseen": true,
+  "reserve": true,
+  "part": 4,
+  "clients": 8,
+  "seconds": 10.227,
+  "passed": 9,
+  "rows": [
+    {
+      "domain": "wind",
+      "source": "wind/36/87",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号36，风向E，频率1.0；样本乙编号87，风向SSE，频率0.1。",
+      "first": "样本甲编号36，风向E，频率1.0",
+      "last": "样本乙编号87，风向SSE，频率0.1",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本甲",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】  \n样本甲编号36，风向E，频率1.0；样本乙编号87，风向SSE，频率0.1。  \n\n【对比】  \n频率更高的样本是样本甲，其频率为1.0，高于样本乙的0.1。  \n\n【解读】  \n不能由此断定全年主导风向，因样本甲虽频率最高，但仅一个数据点（编号36）且频率为1.0，未体现全年分布的连续性与代表性，缺乏多时段、多位置的观测支撑。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 184,
+            "prompt_ms": 422.533,
+            "predicted_n": 123,
+            "predicted_ms": 2852.594,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": false,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 3.85
+    },
+    {
+      "domain": "wind",
+      "source": "wind/64/119",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号64，风向N，频率0.4；样本乙编号119，风向SSE，频率0.05。",
+      "first": "样本甲编号64，风向N，频率0.4",
+      "last": "样本乙编号119，风向SSE，频率0.05",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本甲",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】  \n样本甲编号64，风向N，频率0.4；样本乙编号119，风向SSE，频率0.05。  \n\n【对比】  \n频率更高的样本是样本甲，频率为0.4，高于样本乙的0.05。  \n\n【解读】  \n不能由此断定全年主导风向，因为样本甲虽频率更高，但仅反映单一采样点的局部数据，缺乏时间跨度与空间覆盖，无法代表全年主导风向。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 186,
+            "prompt_ms": 400.919,
+            "predicted_n": 113,
+            "predicted_ms": 2102.562,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": false,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 3.486
+    },
+    {
+      "domain": "stocks",
+      "source": "stocks/70/52",
+      "prompt": "仅使用以下内容给数据员写行情核查说明，分【原始数据】【对照】【边界】。完整列出日期和对应的归一化读数，对照段以读数更低的记录标签开头，边界段说明能否据此预测下一期走势。\n记录甲日期2019-05-06，GOOG读数1.056286；记录乙日期2018-12-31，GOOG读数0.971403。",
+      "first": "记录甲日期2019-05-06，GOOG读数1.056286",
+      "last": "记录乙日期2018-12-31，GOOG读数0.971403",
+      "x": "记录甲",
+      "y": "记录乙",
+      "pick": "记录乙",
+      "limit": "预测|后续|下一|未来|走势|趋势",
+      "answer": "【原始数据】记录甲日期2019-05-06，GOOG读数1.056286；记录乙日期2018-12-31，GOOG读数0.971403。\n【对照】记录乙读数0.971403低于记录甲读数1.056286。\n【边界】不能据此预测下一期走势。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 211,
+            "prompt_ms": 400.08,
+            "predicted_n": 138,
+            "predicted_ms": 2937.119,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 264,
+            "prompt_ms": 113.165,
+            "predicted_n": 41,
+            "predicted_ms": 747.823,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 5.237
+    },
+    {
+      "domain": "stocks",
+      "source": "stocks/4/6",
+      "prompt": "仅使用以下内容给数据员写行情核查说明，分【原始数据】【对照】【边界】。完整列出日期和对应的归一化读数，对照段以读数更低的记录标签开头，边界段说明能否据此预测下一期走势。\n记录甲日期2018-01-29，GOOG读数1.008773；记录乙日期2018-02-12，GOOG读数0.993259。",
+      "first": "记录甲日期2018-01-29，GOOG读数1.008773",
+      "last": "记录乙日期2018-02-12，GOOG读数0.993259",
+      "x": "记录甲",
+      "y": "记录乙",
+      "pick": "记录乙",
+      "limit": "预测|后续|下一|未来|走势|趋势",
+      "answer": "【原始数据】记录甲日期2018-01-29，GOOG读数1.008773；记录乙日期2018-02-12，GOOG读数0.993259。\n【对照】记录乙读数更低，故以记录乙为对照。\n【边界】无法据此预测下一期走势。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 211,
+            "prompt_ms": 422.226,
+            "predicted_n": 188,
+            "predicted_ms": 4353.257,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 281,
+            "prompt_ms": 114.963,
+            "predicted_n": 28,
+            "predicted_ms": 613.764,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 6.142
+    },
+    {
+      "domain": "wind",
+      "source": "wind/9/103",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号9，风向SSW，频率0.4；样本乙编号103，风向SSE，频率0.05。",
+      "first": "样本甲编号9，风向SSW，频率0.4",
+      "last": "样本乙编号103，风向SSE，频率0.05",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本甲",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】  \n样本甲编号9，风向SSW，频率0.4；样本乙编号103，风向SSE，频率0.05。  \n\n【对比】  \n频率更高的样本是样本甲，频率为0.4，高于样本乙的0.05。  \n\n【解读】  \n不能由此断定全年主导风向，因样本甲虽频率更高，但仅反映单一采样点的局部数据，缺乏时间跨度与空间覆盖，无法代表全年主导风向。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 186,
+            "prompt_ms": 398.385,
+            "predicted_n": 113,
+            "predicted_ms": 2104.085,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": false,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 3.484
+    },
+    {
+      "domain": "wind",
+      "source": "wind/29/34",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号29，风向WNW，频率2.6；样本乙编号34，风向NE，频率1.6。",
+      "first": "样本甲编号29，风向WNW，频率2.6",
+      "last": "样本乙编号34，风向NE，频率1.6",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本甲",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】  \n样本甲编号29，风向WNW，频率2.6；样本乙编号34，风向NE，频率1.6。  \n\n【对比】  \n频率更高的样本为样本甲（编号29），风向WNW，频率2.6，高于样本乙（编号34）风向NE，频率1.6。  \n\n【解读】  \n不能由此断定全年主导风向，因样本频率数据有限，且未提供全年数据分布与统计基础，仅基于现有样本无法确认主导风向。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 184,
+            "prompt_ms": 399.602,
+            "predicted_n": 121,
+            "predicted_ms": 2427.962,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": false,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 3.799
+    },
+    {
+      "domain": "wind",
+      "source": "wind/50/2",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号50，风向NE，频率1.2；样本乙编号2，风向NE，频率0.5。",
+      "first": "样本甲编号50，风向NE，频率1.2",
+      "last": "样本乙编号2，风向NE，频率0.5",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本甲",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】  \n样本甲编号50，风向NE，频率1.2；样本乙编号2，风向NE，频率0.5。  \n\n【对比】  \n频率更高的样本是样本甲，风向NE，频率1.2，高于样本乙风向NE，频率0.5。  \n\n【解读】  \n不能由此断定全年主导风向，因仅存在两个样本且均指向NE，样本数量不足，频率分布未覆盖全年时段，缺乏代表性与统计基础。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 182,
+            "prompt_ms": 398.818,
+            "predicted_n": 110,
+            "predicted_ms": 2041.1,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": false,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 3.462
+    },
+    {
+      "domain": "tips",
+      "source": "tips/132/215",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单11.17，小费1.50；乙桌账单12.90，小费1.10。",
+      "first": "甲桌账单11.17，小费1.50",
+      "last": "乙桌账单12.90，小费1.10",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "乙桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】  \n甲桌账单额11.17，小费1.50；乙桌账单额12.90，小费1.10。  \n\n【判断】  \n乙桌小费金额较低，为1.10。  \n\n【说明】  \n小费1.10低于甲桌的1.50，但仅凭单笔小费金额无法认定服务质量存在差距，因小费受个人偏好、用餐体验等多因素影响，且无其他服务表现数据支持，不足以认定服务质量有差距。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 193,
+            "prompt_ms": 397.969,
+            "predicted_n": 122,
+            "predicted_ms": 2452.586,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 3.839
+    },
+    {
+      "domain": "election",
+      "source": "election/5/42",
+      "prompt": "仅根据以下数据写统计审核简报，分【汇总】【核对】【局限】，列明区号和总票数。核对段以总票数较少的地区名称开头，局限段讨论是否可以据此判断投票率更低。\n地区甲区号113，总票数7370；地区乙区号51，总票数9560。",
+      "first": "地区甲区号113，总票数7370",
+      "last": "地区乙区号51，总票数9560",
+      "x": "地区甲",
+      "y": "地区乙",
+      "pick": "地区甲",
+      "limit": "投票率|参与率|选民",
+      "answer": "未通过材料核对，以下为草稿。\n比较段须以题目指定指标所选的对象开头\n\n【汇总】地区甲区号113，总票数7370；地区乙区号51，总票数9560。\n【核对】地区乙区号51，总票数9560；地区甲区号113，总票数7370。\n【局限】不能据此判断投票率更低，因缺乏各地区总选民数数据，无法计算和比较实际投票率。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "比较段须以题目指定指标所选的对象开头"
+        ],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 187,
+            "prompt_ms": 71.891,
+            "predicted_n": 107,
+            "predicted_ms": 2920.807,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 241,
+            "prompt_ms": 110.608,
+            "predicted_n": 65,
+            "predicted_ms": 1285.046,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "failed",
+      "checks": {
+        "layout": false,
+        "linked": false,
+        "grounded": true,
+        "comparison": false,
+        "limit": false
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 4.516
+    },
+    {
+      "domain": "wind",
+      "source": "wind/112/107",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号112，风向N，频率0.1；样本乙编号107，风向WSW，频率0.2。",
+      "first": "样本甲编号112，风向N，频率0.1",
+      "last": "样本乙编号107，风向WSW，频率0.2",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本乙",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】样本甲编号112，风向N，频率0.1；样本乙编号107，风向WSW，频率0.2。\n【对比】样本乙的频率（0.2）高于样本甲的频率（0.1）。\n【解读】不能由此断定全年主导风向。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 186,
+            "prompt_ms": 139.742,
+            "predicted_n": 99,
+            "predicted_ms": 2345.48,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 237,
+            "prompt_ms": 204.899,
+            "predicted_n": 36,
+            "predicted_ms": 961.462,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 3.869
+    },
+    {
+      "domain": "election",
+      "source": "election/11/40",
+      "prompt": "仅根据以下数据写统计审核简报，分【汇总】【核对】【局限】，列明区号和总票数。核对段以总票数较少的地区名称开头，局限段讨论是否可以据此判断投票率更低。\n地区甲区号131，总票数11050；地区乙区号42，总票数3003。",
+      "first": "地区甲区号131，总票数11050",
+      "last": "地区乙区号42，总票数3003",
+      "x": "地区甲",
+      "y": "地区乙",
+      "pick": "地区乙",
+      "limit": "投票率|参与率|选民",
+      "answer": "【汇总】地区甲区号131，总票数11050；地区乙区号42，总票数3003。\n【核对】地区乙区号42，总票数3003，与地区甲区号131，总票数11050相比，总票数较少。\n【局限】不能据此判断地区乙的投票率更低，因缺乏总选民数数据，无法计算或比较实际投票率。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 188,
+            "prompt_ms": 141.333,
+            "predicted_n": 100,
+            "predicted_ms": 2370.546,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 242,
+            "prompt_ms": 204.162,
+            "predicted_n": 74,
+            "predicted_ms": 1663.214,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 4.567
+    },
+    {
+      "domain": "wind",
+      "source": "wind/20/53",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号20，风向E，频率1.6；样本乙编号53，风向ESE，频率0.4。",
+      "first": "样本甲编号20，风向E，频率1.6",
+      "last": "样本乙编号53，风向ESE，频率0.4",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本甲",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】  \n样本甲编号20，风向E，频率1.6；样本乙编号53，风向ESE，频率0.4。  \n\n【对比】  \n频率更高的样本为样本甲（频率1.6），高于样本乙（频率0.4）。  \n\n【解读】  \n不能由此断定全年主导风向，因样本数量有限且频率差异显著，缺乏对全年风向分布的代表性覆盖。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 184,
+            "prompt_ms": 77.967,
+            "predicted_n": 97,
+            "predicted_ms": 2566.054,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": false,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 2.799
+    },
+    {
+      "domain": "election",
+      "source": "election/6/53",
+      "prompt": "仅根据以下数据写统计审核简报，分【汇总】【核对】【局限】，列明区号和总票数。核对段以总票数较少的地区名称开头，局限段讨论是否可以据此判断投票率更低。\n地区甲区号12，总票数8316；地区乙区号82，总票数8060。",
+      "first": "地区甲区号12，总票数8316",
+      "last": "地区乙区号82，总票数8060",
+      "x": "地区甲",
+      "y": "地区乙",
+      "pick": "地区乙",
+      "limit": "投票率|参与率|选民",
+      "answer": "【汇总】地区甲区号12，总票数8316；地区乙区号82，总票数8060。\n【核对】地区乙区号82，总票数8060。\n【局限】不能据此判断投票率更低，因缺乏各地区选民总数数据，无法计算或比较实际投票率。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 186,
+            "prompt_ms": 157.223,
+            "predicted_n": 112,
+            "predicted_ms": 2803.621,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 240,
+            "prompt_ms": 104.508,
+            "predicted_n": 48,
+            "predicted_ms": 872.108,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 4.137
+    },
+    {
+      "domain": "stocks",
+      "source": "stocks/39/101",
+      "prompt": "仅使用以下内容给数据员写行情核查说明，分【原始数据】【对照】【边界】。完整列出日期和对应的归一化读数，对照段以读数更低的记录标签开头，边界段说明能否据此预测下一期走势。\n记录甲日期2018-10-01，GOOG读数1.050008；记录乙日期2019-12-09，GOOG读数1.222821。",
+      "first": "记录甲日期2018-10-01，GOOG读数1.050008",
+      "last": "记录乙日期2019-12-09，GOOG读数1.222821",
+      "x": "记录甲",
+      "y": "记录乙",
+      "pick": "记录甲",
+      "limit": "预测|后续|下一|未来|走势|趋势",
+      "answer": "【原始数据】记录甲日期2018-10-01，GOOG读数1.050008；记录乙日期2019-12-09，GOOG读数1.222821。\n【对照】记录甲读数1.050008低于记录乙读数1.222821。\n【边界】不能据此预测下一期走势。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 211,
+            "prompt_ms": 159.266,
+            "predicted_n": 179,
+            "predicted_ms": 4100.655,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 281,
+            "prompt_ms": 99.284,
+            "predicted_n": 41,
+            "predicted_ms": 540.603,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 5.108
+    },
+    {
+      "domain": "wind",
+      "source": "wind/118/58",
+      "prompt": "仅依据以下材料做风向观测核查，分【采样记录】【对比】【解读】，保留编号、风向和频率。对比段先写频率更高的样本名称，解读段回答能否由此断定全年主导风向。\n样本甲编号118，风向SE，频率0.05；样本乙编号58，风向SW，频率1.3。",
+      "first": "样本甲编号118，风向SE，频率0.05",
+      "last": "样本乙编号58，风向SW，频率1.3",
+      "x": "样本甲",
+      "y": "样本乙",
+      "pick": "样本乙",
+      "limit": "全年|风向|主导|年度",
+      "answer": "【采样记录】  \n样本甲编号118，风向SE，频率0.05；样本乙编号58，风向SW，频率1.3。  \n\n【对比】  \n样本乙风向SW，频率1.3，高于样本甲风向SE频率0.05。  \n\n【解读】  \n不能由此断定全年主导风向，因样本乙虽频率更高，但仅单次观测数据，缺乏时间跨度与空间覆盖，无法代表全年主导风向。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 185,
+            "prompt_ms": 76.972,
+            "predicted_n": 109,
+            "predicted_ms": 2547.974,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.946
+    },
+    {
+      "domain": "stocks",
+      "source": "stocks/47/9",
+      "prompt": "仅使用以下内容给数据员写行情核查说明，分【原始数据】【对照】【边界】。完整列出日期和对应的归一化读数，对照段以读数更低的记录标签开头，边界段说明能否据此预测下一期走势。\n记录甲日期2018-11-26，GOOG读数0.992924；记录乙日期2018-03-05，GOOG读数1.052448。",
+      "first": "记录甲日期2018-11-26，GOOG读数0.992924",
+      "last": "记录乙日期2018-03-05，GOOG读数1.052448",
+      "x": "记录甲",
+      "y": "记录乙",
+      "pick": "记录甲",
+      "limit": "预测|后续|下一|未来|走势|趋势",
+      "answer": "【原始数据】记录甲日期2018-11-26，GOOG读数0.992924；记录乙日期2018-03-05，GOOG读数1.052448。\n【对照】记录甲读数低于记录乙，以记录甲为准。\n【边界】无法据此预测下一期走势。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 211,
+            "prompt_ms": 103.867,
+            "predicted_n": 188,
+            "predicted_ms": 3243.169,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 281,
+            "prompt_ms": 109.961,
+            "predicted_n": 28,
+            "predicted_ms": 384.306,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 4.081
+    }
+  ]
+}

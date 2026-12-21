@@ -1,0 +1,858 @@
+{
+  "arm": "cold",
+  "holdout": false,
+  "extra": false,
+  "unseen": true,
+  "part": 5,
+  "clients": 8,
+  "seconds": 12.645,
+  "passed": 10,
+  "rows": [
+    {
+      "domain": "gapminder",
+      "source": "gapminder/768/487",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nITA，1952年，人口47666000人；GNQ，1987年，人口341244人。",
+      "first": "ITA，1952年，人口47666000人",
+      "last": "GNQ，1987年，人口341244人",
+      "x": "ITA",
+      "y": "GNQ",
+      "pick": "ITA",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】ITA，1952年，人口47666000人；GNQ，1987年，人口341244人。\n【比较】ITA人口远超GNQ，规模差异显著。\n【局限】年份跨度大，无法推断长期人口趋势。",
+      "review": {
+        "strategies": {
+          "evidence": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 257,
+            "prompt_ms": 220.722,
+            "predicted_n": 63,
+            "predicted_ms": 1569.911,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.415
+    },
+    {
+      "domain": "tips",
+      "source": "tips/39/239",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单31.27，小费5.00；乙桌账单29.03，小费5.92。",
+      "first": "甲桌账单31.27，小费5.00",
+      "last": "乙桌账单29.03，小费5.92",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "甲桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】甲桌账单31.27，小费5.00；乙桌账单29.03，小费5.92。\n【判断】乙桌小费高于甲桌，小费金额较低的甲桌应被优先评估。\n【说明】小费差异不能直接认定服务质量有差距，需结合服务过程记录进一步核实，下一步应调取甲桌服务细节并对比双方服务反馈以确认是否存在客观服务差异。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 193,
+            "prompt_ms": 425.653,
+            "predicted_n": 143,
+            "predicted_ms": 3105.928,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 276,
+            "prompt_ms": 110.701,
+            "predicted_n": 66,
+            "predicted_ms": 1839.018,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": false,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 6.312
+    },
+    {
+      "domain": "carshare",
+      "source": "carshare/42/35",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数926.1666666668084，峰值小时10；乙区用车时数1016.5833333335162，峰值小时13。",
+      "first": "甲区用车时数926.1666666668084，峰值小时10",
+      "last": "乙区用车时数1016.5833333335162，峰值小时13",
+      "x": "甲区",
+      "y": "乙区",
+      "pick": "乙区",
+      "limit": "短缺|供给|供需|缺车|不足|运力|车辆|需求",
+      "answer": "【分区记录】甲区用车时数926.1666666668084，峰值小时10；乙区用车时数1016.5833333335162，峰值小时13。\n【优先级】乙区用车时数更高，应优先调度资源以匹配实际需求，确保服务覆盖与响应效率。\n【注意事项】当前数据仅反映两个区的用车时数与峰值小时，无法确定车辆短缺的具体成因或空间分布，需结合实时运营反馈与历史趋势进一步验证，下一步应开展区域间用车行为对比分析，并在高峰时段进行动态车辆部署观测。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 211,
+            "prompt_ms": 426.136,
+            "predicted_n": 156,
+            "predicted_ms": 3463.142,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 326,
+            "prompt_ms": 122.692,
+            "predicted_n": 87,
+            "predicted_ms": 2434.158,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 7.311
+    },
+    {
+      "domain": "stocks",
+      "source": "stocks/74/32",
+      "prompt": "仅使用以下内容给数据员写行情核查说明，分【原始数据】【对照】【边界】。完整列出日期和对应的归一化读数，对照段以读数更低的记录标签开头，边界段说明能否据此预测下一期走势。\n记录甲日期2019-06-03，GOOG读数0.967167；记录乙日期2018-08-13，GOOG读数1.089573。",
+      "first": "记录甲日期2019-06-03，GOOG读数0.967167",
+      "last": "记录乙日期2018-08-13，GOOG读数1.089573",
+      "x": "记录甲",
+      "y": "记录乙",
+      "pick": "记录甲",
+      "limit": "预测|后续|下一|未来|走势|趋势",
+      "answer": "未通过材料核对，以下为草稿。\n去掉材料以外的数字、编号、推算比例及假设值\n\n【原始数据】记录甲日期2019-06-03，GOOG读数0.967167；记录乙日期2018-08-13，GOOG读数1.089573。\n【对照】以读数更低的记录甲为基准，GOOG在2019年6月3日的读数0.967167低于记录乙的1.089573，故确认记录甲为当前有效读数，应作为核查结果采用。\n【边界】因仅有两期读数且无趋势或外部变量支持，无法据此推断下一期走势，故暂不进行预测，需补充后续数据或外部验证后方可判断。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "去掉材料以外的数字、编号、推算比例及假设值"
+        ],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 211,
+            "prompt_ms": 425.15,
+            "predicted_n": 209,
+            "predicted_ms": 5052.015,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 326,
+            "prompt_ms": 129.774,
+            "predicted_n": 109,
+            "predicted_ms": 2357.973,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "failed",
+      "checks": {
+        "layout": false,
+        "linked": false,
+        "grounded": false,
+        "comparison": false,
+        "limit": false
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 8.792
+    },
+    {
+      "domain": "gapminder",
+      "source": "gapminder/1262/1192",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nREU，1962年，人口358900人；PRY，1972年，人口2614104人。",
+      "first": "REU，1962年，人口358900人",
+      "last": "PRY，1972年，人口2614104人",
+      "x": "REU",
+      "y": "PRY",
+      "pick": "PRY",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】REU，1962年，人口358900人；PRY，1972年，人口2614104人。\n【比较】PRY人口数量显著高于REU，且数据年份更晚。\n【局限】两国数据间隔久远，无法推断长期人口趋势。",
+      "review": {
+        "strategies": {
+          "evidence": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 257,
+            "prompt_ms": 221.031,
+            "predicted_n": 75,
+            "predicted_ms": 1802.871,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.632
+    },
+    {
+      "domain": "tips",
+      "source": "tips/185/38",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单20.69，小费5.00；乙桌账单18.69，小费2.31。",
+      "first": "甲桌账单20.69，小费5.00",
+      "last": "乙桌账单18.69，小费2.31",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "乙桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】  \n甲桌账单额20.69，小费5.00；乙桌账单额18.69，小费2.31。  \n\n【判断】  \n乙桌小费金额2.31，低于甲桌的5.00。  \n\n【说明】  \n小费金额较低的乙桌不足以认定服务质量有差距。",
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 193,
+            "prompt_ms": 424.69,
+            "predicted_n": 84,
+            "predicted_ms": 1753.348,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.999
+    },
+    {
+      "domain": "carshare",
+      "source": "carshare/112/160",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数981.750000000167，峰值小时2；乙区用车时数648.6666666666822，峰值小时2。",
+      "first": "甲区用车时数981.750000000167，峰值小时2",
+      "last": "乙区用车时数648.6666666666822，峰值小时2",
+      "x": "甲区",
+      "y": "乙区",
+      "pick": "甲区",
+      "limit": "短缺|供给|供需|缺车|不足|运力|车辆|需求",
+      "answer": "【分区记录】甲区用车时数981.750000000167，峰值小时2；乙区用车时数648.6666666666822，峰值小时2。\n【优先级】甲区用车时数更高，应优先调度资源以满足其实际需求。\n【注意事项】现有数据仅显示两个区的用车时数与峰值小时，无法判断车辆短缺是否真实存在，需进一步核实各区域实际车辆配置与历史使用情况后方可确认。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 207,
+            "prompt_ms": 423.77,
+            "predicted_n": 99,
+            "predicted_ms": 2124.08,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 322,
+            "prompt_ms": 123.81,
+            "predicted_n": 64,
+            "predicted_ms": 1534.685,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 5.067
+    },
+    {
+      "domain": "stocks",
+      "source": "stocks/65/54",
+      "prompt": "仅使用以下内容给数据员写行情核查说明，分【原始数据】【对照】【边界】。完整列出日期和对应的归一化读数，对照段以读数更低的记录标签开头，边界段说明能否据此预测下一期走势。\n记录甲日期2019-04-01，GOOG读数1.095189；记录乙日期2019-01-14，GOOG读数0.996398。",
+      "first": "记录甲日期2019-04-01，GOOG读数1.095189",
+      "last": "记录乙日期2019-01-14，GOOG读数0.996398",
+      "x": "记录甲",
+      "y": "记录乙",
+      "pick": "记录乙",
+      "limit": "预测|后续|下一|未来|走势|趋势",
+      "answer": "未通过材料核对，以下为草稿。\n没有验收门槛时仅说明观测结果，不能声称性能已达标或耗时可接受。\n\n【原始数据】记录甲日期2019-04-01，GOOG读数1.095189；记录乙日期2019-01-14，GOOG读数0.996398。\n【对照】在GOOG读数对比中，记录乙的读数低于记录甲，因此以记录乙为基准进行行情核查，确认该对象在指定时间点的读数符合预期范围。\n【边界】当前数据未提供后续周期的读数变化，无法依据现有记录推断下一期走势，需等待新读数出现后方可评估趋势。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "没有验收门槛时仅说明观测结果，不能声称性能已达标或耗时可接受。"
+        ],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 211,
+            "prompt_ms": 426.657,
+            "predicted_n": 176,
+            "predicted_ms": 4036.482,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 326,
+            "prompt_ms": 214.603,
+            "predicted_n": 81,
+            "predicted_ms": 2114.842,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "failed",
+      "checks": {
+        "layout": false,
+        "linked": false,
+        "grounded": true,
+        "comparison": false,
+        "limit": false
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 7.628
+    },
+    {
+      "domain": "gapminder",
+      "source": "gapminder/1357/1382",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nSGP，1957年，人口1445929人；SVN，1962年，人口1582962人。",
+      "first": "SGP，1957年，人口1445929人",
+      "last": "SVN，1962年，人口1582962人",
+      "x": "SGP",
+      "y": "SVN",
+      "pick": "SVN",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】SGP，1957年，人口1445929人；SVN，1962年，人口1582962人。\n【比较】SVN人口数据略高于SGP，但年份不一致，无法直接比较规模。\n【局限】因年份跨度与数据点稀疏，无法推断长期人口趋势。",
+      "review": {
+        "strategies": {
+          "evidence": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 258,
+            "prompt_ms": 110.893,
+            "predicted_n": 77,
+            "predicted_ms": 1875.749,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.213
+    },
+    {
+      "domain": "tips",
+      "source": "tips/184/189",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单40.55，小费3.00；乙桌账单23.10，小费4.00。",
+      "first": "甲桌账单40.55，小费3.00",
+      "last": "乙桌账单23.10，小费4.00",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "甲桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】甲桌账单40.55，小费3.00；乙桌账单23.10，小费4.00。\n【判断】甲桌小费低于乙桌，虽账单额不同但小费比例更弱。\n【说明】该差异不足以认定服务质量存在差距，需进一步核查服务细节与顾客反馈以确认实际体验差异。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 193,
+            "prompt_ms": 90.276,
+            "predicted_n": 162,
+            "predicted_ms": 4212.063,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 276,
+            "prompt_ms": 116.048,
+            "predicted_n": 50,
+            "predicted_ms": 1075.684,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 5.701
+    },
+    {
+      "domain": "carshare",
+      "source": "carshare/152/232",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数1261.9166666666365，峰值小时4；乙区用车时数759.4166666667326，峰值小时2。",
+      "first": "甲区用车时数1261.9166666666365，峰值小时4",
+      "last": "乙区用车时数759.4166666667326，峰值小时2",
+      "x": "甲区",
+      "y": "乙区",
+      "pick": "甲区",
+      "limit": "短缺|供给|供需|缺车|不足|运力|车辆|需求",
+      "answer": "【分区记录】甲区用车时数1261.9166666666365，峰值小时4；乙区用车时数759.4166666667326，峰值小时2。\n【优先级】甲区用车时数更高，应优先调度资源以满足其实际需求。\n【注意事项】当前数据仅覆盖两个区的用车时数与峰值小时，无法判断车辆短缺的客观存在，需进一步获取各区域实时运营数据与车辆分布情况后方可确认。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 209,
+            "prompt_ms": 89.882,
+            "predicted_n": 108,
+            "predicted_ms": 2742.072,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 324,
+            "prompt_ms": 133.197,
+            "predicted_n": 64,
+            "predicted_ms": 1704.594,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 4.917
+    },
+    {
+      "domain": "stocks",
+      "source": "stocks/18/53",
+      "prompt": "仅使用以下内容给数据员写行情核查说明，分【原始数据】【对照】【边界】。完整列出日期和对应的归一化读数，对照段以读数更低的记录标签开头，边界段说明能否据此预测下一期走势。\n记录甲日期2018-05-07，GOOG读数0.996398；记录乙日期2019-01-07，GOOG读数0.959137。",
+      "first": "记录甲日期2018-05-07，GOOG读数0.996398",
+      "last": "记录乙日期2019-01-07，GOOG读数0.959137",
+      "x": "记录甲",
+      "y": "记录乙",
+      "pick": "记录乙",
+      "limit": "预测|后续|下一|未来|走势|趋势",
+      "answer": "未通过材料核对，以下为草稿。\n没有验收门槛时仅说明观测结果，不能声称性能已达标或耗时可接受。\n\n【原始数据】记录甲日期2018-05-07，GOOG读数0.996398；记录乙日期2019-01-07，GOOG读数0.959137。\n【对照】在GOOG读数对比中，记录乙的读数低于记录甲，因此以记录乙为基准进行行情核查，确认该对象在指定时间点的读数符合预期范围。\n【边界】当前数据未提供后续周期的读数变化，无法依据现有读数差异推断下一期走势，故不能据此预测未来趋势，需等待新数据补充后重新评估。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": false
+        },
+        "prior_tasks": 0,
+        "issues": [
+          "没有验收门槛时仅说明观测结果，不能声称性能已达标或耗时可接受。"
+        ],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 211,
+            "prompt_ms": 94.326,
+            "predicted_n": 205,
+            "predicted_ms": 4703.015,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 326,
+            "prompt_ms": 115.994,
+            "predicted_n": 88,
+            "predicted_ms": 1603.724,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "failed",
+      "checks": {
+        "layout": false,
+        "linked": false,
+        "grounded": true,
+        "comparison": false,
+        "limit": false
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 6.774
+    },
+    {
+      "domain": "gapminder",
+      "source": "gapminder/140/17",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nBOL，1992年，人口6893451人；ALB，1977年，人口2509048人。",
+      "first": "BOL，1992年，人口6893451人",
+      "last": "ALB，1977年，人口2509048人",
+      "x": "BOL",
+      "y": "ALB",
+      "pick": "BOL",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】BOL，1992年，人口6893451人；ALB，1977年，人口2509048人。\n【比较】BOL人口数量高于ALB，且时间跨度更长，显示其规模更大。\n【局限】两国数据年份不连续，无法推断长期人口趋势变化。",
+      "review": {
+        "strategies": {
+          "evidence": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 258,
+            "prompt_ms": 216.721,
+            "predicted_n": 79,
+            "predicted_ms": 2001.584,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.458
+    },
+    {
+      "domain": "tips",
+      "source": "tips/236/190",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单12.60，小费1.00；乙桌账单15.69，小费1.50。",
+      "first": "甲桌账单12.60，小费1.00",
+      "last": "乙桌账单15.69，小费1.50",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "甲桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】甲桌账单12.60，小费1.00；乙桌账单15.69，小费1.50。\n【判断】甲桌小费低于乙桌，小费金额较低的桌号为甲。\n【说明】小费金额差异不能直接认定服务质量存在差距，需结合服务过程记录进一步核实，下一步应调取甲桌服务细节并对比双方服务流程，确认是否存在客观差异。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 193,
+            "prompt_ms": 88.91,
+            "predicted_n": 112,
+            "predicted_ms": 2323.249,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 276,
+            "prompt_ms": 104.992,
+            "predicted_n": 64,
+            "predicted_ms": 1243.371,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 4.042
+    },
+    {
+      "domain": "carshare",
+      "source": "carshare/54/68",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数679.6666666666963，峰值小时1；乙区用车时数287.66666666667106，峰值小时20。",
+      "first": "甲区用车时数679.6666666666963，峰值小时1",
+      "last": "乙区用车时数287.66666666667106，峰值小时20",
+      "x": "甲区",
+      "y": "乙区",
+      "pick": "甲区",
+      "limit": "短缺|供给|供需|缺车|不足|运力|车辆|需求",
+      "answer": "【分区记录】甲区用车时数679.[REDACTED:credit_card]，峰值小时1；乙区用车时数287.66666666667106，峰值小时20。\n【优先级】甲区因用车时数显著高于乙区，且峰值小时虽低但总量庞大，应优先配置资源以满足持续性需求，故判定甲区为调度优先区域。\n【注意事项】当前数据未体现各区域实际车辆数量与历史使用趋势，无法确认是否存在车辆短缺，需进一步核查车辆部署与历史使用记录后方可判断是否需新增调度。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 205,
+            "prompt_ms": 90.085,
+            "predicted_n": 125,
+            "predicted_ms": 2432.329,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 278,
+            "prompt_ms": 107.274,
+            "predicted_n": 85,
+            "predicted_ms": 1426.837,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": false,
+        "grounded": false,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 4.288
+    },
+    {
+      "domain": "stocks",
+      "source": "stocks/71/92",
+      "prompt": "仅使用以下内容给数据员写行情核查说明，分【原始数据】【对照】【边界】。完整列出日期和对应的归一化读数，对照段以读数更低的记录标签开头，边界段说明能否据此预测下一期走势。\n记录甲日期2019-05-13，GOOG读数1.054499；记录乙日期2019-10-07，GOOG读数1.102719。",
+      "first": "记录甲日期2019-05-13，GOOG读数1.054499",
+      "last": "记录乙日期2019-10-07，GOOG读数1.102719",
+      "x": "记录甲",
+      "y": "记录乙",
+      "pick": "记录甲",
+      "limit": "预测|后续|下一|未来|走势|趋势",
+      "answer": "【原始数据】记录甲日期2019-05-13，GOOG读数1.054499；记录乙日期2019-10-07，GOOG读数1.102719。\n【对照】在GOOG读数对比中，记录甲的读数低于记录乙，因此以记录甲为基准进行行情核查，确认该对象在指定周期内呈现上升趋势，但无法排除短期波动影响，故判定读数变化为有效但需结合其他指标交叉验证。\n【边界】当前两期读数差异未体现明显趋势拐点，且无后续数据支持，无法据此预测下一期走势，故暂缓对后续行情的推断，需等待新读数出现后重新评估。",
+      "review": {
+        "strategies": {
+          "direct": false,
+          "anchored": true
+        },
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 211,
+            "prompt_ms": 87.653,
+            "predicted_n": 176,
+            "predicted_ms": 3267.805,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 326,
+            "prompt_ms": 116.294,
+            "predicted_n": 113,
+            "predicted_ms": 1498.006,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": false,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": false,
+      "seconds": 5.114
+    }
+  ]
+}

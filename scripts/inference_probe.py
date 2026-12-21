@@ -54,7 +54,8 @@ def main() -> None:
     args = parser.parse_args()
     prompts = [row["prompt"] for row in cases()]
     if args.wide or args.large:
-        for name in (("first-c1", "first-c2", "second-c1") if args.large else ("first-c1",)):
+        names = ("first-c1", "first-c2", "second-c1") if args.large else ("first-c1",)
+        for name in names:
             archive = Path(f"docs/quality/evolution/inference/{name}.json")
             prompts.extend(r["prompt"] for r in json.loads(archive.read_bytes())["rows"][:16])
     target = 64 if args.large else 32 if args.wide else 16

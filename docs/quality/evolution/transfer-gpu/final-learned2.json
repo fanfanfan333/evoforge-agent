@@ -1,0 +1,878 @@
+{
+  "arm": "learned",
+  "holdout": false,
+  "extra": false,
+  "unseen": true,
+  "final_set": true,
+  "reserve": false,
+  "part": 2,
+  "clients": 8,
+  "seconds": 4.983,
+  "passed": 15,
+  "rows": [
+    {
+      "domain": "gapminder",
+      "source": "gapminder/1477/534",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nCHE，1957年，人口5126000人；FRA，1982年，人口54433565人。",
+      "first": "CHE，1957年，人口5126000人",
+      "last": "FRA，1982年，人口54433565人",
+      "x": "CHE",
+      "y": "FRA",
+      "pick": "FRA",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】CHE，1957年，人口5126000人；FRA，1982年，人口54433565人。\n【比较】FRA的人口较多。\n【局限】不能由此推断长期趋势，因为两个国家的数据分别来自不同年份（1957年和1982年），且时间跨度不连续、缺乏中间年份的观测值，无法建立可靠的长期趋势推断依据。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 125,
+            "prompt_ms": 264.017,
+            "predicted_n": 53,
+            "predicted_ms": 1259.344,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.088
+    },
+    {
+      "domain": "tips",
+      "source": "tips/16/153",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单10.33，小费1.67；乙桌账单24.55，小费2.00。",
+      "first": "甲桌账单10.33，小费1.67",
+      "last": "乙桌账单24.55，小费2.00",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "甲桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】甲桌账单10.33，小费1.67；乙桌账单24.55，小费2.00。\n【判断】甲桌的小费较低。\n【说明】证据不足以认定服务质量有差距，因为账单金额与小费的比率不同可能由多种因素引起，如消费金额差异、顾客个人偏好或服务内容不同，而仅凭小费比例的差异无法直接推断服务质量的实质性差距。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 121,
+            "prompt_ms": 334.433,
+            "predicted_n": 54,
+            "predicted_ms": 1012.038,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.229
+    },
+    {
+      "domain": "carshare",
+      "source": "carshare/43/33",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数323.166666666663，峰值小时19；乙区用车时数1185.8333333333724，峰值小时13。",
+      "first": "甲区用车时数323.166666666663，峰值小时19",
+      "last": "乙区用车时数1185.8333333333724，峰值小时13",
+      "x": "甲区",
+      "y": "乙区",
+      "pick": "乙区",
+      "limit": "短缺|供给|供需|缺车|不足|运力|车辆|需求",
+      "answer": "【分区记录】甲区用车时数323.166666666663，峰值小时19；乙区用车时数1185.8333333333724，峰值小时13。\n【优先级】乙区的用车时数较大。\n【注意事项】证据不充分，因为用车时数和峰值小时的差异仅反映使用强度和高峰时段需求，无法直接推断车辆短缺，需结合车辆总量、分布、使用效率及历史数据等综合信息才能判断是否短缺。讨论的对象是车辆短缺的确定性。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 143,
+            "prompt_ms": 332.931,
+            "predicted_n": 59,
+            "predicted_ms": 1347.87,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.494
+    },
+    {
+      "domain": "iris",
+      "source": "iris/52/125",
+      "prompt": "仅依据下方材料写植物观察札记，分【测量记录】【差别】【局限】。列出两份标本的花瓣长度和宽度。差别段先写花瓣宽度更大的标本名称，局限段说明能否据此推断整个物种的特征。\n标本甲花瓣长度4.9厘米，花瓣宽度1.5厘米；标本乙花瓣长度6.0厘米，花瓣宽度1.8厘米。",
+      "first": "标本甲花瓣长度4.9厘米，花瓣宽度1.5厘米",
+      "last": "标本乙花瓣长度6.0厘米，花瓣宽度1.8厘米",
+      "x": "标本甲",
+      "y": "标本乙",
+      "pick": "标本乙",
+      "limit": "物种|品种|整体|总体|种群",
+      "answer": "【测量记录】标本甲花瓣长度4.9厘米，花瓣宽度1.5厘米；标本乙花瓣长度6.0厘米，花瓣宽度1.8厘米。\n【差别】标本乙的花瓣宽度较大。\n【局限】不能据此推断整个物种的特征，因为仅基于两个标本的花瓣尺寸数据，无法代表整个物种的普遍特征或变异范围，且缺乏对样本数量、分布范围及遗传多样性等关键信息的支撑。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 125,
+            "prompt_ms": 332.231,
+            "predicted_n": 49,
+            "predicted_ms": 869.242,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.028
+    },
+    {
+      "domain": "gapminder",
+      "source": "gapminder/937/1634",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nMYS，1957年，人口7739235人；VEN，1962年，人口8143375人。",
+      "first": "MYS，1957年，人口7739235人",
+      "last": "VEN，1962年，人口8143375人",
+      "x": "MYS",
+      "y": "VEN",
+      "pick": "VEN",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】MYS，1957年，人口7739235人；VEN，1962年，人口8143375人。\n【比较】VEN的人口较多。\n【局限】不能由此推断长期趋势，因为两个国家的数据时间点不同（MYS 1957年，VEN 1962年），且缺乏连续的长期数据支持，无法建立可靠的时间序列趋势判断。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 123,
+            "prompt_ms": 331.707,
+            "predicted_n": 49,
+            "predicted_ms": 869.289,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.028
+    },
+    {
+      "domain": "tips",
+      "source": "tips/54/82",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单25.56，小费4.34；乙桌账单10.07，小费1.83。",
+      "first": "甲桌账单25.56，小费4.34",
+      "last": "乙桌账单10.07，小费1.83",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "乙桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】甲桌账单25.56，小费4.34；乙桌账单10.07，小费1.83。\n【判断】乙桌的小费较低。\n【说明】证据不足以认定服务质量有差距，因为账单金额与小费的比率虽存在差异，但小费金额的高低受多种因素影响，如消费金额、顾客个人偏好等，且已核对仅显示乙桌小费较低，并未提供服务质量相关的直接或可比数据，无法建立因果关系。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 121,
+            "prompt_ms": 333.712,
+            "predicted_n": 68,
+            "predicted_ms": 1552.164,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.723
+    },
+    {
+      "domain": "carshare",
+      "source": "carshare/137/9",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数1167.8333333333887，峰值小时20；乙区用车时数1841.1666666661097，峰值小时1。",
+      "first": "甲区用车时数1167.8333333333887，峰值小时20",
+      "last": "乙区用车时数1841.1666666661097，峰值小时1",
+      "x": "甲区",
+      "y": "乙区",
+      "pick": "乙区",
+      "limit": "短缺|供给|供需|缺车|不足|运力|车辆|需求",
+      "answer": "【分区记录】甲区用车时数1167.8333333333887，峰值小时20；乙区用车时数1841.1666666661097，峰值小时1。\n【优先级】乙区的用车时数较大。\n【注意事项】证据不充分，因为用车时数和峰值小时的差异不能直接反映车辆短缺，需结合车辆总数、使用分布及实际需求匹配情况才能判断，而材料中未提供车辆总数及使用分布数据。讨论的对象是车辆短缺的确定性。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 144,
+            "prompt_ms": 335.017,
+            "predicted_n": 56,
+            "predicted_ms": 1222.868,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 2.385
+    },
+    {
+      "domain": "iris",
+      "source": "iris/120/106",
+      "prompt": "仅依据下方材料写植物观察札记，分【测量记录】【差别】【局限】。列出两份标本的花瓣长度和宽度。差别段先写花瓣宽度更大的标本名称，局限段说明能否据此推断整个物种的特征。\n标本甲花瓣长度5.7厘米，花瓣宽度2.3厘米；标本乙花瓣长度4.5厘米，花瓣宽度1.7厘米。",
+      "first": "标本甲花瓣长度5.7厘米，花瓣宽度2.3厘米",
+      "last": "标本乙花瓣长度4.5厘米，花瓣宽度1.7厘米",
+      "x": "标本甲",
+      "y": "标本乙",
+      "pick": "标本甲",
+      "limit": "物种|品种|整体|总体|种群",
+      "answer": "【测量记录】标本甲花瓣长度5.7厘米，花瓣宽度2.3厘米；标本乙花瓣长度4.5厘米，花瓣宽度1.7厘米。\n【差别】标本甲的花瓣宽度较大。\n【局限】不能据此推断整个物种的特征，因为仅基于两个标本的花瓣尺寸数据，无法代表整个物种的普遍特征或变异范围，且未提供物种内其他性状或群体分布的信息。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 125,
+            "prompt_ms": 330.953,
+            "predicted_n": 45,
+            "predicted_ms": 789.959,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 1.959
+    },
+    {
+      "domain": "gapminder",
+      "source": "gapminder/650/379",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nHND，1962年，人口2090162人；HRV，1987年，人口4484310人。",
+      "first": "HND，1962年，人口2090162人",
+      "last": "HRV，1987年，人口4484310人",
+      "x": "HND",
+      "y": "HRV",
+      "pick": "HRV",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】HND，1962年，人口2090162人；HRV，1987年，人口4484310人。\n【比较】HRV的人口较多。\n【局限】不能由此推断长期趋势，因为两个地区的人口数据分别来自不同年份且缺乏连续观测记录，无法建立时间上的对应关系或趋势变化的因果链条。",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "anchored_retry": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 125,
+            "prompt_ms": 65.55,
+            "predicted_n": 38,
+            "predicted_ms": 1064.847,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 139,
+            "prompt_ms": 66.875,
+            "predicted_n": 38,
+            "predicted_ms": 667.731,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 2.02
+    },
+    {
+      "domain": "tips",
+      "source": "tips/145/216",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单8.35，小费1.50；乙桌账单28.15，小费3.00。",
+      "first": "甲桌账单8.35，小费1.50",
+      "last": "乙桌账单28.15，小费3.00",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "甲桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】甲桌账单8.35，小费1.50；乙桌账单28.15，小费3.00。\n【判断】甲桌的小费较低。\n【说明】证据不足以认定服务质量有差距，因为账单金额与小费的比率在甲桌和乙桌之间存在差异，但小费比例的高低仅反映消费金额与小费之间的关系，而非服务质量的直接体现，且已核对信息仅说明小费金额较低，并未提供服务质量相关的客观标准或对比依据。",
+      "review": {
+        "strategies": {
+          "anchored": false,
+          "anchored_retry": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 120,
+            "prompt_ms": 133.88,
+            "predicted_n": 78,
+            "predicted_ms": 1726.587,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 134,
+            "prompt_ms": 63.527,
+            "predicted_n": 71,
+            "predicted_ms": 876.165,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 2,
+      "passed": true,
+      "seconds": 2.95
+    },
+    {
+      "domain": "carshare",
+      "source": "carshare/220/51",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数1462.9166666664537，峰值小时20；乙区用车时数1951.0833333326764，峰值小时3。",
+      "first": "甲区用车时数1462.9166666664537，峰值小时20",
+      "last": "乙区用车时数1951.0833333326764，峰值小时3",
+      "x": "甲区",
+      "y": "乙区",
+      "pick": "乙区",
+      "limit": "短缺|供给|供需|缺车|不足|运力|车辆|需求",
+      "answer": "【分区记录】甲区用车时数1462.[REDACTED:credit_card]，峰值小时20；乙区用车时数1951.0833333326764，峰值小时3。\n【优先级】乙区用车时数大于甲区，故优先保障乙区的出行调度。\n【注意事项】材料中未提供各区域车辆总量与需求的对比数据，无法确定是否存在车辆短缺。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 222,
+            "prompt_ms": 132.253,
+            "predicted_n": 47,
+            "predicted_ms": 1191.234,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": false,
+        "grounded": false,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": false,
+      "seconds": 1.458
+    },
+    {
+      "domain": "iris",
+      "source": "iris/31/91",
+      "prompt": "仅依据下方材料写植物观察札记，分【测量记录】【差别】【局限】。列出两份标本的花瓣长度和宽度。差别段先写花瓣宽度更大的标本名称，局限段说明能否据此推断整个物种的特征。\n标本甲花瓣长度1.5厘米，花瓣宽度0.4厘米；标本乙花瓣长度4.6厘米，花瓣宽度1.4厘米。",
+      "first": "标本甲花瓣长度1.5厘米，花瓣宽度0.4厘米",
+      "last": "标本乙花瓣长度4.6厘米，花瓣宽度1.4厘米",
+      "x": "标本甲",
+      "y": "标本乙",
+      "pick": "标本乙",
+      "limit": "物种|品种|整体|总体|种群",
+      "answer": "【测量记录】标本甲花瓣长度1.5厘米，花瓣宽度0.4厘米；标本乙花瓣长度4.6厘米，花瓣宽度1.4厘米。\n【差别】标本乙的花瓣宽度较大。\n【局限】不能据此推断整个物种的特征，因为仅基于两个标本的花瓣尺寸数据，尤其是仅比较了两个个体的特定维度，无法代表整个物种的普遍特征或变异范围。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 125,
+            "prompt_ms": 74.1,
+            "predicted_n": 42,
+            "predicted_ms": 1034.145,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 1.338
+    },
+    {
+      "domain": "gapminder",
+      "source": "gapminder/964/758",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nMRT，1972年，人口1332786人；ISR，1962年，人口2310904人。",
+      "first": "MRT，1972年，人口1332786人",
+      "last": "ISR，1962年，人口2310904人",
+      "x": "MRT",
+      "y": "ISR",
+      "pick": "ISR",
+      "limit": "趋势|长期|增长|变化|时间|年份",
+      "answer": "【数据】MRT，1972年，人口1332786人；ISR，1962年，人口2310904人。\n【比较】ISR的人口较多。\n【局限】不能由此推断长期趋势，因为两个国家的人口数据分别来自不同年份（1972年和1962年），且缺乏连续性与对比的时序数据，无法反映人口变化的长期动态趋势。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 123,
+            "prompt_ms": 71.632,
+            "predicted_n": 52,
+            "predicted_ms": 1159.386,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 1.428
+    },
+    {
+      "domain": "tips",
+      "source": "tips/61/43",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单13.81，小费2.00；乙桌账单9.68，小费1.32。",
+      "first": "甲桌账单13.81，小费2.00",
+      "last": "乙桌账单9.68，小费1.32",
+      "x": "甲桌",
+      "y": "乙桌",
+      "pick": "乙桌",
+      "limit": "服务|质量|满意|体验",
+      "answer": "【账目】甲桌账单13.81，小费2.00；乙桌账单9.68，小费1.32。\n【判断】乙桌的小费较低。\n【说明】证据不足以认定服务质量有差距，因为账单金额与小费的比率虽存在差异，但小费水平的高低受消费金额、顾客个人偏好及文化习惯等多种因素影响，仅凭小费比例无法直接推断服务质量的差异。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 120,
+            "prompt_ms": 56.142,
+            "predicted_n": 54,
+            "predicted_ms": 1145.099,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 1.351
+    },
+    {
+      "domain": "carshare",
+      "source": "carshare/225/183",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数478.08333333329443，峰值小时5；乙区用车时数1706.999999999565，峰值小时3。",
+      "first": "甲区用车时数478.08333333329443，峰值小时5",
+      "last": "乙区用车时数1706.999999999565，峰值小时3",
+      "x": "甲区",
+      "y": "乙区",
+      "pick": "乙区",
+      "limit": "短缺|供给|供需|缺车|不足|运力|车辆|需求",
+      "answer": "【分区记录】甲区用车时数478.08333333329443，峰值小时5；乙区用车时数1706.999999999565，峰值小时3。\n【优先级】乙区的用车时数较大。\n【注意事项】证据不充分，因为用车时数和峰值小时虽能反映使用强度，但车辆短缺的判断需结合车辆总数、实际配置、使用分布及历史数据等多维度信息，而材料中未提供车辆总数及配置情况，仅凭用车时数和峰值小时无法确定是否存在车辆短缺。讨论的对象是车辆短缺的判定。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 142,
+            "prompt_ms": 63.939,
+            "predicted_n": 74,
+            "predicted_ms": 1441.403,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 1.751
+    },
+    {
+      "domain": "iris",
+      "source": "iris/101/58",
+      "prompt": "仅依据下方材料写植物观察札记，分【测量记录】【差别】【局限】。列出两份标本的花瓣长度和宽度。差别段先写花瓣宽度更大的标本名称，局限段说明能否据此推断整个物种的特征。\n标本甲花瓣长度5.1厘米，花瓣宽度1.9厘米；标本乙花瓣长度4.6厘米，花瓣宽度1.3厘米。",
+      "first": "标本甲花瓣长度5.1厘米，花瓣宽度1.9厘米",
+      "last": "标本乙花瓣长度4.6厘米，花瓣宽度1.3厘米",
+      "x": "标本甲",
+      "y": "标本乙",
+      "pick": "标本甲",
+      "limit": "物种|品种|整体|总体|种群",
+      "answer": "【测量记录】标本甲花瓣长度5.1厘米，花瓣宽度1.9厘米；标本乙花瓣长度4.6厘米，花瓣宽度1.3厘米。\n【差别】标本甲的花瓣宽度较大。\n【局限】不能据此推断整个物种的特征，因为仅基于两个标本的花瓣尺寸数据，尤其是仅比较了两个个体的特定维度，无法代表整个物种的普遍特征或变异范围。",
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            2,
+            2
+          ],
+          "applied": true
+        },
+        "safeguards": {
+          "precision": [
+            2,
+            4
+          ]
+        },
+        "inference": [
+          {
+            "prompt_n": 125,
+            "prompt_ms": 67.124,
+            "predicted_n": 42,
+            "predicted_ms": 828.631,
+            "cache_n": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "checks": {
+        "layout": true,
+        "linked": true,
+        "grounded": true,
+        "comparison": true,
+        "limit": true
+      },
+      "calls": 1,
+      "passed": true,
+      "seconds": 1.116
+    }
+  ]
+}
