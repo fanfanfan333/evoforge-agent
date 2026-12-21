@@ -26,7 +26,7 @@ def samples() -> list[dict[str, str]]:
         frame = getattr(px.data, name)()
         ids = list(range(len(frame)))
         rng.shuffle(ids)
-        rows = []
+        rows: list[dict[str, str]] = []
         while len(rows) < COUNT:
             i, j = ids.pop(), ids.pop()
             a, b = frame.iloc[i], frame.iloc[j]

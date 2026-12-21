@@ -213,6 +213,10 @@ def conflicts(source: str, answer: str) -> set[str]:
         source,
     ) and not re.search(r"(?:原版|旧版|新版|之后|次轮)\s*(?:测试|共|有)?\s*\d+", source)
     errors = set()
+    if re.search("不得对外|禁止对外|仅限内部|严禁发布|不得公开", answer) and not re.search(
+        "不得|禁止|内部使用|仅限|严禁|保密|机密", source
+    ):
+        errors.add("scope")
     for topic in ("边界", "性能", "兼容性", "回归", "安全性", "功能"):
         if (
             re.search(rf"(?:测试|验证|覆盖)(?:了)?[^。；\n]{{0,16}}{topic}", source)

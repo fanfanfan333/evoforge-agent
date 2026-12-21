@@ -47,12 +47,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=11517)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--wide", action="store_true", help="32 distinct inputs including 16 archived briefs"
+    )
+    parser.add_argument("--large", action="store_true", help="64 distinct inputs")
     args = parser.parse_args()
     prompts = [row["prompt"] for row in cases()]
-    if len(prompts) != 16 or len(set(prompts)) != 16:
-        raise ValueError("need 16 distinct requests")
+    if args.wide or args.large:
+        for name in (("first-c1", "first-c2", "second-c1") if args.large else ("first-c1",)):
+            archive = Path(f"docs/quality/evolution/inference/{name}.json")
+            prompts.extend(r["prompt"] for r in json.loads(archive.read_bytes())["rows"][:16])
+    target = 64 if args.large else 32 if args.wide else 16
+    if len(prompts) != target or len(set(prompts)) != target:
+        raise ValueError("expected distinct requests")
     start = time.perf_counter()
-    with ThreadPoolExecutor(16) as pool:
+    with ThreadPoolExecutor(len(prompts)) as pool:
         rows = list(pool.map(lambda p: decode(p, args.port), prompts))
     elapsed = round(time.perf_counter() - start, 4)
     args.out.parent.mkdir(parents=True, exist_ok=True)

@@ -687,7 +687,7 @@ export type RunLLM = {
       prior_tasks: number
       strategies: Record<string, boolean>
       safeguards?: Record<string, [number, number]>
-      transfer?: { applied?: boolean; selected?: string[]; support?: Record<string, [number, number]> }
+      transfer?: { applied?: boolean; selected?: string[]; support?: Record<string, [number, number]>; repairs?: [number, number] }
     }
   }
   workspace_pattern?: { count: number; state: 'collecting' | 'ambiguous' | 'conflict' | 'applied'; prediction?: string }

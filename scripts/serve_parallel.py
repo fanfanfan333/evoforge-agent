@@ -9,13 +9,22 @@ from pathlib import Path
 
 
 def command(
-    server: Path, model: Path, port: int, slots: int, context: int, alias: str
+    server: Path,
+    model: Path,
+    port: int,
+    slots: int,
+    context: int,
+    alias: str,
+    *,
+    pool: int | None = None,
 ) -> list[str]:
     if not 1 <= slots <= 64 or not 1024 <= port <= 65535 or context < 1024:
         raise ValueError("invalid slot count, port or context")
     if not alias.strip() or not model.is_file() or not server.is_file():
         raise ValueError("provide a local server, GGUF file and model alias")
-    return [
+    if pool is not None and not context <= pool <= slots * context:
+        raise ValueError("pool must fit a complete request and not exceed the static allocation")
+    args = [
         str(server.resolve()),
         "--model",
         str(model.resolve()),
@@ -35,7 +44,7 @@ def command(
         "--parallel",
         str(slots),
         "--ctx-size",
-        str(context * slots),
+        str(pool or context * slots),
         "--cont-batching",
         "--flash-attn",
         "on",
@@ -48,6 +57,17 @@ def command(
         "--log-verbosity",
         "3",
     ]
+    if pool is not None:
+        args.extend(
+            [
+                "--kv-unified",
+                "--kv-unified-per-slot",
+                str(context),
+                "--no-cache-idle-slots",
+                "--kv-unified-preempt",
+            ]
+        )
+    return args
 
 
 def environment(backend: Path | None = None) -> dict[str, str]:
@@ -71,6 +91,9 @@ def main() -> None:
     p.add_argument("--port", type=int, default=11517)
     p.add_argument("--slots", type=int, default=8)
     p.add_argument("--context", type=int, default=2048, help="tokens per slot")
+    p.add_argument(
+        "--pool", type=int, help="total live token capacity shared dynamically by active requests"
+    )
     args = p.parse_args()
     cmd = command(
         args.server,
@@ -79,6 +102,7 @@ def main() -> None:
         args.slots,
         args.context,
         os.environ["OPENAI_COMPATIBLE_MODEL"],
+        pool=args.pool,
     )
     subprocess.run(cmd, env=environment(args.backend), check=True)
 

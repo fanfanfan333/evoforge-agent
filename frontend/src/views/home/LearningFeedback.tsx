@@ -33,6 +33,8 @@ export function LearningFeedback({ runId, info }: {
       reasons.push(`此前未启用这项核对时，${total} 份材料中有 ${failed} 份${labels[key] ?? '出现同类错误'}`)
     }
     if (review?.transfer?.applied) {
+      const repairs = review.transfer.repairs
+      if (repairs?.[0]) reasons.push('此前对照记录中，' + repairs[1] + ' 次重写有 ' + repairs[0] + ' 次通过核对')
       for (const key of review.transfer.selected ?? []) {
         if (key === 'numeric' && safeguards.precision) continue
         const counts = review.transfer.support?.[key]

@@ -168,6 +168,26 @@ def meaning_checks(case: dict[str, str], answer: str) -> dict[str, bool]:
     return checks
 
 
+def practice() -> list[dict[str, str]]:
+    """Use only prior software telemetry. The service never sees evaluation results."""
+    jobs = []
+    for n in (1, 2):
+        rows = json.loads((ROOT / f"inference/final{n}.json").read_bytes())["rows"]
+        sampled = [r for r in rows if r["kind"] != "stats"]
+        for k in range(0, len(sampled), 2):
+            records = []
+            for tag, row in zip(("请求A", "请求B"), sampled[k : k + 2], strict=True):
+                v = (row["review"] or row["report"])["inference"][0]
+                records.append(
+                    f"{tag}输入量{v['prompt_n']}，预填充耗时{v['prompt_ms']}毫秒，输出量{v['predicted_n']}，生成耗时{v['predicted_ms']}毫秒，任务总耗时{row['ms']}毫秒"
+                )
+            title = "仅根据以下材料写推理负载复盘，分【监控记录】【发现】【建议】，列明各请求各项实测值，指出生成耗时较长的一方并说明需要追加什么测试。"
+            jobs.append(
+                dict(source=f"final{n}/{k}", prompt=title + "\n" + "；".join(records) + "。")
+            )
+    return jobs
+
+
 def main() -> None:
     import requests
 
@@ -179,10 +199,18 @@ def main() -> None:
     group.add_argument("--holdout", action="store_true")
     group.add_argument("--extra", action="store_true")
     group.add_argument("--unseen", action="store_true")
-    parser.add_argument("--arm", choices=("cold", "learned"), required=True)
+    parser.add_argument("--arm", choices=("cold", "learned", "train"), required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    if args.unseen:
+    if args.arm == "train":
+        if args.unseen or args.holdout or args.extra or args.clients != 1:
+            parser.error("practice requires --clients 1 and no evaluation selection")
+        jobs = practice()
+        size = batch = len(jobs)
+
+        def judge(case: dict[str, str], answer: str) -> dict[str, bool]:
+            return {"response": bool(answer.strip())}
+    elif args.unseen:
         from scripts.unseen_domains import score as judge
         from scripts.unseen_domains import verified
 

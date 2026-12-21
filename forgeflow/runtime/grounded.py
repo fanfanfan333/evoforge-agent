@@ -248,6 +248,7 @@ async def write(
     from langchain_core.messages import HumanMessage, SystemMessage
 
     from forgeflow.experience.brief_transfer import learn, prior_conflicts, recall, requirements
+    from forgeflow.experience.record_pairs import detect, observe, support
     from forgeflow.models.provider import get_model
     from forgeflow.runtime.dispatcher import is_run_cancelled
     from forgeflow.runtime.measurements import compare_report, reconcile
@@ -277,10 +278,8 @@ async def write(
     labels = contract(intent)
     exact = bool(labels and "原文" in labels[0] and re.search("完整保留|逐字|原样", title))
     # Only quote short, non-executable inputs. The model still interprets them.
-    if (
-        (safeguards or transfer.get("selected") or exact)
-        and not quoted
-        and len(labels) >= 3
+    quotable = (
+        len(labels) >= 3
         and len(source) <= 500
         and not re.search("决策|建议|行动|结论|风险|方案|解释|意见|判断", labels[0])
         and not re.search(r"[<>【】\x60]|https?://|\]\(", source)
@@ -288,16 +287,29 @@ async def write(
             r"限字|字以内|字以下|不要引用|不引用|不贴原文|不保留|不得列出|匿名|脱敏|隐藏|删除|不得引用|不要原文|省略|翻译|隐私|去标识",
             intent.partition("\n")[0].replace("不得省略", ""),
         )
-    ):
+    )
+    pair = (
+        detect(title, source)
+        if quotable and (not quoted or quoted == (labels[0], source))
+        else None
+    )
+    wins, attempts = await asyncio.to_thread(support, book, source) if pair else (0, 0)
+    if wins or (quotable and not quoted and (safeguards or transfer.get("selected") or exact)):
         anchor = (labels[0], source)
+    if pair:
+        transfer["repairs"] = [wins, attempts]
     if transfer:
         transfer["applied"] = bool(anchor)
     options = ("evidence", "direct") if quoted else ("direct", "evidence")
     domain = "brief/quoted" if quoted else "brief/text"
-    if spec or anchor:
+    if spec or anchor or pair:
         # Free prose win rates are not evidence for exact transcription.
         # Never let unrelated briefs displace the original default.
-        order = ["anchored", "anchored" if safeguards else options[0]] if anchor else list(options)
+        order = (
+            ["anchored", "anchored" if safeguards or pair else options[0]]
+            if anchor
+            else list(options)
+        )
         count = max((n for _, n in transfer.get("support", {}).values()), default=0)
     else:
         order, count = await asyncio.to_thread(rank, book, domain, intent, options)
@@ -312,6 +324,7 @@ async def write(
     answer = ""
     first_draft = ""
     first_ok = False
+    rescued = False
     inference: list[dict[str, Any]] = []
     for action in order:
         if is_run_cancelled(run_id):
@@ -323,7 +336,11 @@ async def write(
             + instructions[action]
             + " ".join(problems)
         )
-        quote = anchor if action == "anchored" else (quoted if action == "evidence" else None)
+        quote: tuple[str, str] | None
+        if pair and rescued:
+            action, quote = "anchored", (labels[0], source)
+        else:
+            quote = anchor if action == "anchored" else (quoted if action == "evidence" else None)
         prompt = intent
         conclusion = ""
         if not quoted and not quote:
@@ -395,6 +412,12 @@ async def write(
                     + " ".join(problems)
                     + "".join(GUIDANCE[k] for k in safeguards)
                 )
+            if getattr(model, "local_batching", False) and not problems and not anchor:
+                system += "将原材料逐句分配到相应标题，不举例。只写结论，保留各项区别。"
+                if quote:
+                    system += "限制段说明证据不能证明什么，勿添加发布禁令或企业规定。"
+        if pair and pair.winner and (wins or rescued):
+            system += f"核对指定指标「{pair.metric}」后应选「{pair.winner}」对应的记录。保留原对象全称，按原题指定位置回答；仅凭两条记录不能推断原因或趋势。"
         if order_pair := duration_order(source):
             system += (
                 f"实测时间核对结果为{order_pair[0]}更快，{order_pair[1]}更慢。"
@@ -440,6 +463,15 @@ async def write(
             problems = ["不要索取卡片完整信息、验证码或密码，只建议通过官方渠道核实"]
         else:
             problems = violations(intent, answer)
+        if pair and answer:
+            sections = HEADING.split(answer)
+            if sections[1::2] == labels:
+                if pair.missing(sections[2]):
+                    problems.append("原始记录中的对象和各项读数应逐一对应，保留精度和顺序")
+                if re.search("开头|先写|起首|先点名", title) and pair.reversed(sections[4]):
+                    problems.append("比较段须以题目指定指标所选的对象开头")
+            if not trials and problems and not anchor:
+                rescued = True
         if answer and spec and spec.missing(answer):
             problems.append(
                 "前一稿遗漏了需要保留的原文信息，逐项核对数字、编号或名称，不要改写或省略"
@@ -451,6 +483,16 @@ async def write(
         if not problems:
             break
     if not is_run_cancelled(run_id) and os.getenv("FF_WORKSPACE_FREEZE_BRIEFS") != "1":
+        if pair:
+            await asyncio.to_thread(
+                observe,
+                book,
+                source,
+                run_id,
+                applied=bool(anchor),
+                missed=rescued,
+                valid=not problems,
+            )
         if first_draft and features:
             found = conflicts(source, first_draft)
             if missing_decision(title, source, first_draft):
@@ -468,7 +510,7 @@ async def write(
                 for k in features
             }
             await asyncio.to_thread(record, book, "claims-v1", source, run_id, outcomes)
-        if not spec and not anchor:
+        if not spec and not anchor and not pair:
             await asyncio.to_thread(record, book, domain, intent, run_id, trials)
         elif spec and first_draft:
             await asyncio.to_thread(learn, book, spec, run_id, first_draft, first_ok)
