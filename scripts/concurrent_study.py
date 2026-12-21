@@ -15,6 +15,8 @@ from typing import Any
 
 ROOT = Path("docs/quality/evolution")
 PROJECTS = [16, 152, 93, 98, 21, 101, 133, 135, 41, 88, 163, 138]
+# Random(0x77a7747).sample from the 164 Python rows excluding PROJECTS.
+EXTRA_PROJECTS = [45, 89, 153, 33, 54, 44]
 # Independently specified acceptance facts. Never sent to the server.
 BRIEFS = [
     (
@@ -96,7 +98,47 @@ WRITING = [
 ]
 
 
-def prepare(path: Path) -> None:
+EXTRA_WRITING = [
+    (
+        "给同事写评测摘要，分【样本】【结果】【局限】，说明为何不能断言普遍有效。",
+        "最后一轮使用 64 份材料。空历史通过 58 题，有历史通过 61 题。本轮只检查对照写作。",
+        "64 58 61",
+        "对照|写作",
+    ),
+    (
+        "为工程师写故障交接，分【现象】【处理】，不要漏掉失败计分方式。",
+        "两组各有 3 题的用车时数被误当成银行卡号，评测保留这些失败记录。",
+        "3 银行卡",
+        "失败",
+    ),
+    (
+        "为发布会写测试范围说明，分【范围】【限制】，说明测量起点。",
+        "测试使用 8 个客户端，登录后从提交第一条任务开始计时。耗时不含模型加载和浏览器渲染。",
+        "8 登录 加载",
+        "提交",
+    ),
+    (
+        "给维护者写变更评审，分【检查】【保留条件】，交代如何处理回归。",
+        "每个 Python 修复必须通过示例和测试两项检查。原始版本应有失败，发现回归则丢弃修改。",
+        "示例 测试 回归",
+        "丢弃|放弃|撤销|拒绝",
+    ),
+    (
+        "给研究组写效果通报，分【现象】【建议】，指出应复查的方向。",
+        "首轮跨领域验证使用 128 份材料，空历史通过 93 题，有历史通过 66 题。需要复查迁移后的退步。",
+        "128 93 66",
+        "复查|检查|排查|分析",
+    ),
+    (
+        "给测试人员写复现提示，分【准备】【步骤】，保留重启和隔离要求。",
+        "每轮重启 API 并使用新的空目录。同一组 18 个任务重复三轮，禁止复用答案。",
+        "API 18 目录",
+        "复用|缓存",
+    ),
+]
+
+
+def prepare(path: Path, mode: str = "mixed") -> None:
     import pyarrow.parquet as pq
 
     from forgeflow.evaluation.repair import digest
@@ -108,7 +150,7 @@ def prepare(path: Path) -> None:
     rows = pq.read_table(
         data, columns=["prompt", "buggy_solution", "test_setup", "example_test", "test"]
     ).to_pylist()
-    for i in PROJECTS:
+    for i in EXTRA_PROJECTS if mode == "extra" else PROJECTS:
         row = rows[i]
         folder = path / f"hep-{i}"
         (folder / "src").mkdir(parents=True, exist_ok=False)
@@ -123,7 +165,8 @@ def prepare(path: Path) -> None:
 
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
-    code = [("repair", f"hep-{i}", "", "") for i in PROJECTS]
+    projects = EXTRA_PROJECTS if mode == "extra" else PROJECTS
+    code = [("repair", f"hep-{i}", "", "") for i in projects]
     briefs = [
         (
             "brief",
@@ -154,7 +197,12 @@ def cases(mode: str) -> list[tuple[str, str, str, str]]:
             )
         )
     mixed = [item for triple in zip(briefs, metrics[:6], code[:6], strict=True) for item in triple]
-    writing = [("writing", a + "仅根据以下内容，简洁作答。\n" + b, c, d) for a, b, c, d in WRITING]
+    texts = EXTRA_WRITING if mode == "extra" else WRITING
+    writing = [("writing", a + "仅根据以下内容，简洁作答。\n" + b, c, d) for a, b, c, d in texts]
+    if mode == "extra":
+        return [
+            item for triple in zip(writing, metrics[12:18], code, strict=True) for item in triple
+        ]
     if mode == "extended":
         return [
             item for triple in zip(writing, metrics[6:12], code[6:], strict=True) for item in triple
@@ -189,7 +237,7 @@ def main() -> None:
     p.add_argument("--prepare", type=Path)
     p.add_argument(
         "--mode",
-        choices=["mixed", "extended", "stats", "repair", "brief", "writing"],
+        choices=["mixed", "extended", "extra", "stats", "repair", "brief", "writing"],
         default="mixed",
     )
     p.add_argument("--out", type=Path)
@@ -201,7 +249,7 @@ def main() -> None:
     )
     args = p.parse_args()
     if args.prepare:
-        prepare(args.prepare)
+        prepare(args.prepare, args.mode)
         return
     base = f"http://127.0.0.1:{args.port}"
     with requests.Session() as client:

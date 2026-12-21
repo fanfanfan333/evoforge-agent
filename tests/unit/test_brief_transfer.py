@@ -56,6 +56,38 @@ def test_natural_briefs_and_exclusions() -> None:
     assert spec("AB-17 金额 1.20").missing("AX-17 金额 1.2") == {"identifier", "numeric"}
 
 
+@pytest.mark.parametrize(
+    ("request_text", "guidance"),
+    [
+        ("简洁说明【现象】【处理】", "尽量沿用原句"),
+        ("简洁说明【决策】【理由】", "审慎决定"),
+        ("简洁改写【现象】【处理】", ""),
+    ],
+)
+async def test_local_drafting_respects_writing_intent(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, request_text: str, guidance: str
+) -> None:
+    source = "例行检查未完成。\n需要复核。"
+    task = request_text + "。仅依据以下材料。\n" + source
+    seen = []
+
+    async def generate(messages: list) -> SimpleNamespace:
+        seen.append(messages[-1].content)
+        first, last = contract(task)
+        return SimpleNamespace(content=f"【{first}】需复核\n【{last}】例行检查未完成")
+
+    monkeypatch.setattr(
+        "forgeflow.models.provider.get_model",
+        lambda: SimpleNamespace(ainvoke=generate, local_batching=True),
+    )
+    await write(task, Notebook(tmp_path, "one", "me"), "first", [])
+    assert seen and seen[0].partition("\n")[2] == source
+    if guidance:
+        assert guidance in seen[0].splitlines()[0]
+    else:
+        assert seen[0] == task
+
+
 def test_overlapping_measurements_require_both_versions() -> None:
     body = "旧版 42 个项目通过 11 个，耗时 99 毫秒。新版通过 20 个，耗时 2 秒。"
     assert directions(body) == {"通过": "增加"}
@@ -63,6 +95,14 @@ def test_overlapping_measurements_require_both_versions() -> None:
     assert violations(
         "仅根据以下数据分【趋势】【建议】回答\n" + body, "【趋势】通过项目数量减少【建议】复测"
     )
+
+
+def test_missing_result_and_scope_are_not_valid_summaries() -> None:
+    task = "仅依据以下材料分【结果】【限制】写小结。\n通过 7 项。不含夜间测试。"
+    assert violations(task, "【结果】无明确结果陈述【限制】不含夜间测试")
+    assert violations(task, "【结果】通过 7 项【限制】无")
+    assert not violations(task, "【结果】通过 7 项【限制】不含夜间测试")
+    assert not violations(task, "【结果】通过 7 项，无其他结果【限制】不含夜间测试")
 
 
 @pytest.mark.asyncio

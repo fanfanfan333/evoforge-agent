@@ -751,7 +751,15 @@ def _parse_openai_response(data: dict) -> ChatResult:
     if isinstance(timings, dict):
         metadata["inference"] = {
             k: timings[k]
-            for k in ("prompt_n", "prompt_ms", "predicted_n", "predicted_ms", "cache_n")
+            for k in (
+                "prompt_n",
+                "prompt_ms",
+                "predicted_n",
+                "predicted_ms",
+                "cache_n",
+                "draft_n",
+                "draft_n_accepted",
+            )
             if isinstance(timings.get(k), (int, float))
         }
     message = AIMessage(

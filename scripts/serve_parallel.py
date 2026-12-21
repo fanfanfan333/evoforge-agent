@@ -17,6 +17,7 @@ def command(
     alias: str,
     *,
     pool: int | None = None,
+    prompt_draft: bool = False,
 ) -> list[str]:
     if not 1 <= slots <= 64 or not 1024 <= port <= 65535 or context < 1024:
         raise ValueError("invalid slot count, port or context")
@@ -67,6 +68,20 @@ def command(
                 "--kv-unified-preempt",
             ]
         )
+    if prompt_draft:
+        # Match only the active sequence. The target model verifies every draft.
+        args.extend(
+            [
+                "--spec-type",
+                "ngram-simple",
+                "--spec-ngram-simple-size-n",
+                "6",
+                "--spec-ngram-simple-size-m",
+                "8",
+                "--spec-ngram-simple-min-hits",
+                "1",
+            ]
+        )
     return args
 
 
@@ -92,6 +107,11 @@ def main() -> None:
     p.add_argument("--slots", type=int, default=8)
     p.add_argument("--context", type=int, default=2048, help="tokens per slot")
     p.add_argument(
+        "--prompt-draft",
+        action="store_true",
+        help="Try same-sequence speculative decoding for copy-heavy tasks such as code repair",
+    )
+    p.add_argument(
         "--pool", type=int, help="total live token capacity shared dynamically by active requests"
     )
     args = p.parse_args()
@@ -103,6 +123,7 @@ def main() -> None:
         args.context,
         os.environ["OPENAI_COMPATIBLE_MODEL"],
         pool=args.pool,
+        prompt_draft=args.prompt_draft,
     )
     subprocess.run(cmd, env=environment(args.backend), check=True)
 
