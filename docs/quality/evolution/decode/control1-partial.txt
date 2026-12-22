@@ -1,0 +1,21 @@
+stats 计算以下数据的总和，只输 True 262.08
+stats 计算以下数据的总和，只输 True 61.27
+repair hep-53 True 1542.98
+repair hep-96 True 2028.11
+stats 计算以下数据的中位数，只 True 44.08
+writing 仅根据以下材料写人口观察 True 3182.72
+writing 仅根据以下材料写人口观察 True 2630.62
+stats 计算以下数据的最大值，只 True 25.08
+repair hep-128 True 2659.61
+writing 为餐厅主管整理交班记录。 True 3834.26
+repair hep-20 True 1800.32
+repair hep-64 False 3985.92
+writing 为餐厅主管整理交班记录。 True 3728.63
+writing 仅基于以下数据写共享出行 True 5603.65
+writing 仅基于以下数据写共享出行 True 3254.54
+repair hep-119 False 3411.84
+RuntimeError: missing or cached inference
+0.10.449.574 E srv    send_error: task id = 2, error: request (4839 tokens) exceeds the available context size (4096 tokens), try increasing it
+0.10.449.665 E srv    send_error: task id = 4, error: request (4844 tokens) exceeds the available context size (4096 tokens), try increasing it
+0.10.835.676 E srv    send_error: task id = 12, error: request (4839 tokens) exceeds the available context size (4096 tokens), try increasing it
+0.10.835.756 E srv    send_error: task id = 13, error: request (4844 tokens) exceeds the available context size (4096 tokens), try increasing it
