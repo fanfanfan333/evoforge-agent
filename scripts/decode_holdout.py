@@ -17,9 +17,11 @@ ROOT = Path("docs/quality/evolution/decode")
 MANIFEST = ROOT / "inputs.json"
 REV = "cec5d2da83a3ef6a304caeafcc41bd6d3fb30ba6"
 MODES = ("sealed1", "sealed2", "sealed3")
+MORE = ("supplement1", "supplement2", "supplement3")
+SEALED = MODES + MORE
 
 
-def sample() -> list[dict[str, Any]]:
+def sample(supplement: bool = False) -> list[dict[str, Any]]:
     import plotly.express as px
 
     from scripts.repair_continual import HELD, TRAIN
@@ -38,12 +40,16 @@ def sample() -> list[dict[str, Any]]:
         ]
     )
     used_codes = set(TRAIN + HELD) | {int(i) for i in re.findall(rb"\d+", previous)}
-    rng = random.Random(0xCEC5D2D)
-    defects = rng.sample(sorted(set(range(164)) - used_codes), 18)
+    rng = random.Random(0xE7930C6 if supplement else 0xCEC5D2D)
+    excluded = json.loads(MANIFEST.read_bytes()) if supplement else []
+    used_codes.update(row["repair"] for row in excluded)
+    defects = rng.sample(sorted(set(range(164)) - used_codes), 27 if supplement else 18)
     used: dict[str, set[int]] = {}
-    for prior in verified() + reserve() + final_set():
+    for prior in verified() + reserve() + final_set() + [r["writing"] for r in excluded]:
         domain, a, b = prior["source"].split("/")
         used.setdefault(domain, set()).update((int(a), int(b)))
+    for row in excluded:
+        used["gapminder"].update(row["population_rows"])
     frames = {k: getattr(px.data, k)() for k in ("gapminder", "tips", "carshare")}
     pools = {k: sorted(set(range(len(df))) - used[k]) for k, df in frames.items()}
     for ids in pools.values():
@@ -56,40 +62,49 @@ def sample() -> list[dict[str, Any]]:
         while not case:
             x, y = pool.pop(), pool.pop()
             case = make_row(name, frame.iloc[x], frame.iloc[y], x, y)
+        if supplement:
+            result.append(dict(writing=case, repair=defect))
+            continue
         ids = [pools["gapminder"].pop() for _ in range(7)]
         numbers = [int(frames["gapminder"].iloc[j]["pop"]) for j in ids]
         result.append(dict(writing=case, repair=defect, population_rows=ids, values=numbers))
     return result
 
 
-def encode() -> bytes:
-    return (json.dumps(sample(), ensure_ascii=False, indent=2) + "\n").encode()
+def encode(supplement: bool = False) -> bytes:
+    return (json.dumps(sample(supplement), ensure_ascii=False, indent=2) + "\n").encode()
 
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
-    body = MANIFEST.read_bytes()
-    if hashlib.sha256(body).hexdigest() != MANIFEST.with_suffix(".sha256").read_text().strip():
+    manifest, modes, count = (
+        (ROOT / "supplement.json", MORE, 9) if mode in MORE else (MANIFEST, MODES, 6)
+    )
+    body = manifest.read_bytes()
+    if hashlib.sha256(body).hexdigest() != manifest.with_suffix(".sha256").read_text().strip():
         raise ValueError("sealed inputs changed")
-    start = MODES.index(mode) * 6
+    start = modes.index(mode) * count
     jobs = []
-    for i, row in enumerate(json.loads(body)[start : start + 6]):
-        w, values = row["writing"], row["values"]
-        label, op = (("总和", sum), ("中位数", statistics.median), ("最大值", max))[i % 3]
+    for i, row in enumerate(json.loads(body)[start : start + count]):
+        w = row["writing"]
         jobs.append(("writing", w["prompt"], json.dumps(w, ensure_ascii=False), "paired-record"))
-        jobs.append(
-            (
-                "stats",
-                f"计算以下数据的{label}，只输出数字。\n" + " ".join(map(str, values)),
-                str(op(values)),
-                "",
+        if mode in MODES:
+            values = row["values"]
+            label, op = (("总和", sum), ("中位数", statistics.median), ("最大值", max))[i % 3]
+            jobs.append(
+                (
+                    "stats",
+                    f"计算以下数据的{label}，只输出数字。\n" + " ".join(map(str, values)),
+                    str(op(values)),
+                    "",
+                )
             )
-        )
         jobs.append(("repair", f"hep-{row['repair']}", "", ""))
     return jobs
 
 
 if __name__ == "__main__":
-    data = encode()
-    if data != MANIFEST.read_bytes():
-        raise ValueError("source records changed")
-    print(hashlib.sha256(data).hexdigest())
+    for path in (MANIFEST, ROOT / "supplement.json"):
+        data = encode(path != MANIFEST)
+        if data != path.read_bytes():
+            raise ValueError("source records changed")
+        print(hashlib.sha256(data).hexdigest())

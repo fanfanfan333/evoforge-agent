@@ -153,7 +153,7 @@ def prepare(path: Path, mode: str = "mixed") -> None:
         data, columns=["prompt", "buggy_solution", "test_setup", "example_test", "test"]
     ).to_pylist()
     projects = EXTRA_PROJECTS if mode == "extra" else PROJECTS
-    if mode in decode_holdout.MODES:
+    if mode in decode_holdout.SEALED:
         projects = [int(job[1][4:]) for job in cases(mode) if job[0] == "repair"]
     for i in projects:
         row = rows[i]
@@ -170,7 +170,7 @@ def prepare(path: Path, mode: str = "mixed") -> None:
 
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
-    if mode in decode_holdout.MODES:
+    if mode in decode_holdout.SEALED:
         return decode_holdout.cases(mode)
     projects = EXTRA_PROJECTS if mode == "extra" else PROJECTS
     code = [("repair", f"hep-{i}", "", "") for i in projects]
@@ -256,7 +256,7 @@ def main() -> None:
             "repair",
             "brief",
             "writing",
-            *decode_holdout.MODES,
+            *decode_holdout.SEALED,
         ],
         default="mixed",
     )
@@ -269,7 +269,7 @@ def main() -> None:
     )
     args = p.parse_args()
     if (
-        args.mode in decode_holdout.MODES
+        args.mode in decode_holdout.SEALED
         and not args.prepare
         and (not args.first or not args.out or args.out.exists() or args.clients != 8)
     ):
@@ -327,7 +327,12 @@ def main() -> None:
                     if len(measurements) != calls or any(
                         m.get("cache_n") != 0 or m.get("predicted_n", 0) < 1 for m in measurements
                     ):
-                        raise RuntimeError("missing or cached inference")
+                        if args.mode not in decode_holdout.SEALED:
+                            raise RuntimeError("missing or cached inference")
+                        # A rejected request still counts. Preserve every row so the
+                        # gate can reject the timing evidence without losing outcomes.
+                        row["error"] = "missing or cached inference"
+                        valid = False
                 row.update(
                     status=data["status"],
                     ok=data["status"] == "completed" and valid,
