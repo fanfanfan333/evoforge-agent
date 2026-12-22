@@ -18,7 +18,8 @@ MANIFEST = ROOT / "inputs.json"
 REV = "cec5d2da83a3ef6a304caeafcc41bd6d3fb30ba6"
 MODES = ("sealed1", "sealed2", "sealed3")
 MORE = ("supplement1", "supplement2", "supplement3")
-SEALED = MODES + MORE
+PIPELINE = ("pipeline1", "pipeline2", "pipeline3")
+SEALED = MODES + MORE + PIPELINE
 
 
 def sample(supplement: bool = False) -> list[dict[str, Any]]:
@@ -76,6 +77,10 @@ def encode(supplement: bool = False) -> bytes:
 
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
+    if mode in PIPELINE:
+        from scripts.pipeline_inputs import jobs_for
+
+        return jobs_for(mode)
     manifest, modes, count = (
         (ROOT / "supplement.json", MORE, 9) if mode in MORE else (MANIFEST, MODES, 6)
     )

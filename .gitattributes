@@ -15,6 +15,7 @@
 .gitattributes text eol=lf
 docs/quality/evolution/decode/inputs.json text eol=lf
 docs/quality/evolution/decode/supplement.json text eol=lf
+docs/quality/evolution/pipeline/inputs.json text eol=lf
 Makefile text eol=lf
 tests/data/** text eol=lf
 # The repair runner hashes manifests, contracts and patch bytes on disk.
