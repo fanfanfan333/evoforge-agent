@@ -18,6 +18,7 @@ def command(
     *,
     pool: int | None = None,
     prompt_draft: bool = False,
+    gpu_greedy: bool = False,
 ) -> list[str]:
     if not 1 <= slots <= 64 or not 1024 <= port <= 65535 or context < 1024:
         raise ValueError("invalid slot count, port or context")
@@ -75,11 +76,27 @@ def command(
                 "--spec-type",
                 "ngram-simple",
                 "--spec-ngram-simple-size-n",
-                "6",
+                "4" if gpu_greedy else "6",
                 "--spec-ngram-simple-size-m",
-                "8",
+                "10" if gpu_greedy else "8",
                 "--spec-ngram-simple-min-hits",
                 "1",
+            ]
+        )
+    if gpu_greedy:
+        # Dedicated temperature-zero server. Keep the normal sampler chain
+        # for general-purpose clients and leave all context limits intact.
+        args.extend(
+            [
+                "--backend-sampling",
+                "--samplers",
+                "temperature",
+                "--temp",
+                "0",
+                "--batch-size",
+                str(min(8192, pool or context * slots)),
+                "--ubatch-size",
+                str(min(1536, pool or context * slots)),
             ]
         )
     return args
@@ -107,6 +124,11 @@ def main() -> None:
     p.add_argument("--slots", type=int, default=8)
     p.add_argument("--context", type=int, default=2048, help="tokens per slot")
     p.add_argument(
+        "--gpu-greedy",
+        action="store_true",
+        help="For dedicated temperature-zero inference only. Requires backend sampling support.",
+    )
+    p.add_argument(
         "--prompt-draft",
         action="store_true",
         help="Try same-sequence speculative decoding for copy-heavy tasks such as code repair",
@@ -124,6 +146,7 @@ def main() -> None:
         os.environ["OPENAI_COMPATIBLE_MODEL"],
         pool=args.pool,
         prompt_draft=args.prompt_draft,
+        gpu_greedy=args.gpu_greedy,
     )
     subprocess.run(cmd, env=environment(args.backend), check=True)
 

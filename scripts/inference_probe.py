@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -13,6 +15,13 @@ from typing import Any
 import requests
 
 from scripts.open_cases import cases
+
+
+def looping(answer: str) -> bool:
+    # Markdown table separators and long version digits are normal in this workload.
+    return any(
+        any(c.isalpha() for c in span[1]) for span in re.finditer(r"(.{1,24}?)\1{7,}", answer)
+    )
 
 
 def decode(prompt: str, port: int) -> dict[str, Any]:
@@ -40,7 +49,29 @@ def decode(prompt: str, port: int) -> dict[str, Any]:
         and timings["predicted_n"] == usage["completion_tokens"] == 80
     ):
         raise ValueError("expected zero cached tokens and exactly 80 generated tokens")
-    return dict(seconds=round(time.perf_counter() - start, 3), usage=usage, timings=timings)
+    answer = data["choices"][0]["message"]["content"]
+    if not answer.strip() or looping(answer):
+        raise ValueError("empty or looping output")
+    return dict(
+        seconds=round(time.perf_counter() - start, 3),
+        prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
+        answer_sha256=hashlib.sha256(answer.encode()).hexdigest(),
+        usage=usage,
+        timings=timings,
+    )
+
+
+def workload(large: bool = False, wide: bool = False) -> list[str]:
+    prompts = [row["prompt"] for row in cases()]
+    if wide or large:
+        names = ("first-c1", "first-c2", "second-c1") if large else ("first-c1",)
+        for name in names:
+            archive = Path(f"docs/quality/evolution/inference/{name}.json")
+            prompts.extend(r["prompt"] for r in json.loads(archive.read_bytes())["rows"][:16])
+    target = 64 if large else 32 if wide else 16
+    if len(prompts) != target or len(set(prompts)) != target:
+        raise ValueError("expected distinct requests")
+    return prompts
 
 
 def main() -> None:
@@ -52,15 +83,7 @@ def main() -> None:
     )
     parser.add_argument("--large", action="store_true", help="64 distinct inputs")
     args = parser.parse_args()
-    prompts = [row["prompt"] for row in cases()]
-    if args.wide or args.large:
-        names = ("first-c1", "first-c2", "second-c1") if args.large else ("first-c1",)
-        for name in names:
-            archive = Path(f"docs/quality/evolution/inference/{name}.json")
-            prompts.extend(r["prompt"] for r in json.loads(archive.read_bytes())["rows"][:16])
-    target = 64 if args.large else 32 if args.wide else 16
-    if len(prompts) != target or len(set(prompts)) != target:
-        raise ValueError("expected distinct requests")
+    prompts = workload(args.large, args.wide)
     start = time.perf_counter()
     with ThreadPoolExecutor(len(prompts)) as pool:
         rows = list(pool.map(lambda p: decode(p, args.port), prompts))
