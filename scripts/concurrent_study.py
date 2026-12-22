@@ -13,6 +13,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
+from scripts import decode_holdout
+
 ROOT = Path("docs/quality/evolution")
 PROJECTS = [16, 152, 93, 98, 21, 101, 133, 135, 41, 88, 163, 138]
 # Random(0x77a7747).sample from the 164 Python rows excluding PROJECTS.
@@ -150,7 +152,10 @@ def prepare(path: Path, mode: str = "mixed") -> None:
     rows = pq.read_table(
         data, columns=["prompt", "buggy_solution", "test_setup", "example_test", "test"]
     ).to_pylist()
-    for i in EXTRA_PROJECTS if mode == "extra" else PROJECTS:
+    projects = EXTRA_PROJECTS if mode == "extra" else PROJECTS
+    if mode in decode_holdout.MODES:
+        projects = [int(job[1][4:]) for job in cases(mode) if job[0] == "repair"]
+    for i in projects:
         row = rows[i]
         folder = path / f"hep-{i}"
         (folder / "src").mkdir(parents=True, exist_ok=False)
@@ -165,6 +170,8 @@ def prepare(path: Path, mode: str = "mixed") -> None:
 
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
+    if mode in decode_holdout.MODES:
+        return decode_holdout.cases(mode)
     projects = EXTRA_PROJECTS if mode == "extra" else PROJECTS
     code = [("repair", f"hep-{i}", "", "") for i in projects]
     briefs = [
@@ -215,6 +222,10 @@ def cases(mode: str) -> list[tuple[str, str, str, str]]:
 def accepted(case: tuple[str, str, str, str], text: str, report: dict[str, Any]) -> bool:
     """Same acceptance rules for the live runner and archived first-request gate."""
     kind, prompt, expected, action = case
+    if action == "paired-record":
+        from scripts.unseen_domains import score
+
+        return all(score(json.loads(expected), text).values())
     if kind == "repair":
         return report.get("outcome") == "verified" and "failed" in report["original"].values()
     if kind in ("brief", "writing"):
@@ -237,7 +248,16 @@ def main() -> None:
     p.add_argument("--prepare", type=Path)
     p.add_argument(
         "--mode",
-        choices=["mixed", "extended", "extra", "stats", "repair", "brief", "writing"],
+        choices=[
+            "mixed",
+            "extended",
+            "extra",
+            "stats",
+            "repair",
+            "brief",
+            "writing",
+            *decode_holdout.MODES,
+        ],
         default="mixed",
     )
     p.add_argument("--out", type=Path)
@@ -248,6 +268,12 @@ def main() -> None:
         help="No task warmup. Require distinct inputs and reject answer reuse.",
     )
     args = p.parse_args()
+    if (
+        args.mode in decode_holdout.MODES
+        and not args.prepare
+        and (not args.first or not args.out or args.out.exists() or args.clients != 8)
+    ):
+        p.error("sealed batches require a fresh output, --first and eight clients")
     if args.prepare:
         prepare(args.prepare, args.mode)
         return
