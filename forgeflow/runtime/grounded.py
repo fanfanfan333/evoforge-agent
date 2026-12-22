@@ -316,12 +316,26 @@ async def write(
         else None
     )
     wins, attempts = await asyncio.to_thread(support, book, source) if pair else (0, 0)
+    model = await asyncio.to_thread(get_model)
+    # When the comparison is fully specified, keep the records and compute
+    # the ordering locally. Only the separate interpretation needs generation.
+    split = (
+        pair.split_decision(title, labels)
+        if pair
+        and getattr(model, "local_batching", False)
+        and os.getenv("FF_WORKSPACE_PIPELINE") == "1"
+        else None
+    )
     if wins or (quotable and not quoted and (safeguards or transfer.get("selected") or exact)):
         anchor = (labels[0], source)
     if pair:
         transfer["repairs"] = [wins, attempts]
     if transfer:
-        transfer["applied"] = bool(anchor)
+        transfer["applied"] = bool(anchor) and not split
+        if split:
+            transfer["computed_comparison"] = True
+    if split:
+        anchor = (labels[0], source)
     options = ("evidence", "direct") if quoted else ("direct", "evidence")
     domain = "brief/quoted" if quoted else "brief/text"
     if spec or anchor or pair:
@@ -340,7 +354,6 @@ async def write(
         "direct": "直接回答，每段一到两句话。只用指定的【小标题】，不用编号和 Markdown。",
         "evidence": "先核对每项数据属于谁，保留原始单位和精度。不要添加比例、估算、阈值或列表序号。每段只写一句，以指定的【小标题】开头。",
     }
-    model = await asyncio.to_thread(get_model)
     trials: dict[str, bool] = {}
     problems: list[str] = []
     answer = ""
@@ -488,7 +501,7 @@ async def write(
                         prompt = intent.replace(
                             "\n", "根据现有证据审慎决定，每段一句，勿复述。\n", 1
                         )
-        decision = (
+        decision = split or (
             pair.split_decision(title, labels)
             if pair and action == "anchored" and (wins or rescued)
             else None
@@ -591,7 +604,7 @@ async def write(
         if not problems:
             break
     if not is_run_cancelled(run_id) and os.getenv("FF_WORKSPACE_FREEZE_BRIEFS") != "1":
-        if pair:
+        if pair and not split:
             await asyncio.to_thread(
                 observe,
                 book,

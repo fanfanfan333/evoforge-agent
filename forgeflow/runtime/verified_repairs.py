@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from typing import Any
 
 from forgeflow.experience.edit_search import History, candidates, optional_import
@@ -20,6 +21,7 @@ def recover(
     *,
     suggest: Suggest | None = None,
     order: tuple[str, ...] = ("minimal", "rewrite"),
+    prefetch: Callable[[list[Files]], None] | None = None,
 ) -> tuple[Result, str]:
     library = Library.from_json(before)
     history: History = json.loads(before).get("edits", {})
@@ -95,11 +97,18 @@ def recover(
         ):
             lookup = local_hypothesis(current)
             changed_tree: Files | None
+            fallback = None
             for strategy in (lookup[0], *order) if lookup else order:
                 local = lookup is not None and strategy == lookup[0]
                 if local and lookup:
                     changed_tree = lookup[1]
                 else:
+                    if prefetch and calls and fallback is None:
+                        fallback = candidates(current, history, limit=2, idioms=True) + candidates(
+                            current, history
+                        )
+                        trees = [{**current, e.path: e.data} for e in fallback]
+                        prefetch([tree for tree in trees if fingerprint(tree) not in attempted])
                     changed_tree, cost = propose(current, errors, strategy, suggest)
                     if not cost:
                         break
@@ -130,7 +139,7 @@ def recover(
                     break
             if outcome == "verified":
                 break
-            edits = candidates(current, history)
+            edits = fallback if fallback is not None else candidates(current, history)
         elif any(
             e.startswith(
                 ("AssertionError", "TypeError", "ValueError", "IndexError", "ZeroDivisionError")

@@ -87,6 +87,33 @@ def test_model_body_changes_only_one_function_without_test_access() -> None:
         assert propose(files, {"x": "AssertionError"}, "minimal", refuse) == (None, 10)
 
 
+def test_parallel_edits_only_used_after_verified_model_attempts() -> None:
+    files = {"x.py": b"def f(x): return x.sort(reverse=True)\n"}
+    events = []
+
+    def check(tree: dict[str, bytes]) -> dict[str, str]:
+        events.append("check")
+        return {"behavior": "" if b"sorted(x)" in tree["x.py"] else "AssertionError"}
+
+    def suggest(prompt: str) -> tuple[str, int]:
+        events.append("generate")
+        return "def f(x): return x", 20
+
+    def prefetch(trees: list[dict[str, bytes]]) -> None:
+        events.append("ahead")
+        assert all(tree != files for tree in trees)
+        assert b"sorted(x, reverse=True)" in trees[0]["x.py"]
+
+    def unused(*args: object):
+        raise AssertionError
+
+    result, _ = recover(
+        files, check, unused, Library().to_json(), unused, suggest=suggest, prefetch=prefetch
+    )
+    assert events == ["check", "generate", "check", "ahead", "generate", "check", "check"]
+    assert b"sorted(x)" in result.files["x.py"]
+
+
 def test_failed_patch_cannot_poison_success() -> None:
     files = {"x.py": b"def f(x): return x\n"}
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import os
 import textwrap
 from collections.abc import Callable
 
@@ -332,6 +333,17 @@ def propose(
         if strategy == "minimal"
         else "Reimplement the logic independently from the docstring. Check edge cases."
     )
+    if (
+        strategy == "rewrite"
+        and len(source) > 1024
+        and os.getenv("FF_WORKSPACE_PIPELINE") == "1"
+        and os.getenv("FF_LOCAL_BATCHING") == "1"
+    ):
+        direction = (
+            "The previous minimal edit failed. Use the simplest correct implementation. "
+            "Inspect repeated expressions and boundary conditions. Preserve working code. "
+            "Use builtins, avoid helpers and comments, stop at the end of the function."
+        )
     prompt = (
         "Fix the Python function responsible for "
         + ", ".join(errors)

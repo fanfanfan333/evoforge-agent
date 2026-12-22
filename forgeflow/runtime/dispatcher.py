@@ -31,6 +31,8 @@ import asyncio
 import hashlib
 import json
 import logging
+import os
+import time
 import uuid
 from contextlib import asynccontextmanager
 from typing import Any
@@ -297,7 +299,10 @@ class RunDispatcher:
         from forgeflow.runtime.orchestrator import mark_run_terminal, run_task
 
         try:
+            queued = time.perf_counter()
             async with self._execution_slot(task, ctx):
+                if os.getenv("FF_WORKSPACE_TIMINGS") == "1" and task.context.get("_workspace_practice"):
+                    task.context["_queue_ms"] = round((time.perf_counter() - queued) * 1000, 3)
                 # ``register_running`` is False: ``dispatch`` already wrote the
                 # running header synchronously so the run was addressable before
                 # this coroutine first ran.

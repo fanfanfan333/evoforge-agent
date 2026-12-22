@@ -6,6 +6,7 @@ import asyncio
 import json
 import os
 import re
+import time
 from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -73,6 +74,7 @@ def version(snapshot: Snapshot) -> str:
             image,
             MODEL,
             os.getenv("FF_WORKSPACE_FUNCTION_REPAIR"),
+            os.getenv("FF_WORKSPACE_PIPELINE"),
         ]
     )
 
@@ -107,8 +109,43 @@ def migrate(
     pending: Future[dict[str, str]] | None = None
     predicted: dict[str, bytes] | None = None
 
+    checks_ms: list[float] = []
+    ahead: dict[str, Future[dict[str, str]]] = {}
+    started_ahead = 0
+
+    def prefetch(trees: list[dict[str, bytes]]) -> None:
+        nonlocal started_ahead
+        for tree in trees:
+            # Leave room for the model proposal. Each actual check uses a
+            # separate worker and consumes budget on the owning thread.
+            if started_ahead >= 2 or not can_overlap(image):
+                break
+            budget = current_budget.get()
+            if (
+                budget
+                and budget.tool_calls + budget.reserved_tool_calls + len(trees) + 1
+                > budget.tool_limit
+            ):
+                break
+            key = fingerprint(tree)
+            if key not in ahead:
+                consume("tool")
+                ahead[key] = executor.submit(check_sources, {**deps, **tree}, checks, image)
+                started_ahead += 1
+
     def check(tree: dict[str, bytes]) -> dict[str, str]:
+        started = time.perf_counter()
+        try:
+            return run_check(tree)
+        finally:
+            checks_ms.append(round((time.perf_counter() - started) * 1000, 3))
+
+    def run_check(tree: dict[str, bytes]) -> dict[str, str]:
         nonlocal pending, predicted
+        if ahead and (ready := ahead.pop(fingerprint(tree), None)) is not None:
+            if is_run_cancelled(run_id):
+                raise asyncio.CancelledError
+            return ready.result()
         if pending is not None and tree == predicted:
             if is_run_cancelled(run_id):
                 raise asyncio.CancelledError
@@ -159,8 +196,14 @@ def migrate(
             probe,
             suggest=suggest if enabled else None,
             order=tuple(order),
+            prefetch=prefetch
+            if parallel and enabled and os.getenv("FF_WORKSPACE_PIPELINE") == "1"
+            else None,
         )
     report = result.report
+    if os.getenv("FF_WORKSPACE_TIMINGS") == "1":
+        report["checks_ms"] = checks_ms
+        report["checks_ahead"] = started_ahead
     report["parallel_candidate"] = predicted is not None
     report["prior_tasks"] = count
     if enabled and book and not is_run_cancelled(run_id):
@@ -168,7 +211,8 @@ def migrate(
     report["image"] = image
     report["model"] = (
         (os.environ.get("OPENAI_COMPATIBLE_MODEL") if parallel else MODEL)
-        if report["calls"] else None
+        if report["calls"]
+        else None
     )
     if parallel:
         report["inference"] = inference
@@ -189,6 +233,7 @@ async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]
     from forgeflow.runtime.workspace_reuse import identity, previous, remember, seconds
 
     kind = task.context["_workspace_practice"]
+    started = time.perf_counter()
     info: dict[str, Any] = {"kind": kind}
     errors = []
 
@@ -270,6 +315,9 @@ async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]
         answer = f"{title}：{prediction or '无法判断，请补充正确答案'}\n\n本次可用经验 {count} 条。"
     if token and not errors and not prior and not is_run_cancelled(run_id):
         remember(token, run_id, answer)
+    if os.getenv("FF_WORKSPACE_TIMINGS") == "1":
+        info["queue_ms"] = task.context.get("_queue_ms")
+        info["execute_ms"] = round((time.perf_counter() - started) * 1000, 3)
     task.context["llm_runtime"] = {
         "final_answer": {"text": answer, "iteration": 1},
         **({"workspace_learning": info} if kind != "pattern" else {}),

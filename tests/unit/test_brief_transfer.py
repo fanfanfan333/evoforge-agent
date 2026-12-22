@@ -158,6 +158,33 @@ def test_case_lookup_is_source_only() -> None:
 
 
 @pytest.mark.asyncio
+async def test_local_comparison_keeps_the_interpretation_model_generated(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls = []
+
+    async def generate(messages: list) -> SimpleNamespace:
+        calls.append(messages)
+        return SimpleNamespace(content="不能，仅有两条记录不足以推断长期趋势。")
+
+    monkeypatch.setenv("FF_WORKSPACE_PIPELINE", "1")
+    monkeypatch.setattr(
+        "forgeflow.models.provider.get_model",
+        lambda: SimpleNamespace(ainvoke=generate, local_batching=True),
+    )
+    source = "CAN，1991年，人口3421人；ESP，1987年，人口421人。"
+    title = (
+        "仅根据以下材料写简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，"
+        "比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。"
+    )
+    answer, review = await write(title + "\n" + source, Notebook(tmp_path, "a", "b"), "run", [])
+    assert len(calls) == 1 and not review["issues"]
+    assert source in answer and "【比较】CAN的人口较多。" in answer
+    assert "【局限】不能，仅有两条记录" in answer
+    assert not review["transfer"]["applied"]
+
+
+@pytest.mark.asyncio
 async def test_calculated_conclusion_is_not_regenerated(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

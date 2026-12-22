@@ -69,7 +69,41 @@ def _alternatives(tree: ast.Module) -> Iterator[tuple[ast.expr, str, str]]:
             yield node, ("max" if node.id == "min" else "min"), "extremum"
 
 
-def candidates(files: dict[str, bytes], history: History, limit: int = 6) -> list[Edit]:
+def _idioms(tree: ast.Module) -> Iterator[tuple[ast.expr, str, str]]:
+    """Propose, never assume, the intended semantics of common list/string operations."""
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Return) and isinstance(node.value, ast.Call):
+            call = node.value
+            if (
+                isinstance(call.func, ast.Attribute)
+                and call.func.attr == "sort"
+                and not call.args
+                and all(kw.arg in {"key", "reverse"} for kw in call.keywords)
+            ):
+                # list.sort mutates its receiver and returns None.
+                base = ast.unparse(call.func.value)
+                args = "".join(", " + ast.unparse(kw) for kw in call.keywords)
+                yield call, f"sorted({base}{args})", "return-sorted"
+                if any(kw.arg == "reverse" for kw in call.keywords):
+                    args = "".join(
+                        ", " + ast.unparse(kw) for kw in call.keywords if kw.arg != "reverse"
+                    )
+                    yield call, f"sorted({base}{args})", "return-sorted-default"
+        if (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr in {"split", "rsplit"}
+            and not node.keywords
+            and len(node.args) == 1
+            and isinstance(node.args[0], ast.Constant)
+            and node.args[0].value == " "
+        ):
+            yield node, ast.unparse(node.func) + "()", "split-whitespace"
+
+
+def candidates(
+    files: dict[str, bytes], history: History, limit: int = 6, *, idioms: bool = False
+) -> list[Edit]:
     """Keep the rest of the file byte-identical, including comments and formatting."""
     scores = Counter(history.values())
     options: list[Edit] = []
@@ -87,7 +121,7 @@ def candidates(files: dict[str, bytes], history: History, limit: int = 6) -> lis
         for line in lines:
             offsets.append(start)
             start += len(line)
-        for node, value, action in _alternatives(tree):
+        for node, value, action in _idioms(tree) if idioms else _alternatives(tree):
             if node.lineno != node.end_lineno or node.end_col_offset is None:
                 continue
             offset = offsets[node.lineno - 1]

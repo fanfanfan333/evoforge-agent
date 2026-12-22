@@ -308,11 +308,13 @@ def main() -> None:
                 )
                 res.raise_for_status()
                 path = base + "/runs/" + res.json()["run_id"]
+                submitted = time.perf_counter()
                 with s.get(path + "/events", stream=True, timeout=240) as events:
                     events.raise_for_status()
                     for line in events.iter_lines():
                         if line == b"data: [DONE]":
                             break
+                finished = time.perf_counter()
                 res = s.get(path, timeout=30)
                 res.raise_for_status()
                 data = res.json()
@@ -321,6 +323,14 @@ def main() -> None:
                 report = info.get("workspace_learning", {}).get("report", {})
                 valid = accepted(case, text, report)
                 more = info.get("workspace_learning", {})
+                if args.first and os.getenv("FF_WORKSPACE_TIMINGS") == "1":
+                    row["phases_ms"] = dict(
+                        submit=round((submitted - start) * 1000, 3),
+                        events=round((finished - submitted) * 1000, 3),
+                        read=round((time.perf_counter() - finished) * 1000, 3),
+                        queue=more.get("queue_ms"),
+                        execute=more.get("execute_ms"),
+                    )
                 if args.first and os.getenv("FF_LOCAL_BATCHING") == "1":
                     measurements = (report or more.get("review") or {}).get("inference", [])
                     calls = info.get("execution_budget", {}).get("model_calls", 0)
