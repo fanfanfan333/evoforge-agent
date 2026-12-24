@@ -141,7 +141,7 @@ EXTRA_WRITING = [
 
 
 def prepare(path: Path, mode: str = "mixed") -> None:
-    if mode in decode_holdout.FOLLOWUP:
+    if mode in decode_holdout.FOLLOWUP + decode_holdout.LONG:
         from scripts.pipeline_inputs import prepare_functions
 
         prepare_functions(path, mode)
@@ -228,6 +228,10 @@ def cases(mode: str) -> list[tuple[str, str, str, str]]:
 def accepted(case: tuple[str, str, str, str], text: str, report: dict[str, Any]) -> bool:
     """Same acceptance rules for the live runner and archived first-request gate."""
     kind, prompt, expected, action = case
+    if action == "record-review":
+        from scripts.long_inputs import accepted_review
+
+        return accepted_review(prompt, expected, text)
     if action == "paired-record":
         from scripts.unseen_domains import score
 

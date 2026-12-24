@@ -13,13 +13,14 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from scripts.decode_holdout import FOLLOWUP, MODES, MORE, PIPELINE
+from scripts.decode_holdout import FOLLOWUP, LONG, MODES, MORE, PIPELINE
 from scripts.decode_holdout import ROOT as PREVIOUS
 from scripts.unseen_domains import final_set, make_row, reserve, verified
 
 ROOT = Path("docs/quality/evolution/pipeline")
 INPUTS = ROOT / "inputs.json"
 ADDITIONAL = ROOT / "followup.json"
+LONG_INPUTS = ROOT.parent / "long-generation" / "inputs.json"
 
 
 def generate(*, followup: bool = False) -> bytes:
@@ -150,12 +151,16 @@ def prepare_functions(path: Path, mode: str) -> None:
 
 def jobs_for(mode: str) -> list[tuple[str, str, str, str]]:
     path, modes = (ADDITIONAL, FOLLOWUP) if mode in FOLLOWUP else (INPUTS, PIPELINE)
+    if mode in LONG:
+        path, modes = LONG_INPUTS, LONG
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != path.with_suffix(".sha256").read_text().strip():
         raise ValueError("changed pipeline inputs")
     jobs = []
     for row in json.loads(data)[modes.index(mode)]:
-        if "writing" in row:
+        if "review" in row:
+            jobs.append(("writing", row["review"], row["topic"], "record-review"))
+        elif "writing" in row:
             case = row["writing"]
             jobs.append(
                 ("writing", case["prompt"], json.dumps(case, ensure_ascii=False), "paired-record")
