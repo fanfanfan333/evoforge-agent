@@ -26,8 +26,9 @@ def test_long_generation_is_greedy_with_no_cross_request_reuse(tmp_path: Path) -
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("plain_labels", [True, False])
 async def test_verbatim_section_preserves_all_rows_and_generates_analysis(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, plain_labels: bool
 ) -> None:
     seen = []
     facts = "站点东，温度28度。\n站点西，温度30度。\n站点北，温度22度。"
@@ -39,6 +40,8 @@ async def test_verbatim_section_preserves_all_rows_and_generates_analysis(
 
     async def generate(messages: list) -> SimpleNamespace:
         seen.append(messages[-1].content)
+        if plain_labels:
+            return SimpleNamespace(content=analysis.replace("【", "\n").replace("】", "："))
         return SimpleNamespace(content=analysis)
 
     monkeypatch.setenv("FF_WORKSPACE_COMPACT_GENERATION", "1")
@@ -61,6 +64,7 @@ async def test_verbatim_section_preserves_all_rows_and_generates_analysis(
         "摘录段只列部分数据。",
         "推断段原样引用所有数据。",
         "摘录段逐字引用材料中首行。",
+        "摘录段按原顺序逐字列出全部记录。计算差额。",
     ),
 )
 def test_partial_copy_and_redaction_are_not_verbatim(task: str) -> None:
