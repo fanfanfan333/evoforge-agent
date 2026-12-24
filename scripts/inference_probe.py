@@ -24,7 +24,7 @@ def looping(answer: str) -> bool:
     )
 
 
-def decode(prompt: str, port: int) -> dict[str, Any]:
+def decode(prompt: str, port: int, tokens: int = 80) -> dict[str, Any]:
     start = time.perf_counter()
     with requests.Session() as client:
         client.trust_env = False
@@ -35,7 +35,7 @@ def decode(prompt: str, port: int) -> dict[str, Any]:
                 "model": os.environ["OPENAI_COMPATIBLE_MODEL"],
                 "cache_prompt": False,
                 "temperature": 0,
-                "max_tokens": 80,
+                "max_tokens": tokens,
                 "messages": [{"role": "user", "content": prompt}],
             },
             timeout=100,
@@ -46,9 +46,9 @@ def decode(prompt: str, port: int) -> dict[str, Any]:
     usage, timings = data["usage"], data["timings"]
     if not (
         timings["cache_n"] == usage["prompt_tokens_details"]["cached_tokens"] == 0
-        and timings["predicted_n"] == usage["completion_tokens"] == 80
+        and timings["predicted_n"] == usage["completion_tokens"] == tokens
     ):
-        raise ValueError("expected zero cached tokens and exactly 80 generated tokens")
+        raise ValueError(f"expected zero cached tokens and exactly {tokens} generated tokens")
     answer = data["choices"][0]["message"]["content"]
     if not answer.strip() or looping(answer):
         raise ValueError("empty or looping output")
@@ -74,6 +74,18 @@ def workload(large: bool = False, wide: bool = False) -> list[str]:
     return prompts
 
 
+def long_prompts() -> list[str]:
+    """An equal-length decode probe, never a task or quality score."""
+    from scripts.concurrent_study import EXTRA_WRITING, WRITING
+
+    return [
+        f"为项目组撰写详细的评审备忘录。主题：{title}。材料：{body}\n"
+        "先逐句解释材料，再提出可验证的建议，分别讨论事实、推断、风险、复核步骤、"
+        "反例和验收方法。每一节至少一百五十字，明确标注假设，不得虚构实测结果。"
+        for title, body, *_ in WRITING[:4] + EXTRA_WRITING[:4]
+    ]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=11517)
@@ -82,11 +94,15 @@ def main() -> None:
         "--wide", action="store_true", help="32 distinct inputs including 16 archived briefs"
     )
     parser.add_argument("--large", action="store_true", help="64 distinct inputs")
+    parser.add_argument("--long", action="store_true", help="8 reports, 256 generated tokens each")
     args = parser.parse_args()
-    prompts = workload(args.large, args.wide)
+    if args.long and (args.wide or args.large):
+        parser.error("--long uses a fixed width")
+    prompts = long_prompts() if args.long else workload(args.large, args.wide)
+    tokens = 256 if args.long else 80
     start = time.perf_counter()
     with ThreadPoolExecutor(len(prompts)) as pool:
-        rows = list(pool.map(lambda p: decode(p, args.port), prompts))
+        rows = list(pool.map(lambda p: decode(p, args.port, tokens), prompts))
     elapsed = round(time.perf_counter() - start, 4)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(dict(seconds=elapsed, rows=rows), indent=2), encoding="utf-8")
