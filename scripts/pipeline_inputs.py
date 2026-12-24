@@ -13,7 +13,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from scripts.decode_holdout import FOLLOWUP, LONG, MODES, MORE, PIPELINE
+from scripts.decode_holdout import CONFIRM, FOLLOWUP, LONG, MODES, MORE, PIPELINE
 from scripts.decode_holdout import ROOT as PREVIOUS
 from scripts.unseen_domains import final_set, make_row, reserve, verified
 
@@ -153,6 +153,8 @@ def jobs_for(mode: str) -> list[tuple[str, str, str, str]]:
     path, modes = (ADDITIONAL, FOLLOWUP) if mode in FOLLOWUP else (INPUTS, PIPELINE)
     if mode in LONG:
         path, modes = LONG_INPUTS, LONG
+    if mode in CONFIRM:
+        path, modes = LONG_INPUTS.with_name("confirm.json"), CONFIRM
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != path.with_suffix(".sha256").read_text().strip():
         raise ValueError("changed pipeline inputs")

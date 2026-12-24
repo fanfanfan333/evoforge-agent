@@ -7,12 +7,12 @@ import random
 import re
 from typing import Any
 
-from scripts.decode_holdout import LONG, SEALED
+from scripts.decode_holdout import CONFIRM, LONG, SEALED
 from scripts.pipeline_inputs import ADDITIONAL, INPUTS, LONG_INPUTS, PREVIOUS, unused_functions
 from scripts.unseen_domains import final_set, reserve, verified
 
 
-def generate() -> bytes:
+def generate(*, confirm: bool = False) -> bytes:
     import plotly.express as px
 
     rng = random.Random(0x33B0D3A)
@@ -40,7 +40,7 @@ def generate() -> bytes:
         rng.shuffle(pool)
     rng.shuffle(codes)
     batches = []
-    for batch in range(3):
+    for batch in range(4 if confirm else 3):
         tasks: list[dict[str, Any]] = []
         for i in range(6):
             name = ("gapminder", "carshare", "tips")[(batch + i) % 3]
@@ -70,12 +70,14 @@ def generate() -> bytes:
                 + "\n".join(records)
             )
             tasks.append(dict(domain=name, indices=indices, review=prompt, topic=topic))
-            samples = [ids["iris"].pop() for _ in range(5)]
+            samples = [ids["iris"].pop() for _ in range(4 if batch == 3 else 5)]
             values = [str(tables["iris"].iloc[j].sepal_length) for j in samples]
             tasks.append(dict(iris=samples, values=values, op=i % 3))
             tasks.append(dict(mbpp=codes.pop()))
         batches.append(tasks)
-    return (json.dumps(batches, ensure_ascii=False, indent=2) + "\n").encode()
+    return (
+        json.dumps(batches[3:] if confirm else batches, ensure_ascii=False, indent=2) + "\n"
+    ).encode()
 
 
 def accepted_review(prompt: str, topic: str, text: str) -> bool:
@@ -106,12 +108,18 @@ def accepted_review(prompt: str, topic: str, text: str) -> bool:
 if __name__ == "__main__":
     from scripts.concurrent_study import cases
 
-    if generate() != LONG_INPUTS.read_bytes():
+    if (
+        generate() != LONG_INPUTS.read_bytes()
+        or generate(confirm=True) != LONG_INPUTS.with_name("confirm.json").read_bytes()
+    ):
         raise ValueError("changed task source")
     prior = {
-        t[1] for m in (*SEALED, "extra", "mixed", "extended") if m not in LONG for t in cases(m)
+        t[1]
+        for m in (*SEALED, "extra", "mixed", "extended")
+        if m not in LONG + CONFIRM
+        for t in cases(m)
     }
-    fresh = {t[1] for m in LONG for t in cases(m)}
-    if len(fresh) != 54 or fresh & prior:
+    fresh = {t[1] for m in LONG + CONFIRM for t in cases(m)}
+    if len(fresh) != 72 or fresh & prior:
         raise ValueError("repeated task")
-    print("54 distinct tasks verified")
+    print("72 distinct tasks verified")
