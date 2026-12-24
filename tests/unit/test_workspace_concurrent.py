@@ -26,6 +26,12 @@ def test_decimal_contract_is_exact_and_conservative() -> None:
     assert calculate("计算以下数据的平均值，只输出数字。\n1 1 2") is None
     assert calculate("计算以下数据的总和，只输出数字。\n1 2 3 发送给同事") is None
     assert calculate("求以下数字的最大值，只输出数字。\n20元 30元") is None
+    assert (
+        calculate("求以下数字的和，只输出数字。\n1.00000000000000000001 -1")
+        == "0.00000000000000000001"
+    )
+    assert calculate("求以下数字的和，只输出数字。\n1.000000000000000000001 -1") is None
+    assert calculate("求以下数字的和，只输出数字。\n2 [REDACTED:credit_card]") is None
 
 
 def test_open_contract_uses_arbitrary_headings_and_sources() -> None:
@@ -112,6 +118,51 @@ def test_parallel_edits_only_used_after_verified_model_attempts() -> None:
     )
     assert events == ["check", "generate", "check", "ahead", "generate", "check", "check"]
     assert b"sorted(x)" in result.files["x.py"]
+
+
+@pytest.mark.parametrize(("limit", "ahead"), [(4, 0), (64, 2)])
+def test_parallel_checks_respect_budget_and_do_not_repeat(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, limit: int, ahead: int
+) -> None:
+    from forgeflow.runtime.execution_budget import ExecutionBudget, current_budget
+    from forgeflow.runtime.workspace_learning import migrate
+
+    for key in (
+        "LOCAL_BATCHING",
+        "WORKSPACE_PIPELINE",
+        "WORKSPACE_TIMINGS",
+        "WORKSPACE_FUNCTION_REPAIR",
+    ):
+        monkeypatch.setenv("FF_" + key, "1")
+    calls = []
+
+    def check(tree: dict[str, bytes], checks: dict[str, str], image: str) -> dict[str, str]:
+        calls.append(tree["x.py"])
+        return {"test": "" if b"sorted(x)" in tree["x.py"] else "AssertionError"}
+
+    monkeypatch.setattr("forgeflow.evaluation.workspace_checks.can_overlap", lambda image: True)
+    monkeypatch.setattr("forgeflow.evaluation.workspace_checks.check_sources", check)
+    monkeypatch.setattr(
+        "forgeflow.runtime.local_inference.complete",
+        lambda prompt, inference: ("def f(x): return x", 20),
+    )
+    files = {"x.py": b"def f(x): return x.sort(reverse=True)\n"}
+    budget = ExecutionBudget(tool_limit=limit)
+    token = current_budget.set(budget)
+    try:
+        _, report, _ = migrate(
+            tmp_path,
+            Library().to_json(),
+            "run",
+            Notebook(tmp_path, "a", "b"),
+            (files, {}, {"test": "contract"}, "image"),
+        )
+    finally:
+        current_budget.reset(token)
+    assert report["outcome"] == "verified"
+    assert report["checks_ahead"] == ahead
+    assert len(set(calls)) == len(calls) == budget.tool_calls == 4
+    assert budget.model_calls == 2
 
 
 def test_failed_patch_cannot_poison_success() -> None:

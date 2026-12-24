@@ -1,0 +1,906 @@
+{
+  "first": true,
+  "mode": "pipeline3",
+  "clients": 8,
+  "total": 18,
+  "ok": 15,
+  "seconds": 4.557,
+  "requests_s": 3.9498,
+  "verified_s": 3.2915,
+  "median_ms": 1504.975,
+  "p95_ms": 4093.35,
+  "rows": [
+    {
+      "kind": "writing",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数1767.9999999995096，峰值小时4；乙区用车时数1578.0833333330156，峰值小时5。",
+      "expected": "{\"domain\": \"carshare\", \"source\": \"carshare/37/227\", \"prompt\": \"仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\\n甲区用车时数1767.9999999995096，峰值小时4；乙区用车时数1578.0833333330156，峰值小时5。\", \"first\": \"甲区用车时数1767.9999999995096，峰值小时4\", \"last\": \"乙区用车时数1578.0833333330156，峰值小时5\", \"x\": \"甲区\", \"y\": \"乙区\", \"pick\": \"甲区\", \"limit\": \"短缺|供给|供需|缺车|不足|运力|车辆|需求\"}",
+      "action": "paired-record",
+      "ok": true,
+      "phases_ms": {
+        "submit": 99.41,
+        "events": 3256.82,
+        "read": 15.983,
+        "queue": 1.503,
+        "execute": 3287.435
+      },
+      "status": "completed",
+      "answer": "【分区记录】甲区用车时数1767.9999999995096，峰值小时4；乙区用车时数1578.0833333330156，峰值小时5。\n【优先级】甲区的用车时数较大。\n【注意事项】证据不充分，因为用车时数较大仅表明需求较高，但车辆短缺的判断需结合车辆数量、分布、使用效率及峰值小时等多维度数据，而材料中未提供车辆实际配置数量及使用效率信息，无法据此确定是否存在车辆短缺。讨论的对象是车辆短缺的判定。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false,
+          "computed_comparison": true
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 143,
+            "prompt_ms": 439.311,
+            "predicted_n": 66,
+            "predicted_ms": 2675.914,
+            "cache_n": 0,
+            "draft_n": 10,
+            "draft_n_accepted": 0
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 3372.23
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n75.44 76.46 63.983 67.712 70.33 77.218 48.25100000000001",
+      "expected": "479.39400000000001",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 222.251,
+        "events": 460.342,
+        "read": 6.022,
+        "queue": null,
+        "execute": null
+      },
+      "error": "missing or cached inference",
+      "status": "failed",
+      "answer": "",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 688.64
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-150",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 206.122,
+        "events": 1783.459,
+        "read": 24.421,
+        "queue": 0.02,
+        "execute": 1920.38
+      },
+      "status": "completed",
+      "answer": "hep-150 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -11,7 +11,7 @@\n     if n == 1:\n         return y\n     for i in range(2, n):\n-        if n % i - 1 == 0:\n+        if n % i == 0:\n             return y\n             break\n     else:\n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "2228699ed54d1b78e8e9e00308336a33edd361a7b18585c46909d5c4dcb4bcd8",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 332,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "3647ce8ee34fc1a3b1ead9975c20546986d324ece5921c737f3a47257aadc799",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "3647ce8ee34fc1a3b1ead9975c20546986d324ece5921c737f3a47257aadc799",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": true
+        },
+        "checks_ms": [
+          192.92,
+          168.654
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 204,
+            "prompt_ms": 294.322,
+            "predicted_n": 128,
+            "predicted_ms": 850.204,
+            "cache_n": 0,
+            "draft_n": 130,
+            "draft_n_accepted": 108
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 2014.03
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nMWI，2007年，人口13327079人；BOL，1972年，人口4565872人。",
+      "expected": "{\"domain\": \"gapminder\", \"source\": \"gapminder/935/136\", \"prompt\": \"仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\\nMWI，2007年，人口13327079人；BOL，1972年，人口4565872人。\", \"first\": \"MWI，2007年，人口13327079人\", \"last\": \"BOL，1972年，人口4565872人\", \"x\": \"MWI\", \"y\": \"BOL\", \"pick\": \"MWI\", \"limit\": \"趋势|长期|增长|变化|时间|年份\"}",
+      "action": "paired-record",
+      "ok": true,
+      "phases_ms": {
+        "submit": 211.905,
+        "events": 3342.837,
+        "read": 6.017,
+        "queue": 0.03,
+        "execute": 3468.757
+      },
+      "status": "completed",
+      "answer": "【数据】MWI，2007年，人口13327079人；BOL，1972年，人口4565872人。\n【比较】MWI的人口较多。\n【局限】不能由此推断长期趋势，因为两个地区的人口数据分别来自不同年份（2007年和1972年），且缺乏中间年份的连续数据支持，无法建立可靠的时间序列趋势，同时未提供人口变化的驱动因素或区域背景信息，因此无法得出关于长期人口变化趋势的可靠结论。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false,
+          "computed_comparison": true
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 126,
+            "prompt_ms": 294.435,
+            "predicted_n": 74,
+            "predicted_ms": 2586.164,
+            "cache_n": 0,
+            "draft_n": 30,
+            "draft_n_accepted": 3
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 3560.78
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n77.56 57.674 60.187 64.95100000000001 43.308 70.14 44.74100000000001",
+      "expected": "60.187",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 255.732,
+        "events": 712.119,
+        "read": 16.366,
+        "queue": null,
+        "execute": null
+      },
+      "error": "missing or cached inference",
+      "status": "failed",
+      "answer": "",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 984.23
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-59",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 214.44,
+        "events": 3872.516,
+        "read": 6.373,
+        "queue": 0.018,
+        "execute": 3988.859
+      },
+      "status": "completed",
+      "answer": "hep-59 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -7,16 +7,14 @@\n     >>> largest_prime_factor(2048)\n     2\n     \"\"\"\n-    def is_prime(k):\n-        if k < 2:\n-            return False\n-        for i in range(2, k - 1):\n-            if k % i == 0:\n-                return False\n-        return True\n     largest = 1\n-    for j in range(2, n + 1):\n-        if n % j == 0 and is_prime(n):\n-            largest = max(largest, j)\n+    d = 2\n+    while d * d <= n:\n+        while n % d == 0:\n+            largest = d\n+            n //= d\n+        d += 1\n+    if n > 1:\n+        largest = n\n     return largest\n \n\n```\n\n尝试顺序：模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "4a417277c64b6ffa55f2a7c0fb95f0a5a41211ddd034623688e82197d9abbc42",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 2,
+        "tokens": 681,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "outcome": "rejected"
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "036c082fe06d9e630f92eabb1c77727193ad9d18758b99f7a6ccc014b0ae773c",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "036c082fe06d9e630f92eabb1c77727193ad9d18758b99f7a6ccc014b0ae773c",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": false,
+          "rewrite": true
+        },
+        "checks_ms": [
+          230.495,
+          157.061
+        ],
+        "checks_ahead": 2,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 228,
+            "prompt_ms": 294.292,
+            "predicted_n": 155,
+            "predicted_ms": 1002.253,
+            "cache_n": 0,
+            "draft_n": 140,
+            "draft_n_accepted": 130
+          },
+          {
+            "prompt_n": 229,
+            "prompt_ms": 99.668,
+            "predicted_n": 69,
+            "predicted_ms": 1822.592,
+            "cache_n": 0,
+            "draft_n": 60,
+            "draft_n_accepted": 8
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 4093.35
+    },
+    {
+      "kind": "writing",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单12.69，小费2.00；乙桌账单10.51，小费1.25。",
+      "expected": "{\"domain\": \"tips\", \"source\": \"tips/27/75\", \"prompt\": \"为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\\n甲桌账单12.69，小费2.00；乙桌账单10.51，小费1.25。\", \"first\": \"甲桌账单12.69，小费2.00\", \"last\": \"乙桌账单10.51，小费1.25\", \"x\": \"甲桌\", \"y\": \"乙桌\", \"pick\": \"乙桌\", \"limit\": \"服务|质量|满意|体验\"}",
+      "action": "paired-record",
+      "ok": true,
+      "phases_ms": {
+        "submit": 214.603,
+        "events": 3056.147,
+        "read": 23.953,
+        "queue": 0.019,
+        "execute": 3167.615
+      },
+      "status": "completed",
+      "answer": "【账目】甲桌账单12.69，小费2.00；乙桌账单10.51，小费1.25。\n【判断】乙桌的小费较低。\n【说明】证据不足以认定服务质量有差距，因为账单金额与小费的分配属于个人消费选择范畴，小费高低并不直接反映服务质量的差异，且已核对信息仅涉及小费数额的比较，缺乏对服务过程、客户反馈或标准服务指标的客观数据支持。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false,
+          "computed_comparison": true
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 121,
+            "prompt_ms": 294.364,
+            "predicted_n": 62,
+            "predicted_ms": 2302.303,
+            "cache_n": 0,
+            "draft_n": 10,
+            "draft_n_accepted": 0
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 3294.72
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n70.795 66.874 70.313 74.32 72.476 53.63 55.558",
+      "expected": "74.32",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 219.215,
+        "events": 69.507,
+        "read": 19.5,
+        "queue": 0.019,
+        "execute": 0.075
+      },
+      "status": "completed",
+      "answer": "74.32",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 308.25
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-30",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 16.594,
+        "events": 1350.339,
+        "read": 6.091,
+        "queue": 0.03,
+        "execute": 1346.147
+      },
+      "status": "completed",
+      "answer": "hep-30 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -7,5 +7,5 @@\n     >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n     [5, 3, 2, 3, 9, 123, 1]\n     \"\"\"\n-    return [e for e in l if e < 0]\n+    return [e for e in l if e > 0]\n \n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "05d13e3f936bd0c69c75b2890d6e5933b3ed670df4c3b973987ca7f8495fbb2a",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 222,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "8996c1c67672a5a2076248b9e9ae471823374e8e3f9f23f918482abab67964ce",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "8996c1c67672a5a2076248b9e9ae471823374e8e3f9f23f918482abab67964ce",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": true
+        },
+        "checks_ms": [
+          219.293,
+          147.654
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 200,
+            "prompt_ms": 294.455,
+            "predicted_n": 22,
+            "predicted_ms": 558.062,
+            "cache_n": 0,
+            "draft_n": 20,
+            "draft_n_accepted": 10
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 1373.04
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数594.8333333333244，峰值小时5；乙区用车时数694.9166666667032，峰值小时5。",
+      "expected": "{\"domain\": \"carshare\", \"source\": \"carshare/15/248\", \"prompt\": \"仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\\n甲区用车时数594.8333333333244，峰值小时5；乙区用车时数694.9166666667032，峰值小时5。\", \"first\": \"甲区用车时数594.8333333333244，峰值小时5\", \"last\": \"乙区用车时数694.9166666667032，峰值小时5\", \"x\": \"甲区\", \"y\": \"乙区\", \"pick\": \"乙区\", \"limit\": \"短缺|供给|供需|缺车|不足|运力|车辆|需求\"}",
+      "action": "paired-record",
+      "ok": true,
+      "phases_ms": {
+        "submit": 10.351,
+        "events": 1779.441,
+        "read": 8.645,
+        "queue": 0.022,
+        "execute": 1772.06
+      },
+      "status": "completed",
+      "answer": "【分区记录】甲区用车时数594.8333333333244，峰值小时5；乙区用车时数694.9166666667032，峰值小时5。\n【优先级】乙区的用车时数较大。\n【注意事项】证据不充分，因为用车时数和峰值小时相同，无法判断车辆短缺，讨论的对象是甲区和乙区的用车时数与峰值小时的对比。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false,
+          "computed_comparison": true
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 141,
+            "prompt_ms": 68.849,
+            "predicted_n": 37,
+            "predicted_ms": 1423.381,
+            "cache_n": 0,
+            "draft_n": 10,
+            "draft_n_accepted": 2
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 1798.46
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n52.517 66.41 55.191 64.597 32.065 36.984 71.32",
+      "expected": "379.084",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 13.025,
+        "events": 4.968,
+        "read": 4.263,
+        "queue": 0.017,
+        "execute": 0.058
+      },
+      "status": "completed",
+      "answer": "379.084",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 22.27
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-107",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 13.918,
+        "events": 3525.395,
+        "read": 6.643,
+        "queue": 0.054,
+        "execute": 3520.831
+      },
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "9318576f03e811f6b2b07bfc79c4860fe338c7b7e87c690da95fc5ce4ec938c0",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 2,
+        "tokens": 1043,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "outcome": "rejected"
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "outcome": "rejected"
+          },
+          {
+            "origin": "search",
+            "action": "Eq>NotEq",
+            "candidate": "73dd53703abba9cba3597fc2f8d85a6da046f7dbae852b052a89785ca20693f4",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "And>Or",
+            "candidate": "419c63c07916b35b328c91753c15d06436dfb43550fac958e74e26763eac064c",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Eq>NotEq",
+            "candidate": "70217acdd14cb0999d85dbcce33bb8c312b09c85e204df86cc9d4a4047798e41",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "And>Or",
+            "candidate": "8d12c543c491d315177170d62044d516cb3b503cffe92038567f99be63f7e443",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Mod>FloorDiv",
+            "candidate": "f3ec7f41878d498082b308cf939a86b49d524ef744e026d41ae72587e27e59e7",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Eq>NotEq",
+            "candidate": "d96d86c252ae95bf6b715085d97d821558be5cd54f1590ced570f42f5c587144",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "9318576f03e811f6b2b07bfc79c4860fe338c7b7e87c690da95fc5ce4ec938c0",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          170.16,
+          0.024,
+          0.01,
+          165.793,
+          142.922,
+          141.155,
+          139.567
+        ],
+        "checks_ahead": 2,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 390,
+            "prompt_ms": 181.963,
+            "predicted_n": 119,
+            "predicted_ms": 809.715,
+            "cache_n": 0,
+            "draft_n": 130,
+            "draft_n_accepted": 95
+          },
+          {
+            "prompt_n": 418,
+            "prompt_ms": 161.574,
+            "predicted_n": 116,
+            "predicted_ms": 1516.046,
+            "cache_n": 0,
+            "draft_n": 150,
+            "draft_n_accepted": 61
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 3545.97
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\nJOR，1972年，人口1613551人；KEN，1977年，人口14500404人。",
+      "expected": "{\"domain\": \"gapminder\", \"source\": \"gapminder/808/821\", \"prompt\": \"仅根据以下材料写人口观察简报，分【数据】【比较】【局限】。列出两国代码、年份和人口，比较段先写人口较多的国家代码，局限段说明能否由此推断长期趋势。\\nJOR，1972年，人口1613551人；KEN，1977年，人口14500404人。\", \"first\": \"JOR，1972年，人口1613551人\", \"last\": \"KEN，1977年，人口14500404人\", \"x\": \"JOR\", \"y\": \"KEN\", \"pick\": \"KEN\", \"limit\": \"趋势|长期|增长|变化|时间|年份\"}",
+      "action": "paired-record",
+      "ok": true,
+      "phases_ms": {
+        "submit": 10.96,
+        "events": 1608.17,
+        "read": 17.763,
+        "queue": 0.034,
+        "execute": 1601.649
+      },
+      "status": "completed",
+      "answer": "【数据】JOR，1972年，人口1613551人；KEN，1977年，人口14500404人。\n【比较】KEN的人口较多。\n【局限】不能由此推断长期趋势，因为两个国家的人口数据分别来自不同年份（1972年和1977年），时间跨度短且缺乏连续性，无法反映长期人口变化趋势。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false,
+          "computed_comparison": true
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 123,
+            "prompt_ms": 74.583,
+            "predicted_n": 47,
+            "predicted_ms": 1479.572,
+            "cache_n": 0,
+            "draft_n": 30,
+            "draft_n_accepted": 3
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 1636.91
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n76.2 62.745 51.159 51.386 38.092 68.421 59.164",
+      "expected": "59.164",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 13.965,
+        "events": 7.355,
+        "read": 22.986,
+        "queue": 0.019,
+        "execute": 0.1
+      },
+      "status": "completed",
+      "answer": "59.164",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 44.33
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-25",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 13.571,
+        "events": 1884.765,
+        "read": 29.795,
+        "queue": 0.021,
+        "execute": 1881.474
+      },
+      "status": "completed",
+      "answer": "hep-25 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -14,14 +14,12 @@\n     \"\"\"\n     import math\n     fact = []\n-    i = 0\n-    while i <= int(math.sqrt(n) + 1):\n-        if n % i == 0:\n+    i = 2\n+    while i * i <= n:\n+        while n % i == 0:\n             fact.append(i)\n             n //= i\n-        else:\n-            i += 1\n-\n+        i += 1\n     if n > 1:\n         fact.append(n)\n     return fact\n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "0302a57e43bfeb250aba6dc706e5310b28f71ad128c88fa7841f5ff7b8158156",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 443,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "2dbd052801ff9daad3954e29a05d429790a06d636713d21b872afa499916a18a",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "2dbd052801ff9daad3954e29a05d429790a06d636713d21b872afa499916a18a",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": true
+        },
+        "checks_ms": [
+          348.485,
+          300.937
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 2,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 263,
+            "prompt_ms": 113.252,
+            "predicted_n": 180,
+            "predicted_ms": 1075.172,
+            "cache_n": 0,
+            "draft_n": 180,
+            "draft_n_accepted": 141
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 1928.15
+    },
+    {
+      "kind": "writing",
+      "prompt": "为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\n甲桌账单27.05，小费5.00；乙桌账单14.78，小费3.23。",
+      "expected": "{\"domain\": \"tips\", \"source\": \"tips/143/9\", \"prompt\": \"为餐厅主管整理交班记录。仅依据下列数据，分【账目】【判断】【说明】，交代每笔的账单额和小费。判断段以小费金额较低的桌号开头，说明段回答是否足以认定服务质量有差距。\\n甲桌账单27.05，小费5.00；乙桌账单14.78，小费3.23。\", \"first\": \"甲桌账单27.05，小费5.00\", \"last\": \"乙桌账单14.78，小费3.23\", \"x\": \"甲桌\", \"y\": \"乙桌\", \"pick\": \"乙桌\", \"limit\": \"服务|质量|满意|体验\"}",
+      "action": "paired-record",
+      "ok": true,
+      "phases_ms": {
+        "submit": 10.271,
+        "events": 1262.727,
+        "read": 6.285,
+        "queue": 0.022,
+        "execute": 1257.4
+      },
+      "status": "completed",
+      "answer": "【账目】甲桌账单27.05，小费5.00；乙桌账单14.78，小费3.23。\n【判断】乙桌的小费较低。\n【说明】证据不足以认定服务质量有差距，因为账单金额与小费的比率虽存在差异，但小费金额的高低仅反映消费者主观意愿，无法直接关联到服务质量的客观差异。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false,
+          "computed_comparison": true
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 121,
+            "prompt_ms": 70.862,
+            "predicted_n": 42,
+            "predicted_ms": 1105.638,
+            "cache_n": 0,
+            "draft_n": 10,
+            "draft_n_accepted": 0
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 1279.31
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n74.74 32.5 71.973 41.536 47.457 63.154 47.747",
+      "expected": "74.74",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 20.291,
+        "events": 6.68,
+        "read": 8.733,
+        "queue": 0.015,
+        "execute": 0.078
+      },
+      "status": "completed",
+      "answer": "74.74",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 35.73
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\n甲区用车时数1167.1666666667227，峰值小时2；乙区用车时数1332.583333333239，峰值小时5。",
+      "expected": "{\"domain\": \"carshare\", \"source\": \"carshare/224/29\", \"prompt\": \"仅基于以下数据写共享出行调度建议，分【分区记录】【优先级】【注意事项】。保留各区的用车时数和峰值小时。优先级段先点名用车时数更大的区，注意事项段讨论能否确定车辆短缺。\\n甲区用车时数1167.1666666667227，峰值小时2；乙区用车时数1332.583333333239，峰值小时5。\", \"first\": \"甲区用车时数1167.1666666667227，峰值小时2\", \"last\": \"乙区用车时数1332.583333333239，峰值小时5\", \"x\": \"甲区\", \"y\": \"乙区\", \"pick\": \"乙区\", \"limit\": \"短缺|供给|供需|缺车|不足|运力|车辆|需求\"}",
+      "action": "paired-record",
+      "ok": true,
+      "phases_ms": {
+        "submit": 31.78,
+        "events": 1110.222,
+        "read": 25.546,
+        "queue": 0.032,
+        "execute": 1107.316
+      },
+      "status": "completed",
+      "answer": "【分区记录】甲区用车时数1167.1666666667227，峰值小时2；乙区用车时数1332.583333333239，峰值小时5。\n【优先级】乙区的用车时数较大。\n【注意事项】证据不充分，因为用车时数的大小并不能直接反映车辆短缺情况，需结合车辆总数、使用分布、高峰时段供需匹配等多维度数据才能判断是否存在车辆短缺，而材料中未提供车辆总数及各时段实际配置情况。讨论的对象是车辆短缺的确定性。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": true,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "repairs": [
+            0,
+            0
+          ],
+          "applied": false,
+          "computed_comparison": true
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 142,
+            "prompt_ms": 71.56,
+            "predicted_n": 63,
+            "predicted_ms": 1000.254,
+            "cache_n": 0
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 1167.57
+    }
+  ]
+}

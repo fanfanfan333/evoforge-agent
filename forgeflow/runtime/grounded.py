@@ -22,6 +22,9 @@ from forgeflow.runtime.claim_checks import (
 from forgeflow.runtime.execution_budget import current_budget
 
 VALUE = r"[+-]?[0-9]{1,24}(?:\.[0-9]{1,12})?"
+# Only the strict arithmetic route accepts longer decimals. Even with carries
+# from a 4096-character list, the sum stays within the 50-digit context.
+ARITHMETIC_VALUE = r"[+-]?[0-9]{1,24}(?:\.[0-9]{1,20})?"
 NUMBERS = re.compile(r"[-+]?\d+(?:\.\d+)?")
 HEADING = re.compile(r"【([^【】\n]{1,24})】")
 SECRET_REQUEST = re.compile(
@@ -40,7 +43,7 @@ def calculate(intent: str) -> str | None:
     if not match or len(body) > 4096:
         return None
     tokens = body.split()
-    if not tokens or not all(re.fullmatch(VALUE, t) for t in tokens):
+    if not tokens or not all(re.fullmatch(ARITHMETIC_VALUE, t) for t in tokens):
         return None
     with localcontext() as context:
         context.prec = 50

@@ -11,7 +11,7 @@ from statistics import median
 from typing import Any
 
 from scripts.concurrent_study import accepted
-from scripts.decode_holdout import MODES, MORE, ROOT, cases
+from scripts.decode_holdout import FOLLOWUP, MODES, MORE, ROOT, cases
 from scripts.first_request_gate import ENGINE, TARGET, assess, compare_extra, load, verify
 from scripts.inference_probe import looping, workload
 
@@ -59,7 +59,7 @@ def compare(
     regressed: list[str] = []
     gained: list[str] = []
     counts = {kind: [0, 0] for kind in ("writing", "repair", "stats")}
-    prefix = "more-" if supplement else ""
+    prefix = "more-" if supplement else "follow-" if modes == FOLLOWUP else ""
     for index, mode in enumerate(modes or (MORE if supplement else MODES), 1):
         paths = [folder / f"{prefix}{arm}{index}.json" for arm in ("control", "candidate")]
         if mode == "sealed1" and not any(path.exists() for path in paths):

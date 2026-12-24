@@ -1,0 +1,112 @@
+{
+  "retest": true,
+  "source": "candidate1 + candidate3, all failed stats",
+  "rows": [
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n55.37300000000001 61.685 59.426 46.26300000000001 71.36 59.631 42.881",
+      "expected": "396.61900000000002",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 147.769,
+        "events": 84.419,
+        "read": 4.406,
+        "queue": null,
+        "execute": null
+      },
+      "error": "missing or cached inference",
+      "status": "failed",
+      "answer": "",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 236.61
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n80.884 76.04 59.44300000000001 77.19 48.042 42.115 70.69",
+      "expected": "80.884",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 143.023,
+        "events": 46.264,
+        "read": 17.189,
+        "queue": 1.165,
+        "execute": 0.062
+      },
+      "status": "completed",
+      "answer": "80.884",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 206.5
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n61.728 74.04 45.326 67.05199999999999 58.453 67.727 68.58800000000001",
+      "expected": "442.914",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 144.251,
+        "events": 45.303,
+        "read": 16.705,
+        "queue": 0.023,
+        "execute": 0.05
+      },
+      "status": "completed",
+      "answer": "442.914",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 206.28
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n75.44 76.46 63.983 67.712 70.33 77.218 48.25100000000001",
+      "expected": "479.39400000000001",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 143.865,
+        "events": 46.494,
+        "read": 16.048,
+        "queue": 0.014,
+        "execute": 0.052
+      },
+      "status": "completed",
+      "answer": "479.39400000000001",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 206.42
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n77.56 57.674 60.187 64.95100000000001 43.308 70.14 44.74100000000001",
+      "expected": "60.187",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 144.295,
+        "events": 46.106,
+        "read": 37.926,
+        "queue": 0.012,
+        "execute": 0.053
+      },
+      "status": "completed",
+      "answer": "60.187",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 228.36
+    }
+  ]
+}

@@ -1,0 +1,831 @@
+{
+  "first": true,
+  "mode": "extended",
+  "clients": 8,
+  "total": 18,
+  "ok": 18,
+  "seconds": 3.325,
+  "requests_s": 5.4141,
+  "verified_s": 5.4141,
+  "median_ms": 1389.52,
+  "p95_ms": 3005.68,
+  "rows": [
+    {
+      "kind": "writing",
+      "prompt": "写一段面向新同事的教学说明，列出如何提供示例和遇到冲突时怎么办。分【做法】【注意】仅根据以下内容，简洁作答。\n普通对话首行作为任务说明。至少需要两个不同输入和两个不同答案。新反馈与历史矛盾时暂停，撤回后重新判断。",
+      "expected": "不同 暂停",
+      "action": "撤回|清除",
+      "ok": true,
+      "phases_ms": {
+        "submit": 120.671,
+        "events": 2674.788,
+        "read": 10.356,
+        "queue": 0.024,
+        "execute": 2723.12
+      },
+      "status": "completed",
+      "answer": "【做法】  \n普通对话首行作为任务说明。  \n至少需要两个不同输入和两个不同答案。  \n新反馈与历史矛盾时暂停，撤回后重新判断。  \n\n【注意】  \n提供示例时需确保输入与答案的差异明确。  \n遇到冲突时须暂停判断，撤回后重新评估。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 143,
+            "prompt_ms": 297.483,
+            "predicted_n": 71,
+            "predicted_ms": 2343.694,
+            "cache_n": 0,
+            "draft_n": 40,
+            "draft_n_accepted": 21
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 2805.85
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最小值，只输出数字。\n364 236 324",
+      "expected": "236",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 89.907,
+        "events": 111.206,
+        "read": 26.047,
+        "queue": 1.026,
+        "execute": 0.06
+      },
+      "status": "completed",
+      "answer": "236",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 227.19
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-133",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 120.787,
+        "events": 1673.609,
+        "read": 23.413,
+        "queue": 0.02,
+        "execute": 1695.882
+      },
+      "status": "completed",
+      "answer": "hep-133 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -16,6 +16,6 @@\n     import math\n     squared = 0\n     for i in lst:\n-        squared += math.ceil(i)*2\n+        squared += math.ceil(i) ** 2\n     return squared\n \n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "3b0535ff6b29c12a3371a6c4c790b9642153183fab62c320f25bf481e404f008",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 296,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "3faf9f83f8f965494f8cbae37a01b80a83ecbe2a0768a7845520683710fb05ce",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "3faf9f83f8f965494f8cbae37a01b80a83ecbe2a0768a7845520683710fb05ce",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": true
+        },
+        "checks_ms": [
+          170.889,
+          239.693
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 259,
+            "prompt_ms": 331.63,
+            "predicted_n": 37,
+            "predicted_ms": 738.065,
+            "cache_n": 0,
+            "draft_n": 40,
+            "draft_n_accepted": 23
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 1817.83
+    },
+    {
+      "kind": "writing",
+      "prompt": "替项目维护者写一份合并决策备忘，分【决策】【理由】【后续】仅根据以下内容，简洁作答。\n业务候选仍为草稿。读取器修复通过了 41 次读取回放，尚未重新完成全部模型任务。",
+      "expected": "41 回放",
+      "action": "复测|重跑|验证|测试|重新",
+      "ok": true,
+      "phases_ms": {
+        "submit": 130.023,
+        "events": 2868.161,
+        "read": 7.466,
+        "queue": 0.014,
+        "execute": 2916.059
+      },
+      "status": "completed",
+      "answer": "【决策】合并读取器修复，暂不合并业务候选。  \n【理由】读取器修复通过41次读取回放，模型任务未全部重新完成。  \n【后续】待业务候选完成验证，模型任务全部回放后复测。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 138,
+            "prompt_ms": 331.679,
+            "predicted_n": 59,
+            "predicted_ms": 2192.028,
+            "cache_n": 0,
+            "draft_n": 40,
+            "draft_n_accepted": 1
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 3005.68
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n450 274 331",
+      "expected": "331",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 131.216,
+        "events": 78.213,
+        "read": 19.089,
+        "queue": 0.012,
+        "execute": 0.04
+      },
+      "status": "completed",
+      "answer": "331",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 228.54
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-135",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 134.537,
+        "events": 1601.661,
+        "read": 7.733,
+        "queue": 0.021,
+        "execute": 1619.043
+      },
+      "status": "completed",
+      "answer": "hep-135 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -9,12 +9,11 @@\n     can_arrange([1,2,4,3,5]) = 3\n     can_arrange([1,2,3]) = -1\n     \"\"\"\n-    ind=-1\n-    i=1\n-    while i<len(arr):\n-      if arr[i]<arr[i-1]:\n-        ind=i\n-      i+=1\n-      ind-=1\n+    ind = -1\n+    i = 1\n+    while i < len(arr):\n+        if arr[i] < arr[i - 1]:\n+            ind = i\n+        i += 1\n     return ind\n \n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "b30b4f7b5dad156d068a59a846fdc0971d61670a6765c427d21fd254bede69b3",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 274,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "6d1b629756c221a5a07306573f35bac2863dbdbbfec9d1f281c22899c6a7f87b",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "6d1b629756c221a5a07306573f35bac2863dbdbbfec9d1f281c22899c6a7f87b",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": true
+        },
+        "checks_ms": [
+          208.835,
+          238.188
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 222,
+            "prompt_ms": 331.596,
+            "predicted_n": 52,
+            "predicted_ms": 704.757,
+            "cache_n": 0,
+            "draft_n": 70,
+            "draft_n_accepted": 39
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 1743.96
+    },
+    {
+      "kind": "writing",
+      "prompt": "写一段给普通用户的功能说明，突出人和工具各做什么，分【能做什么】【需要你做什么】仅根据以下内容，简洁作答。\n工具先运行功能检查，发现回归会丢弃修改。原始文件保留，由人决定是否应用补丁。",
+      "expected": "补丁 检查",
+      "action": "决定|选择|确认",
+      "ok": true,
+      "phases_ms": {
+        "submit": 134.406,
+        "events": 1808.571,
+        "read": 9.578,
+        "queue": 0.012,
+        "execute": 1828.106
+      },
+      "status": "completed",
+      "answer": "【能做什么】  \n工具先运行功能检查，发现回归会丢弃修改。原始文件保留，由人决定是否应用补丁。\n\n【需要你做什么】  \n由人决定是否应用补丁。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 135,
+            "prompt_ms": 331.659,
+            "predicted_n": 45,
+            "predicted_ms": 1105.488,
+            "cache_n": 0,
+            "draft_n": 50,
+            "draft_n_accepted": 22
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 1952.58
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n444 254 311",
+      "expected": "1009",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 160.819,
+        "events": 51.038,
+        "read": 16.542,
+        "queue": 0.021,
+        "execute": 0.043
+      },
+      "status": "completed",
+      "answer": "1009",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 228.42
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-41",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 75.283,
+        "events": 2066.205,
+        "read": 5.839,
+        "queue": 0.038,
+        "execute": 2066.817
+      },
+      "status": "completed",
+      "answer": "hep-41 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -12,5 +12,5 @@\n \n     This function outputs the number of such collisions.\n     \"\"\"\n-    return n**3\n+    return n**(2)\n \n\n```\n\n已更新个人修复经验。\n\n尝试顺序：模型修复函数 → 模型修复函数 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "80aa47a7bcecb8e2e35e1cbbdc3d19edb07c03eefa9d34a76355a8078f9b20d6",
+        "original": {
+          "example_test": "passed",
+          "test": "failed"
+        },
+        "calls": 2,
+        "tokens": 483,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "17b779726f137cb096238515d8af649c81331fd340e2ec63027d78402f916063",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "outcome": "rejected"
+          },
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "5644813bc1e45510066e39f731acea58d7e8b3295477a1a9c338aa39411da7ff",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "46ae14e11ab26f7a0a21fb96bccbaa45aaf430287155a3b7528b38175a132a81",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "46ae14e11ab26f7a0a21fb96bccbaa45aaf430287155a3b7528b38175a132a81",
+        "learned_edits": 1,
+        "strategies": {
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          246.884,
+          292.644,
+          0.045,
+          0.02
+        ],
+        "checks_ahead": 2,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 225,
+            "prompt_ms": 208.968,
+            "predicted_n": 16,
+            "predicted_ms": 441.041,
+            "cache_n": 0,
+            "draft_n": 10,
+            "draft_n_accepted": 5
+          },
+          {
+            "prompt_n": 226,
+            "prompt_ms": 124.486,
+            "predicted_n": 16,
+            "predicted_ms": 475.163,
+            "cache_n": 0,
+            "draft_n": 10,
+            "draft_n_accepted": 5
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 2147.35
+    },
+    {
+      "kind": "writing",
+      "prompt": "起草一条内部发布提醒，分【变更】【依据】【限制】，说明哪些能力不宜外推。仅根据以下内容，简洁作答。\n29 个旧版开源包的导入兼容性检查全部通过。每个包测试加载、常用功能和边界情况。",
+      "expected": "29 导入",
+      "action": "其他|其它|仅|不代表|不能|无法",
+      "ok": true,
+      "phases_ms": {
+        "submit": 17.049,
+        "events": 2687.677,
+        "read": 6.454,
+        "queue": 0.02,
+        "execute": 2683.577
+      },
+      "status": "completed",
+      "answer": "【变更】旧版开源包导入兼容性检查结果适用于受测样本，不涉及其他未测试样本的外推。\n【依据】29 个旧版开源包的导入兼容性检查全部通过。每个包测试加载、常用功能和边界情况。\n【限制】所验证能力仅限于受测样本的测试环境，不得外推至其他样本或场景。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 134,
+            "prompt_ms": 331.646,
+            "predicted_n": 55,
+            "predicted_ms": 2135.512,
+            "cache_n": 0,
+            "draft_n": 30,
+            "draft_n_accepted": 0
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 2711.21
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n381 220 280",
+      "expected": "381",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 38.586,
+        "events": 31.764,
+        "read": 17.26,
+        "queue": 0.026,
+        "execute": 0.07
+      },
+      "status": "completed",
+      "answer": "381",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 87.63
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-88",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 18.606,
+        "events": 1488.038,
+        "read": 38.249,
+        "queue": 0.026,
+        "execute": 1487.99
+      },
+      "status": "completed",
+      "answer": "hep-88 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -14,5 +14,5 @@\n     * sort_array([2, 4, 3, 0, 1, 5]) => [0, 1, 2, 3, 4, 5]\n     * sort_array([2, 4, 3, 0, 1, 5, 6]) => [6, 5, 4, 3, 2, 1, 0]\n     \"\"\"\n-    return [] if len(array) == 0 else sorted(array, reverse= (array[0]+array[-1]) % 2 != 0) \n+    return [] if len(array) == 0 else sorted(array, reverse=(array[0] + array[-1]) % 2 == 0)\n \n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "d26b23c30982d6c4e7b21240bf13390fa059380ede882a54f96d6bbe85510e1d",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 341,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "396694ba759525b03f8465f76222a568370335069c26c856f882c016efb0ef87",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "396694ba759525b03f8465f76222a568370335069c26c856f882c016efb0ef87",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": true
+        },
+        "checks_ms": [
+          224.231,
+          264.051
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 303,
+            "prompt_ms": 209.002,
+            "predicted_n": 38,
+            "predicted_ms": 562.938,
+            "cache_n": 0,
+            "draft_n": 40,
+            "draft_n_accepted": 24
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 1544.91
+    },
+    {
+      "kind": "writing",
+      "prompt": "给产品经理写一条隐私问答，分【问题】【回答】【提醒】，区分经验库和会话。仅根据以下内容，简洁作答。\n经验库仅保存输入和答案摘要及匹配规则标识，每个账号最多保留 2000 条普通对话示例。原始会话仍受原存储策略管理。",
+      "expected": "2000 摘要 会话",
+      "action": "存储|策略|保留",
+      "ok": true,
+      "phases_ms": {
+        "submit": 15.854,
+        "events": 1310.343,
+        "read": 6.93,
+        "queue": 0.045,
+        "execute": 1305.725
+      },
+      "status": "completed",
+      "answer": "【问题】经验库如何存储对话内容？  \n【回答】经验库仅保存输入和答案摘要及匹配规则标识，每个账号最多保留 2000 条普通对话示例。  \n【提醒】原始会话仍受原存储策略管理，经验库与会话存储策略互不替代。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 148,
+            "prompt_ms": 82.862,
+            "predicted_n": 69,
+            "predicted_ms": 1092.667,
+            "cache_n": 0,
+            "draft_n": 40,
+            "draft_n_accepted": 28
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 1333.15
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最小值，只输出数字。\n532 337 397",
+      "expected": "337",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 38.597,
+        "events": 9.963,
+        "read": 8.559,
+        "queue": 0.026,
+        "execute": 0.076
+      },
+      "status": "completed",
+      "answer": "337",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 57.14
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-163",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 37.644,
+        "events": 1055.84,
+        "read": 8.199,
+        "queue": 0.031,
+        "execute": 1070.665
+      },
+      "status": "completed",
+      "answer": "hep-163 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -11,6 +11,5 @@\n     \"\"\"\n     lower = max(2, min(a, b))\n     upper = min(8, max(a, b))\n+    return [i for i in range(lower, upper + 1) if i % 2 == 0]\n \n-    return [i for i in range(lower, upper) if i % 2 == 0]\n-\n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "773bebdfadf0b53938204ea78e7e624cd981a82a3d0e7e94b72446624d0190b2",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 276,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "a52ba9c4d4e0392015c7d46a4ce90dadf201f5e5fc2aca9a6855aac0776b5f95",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "a52ba9c4d4e0392015c7d46a4ce90dadf201f5e5fc2aca9a6855aac0776b5f95",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": true
+        },
+        "checks_ms": [
+          188.941,
+          157.397
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 3,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 219,
+            "prompt_ms": 104.142,
+            "predicted_n": 57,
+            "predicted_ms": 487.667,
+            "cache_n": 0,
+            "draft_n": 50,
+            "draft_n_accepted": 40
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 1101.71
+    },
+    {
+      "kind": "writing",
+      "prompt": "为文档作者写截图使用提示，分【说明】【风险】【下一步】，避免读者误解。仅根据以下内容，简洁作答。\n演示截图使用内置演示账号和 mock 模型。任务页面展示空状态，技能中心展示预置示例。",
+      "expected": "演示 mock",
+      "action": "标注|注明|说明|区分|标明",
+      "ok": true,
+      "phases_ms": {
+        "submit": 58.33,
+        "events": 1380.246,
+        "read": 7.289,
+        "queue": 0.085,
+        "execute": 1377.93
+      },
+      "status": "completed",
+      "answer": "【说明】演示截图使用内置演示账号和 mock 模型。任务页面展示空状态，技能中心展示预置示例。  \n【风险】未验证实际功能行为，仅展示预设状态，可能误导用户对功能完整性的判断。  \n【下一步】后续需复测实际功能与状态展示的匹配性，确保与真实场景一致。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "compared": false,
+        "prior_tasks": 1,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 133,
+            "prompt_ms": 74.323,
+            "predicted_n": 78,
+            "predicted_ms": 1234.203,
+            "cache_n": 0,
+            "draft_n": 30,
+            "draft_n_accepted": 20
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 1445.89
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n470 260 322",
+      "expected": "322",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 21.119,
+        "events": 6.844,
+        "read": 6.114,
+        "queue": 0.031,
+        "execute": 0.079
+      },
+      "status": "completed",
+      "answer": "322",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 34.1
+    },
+    {
+      "kind": "repair",
+      "prompt": "hep-138",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 33.788,
+        "events": 793.13,
+        "read": 5.617,
+        "queue": 0.067,
+        "execute": 790.191
+      },
+      "status": "completed",
+      "answer": "hep-138 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -6,5 +6,5 @@\n     is_equal_to_sum_even(6) == False\n     is_equal_to_sum_even(8) == True\n     \"\"\"\n-    return n%2 == 0 and n >= 8 and n <= 8\n+    return n % 2 == 0 and n >= 8 and (n >= 8)\n \n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "2fa1da83be26ca17c346877513eebf6b8075350fbaaa2a1b58e1649ae4ee5b52",
+        "original": {
+          "example_test": "passed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 194,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "c845a5b47e950eea20930410edc0b6af3ef3216daf710e4baee62546b9a04fd8",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "c845a5b47e950eea20930410edc0b6af3ef3216daf710e4baee62546b9a04fd8",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": true
+        },
+        "checks_ms": [
+          175.372,
+          154.093
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 3,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 166,
+            "prompt_ms": 87.139,
+            "predicted_n": 28,
+            "predicted_ms": 296.851,
+            "cache_n": 0,
+            "draft_n": 34,
+            "draft_n_accepted": 16
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 832.55
+    }
+  ]
+}
