@@ -1,0 +1,926 @@
+{
+  "first": true,
+  "mode": "confirm",
+  "clients": 8,
+  "total": 18,
+  "ok": 9,
+  "seconds": 12.647,
+  "requests_s": 1.4232,
+  "verified_s": 0.7116,
+  "median_ms": 2906.54,
+  "p95_ms": 11254.67,
+  "rows": [
+    {
+      "kind": "writing",
+      "prompt": "仅依据以下数据撰写核查报告，分【记录】【判断】【建议】。记录段按原顺序逐字列出全部记录。判断段回答能否由此认定人口规模决定预期寿命并说明理由。建议段提出一项具体的复核方法。\nSLE，1982年，人口3464522人，预期寿命38.445岁。\nECU，1962年，人口4681707人，预期寿命54.640岁。\nPRY，1962年，人口2009813人，预期寿命64.361岁。\nGRC，1982年，人口9786480人，预期寿命75.240岁。\nALB，1967年，人口1984060人，预期寿命66.220岁。\nBOL，1962年，人口3593918人，预期寿命43.428岁。",
+      "expected": "寿命|人口",
+      "action": "record-review",
+      "ok": false,
+      "phases_ms": {
+        "submit": 103.471,
+        "events": 11131.822,
+        "read": 19.358,
+        "queue": 1.041,
+        "execute": 11168.476
+      },
+      "status": "failed",
+      "answer": "未通过材料核对，以下为草稿。\n去掉材料以外的数字、编号、推算比例及假设值\n\n【记录】  \nSLE，1982年，人口3464522人，预期寿命38.445岁。  \nECU，1962年，人口4681705人，预期寿命54.640岁。  \nPRY，1962年，人口2009813人，预期寿命64.361岁。  \nGRC，1982年，人口9786480人，预期寿命75.240岁。  \nALB，1967年，人口1984060人，预期寿命66.220岁。  \nBOL，1962年，人口3593918人，预期寿命43.428岁。  \n\n【判断】  \n不能由此认定人口规模决定预期寿命。理由是：各数据点中人口规模与预期寿命之间无一致趋势或函数关系，且存在显著异常值（如PRY人口仅200万却预期寿命达64.36岁，BOL人口359万却预期寿命仅43.43岁），同时不同国家、年份差异未被控制，缺乏因果机制与变量控制，无法推断人口规模对预期寿命的决定作用。  \n\n【建议】  \n复核各国家在相同年份或相近时期内医疗资源、人均GDP、传染病发病率等社会经济指标，以检验预期寿命是否与非人口规模因素相关，从而判断人口规模是否为决定性变量。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": false
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [
+          "去掉材料以外的数字、编号、推算比例及假设值"
+        ],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 329,
+            "prompt_ms": 451.044,
+            "predicted_n": 307,
+            "predicted_ms": 5734.837,
+            "cache_n": 0,
+            "draft_n": 152,
+            "draft_n_accepted": 116
+          },
+          {
+            "prompt_n": 362,
+            "prompt_ms": 148.49,
+            "predicted_n": 345,
+            "predicted_ms": 4706.45,
+            "cache_n": 0,
+            "draft_n": 152,
+            "draft_n_accepted": 116
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 2,
+      "ms": 11254.67
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n4.7 6.8 6.0 6.6",
+      "expected": "24.1",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 131.711,
+        "events": 70.59,
+        "read": 14.338,
+        "queue": 0.016,
+        "execute": 0.076
+      },
+      "status": "completed",
+      "answer": "24.1",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 216.66
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-265",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 140.741,
+        "events": 4680.711,
+        "read": 5.105,
+        "queue": 0.018,
+        "execute": 4729.68
+      },
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "ccb25be90bc05f3c66067e68b308dfa18a7cab3753359e804ac2c2cc81283893",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 2,
+        "tokens": 351,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "1810ce4b3dd256f5d0eb2eaec0f2706c24ad6cf009ce68a763447355e64a8e09",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "e0cd4e30c362696ce9b801a3c4c6e6bef5ade2fae353da09e3b65f2f579d3d0d",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "ccb25be90bc05f3c66067e68b308dfa18a7cab3753359e804ac2c2cc81283893",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          220.894,
+          137.902,
+          183.975
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 114,
+            "prompt_ms": 459.656,
+            "predicted_n": 37,
+            "predicted_ms": 1074.335,
+            "cache_n": 0,
+            "draft_n": 8,
+            "draft_n_accepted": 2
+          },
+          {
+            "prompt_n": 115,
+            "prompt_ms": 67.287,
+            "predicted_n": 85,
+            "predicted_ms": 2275.627,
+            "cache_n": 0,
+            "draft_n": 8,
+            "draft_n_accepted": 2
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 4826.58
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅依据以下数据撰写核查报告，分【记录】【判断】【建议】。记录段按原顺序逐字列出全部记录。判断段回答峰值时段是否一定缺车并说明理由。建议段提出一项具体的复核方法。\n区域22，用车时数1624.7499999996398，峰值小时3。\n区域216，用车时数560.4999999999754，峰值小时3。\n区域25，用车时数1657.9999999996096，峰值小时2。\n区域204，用车时数1337.4166666665678，峰值小时2。\n区域209，用车时数503.58333333328864，峰值小时2。\n区域210，用车时数894.9166666667942，峰值小时3。",
+      "expected": "缺车|短缺|车辆|供需|供给|运力",
+      "action": "record-review",
+      "ok": false,
+      "phases_ms": {
+        "submit": 144.96,
+        "events": 10363.226,
+        "read": 21.535,
+        "queue": 0.019,
+        "execute": 10391.523
+      },
+      "status": "failed",
+      "answer": "未通过材料核对，以下为草稿。\n去掉材料以外的数字、编号、推算比例及假设值\n\n【记录】  \n区域22，用车时数1624.7499999996398，峰值小时3。  \n区域216，用车时数560.4999966666666，峰值小时3。  \n区域25，用车时数1657.9999999996096，峰值小时2。  \n区域204，用车时数1337.4166666665678，峰值小时2。  \n区域209，用车时数503.58333333328864，峰值小时2。  \n区域210，用车时数894.9166666667942，峰值小时3。  \n\n【判断】  \n峰值时段不一定缺车。各区域峰值小时均为3或2，但用车时数差异显著，如区域25用车时数最高达1658，区域209最低为503.6，表明需求分布不均，峰值小时与用车时数无直接对应关系，因此不能仅凭峰值小时推断缺车情况，需结合实际使用分布与车辆配置进行判断。  \n\n【建议】  \n对各区域在峰值小时内的实际用车分布进行逐小时数据复核，以确认该时段内车辆供给与需求的匹配程度。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": false
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [
+          "去掉材料以外的数字、编号、推算比例及假设值"
+        ],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 335,
+            "prompt_ms": 458.035,
+            "predicted_n": 307,
+            "predicted_ms": 4937.188,
+            "cache_n": 0,
+            "draft_n": 176,
+            "draft_n_accepted": 127
+          },
+          {
+            "prompt_n": 368,
+            "prompt_ms": 155.006,
+            "predicted_n": 320,
+            "predicted_ms": 4295.462,
+            "cache_n": 0,
+            "draft_n": 176,
+            "draft_n_accepted": 125
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 2,
+      "ms": 10529.75
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n6.2 5.6 5.4 5.3",
+      "expected": "5.5",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 145.293,
+        "events": 59.779,
+        "read": 29.417,
+        "queue": 0.013,
+        "execute": 0.041
+      },
+      "status": "completed",
+      "answer": "5.5",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 234.52
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-249",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 164.32,
+        "events": 3624.166,
+        "read": 4.532,
+        "queue": 0.015,
+        "execute": 3661.585
+      },
+      "status": "completed",
+      "answer": "mbpp-249 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -1,3 +1,7 @@\n def intersection_array(array_nums1, array_nums2):\n     \"\"\"Write a function to find the intersection of two arrays.\"\"\"\n-    pass\n+    if not array_nums1 or not array_nums2:\n+        return []\n+    set1 = set(array_nums1)\n+    set2 = set(array_nums2)\n+    return [num for num in set1 if num in set2]\n\n```\n\n尝试顺序：模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "46fd61b2d6cddbb0cdc27d48352b1bfe0ed4cb6233c33bde57ef57389e27acb3",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 2,
+        "tokens": 300,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "85bb27958e0c2ede5c6541e3c198605a539403a55dc3b6a548cf00fa3e124f87",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "a4a921d1a02299675e2252e472ec7ab538ab97f2b9c069d6fad263e4f57fa227",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "a4a921d1a02299675e2252e472ec7ab538ab97f2b9c069d6fad263e4f57fa227",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": false,
+          "rewrite": true
+        },
+        "checks_ms": [
+          193.112,
+          197.977,
+          170.653
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 100,
+            "prompt_ms": 460.255,
+            "predicted_n": 39,
+            "predicted_ms": 555.326,
+            "cache_n": 0,
+            "draft_n": 24,
+            "draft_n_accepted": 17
+          },
+          {
+            "prompt_n": 101,
+            "prompt_ms": 58.218,
+            "predicted_n": 60,
+            "predicted_ms": 1707.23,
+            "cache_n": 0,
+            "draft_n": 8,
+            "draft_n_accepted": 6
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 3793.03
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅依据以下数据撰写核查报告，分【记录】【判断】【建议】。记录段按原顺序逐字列出全部记录。判断段回答小费高能否证明服务更好并说明理由。建议段提出一项具体的复核方法。\n账单91，消费22.49美元，小费3.50美元，人数2。\n账单155，消费29.85美元，小费5.14美元，人数5。\n账单138，消费16.00美元，小费2.00美元，人数2。\n账单105，消费15.36美元，小费1.64美元，人数2。\n账单149，消费7.51美元，小费2.00美元，人数2。\n账单23，消费39.42美元，小费7.58美元，人数4。",
+      "expected": "服务|满意",
+      "action": "record-review",
+      "ok": false,
+      "phases_ms": {
+        "submit": 171.403,
+        "events": 10809.154,
+        "read": 4.592,
+        "queue": 0.042,
+        "execute": 10847.931
+      },
+      "status": "failed",
+      "answer": "未通过材料核对，以下为草稿。\n去掉材料以外的数字、编号、推算比例及假设值\n\n【记录】  \n账单91，消费22.49美元，小费3.50美元，人数2。  \n账单155，消费29.85美元，小费5.14美元，人数5。  \n账单138，消费16.、小费2.00美元，人数2。  \n账单105，消费15.36美元，小费1.64美元，人数2。  \n账单149，消费7.51美元，小费2.00美元，人数2。  \n账单23，消费39.42美元，小费7.58美元，人数4。  \n\n【判断】  \n小费高不能证明服务更好。因为小费金额与消费金额、人数之间无直接因果关系，且不同账单的消费金额、人数差异显著，小费比例存在波动，无法推断服务质量的高低，服务评价应基于多维度客观指标，而非单一小费数额。  \n\n【建议】  \n对每笔账单的小费金额与消费金额之比进行计算，并按人数归一化处理，形成人均小费比例，以识别异常或趋势性变化，作为服务体验的辅助参考指标。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": false
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [
+          "去掉材料以外的数字、编号、推算比例及假设值"
+        ],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 301,
+            "prompt_ms": 458.534,
+            "predicted_n": 333,
+            "predicted_ms": 6240.512,
+            "cache_n": 0,
+            "draft_n": 168,
+            "draft_n_accepted": 105
+          },
+          {
+            "prompt_n": 334,
+            "prompt_ms": 137.315,
+            "predicted_n": 272,
+            "predicted_ms": 3496.385,
+            "cache_n": 0,
+            "draft_n": 144,
+            "draft_n_accepted": 98
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 2,
+      "ms": 10985.17
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n6.2 6.3 5.1 7.2",
+      "expected": "7.2",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 171.661,
+        "events": 34.859,
+        "read": 10.331,
+        "queue": 0.018,
+        "execute": 0.044
+      },
+      "status": "completed",
+      "answer": "7.2",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 216.87
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-161",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 57.044,
+        "events": 1528.327,
+        "read": 6.388,
+        "queue": 0.028,
+        "execute": 1533.715
+      },
+      "status": "completed",
+      "answer": "mbpp-161 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -1,3 +1,3 @@\n def remove_elements(list1, list2):\n     \"\"\"Write a function to remove all elements from a given list present in another list.\"\"\"\n-    pass\n+    return [x for x in list1 if x not in list2]\n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "08f9807545097901379c30f34b5a0ef6af883b810bdb01fdd267c5811ed2a5b9",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 129,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "646e0ed77210da79a851c81787c8ed140ba33cba5f447a24ee0be959a8e4a3f7",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "646e0ed77210da79a851c81787c8ed140ba33cba5f447a24ee0be959a8e4a3f7",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": true
+        },
+        "checks_ms": [
+          179.958,
+          170.89
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 103,
+            "prompt_ms": 460.845,
+            "predicted_n": 26,
+            "predicted_ms": 555.12,
+            "cache_n": 0,
+            "draft_n": 8,
+            "draft_n_accepted": 4
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 1591.78
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅依据以下数据撰写核查报告，分【记录】【判断】【建议】。记录段按原顺序逐字列出全部记录。判断段回答能否由此认定人口规模决定预期寿命并说明理由。建议段提出一项具体的复核方法。\nTGO，1957年，人口1357445人，预期寿命41.208岁。\nDJI，1987年，人口311025人，预期寿命50.040岁。\nTZA，1982年，人口19844382人，预期寿命50.608岁。\nCIV，1967年，人口4744870人，预期寿命47.350岁。\nGMB，1962年，人口374020人，预期寿命33.896岁。\nJOR，1992年，人口3867409人，预期寿命68.015岁。",
+      "expected": "寿命|人口",
+      "action": "record-review",
+      "ok": false,
+      "phases_ms": {
+        "submit": 14.494,
+        "events": 6665.956,
+        "read": 21.368,
+        "queue": 0.02,
+        "execute": 6663.768
+      },
+      "status": "completed",
+      "answer": "【记录】  \nTGO，1957年，人口1357445人，预期寿命41.208岁。  \nDJI，1987年，人口311025人，预期寿命50.040岁。  \nTZA，1982年，人口19844382人，预期寿命50.608岁。  \nCIV，1967年，人口4744870人，预期寿命47.350岁。  \nGMB，1962年，人口374020人，预期寿命33.896岁。  \nJOR，1992年，人口3867409人，预期寿命68.015岁。  \n\n【判断】  \n不能由此认定人口规模决定预期寿命。因为数据中存在显著反例，如GMB人口仅374020人、预期寿命33.896岁，而JOR人口达3867409人、预期寿命却高达68.015岁，人口规模与预期寿命之间无一致规律，且未提供健康、医疗、地理、经济等其他变量，无法排除其他因素影响。  \n\n【建议】  \n复核时应比对各国家或地区同期的医疗资源覆盖率、人均GDP、传染病发病率、平均教育年限等关键社会经济指标，以检验人口规模与预期寿命之间的关联是否被其他变量所调节。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 327,
+            "prompt_ms": 459.076,
+            "predicted_n": 335,
+            "predicted_ms": 5822.131,
+            "cache_n": 0,
+            "draft_n": 192,
+            "draft_n_accepted": 126
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 6701.84
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n5.6 4.6 5.1 6.7",
+      "expected": "22",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 38.231,
+        "events": 8.767,
+        "read": 23.737,
+        "queue": 0.029,
+        "execute": 0.055
+      },
+      "status": "completed",
+      "answer": "22",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 70.75
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-429",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 14.886,
+        "events": 3270.125,
+        "read": 6.065,
+        "queue": 0.027,
+        "execute": 3266.04
+      },
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "cd0aea8841f9215adbc24a27cdcee753ce59f26897cc95cae25f1d51002d2c26",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 2,
+        "tokens": 309,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "f06b907fb4a5f2c33b27da96488d353539912dbb7c48cadd1a1bd75ffc99895f",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "8201a99c0e5d7481228de7fbd254e76f90e9c8acae5d9fc477bdedeb7564bb3a",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "cd0aea8841f9215adbc24a27cdcee753ce59f26897cc95cae25f1d51002d2c26",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          189.382,
+          181.391,
+          132.985
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 107,
+            "prompt_ms": 461.381,
+            "predicted_n": 36,
+            "predicted_ms": 633.533,
+            "cache_n": 0,
+            "draft_n": 16,
+            "draft_n_accepted": 11
+          },
+          {
+            "prompt_n": 108,
+            "prompt_ms": 176.663,
+            "predicted_n": 58,
+            "predicted_ms": 1370.152,
+            "cache_n": 0,
+            "draft_n": 16,
+            "draft_n_accepted": 11
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 3291.12
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅依据以下数据撰写核查报告，分【记录】【判断】【建议】。记录段按原顺序逐字列出全部记录。判断段回答峰值时段是否一定缺车并说明理由。建议段提出一项具体的复核方法。\n区域127，用车时数1228.083333333334，峰值小时20。\n区域6，用车时数835.7500000001006，峰值小时18。\n区域140，用车时数520.4166666666239，峰值小时4。\n区域206，用车时数966.25000000016，峰值小时20。\n区域101，用车时数462.41666666663133，峰值小时18。\n区域199，用车时数1071.2500000001432，峰值小时22。",
+      "expected": "缺车|短缺|车辆|供需|供给|运力",
+      "action": "record-review",
+      "ok": false,
+      "phases_ms": {
+        "submit": 37.53,
+        "events": 5757.559,
+        "read": 29.913,
+        "queue": 0.062,
+        "execute": 5752.342
+      },
+      "status": "completed",
+      "answer": "【记录】  \n区域127，用车时数1228.083333333334，峰值小时20。  \n区域6，用车时数835.7500000001006，峰值小时18。  \n区域140，用车时数520.4166666666239，峰值小时4。  \n区域206，用车时数966.25000000016，峰值小时20。  \n区域101，用车时数462.41666666663133，峰值小时18。  \n区域199，用车时数1071.2500000001432，峰值小时22。  \n\n【判断】  \n峰值时段不一定缺车。因为各区域的峰值小时不同，且用车时数存在显著差异，例如区域199峰值小时为22，用车时数最高，表明该时段需求最大，而区域140峰值小时仅为4，用车时数较低，说明需求较弱，因此不能以单一峰值小时判断全局缺车情况，需结合用车时数与峰值小时的匹配度综合分析。  \n\n【建议】  \n对每个区域的峰值小时与用车时数进行配比分析，计算“单位峰值小时用车时数”（用车时数÷峰值小时），以识别是否存在需求高峰与供给能力不匹配的情况。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "direct": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 336,
+            "prompt_ms": 176.112,
+            "predicted_n": 337,
+            "predicted_ms": 5506.867,
+            "cache_n": 0,
+            "draft_n": 160,
+            "draft_n_accepted": 134
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 5825.02
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n6.4 6.9 6.1 5.5",
+      "expected": "6.25",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 21.478,
+        "events": 4.996,
+        "read": 5.115,
+        "queue": 0.026,
+        "execute": 0.059
+      },
+      "status": "completed",
+      "answer": "6.25",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 31.61
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-413",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 24.843,
+        "events": 2468.717,
+        "read": 28.379,
+        "queue": 0.022,
+        "execute": 2465.992
+      },
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "be14cd5fd19e210c82683381c83cbe3f1d2a2c4cbb6fe4b93cb6d4a7b42f7fab",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 2,
+        "tokens": 287,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "02a7cb3203a49f14bb82f1f3ce539d13cc1c2c2ddba58df9ad8be6d117994796",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "4f4cfab22244c6109ded4f78f79dfb951f816e9d785886a217490a9bfc8154be",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "be14cd5fd19e210c82683381c83cbe3f1d2a2c4cbb6fe4b93cb6d4a7b42f7fab",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          162.346,
+          160.595,
+          139.903
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 2,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 102,
+            "prompt_ms": 56.609,
+            "predicted_n": 35,
+            "predicted_ms": 722.343,
+            "cache_n": 0,
+            "draft_n": 8,
+            "draft_n_accepted": 4
+          },
+          {
+            "prompt_n": 103,
+            "prompt_ms": 57.276,
+            "predicted_n": 47,
+            "predicted_ms": 1004.173,
+            "cache_n": 0,
+            "draft_n": 8,
+            "draft_n_accepted": 4
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 2521.96
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅依据以下数据撰写核查报告，分【记录】【判断】【建议】。记录段按原顺序逐字列出全部记录。判断段回答小费高能否证明服务更好并说明理由。建议段提出一项具体的复核方法。\n账单154，消费19.77美元，小费2.00美元，人数4。\n账单165，消费24.52美元，小费3.48美元，人数3。\n账单73，消费25.28美元，小费5.00美元，人数2。\n账单67，消费3.07美元，小费1.00美元，人数1。\n账单28，消费21.70美元，小费4.30美元，人数2。\n账单214，消费28.17美元，小费6.50美元，人数3。",
+      "expected": "服务|满意",
+      "action": "record-review",
+      "ok": false,
+      "phases_ms": {
+        "submit": 11.533,
+        "events": 8832.199,
+        "read": 5.156,
+        "queue": 0.036,
+        "execute": 8828.033
+      },
+      "status": "failed",
+      "answer": "未通过材料核对，以下为草稿。\n去掉材料以外的数字、编号、推算比例及假设值\n\n【记录】  \n账单154，消费19.77美元，小费2.00美元，人数4。  \n账单165，消费24.52美元，小费3.48美元，人数3。  \n账单73，消费25.28美元，小费5.00美元，人数2。  \n账单67，消费3.07美元，小费1.00美元，人数1。  \n账单28，消费21.70美元，小费4.30美元，人数2。  \n账单214，消费28.17美元，小费6.50美元，人数3。  \n\n【判断】  \n小费高不能证明服务更好，因为小费金额与消费金额、人数之间无直接因果关系，且不同账单的小费比例存在显著差异，例如账单67小费占比32.5%，而账单214小费占比23.1%，表明小费水平受个人偏好、消费金额和人数等多重因素影响，无法作为服务品质的可靠指标。  \n\n【建议】  \n对每笔账单的小费金额与消费金额之比进行独立计算，并按人数归一化处理，形成“人均小费占比”指标，用于横向对比不同账单的服务评价倾向。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "direct": false,
+          "evidence": false
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [
+          "去掉材料以外的数字、编号、推算比例及假设值"
+        ],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 300,
+            "prompt_ms": 127.022,
+            "predicted_n": 326,
+            "predicted_ms": 5543.917,
+            "cache_n": 0,
+            "draft_n": 144,
+            "draft_n_accepted": 92
+          },
+          {
+            "prompt_n": 333,
+            "prompt_ms": 122.271,
+            "predicted_n": 295,
+            "predicted_ms": 2980.118,
+            "cache_n": 0,
+            "draft_n": 128,
+            "draft_n_accepted": 99
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 2,
+      "ms": 8848.91
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n6.3 6.7 6.7 6.3",
+      "expected": "6.7",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 12.809,
+        "events": 5.021,
+        "read": 25.231,
+        "queue": 0.027,
+        "execute": 0.054
+      },
+      "status": "completed",
+      "answer": "6.7",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 43.08
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-222",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 33.11,
+        "events": 1238.05,
+        "read": 8.144,
+        "queue": 0.018,
+        "execute": 1235.41
+      },
+      "status": "completed",
+      "answer": "mbpp-222 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -1,3 +1,6 @@\n def check_type(test_tuple):\n     \"\"\"Write a function to check if all the elements in tuple have same data type or not.\"\"\"\n-    pass\n+    if not test_tuple:\n+        return True\n+    types = set((type(item) for item in test_tuple))\n+    return len(types) == 1\n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "84319e04b37b9d4285c1d510235fec056159c92ffcdd7a1b64f96166ef4940dd",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 141,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "719ac7352ea6d6a657805c5904164d4d141dbd0765265cde2dc1b03572b96d0d",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "719ac7352ea6d6a657805c5904164d4d141dbd0765265cde2dc1b03572b96d0d",
+        "learned_edits": 0,
+        "strategies": {
+          "rewrite": true
+        },
+        "checks_ms": [
+          145.974,
+          166.026
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 4,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 103,
+            "prompt_ms": 57.633,
+            "predicted_n": 38,
+            "predicted_ms": 814.147,
+            "cache_n": 0,
+            "draft_n": 8,
+            "draft_n_accepted": 1
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 1279.32
+    }
+  ]
+}

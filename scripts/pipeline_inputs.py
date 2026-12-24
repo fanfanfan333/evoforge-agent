@@ -150,6 +150,7 @@ def prepare_functions(path: Path, mode: str) -> None:
 
 
 def jobs_for(mode: str) -> list[tuple[str, str, str, str]]:
+    modes: tuple[str, ...]
     path, modes = (ADDITIONAL, FOLLOWUP) if mode in FOLLOWUP else (INPUTS, PIPELINE)
     if mode in LONG:
         path, modes = LONG_INPUTS, LONG

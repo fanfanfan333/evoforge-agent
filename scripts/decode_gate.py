@@ -52,7 +52,11 @@ def model_probe(folder: Path) -> dict[str, Any]:
 
 
 def compare(
-    folder: Path, supplement: bool = False, *, modes: tuple[str, ...] | None = None
+    folder: Path,
+    supplement: bool = False,
+    *,
+    modes: tuple[str, ...] | None = None,
+    arms: tuple[str, str] = ("control", "candidate"),
 ) -> dict[str, Any]:
     timings: list[float | None] = []
     incomplete: list[str] = []
@@ -61,7 +65,7 @@ def compare(
     counts = {kind: [0, 0] for kind in ("writing", "repair", "stats")}
     prefix = "more-" if supplement else "follow-" if modes == FOLLOWUP else ""
     for index, mode in enumerate(modes or (MORE if supplement else MODES), 1):
-        paths = [folder / f"{prefix}{arm}{index}.json" for arm in ("control", "candidate")]
+        paths = [folder / f"{prefix}{arm}{index}.json" for arm in arms]
         if mode == "sealed1" and not any(path.exists() for path in paths):
             # The original client aborted before writing the two JSON files.
             # Keep partial counts separate. Never impute latency or task identities.

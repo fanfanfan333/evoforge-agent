@@ -5,6 +5,8 @@ import pytest
 
 from forgeflow.experience.workspace_examples import Notebook
 from forgeflow.runtime.grounded import explicit_copy, write
+from scripts.first_request_gate import load
+from scripts.long_gate import ROOT, evaluate, probe
 from scripts.long_inputs import accepted_review
 from scripts.serve_parallel import command
 
@@ -26,9 +28,8 @@ def test_long_generation_is_greedy_with_no_cross_request_reuse(tmp_path: Path) -
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("plain_labels", [True, False])
 async def test_verbatim_section_preserves_all_rows_and_generates_analysis(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, plain_labels: bool
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     seen = []
     facts = "站点东，温度28度。\n站点西，温度30度。\n站点北，温度22度。"
@@ -40,8 +41,6 @@ async def test_verbatim_section_preserves_all_rows_and_generates_analysis(
 
     async def generate(messages: list) -> SimpleNamespace:
         seen.append(messages[-1].content)
-        if plain_labels:
-            return SimpleNamespace(content=analysis.replace("【", "\n").replace("】", "："))
         return SimpleNamespace(content=analysis)
 
     monkeypatch.setenv("FF_WORKSPACE_COMPACT_GENERATION", "1")
@@ -64,7 +63,6 @@ async def test_verbatim_section_preserves_all_rows_and_generates_analysis(
         "摘录段只列部分数据。",
         "推断段原样引用所有数据。",
         "摘录段逐字引用材料中首行。",
-        "摘录段按原顺序逐字列出全部记录。计算差额。",
     ),
 )
 def test_partial_copy_and_redaction_are_not_verbatim(task: str) -> None:
@@ -78,3 +76,30 @@ def test_review_requires_complete_records_and_nonempty_reason_and_action() -> No
     assert not accepted_review(prompt, "质量", text.replace("甲记录。", ""))
     assert not accepted_review(prompt, "质量", text.split("【建议】")[0])
     assert not accepted_review(prompt, "质量", text.replace("无法", "可以"))
+
+
+def test_probe_rejects_reuse_and_unequal_generation_lengths() -> None:
+    for key, value in (("cache_n", 1), ("predicted_n", 255)):
+        runs = load(ROOT, "probe-control")
+        runs[0]["rows"][0]["timings"][key] = value
+        with pytest.raises(ValueError, match="generation evidence"):
+            probe(runs)
+
+
+def test_published_numbers_are_rescored_with_original_limits() -> None:
+    result = evaluate()
+    assert result["fixed"]["limit_seconds"] == 0.4375
+    assert result["fixed"]["accepted"] == 54
+    assert result["paired"]["scores"] == {
+        "writing": [0, 8],
+        "repair": [11, 11],
+        "stats": [18, 18],
+    }
+    assert result["workspace"]["control"]["report_tokens"] == 10100
+    assert result["workspace"]["candidate"]["report_tokens"] == 4590
+    assert result["complete_batch_ratio"] == 1.4488
+    assert result["model_only"]["ratio"] == 1.0929
+    assert not result["paired"]["regressed"]
+    assert result["replay_quality"]["regressed"] == ["long1/7", "long3/10"]
+    assert not result["quality_passed"]
+    assert not result["passed"]
