@@ -19,7 +19,8 @@ REV = "cec5d2da83a3ef6a304caeafcc41bd6d3fb30ba6"
 MODES = ("sealed1", "sealed2", "sealed3")
 MORE = ("supplement1", "supplement2", "supplement3")
 PIPELINE = ("pipeline1", "pipeline2", "pipeline3")
-SEALED = MODES + MORE + PIPELINE
+FOLLOWUP = ("followup1", "followup2", "followup3")
+SEALED = MODES + MORE + PIPELINE + FOLLOWUP
 
 
 def sample(supplement: bool = False) -> list[dict[str, Any]]:
@@ -77,7 +78,7 @@ def encode(supplement: bool = False) -> bytes:
 
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
-    if mode in PIPELINE:
+    if mode in PIPELINE + FOLLOWUP:
         from scripts.pipeline_inputs import jobs_for
 
         return jobs_for(mode)

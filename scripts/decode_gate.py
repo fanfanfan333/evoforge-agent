@@ -51,14 +51,16 @@ def model_probe(folder: Path) -> dict[str, Any]:
     )
 
 
-def compare(folder: Path, supplement: bool = False) -> dict[str, Any]:
+def compare(
+    folder: Path, supplement: bool = False, *, modes: tuple[str, ...] | None = None
+) -> dict[str, Any]:
     timings: list[float | None] = []
     incomplete: list[str] = []
     regressed: list[str] = []
     gained: list[str] = []
     counts = {kind: [0, 0] for kind in ("writing", "repair", "stats")}
     prefix = "more-" if supplement else ""
-    for index, mode in enumerate(MORE if supplement else MODES, 1):
+    for index, mode in enumerate(modes or (MORE if supplement else MODES), 1):
         paths = [folder / f"{prefix}{arm}{index}.json" for arm in ("control", "candidate")]
         if mode == "sealed1" and not any(path.exists() for path in paths):
             # The original client aborted before writing the two JSON files.

@@ -141,6 +141,12 @@ EXTRA_WRITING = [
 
 
 def prepare(path: Path, mode: str = "mixed") -> None:
+    if mode in decode_holdout.FOLLOWUP:
+        from scripts.pipeline_inputs import prepare_functions
+
+        prepare_functions(path, mode)
+        return
+
     import pyarrow.parquet as pq
 
     from forgeflow.evaluation.repair import digest
