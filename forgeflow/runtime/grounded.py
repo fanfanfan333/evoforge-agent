@@ -607,12 +607,33 @@ async def write(
                 f"实测时间核对结果为{order_pair[0]}更快，{order_pair[1]}更慢。"
                 "若要求比较，请直接写出本次谁更快。分析只写这一句，省略原因、假设和推算。"
             )
+        generation: dict[str, Any] = {}
+        if (
+            copy
+            and not trials
+            and action == "anchored"
+            and quote
+            and os.getenv("FF_WORKSPACE_GUIDED_SECTIONS") == "1"
+            and all(re.fullmatch(r"[\w \-]{1,24}", h) for h in labels[1:])
+            and re.search("能否|是否|原因|依据|理由|局限|推断", title)
+            and not re.search(
+                "计算|差额|列举|分别|多句|两句|字数|逐项|每项|逐个|多段|数字|比例|"
+                "日期|时间|编号|数值|读数|定量|百分|举例|对比|[0-9０-９]", title
+            )
+        ):
+            generation["section_labels"] = tuple(labels[1:])
+            system += (
+                "事实已列出，后续只做定性分析。勿举例、复述数值或列举对象。"
+                "判断应点明涉及的变量，说明证据局限，不假定存在相关性或趋势。"
+                "每段用约三十字写最关键的依据或行动。"
+            )
         response = await model.ainvoke(
-            [SystemMessage(content=system), HumanMessage(content=prompt)]
+            [SystemMessage(content=system), HumanMessage(content=prompt)], **generation
         )
         metadata = getattr(response, "response_metadata", {}) or {}
         if metadata.get("inference"):
-            inference.append(metadata["inference"])
+            event = metadata["inference"]
+            inference.append({**event, "guided": True} if generation else event)
         if getattr(model, "local_batching", False) and metadata.get("finish_reason") == "length":
             raise ValueError("生成达到上下文上限，不能交付截断的内容")
         meta = getattr(response, "usage_metadata", None) or {}

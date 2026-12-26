@@ -775,6 +775,19 @@ def _parse_openai_response(data: dict) -> ChatResult:
     return ChatResult(generations=[ChatGeneration(message=message)])
 
 
+def _section_grammar(labels: tuple[str, ...]) -> str:
+    """Format qualitative sections separately from the quoted numerical evidence."""
+    if not isinstance(labels, tuple) or not 1 <= len(labels) <= 7 or any(
+        not isinstance(h, str) or not re.fullmatch(r"[\w \-]{1,24}", h) for h in labels
+    ):
+        raise ValueError("invalid local section labels")
+    parts = [json.dumps(f"【{h}】", ensure_ascii=False) + " sentence" for h in labels]
+    return (
+        "root ::= " + r' "\n" '.join(parts) + "\n"
+        + r"sentence ::= [^【】\r\n。！？0-9０-９]+ [。！？]"
+    )
+
+
 class OpenAICompatibleChatModel(BaseChatModel):
     """Chat model for any OpenAI-compatible HTTP endpoint (FF-R1 B7b, FF-G15).
 
@@ -822,6 +835,8 @@ class OpenAICompatibleChatModel(BaseChatModel):
                 payload["max_tokens"] = kwargs["max_tokens"]
             if kwargs.get("json_object"):
                 payload["response_format"] = {"type": "json_object"}
+            elif kwargs.get("section_labels") is not None:
+                payload["grammar"] = _section_grammar(kwargs["section_labels"])
         tools = kwargs.get("tools")
         if tools:
             payload["tools"] = _openai_tools(list(tools))
