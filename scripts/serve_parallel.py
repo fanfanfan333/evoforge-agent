@@ -20,6 +20,7 @@ def command(
     prompt_draft: bool = False,
     gpu_greedy: bool = False,
     long_generation: bool = False,
+    direct_decode: bool = False,
 ) -> list[str]:
     if not 1 <= slots <= 64 or not 1024 <= port <= 65535 or context < 1024:
         raise ValueError("invalid slot count, port or context")
@@ -29,6 +30,10 @@ def command(
         raise ValueError("pool must fit a complete request and not exceed the static allocation")
     if long_generation:
         gpu_greedy = prompt_draft = True
+    if direct_decode:
+        if prompt_draft:
+            raise ValueError("direct decoding cannot enable speculative proposals")
+        gpu_greedy = True
     args = [
         str(server.resolve()),
         "--model",
@@ -72,6 +77,10 @@ def command(
                 "--kv-unified-preempt",
             ]
         )
+    if direct_decode:
+        # A single target decoder avoids draft verification and variable-size
+        # lookahead batches. Keep the original context limits and slot count.
+        args.extend(["--threads", "4", "--spec-type", "none"])
     if prompt_draft:
         # Match only the active sequence. The target model verifies every draft.
         match, length = (4, 10) if gpu_greedy else (6, 8)
@@ -102,9 +111,9 @@ def command(
                 "--temp",
                 "0",
                 "--batch-size",
-                str(min(8192, pool or context * slots)),
+                str(min(2048 if direct_decode else 8192, pool or context * slots)),
                 "--ubatch-size",
-                str(min(1536, pool or context * slots)),
+                str(min(512 if direct_decode else 1536, pool or context * slots)),
             ]
         )
     return args
@@ -132,6 +141,11 @@ def main() -> None:
     p.add_argument("--slots", type=int, default=8)
     p.add_argument("--context", type=int, default=2048, help="tokens per slot")
     p.add_argument(
+        "--direct-decode",
+        action="store_true",
+        help="Single-model GPU greedy sampling without drafts, for dedicated local batch servers",
+    )
+    p.add_argument(
         "--long-generation",
         action="store_true",
         help="Experimental four-thread GPU greedy and same-sequence draft settings for reports",
@@ -150,6 +164,8 @@ def main() -> None:
         "--pool", type=int, help="total live token capacity shared dynamically by active requests"
     )
     args = p.parse_args()
+    if args.direct_decode and (args.long_generation or args.prompt_draft):
+        p.error("--direct-decode cannot be mixed with draft modes")
     cmd = command(
         args.server,
         args.model,
@@ -161,6 +177,7 @@ def main() -> None:
         prompt_draft=args.prompt_draft,
         gpu_greedy=args.gpu_greedy,
         long_generation=args.long_generation,
+        direct_decode=args.direct_decode,
     )
     subprocess.run(cmd, env=environment(args.backend), check=True)
 
