@@ -103,6 +103,13 @@ class SecurityMiddleware(BaseHTTPMiddleware):
                 request.url.path,
                 sorted(set(pii_categories)),
             )
+            if (
+                request.method == "POST" and request.url.path == "/workspace/tasks"
+                and set(pii_categories) <= {"phone", "credit_card"}
+            ):
+                # Only the scalar crosses this boundary. Keep the same masks in
+                # the task, history, audit trail and any downstream model input.
+                request.state.workspace_aggregate = _numeric_aggregate(payload)
 
         # Replace the body in the request so downstream handlers see the sanitized version.
         new_body = json.dumps(sanitized).encode("utf-8")
@@ -115,6 +122,30 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         if path in _SKIP_PATHS:
             return True
         return any(path.startswith(p) for p in _SKIP_PREFIXES)
+
+
+def _numeric_aggregate(payload: Any) -> str | None:
+    """A long list of short observations can contain e.g. a 3-3-4 phone span."""
+    if (
+        not isinstance(payload, dict)
+        or payload.keys() - {"intent", "context", "workflow_type"}
+        or payload.get("workflow_type", "generic") != "generic"
+    ):
+        return None
+    intent = payload.get("intent")
+    if payload.get("context", {}) != {} or not isinstance(intent, str) or len(intent) > 4300:
+        return None
+    values = intent.partition("\n")[2].split()
+    # Exclude individual identifiers, common grouped phone/card layouts, and
+    # sequences of digits short enough to form a single payment card number.
+    if (
+        len(values) < 6 or sum(map(len, values)) <= 19
+        or not all(re.fullmatch(r"0|[1-9][0-9]{0,3}", v) for v in values)
+    ):
+        return None
+    from forgeflow.runtime.grounded import calculate
+
+    return calculate(intent)
 
 
 def _walk(value: Any, *, field: str | None = None) -> tuple[Any, list[str], list[str]]:

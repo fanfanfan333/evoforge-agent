@@ -26,7 +26,7 @@ import hashlib
 import json
 import logging
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
 from forgeflow.api.dependencies import get_current_user
@@ -152,6 +152,7 @@ async def create_workspace_task(
     request: WorkspaceTaskCreateRequest,
     user: UserContext = Depends(get_current_user),
     tenant: str = Depends(resolve_tenant),
+    http_request: Request = None,  # type: ignore[assignment]  Also called directly by local clients.
 ):
     """Create a task and **dispatch it asynchronously**; return the handle now.
 
@@ -321,8 +322,11 @@ async def create_workspace_task(
         from forgeflow.runtime.workspace_learning import notebook
 
         standalone = not (request.context or request.session_id or parent_run_id)
-        if standalone and calculate(task.intent) is not None:
+        aggregate = getattr(http_request.state, "workspace_aggregate", None) if http_request else None
+        if standalone and (aggregate is not None or calculate(task.intent) is not None):
             task.context["_workspace_practice"] = "statistics"
+            if aggregate is not None:
+                task.context["_workspace_aggregate"] = aggregate
         elif standalone and contract(task.intent) and resolve_agent_runtime_mode() in ("react", "llm"):
             task.context["_workspace_practice"] = "brief"
         elif split_request(task.intent):

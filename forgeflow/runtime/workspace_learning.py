@@ -319,7 +319,7 @@ async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]
     elif kind == "statistics":
         from forgeflow.runtime.grounded import calculate
 
-        value = calculate(task.intent)
+        value = task.context.get("_workspace_aggregate") or calculate(task.intent)
         if value is None:
             raise ValueError("无法核算")
         answer = value
