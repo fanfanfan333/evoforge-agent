@@ -1,0 +1,835 @@
+{
+  "first": true,
+  "mode": "block1",
+  "clients": 8,
+  "total": 18,
+  "ok": 14,
+  "seconds": 4.975,
+  "requests_s": 3.6177,
+  "verified_s": 2.8138,
+  "median_ms": 1884.025,
+  "p95_ms": 4785.41,
+  "rows": [
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明能否认定马力越大就一定越耗油并给出理由。建议段写出可行的验证方法。\ntoyota mark ii，马力108，每加仑行驶19英里。\nchevrolet chevette，马力63，每加仑行驶30.5英里。\ndodge aries wagon (sw)，马力92，每加仑行驶25.8英里。\nchrysler cordoba，马力190，每加仑行驶15.5英里。\ndatsun 200sx，马力100，每加仑行驶32.9英里。\nsubaru，马力67，每加仑行驶32.3英里。",
+      "expected": "马力|耗油|油耗|燃油",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 104.061,
+        "events": 2792.632,
+        "read": 30.202,
+        "queue": 1.193,
+        "execute": 2843.78
+      },
+      "status": "completed",
+      "answer": "【记录】toyota mark ii，马力108，每加仑行驶19英里。\nchevrolet chevette，马力63，每加仑行驶30.5英里。\ndodge aries wagon (sw)，马力92，每加仑行驶25.8英里。\nchrysler cordoba，马力190，每加仑行驶15.5英里。\ndatsun 200sx，马力100，每加仑行驶32.9英里。\nsubaru，马力67，每加仑行驶32.3英里。\n【判断】不能认定马力越大就一定越耗油，因缺乏马力与油耗之间直接关联的系统性数据支持。\n【建议】对比相同车型类别、驾驶条件下的多组马力与油耗数据，控制变量后观察趋势。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 330,
+            "prompt_ms": 462.959,
+            "predicted_n": 53,
+            "predicted_ms": 2299.482,
+            "cache_n": 0,
+            "draft_n": 7,
+            "draft_n_accepted": 3,
+            "guided": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 2926.92
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n2.9 2.6 2.8 5.1 3.6 3.8 1.9",
+      "expected": "22.7",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 110.145,
+        "events": 61.986,
+        "read": 15.633,
+        "queue": 0.012,
+        "execute": 0.053
+      },
+      "status": "completed",
+      "answer": "22.7",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 187.79
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-290",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 109.138,
+        "events": 4520.44,
+        "read": 8.417,
+        "queue": 0.021,
+        "execute": 4572.568
+      },
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "29afaad5ec13e023d439dd08d30bb180da8db2ab40748c851a9e82085578bc6f",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 2,
+        "tokens": 317,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "8b80a1b1f656c3c58a387b936c59162c6dd25e4678aef4b36623b1792e55ea16",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "4700ceda337c20fbbc1c7fed9490fd54e0933892c8baf038f21438448f47be0e",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "29afaad5ec13e023d439dd08d30bb180da8db2ab40748c851a9e82085578bc6f",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          172.131,
+          143.989,
+          154.7
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 100,
+            "prompt_ms": 519.016,
+            "predicted_n": 69,
+            "predicted_ms": 1821.958,
+            "cache_n": 0,
+            "draft_n": 28,
+            "draft_n_accepted": 18
+          },
+          {
+            "prompt_n": 101,
+            "prompt_ms": 56.364,
+            "predicted_n": 47,
+            "predicted_ms": 1285.166,
+            "cache_n": 0,
+            "draft_n": 14,
+            "draft_n_accepted": 2
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 4638.02
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明是否足以断定鳍肢长度决定企鹅体重并给出理由。建议段写出可行的验证方法。\nGentoo，鳍肢长220毫米，体重5550克。\nGentoo，鳍肢长217毫米，体重5200克。\nGentoo，鳍肢长228毫米，体重5600克。\nAdelie，鳍肢长197毫米，体重4775克。\nAdelie，鳍肢长187毫米，体重3550克。\nAdelie，鳍肢长196毫米，体重4350克。",
+      "expected": "鳍肢|体重",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 125.452,
+        "events": 3450.13,
+        "read": 25.301,
+        "queue": 0.02,
+        "execute": 3487.905
+      },
+      "status": "completed",
+      "answer": "【记录】Gentoo，鳍肢长220毫米，体重5550克。\nGentoo，鳍肢长217毫米，体重5200克。\nGentoo，鳍肢长228毫米，体重5600克。\nAdelie，鳍肢长197毫米，体重4775克。\nAdelie，鳍肢长187毫米，体重3550克。\nAdelie，鳍肢长196毫米，体重4350克。\n【判断】现有数据无法断定鳍肢长度决定企鹅体重，因样本量小、缺乏跨物种对比，且未排除其他影响因素。\n【建议】增加更多企鹅个体的鳍肢长度与体重测量，控制性别、年龄等变量，进行回归分析验证相关性。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 320,
+            "prompt_ms": 477.754,
+            "predicted_n": 65,
+            "predicted_ms": 2505.768,
+            "cache_n": 0,
+            "draft_n": 7,
+            "draft_n_accepted": 4,
+            "guided": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 3600.9
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n2.0 2.6 5.7 3.2 6.0 3.1 2.3",
+      "expected": "3.1",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 126.004,
+        "events": 47.409,
+        "read": 17.232,
+        "queue": 0.015,
+        "execute": 0.047
+      },
+      "status": "completed",
+      "answer": "3.1",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 190.67
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-447",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 131.226,
+        "events": 1855.638,
+        "read": 5.169,
+        "queue": 0.023,
+        "execute": 1885.4
+      },
+      "status": "completed",
+      "answer": "mbpp-447 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -1,3 +1,3 @@\n def cube_nums(nums):\n     \"\"\"Write a function to find cubes of individual elements in a list.\"\"\"\n-    pass\n+    return [num ** 3 for num in nums]\n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "f38262bce7417cca4811818a49d3bd1cdc13d091ddc98a8cbcf18db3c8b1c69d",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 114,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "9cdb83bdf0669f741949f41917036368004c6a432f4149a19802f3cf3abad62e",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "9cdb83bdf0669f741949f41917036368004c6a432f4149a19802f3cf3abad62e",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": true
+        },
+        "checks_ms": [
+          177.746,
+          154.858
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 96,
+            "prompt_ms": 519.007,
+            "predicted_n": 18,
+            "predicted_ms": 720.883,
+            "cache_n": 0,
+            "draft_n": 7,
+            "draft_n_accepted": 1
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 1992.05
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明能否据此证明降水导致最高气温降低并给出理由。建议段写出可行的验证方法。\n2013-05-27，降水量9.7毫米，最高气温16.7摄氏度。\n2015-11-23，降水量3.0毫米，最高气温6.7摄氏度。\n2015-08-16，降水量0.0毫米，最高气温25.0摄氏度。\n2015-08-26，降水量0.0毫米，最高气温28.3摄氏度。\n2015-01-03，降水量0.0毫米，最高气温5.0摄氏度。\n2013-09-24，降水量0.0毫米，最高气温17.8摄氏度。",
+      "expected": "降水|气温|温度",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 131.283,
+        "events": 3064.248,
+        "read": 9.932,
+        "queue": 0.016,
+        "execute": 3087.842
+      },
+      "status": "completed",
+      "answer": "【记录】2013-05-27，降水量9.7毫米，最高气温16.7摄氏度。\n2015-11-23，降水量3.0毫米，最高气温6.7摄氏度。\n2015-08-16，降水量0.0毫米，最高气温25.0摄氏度。\n2015-08-26，降水量0.0毫米，最高气温28.3摄氏度。\n2015-01-03，降水量0.0毫米，最高气温5.0摄氏度。\n2013-09-24，降水量0.0毫米，最高气温17.8摄氏度。\n【判断】不能证明降水导致最高气温降低，因缺乏同期对比与因果机制证据，仅见相关变量并存。\n【建议】在相同气象条件下，增设降水与气温的同步观测，结合气象模型分析降水对气温的即时响应。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 369,
+            "prompt_ms": 498.027,
+            "predicted_n": 56,
+            "predicted_ms": 2097.37,
+            "cache_n": 0,
+            "draft_n": 7,
+            "draft_n_accepted": 1,
+            "guided": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 3205.48
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n2.0 3.2 2.9 2.7 1.5 4.4 3.4",
+      "expected": "4.4",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 153.926,
+        "events": 23.664,
+        "read": 14.593,
+        "queue": 0.023,
+        "execute": 0.046
+      },
+      "status": "completed",
+      "answer": "4.4",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 192.2
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-393",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 24.627,
+        "events": 4755.868,
+        "read": 4.893,
+        "queue": 0.03,
+        "execute": 4752.464
+      },
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "17a0e4e0666330541fe2767c28d6f030905467dc910b95bd2340b16010cbbe75",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 2,
+        "tokens": 324,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "54e709cc94ae667b8e1bdb92204111a264bc3dca341be4f10281ae220eb47c2f",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "7c5a85242d9f9f61004606f6b8571e69633447d35a2e93a6aa35c1a0d09db928",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "17a0e4e0666330541fe2767c28d6f030905467dc910b95bd2340b16010cbbe75",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          197.504,
+          139.391,
+          159.268
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 96,
+            "prompt_ms": 518.997,
+            "predicted_n": 72,
+            "predicted_ms": 2347.66,
+            "cache_n": 0,
+            "draft_n": 21,
+            "draft_n_accepted": 14
+          },
+          {
+            "prompt_n": 97,
+            "prompt_ms": 56.477,
+            "predicted_n": 59,
+            "predicted_ms": 1134.025,
+            "cache_n": 0,
+            "draft_n": 7,
+            "draft_n_accepted": 3
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 4785.41
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明能否认定马力越大就一定越耗油并给出理由。建议段写出可行的验证方法。\namc concord，马力90，每加仑行驶19.4英里。\nplymouth reliant，马力84，每加仑行驶27.2英里。\nvw rabbit，马力76，每加仑行驶41.5英里。\ntoyota corona，马力95，每加仑行驶25英里。\ndatsun 310，马力65，每加仑行驶37.2英里。\nchevrolet cavalier 2-door，马力88，每加仑行驶34英里。",
+      "expected": "马力|耗油|油耗|燃油",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 27.328,
+        "events": 2911.169,
+        "read": 23.35,
+        "queue": 0.021,
+        "execute": 2909.236
+      },
+      "status": "completed",
+      "answer": "【记录】amc concord，马力90，每加仑行驶19.4英里。\nplymouth reliant，马力84，每加仑行驶27.2英里。\nvw rabbit，马力76，每加仑行驶41.5英里。\ntoyota corona，马力95，每加仑行驶25英里。\ndatsun 310，马力65，每加仑行驶37.2英里。\nchevrolet cavalier 2-door，马力88，每加仑行驶34英里。\n【判断】不能认定马力越大就一定越耗油，因数据中马力与油耗无一致趋势，缺少变量间关联的统计证据。\n【建议】对比不同马力车辆在相同路况下的实际油耗，控制变量后测量每加仑行驶里程。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 323,
+            "prompt_ms": 519.028,
+            "predicted_n": 57,
+            "predicted_ms": 2019.536,
+            "cache_n": 0,
+            "draft_n": 7,
+            "draft_n_accepted": 3,
+            "guided": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 2961.87
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n3.3 5.5 2.4 4.6 2.0 2.1 3.1",
+      "expected": "23",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 45.839,
+        "events": 5.619,
+        "read": 30.585,
+        "queue": 0.019,
+        "execute": 0.076
+      },
+      "status": "completed",
+      "answer": "23",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 82.07
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-269",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 18.034,
+        "events": 1558.335,
+        "read": 4.695,
+        "queue": 0.026,
+        "execute": 1555.936
+      },
+      "status": "completed",
+      "answer": "mbpp-269 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -1,3 +1,3 @@\n def ascii_value(k):\n     \"\"\"Write a function to find the ascii value of a character.\"\"\"\n-    pass\n+    return ord(k)\n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "4aefd07634ea733ff42252a7f730566a29c4d77cc81619dac54c98bf7ed6d98a",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 120,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "fcbf8b857625c9561397e96cfb6a558e850121e858477a14d2b11f3e1ec6b360",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "fcbf8b857625c9561397e96cfb6a558e850121e858477a14d2b11f3e1ec6b360",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": true
+        },
+        "checks_ms": [
+          155.386,
+          150.156
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 95,
+            "prompt_ms": 518.989,
+            "predicted_n": 25,
+            "predicted_ms": 593.732,
+            "cache_n": 0,
+            "draft_n": 14,
+            "draft_n_accepted": 14
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 1581.08
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明是否足以断定鳍肢长度决定企鹅体重并给出理由。建议段写出可行的验证方法。\nAdelie，鳍肢长193毫米，体重3200克。\nChinstrap，鳍肢长206毫米，体重3950克。\nAdelie，鳍肢长186毫米，体重4450克。\nAdelie，鳍肢长198毫米，体重4400克。\nAdelie，鳍肢长190毫米，体重3650克。\nChinstrap，鳍肢长203毫米，体重4100克。",
+      "expected": "鳍肢|体重",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 31.241,
+        "events": 2343.87,
+        "read": 19.473,
+        "queue": 0.024,
+        "execute": 2339.039
+      },
+      "status": "completed",
+      "answer": "【记录】Adelie，鳍肢长193毫米，体重3200克。\nChinstrap，鳍肢长206毫米，体重3950克。\nAdelie，鳍肢长186毫米，体重4450克。\nAdelie，鳍肢长198毫米，体重4400克。\nAdelie，鳍肢长190毫米，体重3650克。\nChinstrap，鳍肢长203毫米，体重4100克。\n【判断】数据仅显示个别样本关联，无法断定鳍肢长度决定企鹅体重，因缺乏多物种、多个体的系统性对照与统计验证。\n【建议】采集更多企鹅个体的鳍肢长度与体重数据，进行线性回归分析，验证两者相关性并控制物种变量。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 320,
+            "prompt_ms": 144.206,
+            "predicted_n": 69,
+            "predicted_ms": 2155.174,
+            "cache_n": 0,
+            "draft_n": 7,
+            "draft_n_accepted": 4,
+            "guided": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 2394.61
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n1.8 2.2 3.1 1.9 2.8 4.3 3.9",
+      "expected": "2.8",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 12.0,
+        "events": 4.463,
+        "read": 29.575,
+        "queue": 0.026,
+        "execute": 0.047
+      },
+      "status": "completed",
+      "answer": "2.8",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 46.05
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-143",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 21.103,
+        "events": 2863.612,
+        "read": 22.945,
+        "queue": 0.022,
+        "execute": 2858.467
+      },
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "8ef2f54befb03ffea4844e30fa8832be39154eb628ce9ecea09065205c2a7835",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 2,
+        "tokens": 292,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "5c3a3439d6083fbb9bb8c332d70b250d089d498081c732ee3786f507c465f0fc",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "272ca23315883dcc43bb34754fa2931075795214460905eb46bfb01277d3afdc",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "8ef2f54befb03ffea4844e30fa8832be39154eb628ce9ecea09065205c2a7835",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          149.733,
+          165.77,
+          175.315
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 2,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 97,
+            "prompt_ms": 79.196,
+            "predicted_n": 50,
+            "predicted_ms": 1246.727,
+            "cache_n": 0,
+            "draft_n": 21,
+            "draft_n_accepted": 15
+          },
+          {
+            "prompt_n": 98,
+            "prompt_ms": 52.482,
+            "predicted_n": 47,
+            "predicted_ms": 901.057,
+            "cache_n": 0,
+            "draft_n": 7,
+            "draft_n_accepted": 1
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 2907.68
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明能否据此证明降水导致最高气温降低并给出理由。建议段写出可行的验证方法。\n2014-12-30，降水量0.0毫米，最高气温3.3摄氏度。\n2014-11-13，降水量0.0毫米，最高气温7.2摄氏度。\n2013-01-14，降水量0.0毫米，最高气温3.3摄氏度。\n2012-02-13，降水量11.4毫米，最高气温7.2摄氏度。\n2015-09-30，降水量0.0毫米，最高气温18.3摄氏度。\n2012-07-30，降水量0.0毫米，最高气温19.4摄氏度。",
+      "expected": "降水|气温|温度",
+      "action": "record-review",
+      "ok": false,
+      "phases_ms": {
+        "submit": 14.297,
+        "events": 1730.801,
+        "read": 30.846,
+        "queue": 0.019,
+        "execute": 1726.561
+      },
+      "status": "completed",
+      "answer": "【记录】2014-12-30，降水量0.0毫米，最高气温3.3摄氏度。\n2014-11-13，降水量0.0毫米，最高气温7.2摄氏度。\n2013-01-14，降水量0.0毫米，最高气温3.3摄氏度。\n2012-02-13，降水量11.4毫米，最高气温7.2摄氏度。\n2015-09-30，降水量0.0毫米，最高气温18.3摄氏度。\n2012-07-30，降水量0.0毫米，最高气温19.4摄氏度。\n【判断】不能证明，因缺乏降水与最高气温变化的同步观测数据，且仅有一组降水非零时气温未降低。\n【建议】在相同气象条件下，增加多时段降水与最高气温的平行观测，确保数据覆盖不同气候场景。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 368,
+            "prompt_ms": 153.37,
+            "predicted_n": 58,
+            "predicted_ms": 1543.185,
+            "cache_n": 0,
+            "guided": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 1776.0
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n6.8 5.4 2.6 2.9 4.8 1.6 2.4",
+      "expected": "6.8",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 14.766,
+        "events": 7.267,
+        "read": 5.179,
+        "queue": 0.018,
+        "execute": 0.091
+      },
+      "status": "completed",
+      "answer": "6.8",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 27.24
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明能否认定马力越大就一定越耗油并给出理由。建议段写出可行的验证方法。\nmazda glc custom，马力68，每加仑行驶31英里。\nbuick estate wagon (sw)，马力225，每加仑行驶14英里。\nplymouth volare premier v8，马力150，每加仑行驶13英里。\npontiac catalina，马力225，每加仑行驶14英里。\ndatsun 280-zx，马力132，每加仑行驶32.7英里。\nhonda civic，马力67，每加仑行驶38英里。",
+      "expected": "马力|耗油|油耗|燃油",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 8.279,
+        "events": 1525.386,
+        "read": 18.676,
+        "queue": 0.018,
+        "execute": 1520.731
+      },
+      "status": "completed",
+      "answer": "【记录】mazda glc custom，马力68，每加仑行驶31英里。\nbuick estate wagon (sw)，马力225，每加仑行驶14英里。\nplymouth volare premier v8，马力150，每加仑行驶13英里。\npontiac catalina，马力225，每加仑行驶14英里。\ndatsun 280-zx，马力132，每加仑行驶32.7英里。\nhonda civic，马力67，每加仑行驶38英里。\n【判断】不能认定马力越大就一定越耗油，因数据中部分高马力车型油耗表现优于低马力车型，缺乏整体趋势性证据。\n【建议】对比相同车型家族或技术平台下不同马力配置的油耗数据，以验证马力与油耗关系。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "anchored": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 330,
+            "prompt_ms": 182.82,
+            "predicted_n": 60,
+            "predicted_ms": 1276.468,
+            "cache_n": 0,
+            "draft_n": 7,
+            "draft_n_accepted": 3,
+            "guided": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 1552.37
+    }
+  ]
+}

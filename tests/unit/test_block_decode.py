@@ -8,6 +8,9 @@ from forgeflow.config import Settings
 from forgeflow.experience.workspace_examples import Notebook
 from forgeflow.models import provider
 from forgeflow.runtime.grounded import write
+from scripts.block_gate import decode_counts, evaluate
+from scripts.block_inputs import ROOT
+from scripts.first_request_gate import load
 from scripts.serve_parallel import command
 
 
@@ -96,3 +99,32 @@ async def test_guidance_keeps_checks_and_free_retry(
     assert len(seen) > 1 and not any(seen[1:])
     assert review["issues"]
     assert bool(review["inference"][0].get("guided")) == (not extra)
+
+
+def test_wrong_decoder_is_rejected() -> None:
+    with pytest.raises(ValueError, match="unexpected speculative"):
+        decode_counts(load(ROOT, "control"), direct=True)
+    with pytest.raises(ValueError, match="missing baseline draft"):
+        decode_counts(load(ROOT, "candidate"), direct=False)
+
+
+def test_frozen_results_distinguish_decoder_from_guided_workflow() -> None:
+    report = evaluate()
+    assert report["fixed"]["limit_seconds"] == 0.4375
+    assert report["fixed"]["accepted"] == 54
+    assert report["paired"]["regressed"] == ["block2/10", "block3/10"]
+    assert report["fresh_ratio"] == 0.9881
+    assert report["model_only"]["ratio"] == 1.0789
+    assert not report["direct_quality_passed"]
+    guided = report["guided"]
+    assert guided["paired"]["scores"] == {
+        "writing": [3, 7],
+        "repair": [5, 5],
+        "stats": [6, 6],
+    }
+    assert guided["workspace"]["guided-candidate"]["report_calls"] == 7
+    assert guided["workspace"]["guided-control"]["report_calls"] == 14
+    assert guided["replay_quality"]["scores"]["writing"] == [11, 19]
+    assert not guided["replay_quality"]["regressed"]
+    assert not guided["paired"]["speed_passed"]
+    assert not report["passed"]
