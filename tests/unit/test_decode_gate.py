@@ -42,7 +42,7 @@ def test_gpu_sampling_is_opt_in_and_never_enables_reuse(tmp_path: Path) -> None:
 def test_inputs_are_distinct_across_frozen_sets() -> None:
     original = {j[1] for group in ("mixed", "extended", "extra") for j in cases(group)}
     fresh = [j[1] for group in SEALED for j in cases(group)]
-    assert len(set(fresh)) == len(fresh) == 288
+    assert len(set(fresh)) == len(fresh) == 342
     assert not original.intersection(fresh)
     seen = set()
     for name in ("inputs", "supplement"):

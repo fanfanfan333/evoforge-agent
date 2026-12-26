@@ -22,7 +22,8 @@ PIPELINE = ("pipeline1", "pipeline2", "pipeline3")
 FOLLOWUP = ("followup1", "followup2", "followup3")
 LONG = ("long1", "long2", "long3")
 CONFIRM = ("confirm",)
-SEALED = MODES + MORE + PIPELINE + FOLLOWUP + LONG + CONFIRM
+BLOCK = ("block1", "block2", "block3")
+SEALED = MODES + MORE + PIPELINE + FOLLOWUP + LONG + CONFIRM + BLOCK
 
 
 def sample(supplement: bool = False) -> list[dict[str, Any]]:
@@ -80,7 +81,7 @@ def encode(supplement: bool = False) -> bytes:
 
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
-    if mode in PIPELINE + FOLLOWUP + LONG + CONFIRM:
+    if mode in PIPELINE + FOLLOWUP + LONG + CONFIRM + BLOCK:
         from scripts.pipeline_inputs import jobs_for
 
         return jobs_for(mode)
