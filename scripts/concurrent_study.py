@@ -141,13 +141,7 @@ EXTRA_WRITING = [
 
 
 def prepare(path: Path, mode: str = "mixed") -> None:
-    if (
-        mode
-        in decode_holdout.FOLLOWUP
-        + decode_holdout.LONG
-        + decode_holdout.CONFIRM
-        + decode_holdout.BLOCK
-    ):
+    if mode in decode_holdout.FUNCTION_BATCHES:
         from scripts.pipeline_inputs import prepare_functions
 
         prepare_functions(path, mode)

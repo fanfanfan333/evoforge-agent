@@ -13,7 +13,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from scripts.decode_holdout import BLOCK, CONFIRM, FOLLOWUP, LONG, MODES, MORE, PIPELINE
+from scripts.decode_holdout import BLOCK, CONFIRM, FOLLOWUP, GUIDED, LONG, MODES, MORE, PIPELINE
 from scripts.decode_holdout import ROOT as PREVIOUS
 from scripts.unseen_domains import final_set, make_row, reserve, verified
 
@@ -103,7 +103,7 @@ def generate(*, followup: bool = False) -> bytes:
     return (json.dumps(batches, ensure_ascii=False, indent=2) + "\n").encode()
 
 
-def unused_functions() -> dict[str, tuple[bytes, dict[str, str]]]:
+def unused_functions(*, reserve: bool = False) -> dict[str, tuple[bytes, dict[str, str]]]:
     """Exclude both splits used in the operator study. Keep only the public signature."""
     import pyarrow.parquet as pq
 
@@ -114,7 +114,17 @@ def unused_functions() -> dict[str, tuple[bytes, dict[str, str]]]:
     excluded = {item["id"] for item in previous}
     seen = {item["fingerprint"] for item in previous}
     projects = {}
-    for row in pq.read_table(data / "mbpp-test.parquet").to_pylist():
+    rows = pq.read_table(data / "mbpp-test.parquet").to_pylist()
+    if reserve:
+        # Exclude even the functions that didn't qualify for earlier test batches.
+        for row in rows:
+            excluded.add(str(row["task_id"]))
+            try:
+                seen.add(hashlib.sha256(ast.dump(ast.parse(row["code"])).encode()).hexdigest())
+            except SyntaxError:
+                pass
+        rows = pq.read_table(data / "mbpp-train.parquet").to_pylist()
+    for row in rows:
         key, tests = str(row["task_id"]), row["test_list"]
         if key in excluded or len(tests) < 3 or row["test_imports"]:
             continue
@@ -138,7 +148,7 @@ def unused_functions() -> dict[str, tuple[bytes, dict[str, str]]]:
 
 
 def prepare_functions(path: Path, mode: str) -> None:
-    projects = unused_functions()
+    projects = unused_functions(reserve=mode in GUIDED)
     for kind, name, _, _ in jobs_for(mode):
         if kind != "repair":
             continue
@@ -158,6 +168,8 @@ def jobs_for(mode: str) -> list[tuple[str, str, str, str]]:
         path, modes = LONG_INPUTS.with_name("confirm.json"), CONFIRM
     if mode in BLOCK:
         path, modes = ROOT.parent / "block-decoding" / "inputs.json", BLOCK
+    if mode in GUIDED:
+        path, modes = ROOT.parent / "block-decoding" / "guided.json", GUIDED
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != path.with_suffix(".sha256").read_text().strip():
         raise ValueError("changed pipeline inputs")

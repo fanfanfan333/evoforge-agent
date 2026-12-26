@@ -23,7 +23,9 @@ FOLLOWUP = ("followup1", "followup2", "followup3")
 LONG = ("long1", "long2", "long3")
 CONFIRM = ("confirm",)
 BLOCK = ("block1", "block2", "block3")
-SEALED = MODES + MORE + PIPELINE + FOLLOWUP + LONG + CONFIRM + BLOCK
+GUIDED = ("guided",)
+FUNCTION_BATCHES = FOLLOWUP + LONG + CONFIRM + BLOCK + GUIDED
+SEALED = MODES + MORE + PIPELINE + FUNCTION_BATCHES
 
 
 def sample(supplement: bool = False) -> list[dict[str, Any]]:
@@ -81,7 +83,7 @@ def encode(supplement: bool = False) -> bytes:
 
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
-    if mode in PIPELINE + FOLLOWUP + LONG + CONFIRM + BLOCK:
+    if mode in PIPELINE + FUNCTION_BATCHES:
         from scripts.pipeline_inputs import jobs_for
 
         return jobs_for(mode)

@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from scripts.concurrent_study import cases
-from scripts.decode_holdout import BLOCK, SEALED
+from scripts.decode_holdout import BLOCK, GUIDED, SEALED
 from scripts.pipeline_inputs import unused_functions
 
 ROOT = Path("docs/quality/evolution/block-decoding")
@@ -32,11 +32,14 @@ def source(name: str) -> bytes:
 
 def previous() -> set[str]:
     return {
-        t[1] for m in (*SEALED, "extra", "mixed", "extended") if m not in BLOCK for t in cases(m)
+        t[1]
+        for m in (*SEALED, "extra", "mixed", "extended")
+        if m not in BLOCK + GUIDED
+        for t in cases(m)
     }
 
 
-def generate() -> bytes:
+def generate(*, guided: bool = False) -> bytes:
     rng = random.Random(0x07DE6B3)
     used = previous()
     functions = sorted(k for k in unused_functions() if f"mbpp-{k}" not in used)
@@ -55,7 +58,10 @@ def generate() -> bytes:
     for pool in pools.values():
         rng.shuffle(pool)
     batches = []
-    for index in range(3):
+    for index in range(4 if guided else 3):
+        if index == 3:
+            functions = sorted(k for k in unused_functions(reserve=True) if f"mbpp-{k}" not in used)
+            rng.shuffle(functions)
         tasks: list[dict[str, Any]] = []
         for i in range(7):
             name = ("cars", "birds", "weather")[(index + i) % 3]
@@ -91,13 +97,18 @@ def generate() -> bytes:
             if i < 5:
                 tasks.append(dict(mbpp=functions.pop()))
         batches.append(tasks)
-    return (json.dumps(batches, ensure_ascii=False, indent=2) + "\n").encode()
+    return (
+        json.dumps(batches[3:] if guided else batches, ensure_ascii=False, indent=2) + "\n"
+    ).encode()
 
 
 if __name__ == "__main__":
-    if generate() != INPUTS.read_bytes():
+    if (
+        generate() != INPUTS.read_bytes()
+        or generate(guided=True) != (ROOT / "guided.json").read_bytes()
+    ):
         raise ValueError("changed inputs")
-    fresh = {t[1] for m in BLOCK for t in cases(m)}
-    if len(fresh) != 54 or fresh & previous():
+    fresh = {t[1] for m in BLOCK + GUIDED for t in cases(m)}
+    if len(fresh) != 72 or fresh & previous():
         raise ValueError("duplicate input")
-    print("54 distinct tasks verified")
+    print("72 distinct tasks verified")
