@@ -25,7 +25,8 @@ CONFIRM = ("confirm",)
 BLOCK = ("block1", "block2", "block3")
 GUIDED = ("guided",)
 FUNCTION_BATCHES = FOLLOWUP + LONG + CONFIRM + BLOCK + GUIDED
-SEALED = MODES + MORE + PIPELINE + FUNCTION_BATCHES
+LATENCY = tuple(f"latency{i}" for i in range(1, 7))
+SEALED = MODES + MORE + PIPELINE + FUNCTION_BATCHES + LATENCY
 
 
 def sample(supplement: bool = False) -> list[dict[str, Any]]:
@@ -83,6 +84,10 @@ def encode(supplement: bool = False) -> bytes:
 
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
+    if mode in LATENCY:
+        from scripts.latency_inputs import jobs
+
+        return jobs(mode)
     if mode in PIPELINE + FUNCTION_BATCHES:
         from scripts.pipeline_inputs import jobs_for
 
