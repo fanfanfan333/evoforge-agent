@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import os
+import queue
 import sqlite3
 import sys
 import threading
 import time
 import uuid
+from concurrent.futures import Future
 from contextlib import contextmanager
 from contextvars import ContextVar
 from pathlib import Path
@@ -201,6 +204,81 @@ def plan_checkpoint(
         store.save(tenant, actor, run, state)
 
 
+_Row = tuple[str, str, str, str, str]
+
+
+def _write(conn: sqlite3.Connection, row: _Row) -> int:
+    conn.execute(
+        "INSERT INTO checkpoints VALUES (?,?,?,1,?,?) ON CONFLICT(tenant,actor,run) "
+        "DO UPDATE SET version=version+1,status=excluded.status,body=excluded.body",
+        row,
+    )
+    return conn.execute(
+        "SELECT version FROM checkpoints WHERE tenant=? AND actor=? AND run=?", row[:3]
+    ).fetchone()[0]
+
+
+class _Committer:
+    """Group concurrent writes, acknowledging each only after SQLite commits."""
+
+    def __init__(self, path: Path) -> None:
+        self.pending: queue.Queue[tuple[_Row, Future[int]] | None] = queue.Queue()
+        self.lock = threading.Lock()
+        self.closed = False
+        self.worker = threading.Thread(target=self._run, args=(path,), name="checkpoint-writer")
+        self.worker.start()
+
+    def submit(self, row: _Row) -> Future[int]:
+        future: Future[int] = Future()
+        with self.lock:
+            if self.closed:
+                raise RecoveryBlocked("checkpoint writer closed")
+            self.pending.put((row, future))
+        return future
+
+    def close(self) -> None:
+        with self.lock:
+            self.closed = True
+            self.pending.put(None)
+        self.worker.join()
+
+    def _run(self, path: Path) -> None:
+        conn = None
+        try:
+            while first := self.pending.get():
+                jobs = [first]
+                stopped = False
+                while len(jobs) < 32:
+                    try:
+                        job = self.pending.get_nowait()
+                    except queue.Empty:
+                        break
+                    if job is None:
+                        stopped = True
+                        break
+                    jobs.append(job)
+                try:
+                    if conn is None:
+                        conn = sqlite3.connect(path, timeout=10)
+                        conn.execute("PRAGMA synchronous=FULL")
+                    with conn:
+                        versions = [_write(conn, row) for row, _ in jobs]
+                except Exception as exc:
+                    if conn is not None:
+                        conn.close()
+                        conn = None
+                    for _, ticket in jobs:
+                        ticket.set_exception(exc)
+                else:
+                    for (_, ticket), version in zip(jobs, versions, strict=True):
+                        ticket.set_result(version)
+                if stopped:
+                    return
+        finally:
+            if conn is not None:
+                conn.close()
+
+
 class RecoveryStore:
     def __init__(self, path: Path | None = None) -> None:
         if path is None:
@@ -211,7 +289,9 @@ class RecoveryStore:
             namespace = hashlib.sha256(str(settings.postgres_url).encode()).hexdigest()[:16]
             path = settings.resource_store_path() / "recovery" / (namespace + ".sqlite3")
         self.path = Path(path)
+        self._committer: _Committer | None = None
         if getattr(_journal, "path", None) == self.path:
+            self._committer = _journal.committer
             return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         _lock_owner(self.path.with_name(self.path.name + "." + _OWNER + ".owner"), retain=True)
@@ -230,10 +310,17 @@ class RecoveryStore:
                 raise RuntimeError("Recovery database does not support WAL")
             _journal.path = self.path
             _journal.conn = conn
+            _journal.committer = (
+                _Committer(self.path) if os.getenv("FF_RECOVERY_GROUP_COMMIT") == "1" else None
+            )
+            self._committer = _journal.committer
             try:
                 yield
             finally:
-                del _journal.path, _journal.conn
+                if _journal.committer:
+                    _journal.committer.close()
+                self._committer = None
+                del _journal.path, _journal.conn, _journal.committer
 
     @contextmanager
     def connect(self):
@@ -277,23 +364,36 @@ class RecoveryStore:
                 return self.get(tenant, actor, run)
         return {"version": row[0], "status": row[1], "state": state}
 
-    def save(
-        self, tenant: str, actor: str, run: str, state: dict, *, status: str = "active"
-    ) -> int:
+    @staticmethod
+    def _row(tenant: str, actor: str, run: str, state: dict, status: str) -> _Row:
         if not tenant or not actor or not run:
             raise RecoveryBlocked("恢复日志缺少用户或租户")
         body = json.dumps({**state, "owner": _OWNER}, ensure_ascii=False, allow_nan=False)
         if len(body.encode()) > 8 * 1024 * 1024:
             raise RecoveryBlocked("恢复检查点过大；停止执行，避免丢失操作记录")
+        return tenant, actor, run, status, body
+
+    def save(
+        self, tenant: str, actor: str, run: str, state: dict, *, status: str = "active"
+    ) -> int:
+        row = self._row(tenant, actor, run, state, status)
+        if self._committer:
+            return self._committer.submit(row).result()
         with self.connect() as conn:
-            conn.execute(
-                "INSERT INTO checkpoints VALUES (?,?,?,1,?,?) ON CONFLICT(tenant,actor,run) DO UPDATE SET version=version+1,status=excluded.status,body=excluded.body",
-                (tenant, actor, run, status, body),
-            )
-            return conn.execute(
-                "SELECT version FROM checkpoints WHERE tenant=? AND actor=? AND run=?",
-                (tenant, actor, run),
-            ).fetchone()[0]
+            return _write(conn, row)
+
+    async def save_async(
+        self, tenant: str, actor: str, run: str, state: dict, *, status: str = "active"
+    ) -> int:
+        if not self._committer:
+            return self.save(tenant, actor, run, state, status=status)
+        ticket = self._committer.submit(self._row(tenant, actor, run, state, status))
+        completion = asyncio.wrap_future(ticket)
+        try:
+            return await asyncio.shield(completion)
+        except asyncio.CancelledError:
+            await asyncio.shield(completion)
+            raise
 
     def claim(self, tenant: str, actor: str, run: str, version: int) -> dict:
         with self.connect() as conn:

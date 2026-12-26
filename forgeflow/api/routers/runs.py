@@ -38,7 +38,7 @@ from forgeflow.runtime.orchestrator import (
     run_task,
 )
 from forgeflow.runtime.token_stream import get_token_registry
-from forgeflow.workspace.detail import sanitize_detail, tool_output_was_redacted
+from forgeflow.workspace.detail import detail_sanitizer, tool_output_was_redacted
 
 logger = logging.getLogger(__name__)
 
@@ -286,6 +286,7 @@ async def get_run(
     # provenance (live run store, restart hydration, persisted
     # history): no ``_``-prefixed keys, no secret-shaped values,
     # no absolute server paths leave through this response.
+    sanitize_detail = detail_sanitizer()
     return RunDetailResponse(
         run_id=record.run_id,
         thread_id=record.thread_id,

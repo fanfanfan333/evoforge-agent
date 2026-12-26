@@ -4178,7 +4178,7 @@ async def run_task(task: TaskCreate, ctx: RequestContext, **kwargs: Any) -> RunH
             if restored:
                 task.context["tool_invocations"] = restored.get("tool_invocations", [])
                 task.context["llm_usage"] = restored.get("llm_usage", [])
-            selected_recovery_store.save(ctx.tenant_id, ctx.user_id, recovery_id, initial)
+            await selected_recovery_store.save_async(ctx.tenant_id, ctx.user_id, recovery_id, initial)
             recovery_store = selected_recovery_store
             task._recovery_session = (recovery_store, initial)
             recovery_token = current_recovery.set((recovery_store, ctx.tenant_id, ctx.user_id, recovery_id))
@@ -4218,7 +4218,7 @@ async def run_task(task: TaskCreate, ctx: RequestContext, **kwargs: Any) -> RunH
                     saved["budget"] = snapshot
                     record = get_run_store().get(recovery_id)
                     status = "complete" if record is not None and record.status == "completed" and record.outcome == "success" else "paused"
-                    recovery_store.save(ctx.tenant_id, ctx.user_id, recovery_id, saved, status=status)
+                    await recovery_store.save_async(ctx.tenant_id, ctx.user_id, recovery_id, saved, status=status)
             except Exception as exc:
                 recovery_error = exc
             task.context.setdefault("llm_runtime", {})["execution_budget"] = snapshot

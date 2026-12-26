@@ -9,6 +9,7 @@ from contextlib import closing
 from dataclasses import dataclass
 from typing import Any
 
+from forgeflow.experience.notebook_io import write
 from forgeflow.experience.workspace_examples import Notebook, key
 
 KIND = "transfer/brief-v1"
@@ -64,7 +65,7 @@ def learn(book: Notebook, spec: Preservation, run: str, draft: str, valid: bool)
     data = {k: (k in missing or (invented and k == "numeric")) for k in spec.fields}
     if not valid and not any(data.values()):
         return
-    with closing(sqlite3.connect(book.path)) as db, db:
+    with write(book) as db:
         db.execute(
             "INSERT OR REPLACE INTO samples VALUES(?,?,?,?)",
             (KIND, key(spec.source), run, json.dumps(data)),

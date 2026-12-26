@@ -22,6 +22,7 @@ def recover(
     suggest: Suggest | None = None,
     order: tuple[str, ...] = ("minimal", "rewrite"),
     prefetch: Callable[[list[Files]], None] | None = None,
+    select_edits: Callable[[], list[tuple[str, Files]]] | None = None,
 ) -> tuple[Result, str]:
     library = Library.from_json(before)
     history: History = json.loads(before).get("edits", {})
@@ -96,6 +97,31 @@ def recover(
             )
         ):
             lookup = local_hypothesis(current)
+            if select_edits and not lookup and current == files:
+                for action, tree in select_edits():
+                    if fingerprint(tree) in attempted:
+                        continue
+                    checked = evaluate(tree)
+                    valid = not any(checked.values())
+                    trials[action] = valid
+                    trace.append(
+                        dict(
+                            origin="function",
+                            action=action,
+                            candidate=fingerprint(tree),
+                            outcome="verified"
+                            if valid
+                            else "regression"
+                            if regression(checked)
+                            else "failed",
+                            result={k: "failed" if v else "passed" for k, v in checked.items()},
+                        )
+                    )
+                    if valid:
+                        current, outcome = tree, "verified"
+                        break
+                if outcome == "verified":
+                    break
             changed_tree: Files | None
             fallback = None
             for strategy in (lookup[0], *order) if lookup else order:

@@ -7,6 +7,7 @@ import sqlite3
 from collections import Counter
 from contextlib import closing
 
+from forgeflow.experience.notebook_io import write
 from forgeflow.experience.workspace_examples import Notebook, key
 
 
@@ -29,14 +30,23 @@ def rank(
 
 
 def record(book: Notebook, domain: str, subject: str, run: str, results: dict[str, bool]) -> None:
-    if not results:
+    record_many(book, run, [(domain, subject, results)])
+
+
+def record_many(
+    book: Notebook, run: str, observations: list[tuple[str, str, dict[str, bool]]]
+) -> None:
+    """Write the independent outcomes of one task as one transaction."""
+    rows = [
+        ("strategy/" + domain, key(subject), run, json.dumps(results))
+        for domain, subject, results in observations
+        if results
+    ]
+    if not rows:
         return
-    with closing(sqlite3.connect(book.path)) as db, db:
-        db.execute(
-            "INSERT OR REPLACE INTO samples VALUES(?,?,?,?)",
-            ("strategy/" + domain, key(subject), run, json.dumps(results)),
-        )
-        db.execute(
+    with write(book) as db:
+        db.executemany("INSERT OR REPLACE INTO samples VALUES(?,?,?,?)", rows)
+        db.executemany(
             "DELETE FROM samples WHERE rowid IN (SELECT rowid FROM samples WHERE kind=? ORDER BY rowid DESC LIMIT -1 OFFSET 64)",
-            ("strategy/" + domain,),
+            ((row[0],) for row in rows),
         )

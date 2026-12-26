@@ -52,6 +52,11 @@ def check_sources(files: dict[str, bytes], checks: dict[str, str], image: str) -
     if worker is None:
         return cold_check(files, checks, image)
     job, process = worker
+    if getattr(pool, "framed", False):
+        try:
+            return _results(worker, payload, checks)
+        finally:
+            pool.retire(worker)
     try:
         stdout, stderr = process.communicate(payload.encode() + b"\n", timeout=45)
         if process.returncode:
@@ -69,8 +74,49 @@ def check_sources(files: dict[str, bytes], checks: dict[str, str], image: str) -
     return errors
 
 
-def _command(image: str) -> tuple[str, list[str]]:
+def _results(worker: Worker, payload: str, checks: dict[str, str]) -> dict[str, str]:
+    """Await the parent driver's complete verdict, independently of docker --rm."""
+    name, process = worker
+    assert process.stdin is not None and process.stdout is not None
+    tag = uuid.uuid4().hex
+    expired = threading.Event()
+
+    def stop() -> None:
+        expired.set()
+        process.kill()
+
+    timer = threading.Timer(45, stop)
+    timer.start()
+    try:
+        process.stdin.write((tag + "\n" + payload + "\n").encode())
+        process.stdin.flush()
+        line = process.stdout.readline(1024 + len(payload) + 8192 * len(checks))
+        end = process.stdout.readline(len(tag) + 2)
+    finally:
+        timer.cancel()
+        timer.join()
+        if expired.is_set():
+            subprocess.run(["docker", "rm", "-f", name], capture_output=True, timeout=12)
+            raise subprocess.TimeoutExpired(process.args, 45)
+    if process.poll() not in (None, 0) or not line.endswith(b"\n") or end != tag.encode() + b"\n":
+        raise ValueError("incomplete worker frame")
+    errors = json.loads(line)
+    if (
+        not isinstance(errors, dict)
+        or errors.keys() != checks.keys()
+        or not all(isinstance(x, str) for x in errors.values())
+    ):
+        raise ValueError("incomplete checks")
+    return errors
+
+
+def _command(image: str, *, framed: bool = False) -> tuple[str, list[str]]:
     job = "evo-check-" + uuid.uuid4().hex
+    driver = _DRIVER
+    if framed:
+        # The nonce goes only to the parent. Both test subprocesses have DEVNULL
+        # stdin and captured stdout. No frame is written if a child times out.
+        driver = _DRIVER + "\nprint(tag, flush=True)\n"
     return job, [
         "docker",
         "run",
@@ -96,8 +142,10 @@ def _command(image: str) -> tuple[str, list[str]]:
         "-B",
         "-c",
         "import io, sys, base64, json, subprocess, pathlib\n"
-        "print('ready',flush=True)\nsys.stdin=io.StringIO(sys.stdin.buffer.readline().decode())\n"
-        + _DRIVER,
+        "print('ready',flush=True)\n"
+        + ("tag=sys.stdin.buffer.readline().decode().strip()\n" if framed else "")
+        + "sys.stdin=io.StringIO(sys.stdin.buffer.readline().decode())\n"
+        + driver,
     ]
 
 
@@ -128,6 +176,7 @@ class SingleUseChecks:
         if not re.fullmatch("sha256:[0-9a-f]{64}", image) or not 1 <= size <= 16:
             raise ValueError("invalid worker configuration")
         self.image = image
+        self.framed = os.getenv("FF_WORKSPACE_CHECK_FRAMES") == "1"
         self.ready: queue.SimpleQueue[Worker] = queue.SimpleQueue()
         self.closed = threading.Event()
         self.loaders = ThreadPoolExecutor(
@@ -143,7 +192,7 @@ class SingleUseChecks:
     def _fill(self) -> None:
         if self.closed.is_set():
             return
-        job, cmd = _command(self.image)
+        job, cmd = _command(self.image, framed=self.framed)
         try:
             process = _launch(cmd)
             timer = threading.Timer(30, process.kill)
@@ -174,6 +223,16 @@ class SingleUseChecks:
             return None
         return item
 
+    def retire(self, worker: Worker) -> None:
+        def finish() -> None:
+            _discard(worker)
+            self._fill()
+
+        try:
+            self.loaders.submit(finish)
+        except RuntimeError:
+            _discard(worker)
+
     def refill(self) -> None:
         # Wait for the consumed interpreter to exit before starting its replacement.
         if not self.closed.is_set():
@@ -185,7 +244,8 @@ class SingleUseChecks:
 
     def close(self) -> None:
         self.closed.set()
-        self.loaders.shutdown(wait=True, cancel_futures=True)
+        # Queued retirements still own one-shot processes. Let them reap each one.
+        self.loaders.shutdown(wait=True, cancel_futures=not self.framed)
         with ThreadPoolExecutor(max_workers=4) as closer:
             while True:
                 try:

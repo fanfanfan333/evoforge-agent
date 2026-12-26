@@ -21,6 +21,9 @@ def identity(ctx: Any, kind: str, intent: str, version: str) -> str:
 
 
 def seconds() -> int:
+    # The local planner must classify the current evidence, including retries.
+    if os.getenv("FF_WORKSPACE_PLAN") == "1":
+        return 0
     try:
         return max(0, min(300, int(os.environ.get("FF_WORKSPACE_REUSE_SECONDS", "0"))))
     except ValueError:

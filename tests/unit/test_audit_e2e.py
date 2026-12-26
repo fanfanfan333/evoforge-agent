@@ -68,7 +68,7 @@ def _build_app() -> FastAPI:
     return app
 
 
-def _build_full_app() -> FastAPI:
+def _build_full_app(inline: bool = False) -> FastAPI:
     """Full middleware stack, identical add-order to ``forgeflow.api.main``.
 
     Request flow: ``SecurityHeaders → Audit → RBAC → RateLimit → Security →
@@ -77,6 +77,12 @@ def _build_full_app() -> FastAPI:
     """
     app = FastAPI()
     authenticate_business_app(app)
+    if inline:
+        from forgeflow.middleware.inline import InlineHTTP
+
+        app.add_middleware(InlineHTTP)
+        _include_routers(app, with_cost=True)
+        return app
     app.add_middleware(SecurityMiddleware)  # innermost
     app.add_middleware(RateLimitMiddleware)
     app.add_middleware(RBACMiddleware)
@@ -135,17 +141,44 @@ def client(monkeypatch) -> Iterator[TestClient]:
         yield test_client
 
 
-@pytest.fixture
-def full_client(monkeypatch) -> Iterator[TestClient]:
+@pytest.fixture(params=[False, True])
+def full_client(monkeypatch, request) -> Iterator[TestClient]:
     _skip_audit_reads(monkeypatch)
     clear_audit_ring()
-    with TestClient(_build_full_app()) as test_client:
+    with TestClient(_build_full_app(request.param)) as test_client:
         yield test_client
 
 
 def _auth() -> dict[str, str]:
     token = create_access_token(user_id="manager-1", role="manager")
     return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.mark.parametrize("inline", [False, True])
+def test_handler_receives_scrubbed_body_through_streaming_stack(inline):
+    from fastapi.responses import StreamingResponse
+
+    app = _build_full_app(inline)
+
+    @app.post("/workspace/tasks")
+    async def stream(payload: dict):
+        async def events():
+            yield "data: " + payload["context"]["contact"] + "\n\n"
+            yield "data: [DONE]\n\n"
+
+        return StreamingResponse(events(), media_type="text/event-stream")
+
+    token = create_access_token(user_id="admin", role="admin")
+    with TestClient(app) as client:
+        response = client.post(
+            "/workspace/tasks",
+            headers={"Authorization": f"Bearer {token}"},
+            json={"context": {"contact": "mailbox@example.org"}},
+        )
+    assert response.status_code == 200
+    assert response.headers["X-Request-Id"]
+    assert "mailbox@example.org" not in response.text
+    assert response.text.startswith("data: ") and response.text.endswith("data: [DONE]\n\n")
 
 
 def _viewer_auth() -> dict[str, str]:

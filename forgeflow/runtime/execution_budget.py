@@ -54,17 +54,25 @@ class ExecutionBudget:
         return remaining
 
     def consume(self, kind: str) -> None:
+        self.consume_group(kind)
+
+    def consume_group(self, *kinds: str) -> None:
+        """Charge a set of operations launched together in one durable checkpoint."""
         _ = self.remaining_seconds
-        if kind not in {"model", "tool", "delegation"}:
+        if not kinds or not set(kinds) <= {"model", "tool", "delegation"}:
             raise ValueError("Unknown execution budget kind")
-        attribute = {"model": "model_calls", "tool": "tool_calls", "delegation": "delegations"}[
-            kind
-        ]
-        limit = {"model": self.model_limit, "tool": self.tool_limit, "delegation": 4}[kind]
-        reserved = getattr(self, f"reserved_{attribute}", 0)
-        if getattr(self, attribute) + reserved >= limit:
-            raise BudgetExceeded(f"budget_exceeded: {kind} 调用达到服务端上限 {limit}")
-        setattr(self, attribute, getattr(self, attribute) + 1)
+        changes = {}
+        for kind in dict.fromkeys(kinds):
+            attribute = {"model": "model_calls", "tool": "tool_calls", "delegation": "delegations"}[
+                kind
+            ]
+            limit = {"model": self.model_limit, "tool": self.tool_limit, "delegation": 4}[kind]
+            reserved = getattr(self, f"reserved_{attribute}", 0)
+            changes[attribute] = getattr(self, attribute) + kinds.count(kind)
+            if changes[attribute] + reserved > limit:
+                raise BudgetExceeded(f"budget_exceeded: {kind} 调用达到服务端上限 {limit}")
+        for attribute, value in changes.items():
+            setattr(self, attribute, value)
         self._persist()
 
     def _persist(self) -> None:

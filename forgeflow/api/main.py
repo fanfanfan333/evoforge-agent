@@ -13,6 +13,7 @@ Shutdown:
 from __future__ import annotations
 
 import logging
+import os
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -56,6 +57,10 @@ async def lifespan(app: FastAPI):
             from forgeflow.runtime.recovery import RecoveryStore
 
             stack.enter_context(RecoveryStore().serve())
+        if os.environ.get("FF_WORKSPACE_NOTEBOOK_WAL") == "1":
+            from forgeflow.experience.notebook_io import serve_notebooks
+
+            stack.enter_context(serve_notebooks())
         async with _application_lifespan(app):
             yield
 
@@ -289,6 +294,32 @@ async def _application_lifespan(app: FastAPI):
     from forgeflow.context.viking_sync import worker as viking_worker
     from forgeflow.evaluation.workspace_checks import start_checks, stop_checks
 
+    if os.getenv("FF_WORKSPACE_PLAN") == "1":
+        # Resolve the workspace routes (including their permission dependencies)
+        # at startup. No request is dispatched.
+        app.url_path_for("create_workspace_task")
+        app.url_path_for("run_events", run_id="run")
+        # Import local execution code before accepting requests. Do not read
+        # projects, user histories or prompts, or make any model requests.
+        from importlib import import_module
+
+        for module in (
+            "forgeflow.runtime.input_scope",
+            "forgeflow.runtime.workspace_reuse",
+            "forgeflow.runtime.lifecycle_hooks",
+            "forgeflow.experience.context_builder",
+            "forgeflow.skills.skill_subgraph",
+            "forgeflow.experience.repair_store",
+            "forgeflow.skills.learning",
+            "forgeflow.experience.brief_transfer",
+            "forgeflow.experience.record_pairs",
+            "forgeflow.runtime.edit_plan",
+            "forgeflow.runtime.plan_choice",
+            "forgeflow.runtime.brief_plan",
+            "langchain_core.tracers.context",
+            "langchain_core.tracers.stdout",
+        ):
+            import_module(module)
     await asyncio.to_thread(start_checks)
     logger.info("EvoForge Agent API ready")
     viking_task = asyncio.create_task(viking_worker()) if settings.openviking_sync_enabled else None
@@ -421,13 +452,17 @@ app.add_middleware(
 #     + workspace_id (an unauthenticated caller can't earn a fresh bucket).
 #
 # Because the last registration is outermost, we register in reverse below.
-app.add_middleware(SecurityMiddleware)
-app.add_middleware(RateLimitMiddleware)
-app.add_middleware(RBACMiddleware)
-app.add_middleware(AuditMiddleware)
-# Outermost (added last) so hardening headers land on EVERY response, including
-# 401/403/429 returned by the inner middlewares.
-app.add_middleware(SecurityHeadersMiddleware)
+if os.getenv("FF_WORKSPACE_INLINE_HTTP") == "1":
+    from forgeflow.middleware.inline import InlineHTTP
+
+    app.add_middleware(InlineHTTP)
+else:
+    app.add_middleware(SecurityMiddleware)
+    app.add_middleware(RateLimitMiddleware)
+    app.add_middleware(RBACMiddleware)
+    app.add_middleware(AuditMiddleware)
+    # Outermost so headers land on rejections too.
+    app.add_middleware(SecurityHeadersMiddleware)
 
 # Routers
 from forgeflow.api.routers import (

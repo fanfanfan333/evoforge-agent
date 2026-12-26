@@ -24,18 +24,6 @@ def _now_iso() -> str:
     return datetime.now(UTC).isoformat()
 
 
-def _sanitize_detail(value: Any) -> Any:
-    """FF-R1 P5-FIX — clean a header payload before it is written.
-
-    The persisted header is an output path of its own (it is what
-    hydration and history reads serve), so its free-form columns
-    pass the one sanitizer at write time.
-    """
-    from forgeflow.workspace.detail import sanitize_detail
-
-    return sanitize_detail(value)
-
-
 def _build_detail(record: Any) -> dict[str, Any]:
     """Bounded detail projection (BIZ-14) — see :mod:`forgeflow.workspace.detail`.
 
@@ -167,6 +155,9 @@ class WorkspaceRunRecord:
         the honest empty string rather than breaking). ``title`` is the intent
         excerpt — the same 60-char convention the rest of the hub uses.
         """
+        from forgeflow.workspace.detail import detail_sanitizer
+
+        _sanitize_detail = detail_sanitizer()
         intent = str(getattr(record, "intent", "") or "")
         llm = dict(getattr(record, "llm", None) or {})
         codeplane = getattr(record, "codeplane", None)

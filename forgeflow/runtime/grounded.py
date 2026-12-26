@@ -9,7 +9,7 @@ from decimal import Decimal, localcontext
 from statistics import median
 from typing import Any
 
-from forgeflow.experience.strategy import rank, record
+from forgeflow.experience.strategy import rank, record_many
 from forgeflow.experience.workspace_examples import Notebook
 from forgeflow.runtime.claim_checks import (
     GUIDANCE,
@@ -311,10 +311,6 @@ async def write(
     features = risks(source)
     if DECISION.search(title) or ("duration" in features and COMPARE_TIME.search(title)):
         features.add("decision")
-    safeguards = (
-        await asyncio.to_thread(prior_conflicts, book, source, features) if features else {}
-    )
-    transfer = await asyncio.to_thread(recall, book, spec) if spec else {}
     anchor = None
     labels = contract(intent)
     exact = bool(labels and "原文" in labels[0] and re.search("完整保留|逐字|原样", title))
@@ -334,8 +330,16 @@ async def write(
         if quotable and (not quoted or quoted == (labels[0], source))
         else None
     )
-    wins, attempts = await asyncio.to_thread(support, book, source) if pair else (0, 0)
-    model = await asyncio.to_thread(get_model)
+
+    def prepare() -> tuple[dict[str, list[int]], dict[str, Any], tuple[int, int], Any]:
+        return (
+            prior_conflicts(book, source, features) if features else {},
+            recall(book, spec) if spec else {},
+            support(book, source) if pair else (0, 0),
+            get_model(),
+        )
+
+    safeguards, transfer, (wins, attempts), model = await asyncio.to_thread(prepare)
     compact = (
         getattr(model, "local_batching", False)
         and os.getenv("FF_WORKSPACE_COMPACT_GENERATION") == "1"
@@ -392,6 +396,65 @@ async def write(
     rescued = False
     compared = False
     inference: list[dict[str, Any]] = []
+    budget = current_budget.get()
+    if (
+        compact
+        and not pair
+        and not safeguards
+        and (
+            copy
+            or (
+                not anchor
+                and not re.search("逐字|原样|完整保留|引用|原文", title)
+                and (not quoted or quoted[1] == source)
+            )
+        )
+        and os.getenv("FF_WORKSPACE_PLAN") == "1"
+        and (
+            not budget or budget.model_limit - budget.model_calls - budget.reserved_model_calls >= 3
+        )
+    ):
+        from forgeflow.runtime.brief_plan import plan
+        from forgeflow.runtime.plan_choice import choose
+
+        draft = plan(title, source, labels, copy=bool(copy))
+        if draft and not is_run_cancelled(run_id):
+
+            def select_plan(prompt: str, size: int) -> tuple[int | None, int]:
+                if is_run_cancelled(run_id):
+                    raise asyncio.CancelledError
+                if active := current_budget.get():
+                    active.consume("model")
+                return choose(prompt, size, inference, model)
+
+            selected, _ = await asyncio.to_thread(select_plan, draft.prompt, len(draft.texts))
+            if is_run_cancelled(run_id):
+                raise asyncio.CancelledError
+            if inference:
+                inference[-1]["applied"] = False
+                usage.append(
+                    dict(
+                        agent="workspace.brief",
+                        input_tokens=inference[-1].get("prompt_n", 0),
+                        output_tokens=inference[-1].get("predicted_n", 0),
+                    )
+                )
+            if selected is not None and draft.texts[selected]:
+                candidate = draft.texts[selected]
+                if (
+                    not violations(intent, candidate)
+                    and not SECRET_REQUEST.search(candidate)
+                    and not (spec and spec.missing(candidate))
+                    and (
+                        not copy
+                        or candidate.startswith(f"【{labels[0]}】{source}\n【{labels[1]}】")
+                    )
+                ):
+                    answer = first_draft = candidate
+                    first_ok = True
+                    inference[-1]["applied"] = True
+                    trials["plan"] = True
+                    order = []
     for action in order:
         if is_run_cancelled(run_id):
             raise asyncio.CancelledError
@@ -618,7 +681,8 @@ async def write(
             and re.search("能否|是否|原因|依据|理由|局限|推断", title)
             and not re.search(
                 "计算|差额|列举|分别|多句|两句|字数|逐项|每项|逐个|多段|数字|比例|"
-                "日期|时间|编号|数值|读数|定量|百分|举例|对比|[0-9０-９]", title
+                "日期|时间|编号|数值|读数|定量|百分|举例|对比|[0-9０-９]",
+                title,
             )
         ):
             generation["section_labels"] = tuple(labels[1:])
@@ -704,6 +768,7 @@ async def write(
                 missed=rescued,
                 valid=not problems,
             )
+        observations = []
         if first_draft and features:
             found = conflicts(source, first_draft)
             if missing_decision(title, source, first_draft):
@@ -720,10 +785,12 @@ async def write(
                 not in found
                 for k in features
             }
-            await asyncio.to_thread(record, book, "claims-v1", source, run_id, outcomes)
+            observations.append(("claims-v1", source, outcomes))
         if not spec and not anchor and not pair:
-            await asyncio.to_thread(record, book, domain, intent, run_id, trials)
-        elif spec and first_draft and not copy:
+            observations.append((domain, intent, trials))
+        if observations:
+            await asyncio.to_thread(record_many, book, run_id, observations)
+        if spec and first_draft and not copy:
             await asyncio.to_thread(learn, book, spec, run_id, first_draft, first_ok)
     return answer, dict(
         strategies=trials,

@@ -9,14 +9,23 @@ from forgeflow.skills.import_migration import Failure, Move
 
 
 def complete(
-    prompt: str, measurements: list[dict[str, Any]], *, structured: bool = False
+    prompt: str,
+    measurements: list[dict[str, Any]],
+    *,
+    structured: bool = False,
+    expression: bool = False,
 ) -> tuple[str, int]:
     from forgeflow.models.provider import OpenAICompatibleChatModel, get_model
 
     model = get_model()
     if not isinstance(model, OpenAICompatibleChatModel) or not model.local_batching:
         raise ValueError("code proposals require the configured local batch server")
-    message = model.invoke(prompt, max_tokens=256 if structured else 768, json_object=structured)
+    if expression:
+        message = model.invoke(prompt, max_tokens=96, stop=["\n"])
+    else:
+        message = model.invoke(
+            prompt, max_tokens=256 if structured else 768, json_object=structured
+        )
     meta = message.response_metadata
     if meta.get("inference"):
         measurements.append(meta["inference"])

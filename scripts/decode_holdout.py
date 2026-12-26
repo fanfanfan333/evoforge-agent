@@ -85,9 +85,9 @@ def encode(supplement: bool = False) -> bytes:
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
     if mode in LATENCY:
-        from scripts.latency_inputs import jobs
+        from scripts.latency_inputs import jobs as latency_jobs
 
-        return jobs(mode)
+        return latency_jobs(mode)
     if mode in PIPELINE + FUNCTION_BATCHES:
         from scripts.pipeline_inputs import jobs_for
 

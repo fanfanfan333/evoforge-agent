@@ -12,13 +12,14 @@ from pathlib import Path
 from typing import Any
 
 from forgeflow.config import get_settings
+from forgeflow.experience.notebook_io import open_notebook
 from forgeflow.experience.reader_cache import indexed_reader
 from forgeflow.experience.workspace_examples import Notebook
 from forgeflow.runtime.gate import check_code_permission
 
 
 def notebook(tenant: str, owner: str) -> Notebook:
-    return Notebook(get_settings().resource_store_path() / "workspace-learning", tenant, owner)
+    return open_notebook(get_settings().resource_store_path() / "workspace-learning", tenant, owner)
 
 
 def projects(role: str, name: str | None = None) -> dict[str, Path]:
@@ -47,11 +48,13 @@ Snapshot = tuple[dict[str, bytes], dict[str, bytes], dict[str, str], str]
 def load_project(path: Path) -> Snapshot:
     from forgeflow.evaluation.workspace_checks import workspace_image
 
+    resolved = path.resolve()
+
     def sources(folder: Path) -> dict[str, bytes]:
         return {
             p.relative_to(folder).as_posix(): p.read_bytes()
             for p in folder.rglob("*.py")
-            if not p.is_symlink() and p.resolve().is_relative_to(path.resolve())
+            if not p.is_symlink() and p.resolve().is_relative_to(resolved)
         }
 
     files = sources(path / "src")
@@ -86,9 +89,10 @@ def migrate(
     from forgeflow.evaluation.workspace_checks import can_overlap, check_sources
     from forgeflow.experience.strategy import rank, record
     from forgeflow.runtime.dispatcher import is_run_cancelled
+    from forgeflow.runtime.edit_plan import plan, select
     from forgeflow.runtime.execution_budget import current_budget
     from forgeflow.runtime.function_repair import local_hypothesis, local_model
-    from forgeflow.runtime.migration import fingerprint
+    from forgeflow.runtime.migration import Files, fingerprint
     from forgeflow.runtime.verified_repairs import recover
     from scripts.migration_agent import MODEL, patch, propose
 
@@ -107,6 +111,7 @@ def migrate(
         return propose(issue, names)
 
     pending: Future[dict[str, str]] | None = None
+    selection: Future[tuple[list[tuple[str, Files]], int]] | None = None
     predicted: dict[str, bytes] | None = None
 
     checks_ms: list[float] = []
@@ -141,7 +146,7 @@ def migrate(
             checks_ms.append(round((time.perf_counter() - started) * 1000, 3))
 
     def run_check(tree: dict[str, bytes]) -> dict[str, str]:
-        nonlocal pending, predicted
+        nonlocal pending, predicted, selection
         if ahead and (ready := ahead.pop(fingerprint(tree), None)) is not None:
             if is_run_cancelled(run_id):
                 raise asyncio.CancelledError
@@ -151,13 +156,30 @@ def migrate(
                 raise asyncio.CancelledError
             future, pending = pending, None
             return future.result()
+        if tree is files and options:
+            if is_run_cancelled(run_id):
+                raise asyncio.CancelledError
+            overlap = bool(options.choices) and can_overlap(image)
+            if budget := current_budget.get():
+                if overlap:
+                    budget.consume_group("model", "tool", "tool")
+                else:
+                    budget.consume_group("model", "tool")
+            # The selector sees source alone. Only the original and the actual
+            # candidate's own test verdicts can authorize a verified repair.
+            selection = executor.submit(select, options, files, decision_trace)
+            if overlap:
+                predicted = options.choices[0][1]
+                pending = executor.submit(check_sources, {**deps, **predicted}, checks, image)
+            return check_sources({**deps, **tree}, checks, image)
         consume("tool")
         # A syntax-only edit can be tested alongside the original. Both executions
         # are billed here. Only recover() can accept the edit after checking both.
         if tree is files and enabled and can_overlap(image):
             budget = current_budget.get()
             spare = not budget or budget.tool_calls + budget.reserved_tool_calls < budget.tool_limit
-            if spare and (hypothesis := local_hypothesis(files)):
+            hypothesis = local_hypothesis(files)
+            if spare and hypothesis:
                 consume("tool")
                 predicted = hypothesis[1]
                 pending = executor.submit(check_sources, {**deps, **predicted}, checks, image)
@@ -183,11 +205,35 @@ def migrate(
             return "", 0
 
     enabled = os.getenv("FF_WORKSPACE_FUNCTION_REPAIR") == "1"
+
+    options = None
+    budget = current_budget.get()
+    if (
+        parallel
+        and enabled
+        and os.getenv("FF_WORKSPACE_PLAN") == "1"
+        and not local_hypothesis(files)
+        and (
+            not budget
+            or (
+                budget.model_limit - budget.model_calls - budget.reserved_model_calls >= 3
+                and budget.tool_limit - budget.tool_calls - budget.reserved_tool_calls >= 5
+            )
+        )
+    ):
+        options = plan(files)
+
+    def select_edits() -> list[tuple[str, Files]]:
+        return selection.result()[0] if selection else []
+
     subject = fingerprint(files)
     order, count = (
         rank(book, "function", subject, ("minimal", "rewrite")) if book and enabled else ([], 0)
     )
-    with ThreadPoolExecutor(max_workers=1, thread_name_prefix="check-candidate") as executor:
+    with ThreadPoolExecutor(
+        max_workers=2 if options else 1, thread_name_prefix="check-candidate"
+    ) as executor:
+        decision_trace: list[dict[str, Any]] = []
         result, updated = recover(
             files,
             check,
@@ -196,11 +242,17 @@ def migrate(
             probe,
             suggest=suggest if enabled else None,
             order=tuple(order),
+            select_edits=select_edits if options else None,
             prefetch=prefetch
             if parallel and enabled and os.getenv("FF_WORKSPACE_PIPELINE") == "1"
             else None,
         )
     report = result.report
+    if selection is not None:
+        _, cost = selection.result()
+        report["calls"] += 1
+        report["tokens"] += cost
+        inference[:0] = decision_trace
     if os.getenv("FF_WORKSPACE_TIMINGS") == "1":
         report["checks_ms"] = checks_ms
         report["checks_ahead"] = started_ahead
@@ -244,7 +296,13 @@ async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]
         if not project:
             raise ValueError("项目不可用")
         path = project
-        snapshot = await asyncio.to_thread(load_project, path)
+
+        def prepare_migration() -> tuple[Snapshot, Notebook, str]:
+            snapshot = load_project(path)
+            book = notebook(ctx.tenant_id, ctx.user_id)
+            return snapshot, book, book.history()
+
+        snapshot, book, before = await asyncio.to_thread(prepare_migration)
         if seconds():
             token = identity(ctx, kind, task.intent, await asyncio.to_thread(version, snapshot))
     elif kind == "brief" and seconds():
@@ -277,8 +335,6 @@ async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]
             errors.extend(review["issues"])
             answer = "未通过材料核对，以下为草稿。\n" + "\n".join(errors) + "\n\n" + answer
     elif kind == "migration":
-        book = await asyncio.to_thread(notebook, ctx.tenant_id, ctx.user_id)
-        before = await asyncio.to_thread(book.history)
         answer, report, updated = await asyncio.to_thread(
             migrate, path, before, run_id, book, snapshot
         )

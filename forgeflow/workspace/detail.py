@@ -24,13 +24,15 @@ from __future__ import annotations
 import json
 import math
 import re
-from functools import lru_cache
+from collections.abc import Callable
+from functools import lru_cache, partial
 from typing import Any
 
 __all__ = [
     "DETAIL_VERSION",
     "MAX_DETAIL_BYTES",
     "build_detail",
+    "detail_sanitizer",
     "restore_detail",
     "sanitize_detail",
     "tool_output_was_redacted",
@@ -270,6 +272,11 @@ def sanitize_detail(value: Any, *, _secrets: tuple[str, ...] | None = None, _dep
     if isinstance(value, str):
         return _sanitize_text(value, secrets)
     return value
+
+
+def detail_sanitizer() -> Callable[[Any], Any]:
+    """Read live credentials once for one synchronous response or header projection."""
+    return partial(sanitize_detail, _secrets=_configured_secret_values())
 
 
 def restore_detail(record: Any, detail: dict[str, Any] | None) -> bool:
