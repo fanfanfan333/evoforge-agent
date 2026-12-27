@@ -7,6 +7,21 @@ import pytest
 from forgeflow.evaluation import workspace_checks as checks
 
 
+@pytest.mark.parametrize(
+    ("size", "enabled", "workers"), [(1, True, 1), (4, True, 2), (4, False, 1)]
+)
+def test_bounded_refill_for_parallel_repairs(monkeypatch, size, enabled, workers):
+    for flag in ("CHECK_FRAMES", "FAST_START"):
+        monkeypatch.setenv("FF_WORKSPACE_" + flag, "1")
+    monkeypatch.setenv("FF_WORKSPACE_PARALLEL_REWRITE", str(int(enabled)))
+    monkeypatch.setattr(checks.SingleUseChecks, "_fill", lambda self: None)
+    pool = checks.SingleUseChecks("sha256:" + "c" * 64, size)
+    try:
+        assert pool.loaders._max_workers == workers
+    finally:
+        pool.close()
+
+
 def test_empty_fast_pool_waits_for_a_fresh_worker_only_for_the_pinned_image(monkeypatch):
     monkeypatch.setenv("FF_WORKSPACE_FAST_START", "1")
     monkeypatch.setenv("FF_WORKSPACE_CHECK_FRAMES", "1")

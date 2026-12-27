@@ -71,6 +71,7 @@ def select(
         from forgeflow.runtime.sequence_edits import (
             column_projection,
             component_guard,
+            result_shape,
             sequence_shape,
         )
 
@@ -86,7 +87,11 @@ def select(
             if alternative and (other := _expression(files, alternative)) and other != tree:
                 proposals.insert(0, ("expression/shape", other))
             else:
-                fallback = column_projection(fn, result.value) or component_guard(fn, result.value)
+                fallback = (
+                    column_projection(fn, result.value)
+                    or component_guard(fn, result.value)
+                    or result_shape(fn, result.value)
+                )
                 if fallback and (other := _expression(files, fallback)) and other != tree:
                     proposals.append(("expression/alternative", other))
         return proposals, cost
@@ -233,7 +238,12 @@ def _changes(fn: ast.FunctionDef) -> tuple[ast.stmt | ast.expr, str, str, str] |
 
 
 def plan(files: Files) -> EditPlan | None:
-    from forgeflow.runtime.sequence_edits import pair_comparisons, reductions, sequence_edits
+    from forgeflow.runtime.sequence_edits import (
+        pair_comparisons,
+        position_edits,
+        reductions,
+        sequence_edits,
+    )
 
     found = targets(files)
     if len(found) != 1:
@@ -241,6 +251,8 @@ def plan(files: Files) -> EditPlan | None:
     path, fn = found[0]
     if len(files[path]) > 4096:
         return None
+    if positions := position_edits(files, path, fn):
+        return EditPlan(*positions)
     changes = _changes(fn)
     if not changes and (sequence := sequence_edits(files, path, fn)):
         return EditPlan(*sequence)

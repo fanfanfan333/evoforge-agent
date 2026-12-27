@@ -12,6 +12,99 @@ def source(doc, args="items"):
 
 
 @pytest.mark.parametrize(
+    ("loop", "want"),
+    [
+        (
+            "for i in range(len(samples)):\n        if samples[i] >= target:\n            return i",
+            "_value >= target",
+        ),
+        (
+            "size = len(samples)\n    for j in range(size):\n        level = samples[j]\n        if target < level:\n            return j",
+            "target < _value",
+        ),
+        (
+            "for i in len(samples):\n        if samples[i] == target:\n            return i",
+            "_value == target",
+        ),
+    ],
+)
+def test_reconstruct_index_returning_loops_from_source(loop, want):
+    text = f'def locate(samples, target):\n    """Return the first matching position."""\n    {loop}\n    return len(samples) + 1\n'
+    plan = edit_plan.plan({"m.py": text.encode()})
+    assert plan and len(plan.choices) == 2
+    for action, files in plan.choices:
+        assert action.startswith("position/")
+        code = files["m.py"].decode()
+        assert want in code and "enumerate(samples)" in code
+        assert "Return the first matching position." in code
+        assert ast.parse(code).body[0].args.args[1].arg == "target"
+
+
+@pytest.mark.parametrize(
+    "loop",
+    [
+        "for i in range(3):\n        if samples[i] >= target:\n            return i",
+        "for i in range(len(samples)):\n        if samples[i] > target and target > 0:\n            return i",
+        "for i in range(len(samples)):\n        if samples[i] >= target:\n            return samples[i]",
+        "for i in range(len(samples)):\n        print(i)\n        if samples[i] >= target:\n            return i",
+        "for i in range(len(samples)):\n        if samples[i] >= target:\n            return i + 1",
+    ],
+)
+def test_position_inference_does_not_drop_loop_constraints(loop):
+    code = f"def locate(samples, target):\n    {loop}\n    return len(samples)\n"
+    option = edit_plan.plan({"m.py": code.encode()})
+    assert not option or all(not name.startswith("position/") for name, _ in option.choices)
+
+
+@pytest.mark.parametrize(
+    ("doc", "expression", "wanted"),
+    [
+        (
+            "Remove invalid entries from a list.",
+            "tuple([a for a in items if a])",
+            "[a for a in items if a]",
+        ),
+        ("Filter a list of strings.", "tuple(s for s in items if s)", "[s for s in items if s]"),
+        (
+            "Count negative and positive observations.",
+            "sum(v<0 for v in items)+sum(v>0 for v in items)",
+            "(sum((v < 0 for v in items)), sum((v > 0 for v in items)))",
+        ),
+    ],
+)
+def test_alternative_result_shapes_keep_the_original_proposal(monkeypatch, doc, expression, wanted):
+    from forgeflow.runtime import local_inference
+
+    files = source(doc)
+    monkeypatch.setattr(local_inference, "complete", lambda *a, **kw: (expression, 11))
+    proposals, cost = edit_plan.select(edit_plan.EditPlan("expression", ()), files, [])
+    assert cost == 11 and len(proposals) == 2
+    assert proposals[0] == ("expression", edit_plan._expression(files, expression))
+    assert proposals[1][1] == edit_plan._expression(files, wanted)
+
+
+@pytest.mark.parametrize(
+    ("doc", "expression"),
+    [
+        ("Filter into a tuple.", "tuple(a for a in items if a)"),
+        ("Filter a list into a tuple.", "tuple(a for a in items if a)"),
+        ("Sort the list.", "tuple(a for a in items)"),
+        (
+            "Total count of positives and negatives.",
+            "sum(x>0 for x in items)+sum(x<0 for x in items)",
+        ),
+        ("Count several groups.", "sum(items)+2"),
+        ("Count several groups.", "sum(x for x in items)+sum(f(y) for y in items)"),
+    ],
+)
+def test_ambiguous_shapes_stay_unchanged(doc, expression):
+    from forgeflow.runtime.sequence_edits import result_shape
+
+    fn = ast.parse(source(doc)["example.py"]).body[0]
+    assert not result_shape(fn, ast.parse(expression, mode="eval").body)
+
+
+@pytest.mark.parametrize(
     ("doc", "text"),
     [
         ("Sort numeric strings in descending order in this list.", "int"),

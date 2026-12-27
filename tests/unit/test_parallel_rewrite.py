@@ -10,6 +10,49 @@ from forgeflow.runtime.workspace_learning import migrate
 from forgeflow.skills.import_migration import Library
 
 
+@pytest.mark.parametrize("budget_size", [1, 2])
+def test_existing_single_function_parallelism_respects_available_calls(
+    monkeypatch, tmp_path, budget_size
+):
+    for flag in (
+        "LOCAL_BATCHING",
+        "WORKSPACE_PLAN",
+        "WORKSPACE_FUNCTION_REPAIR",
+        "WORKSPACE_PARALLEL_REWRITE",
+    ):
+        monkeypatch.setenv("FF_" + flag, "1")
+    files = {"p.py": b"def normalize(text):\n    value = text.lower()\n    return value\n"}
+    budget = ExecutionBudget(model_limit=budget_size)
+    sync = threading.Barrier(2, timeout=3)
+
+    def generate(prompt, events):
+        assert budget.model_calls == budget_size
+        if budget_size > 1:
+            sync.wait()
+        events.append({"name": "attempt"})
+        return "def normalize(text): return text.strip()", 9
+
+    def check(tree, checks, image):
+        return {"example": "" if b"strip" in tree["p.py"] else "AssertionError"}
+
+    monkeypatch.setattr("forgeflow.runtime.local_inference.complete", generate)
+    monkeypatch.setattr("forgeflow.evaluation.workspace_checks.check_sources", check)
+    token = current_budget.set(budget)
+    try:
+        _, report, _ = migrate(
+            tmp_path,
+            Library().to_json(),
+            "r",
+            Notebook(tmp_path, "t", "owner"),
+            (files, {}, {"example": "private"}, "image"),
+        )
+    finally:
+        current_budget.reset(token)
+    assert report["outcome"] == "verified"
+    assert budget.model_calls == report["calls"] == len(report["inference"]) == budget_size
+    assert report["tokens"] == 9 * budget_size
+
+
 @pytest.mark.parametrize(
     ("pair", "passing", "expected", "expected_calls"),
     [

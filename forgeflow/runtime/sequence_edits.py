@@ -169,6 +169,155 @@ def sequence_shape(fn: ast.FunctionDef, value: ast.expr) -> str | None:
     return None
 
 
+def result_shape(fn: ast.FunctionDef, expr: ast.expr) -> str | None:
+    """Preserve the generated operations and test one alternate result container."""
+    doc = (ast.get_docstring(fn) or "").lower()
+    if (
+        isinstance(expr, ast.Call)
+        and isinstance(expr.func, ast.Name)
+        and expr.func.id == "tuple"
+        and len(expr.args) == 1
+        and not expr.keywords
+        and isinstance(inner := expr.args[0], (ast.GeneratorExp, ast.ListComp))
+        and any(g.ifs for g in inner.generators)
+        and re.search(r"\blist\b", doc)
+        and not re.search(r"\b(?:into|as|return|output) (?:a )?tuple\b", doc)
+    ):
+        return ast.unparse(ast.ListComp(inner.elt, inner.generators))
+    if not re.search(r"\bcount\b", doc) or re.search(r"\b(total|combined|together)\b", doc):
+        return None
+    # Several independent counts may be expected separately, not added up.
+    terms: list[ast.expr] = []
+    while isinstance(expr, ast.BinOp) and isinstance(expr.op, ast.Add) and len(terms) < 4:
+        terms.append(expr.right)
+        expr = expr.left
+    terms.append(expr)
+    if not 2 <= len(terms) <= 4:
+        return None
+    for term in terms:
+        if not (
+            isinstance(term, ast.Call)
+            and isinstance(term.func, ast.Name)
+            and term.func.id == "sum"
+            and len(term.args) == 1
+            and not term.keywords
+            and isinstance(gen := term.args[0], ast.GeneratorExp)
+            and (
+                isinstance(gen.elt, ast.Compare)
+                or (ast.unparse(gen.elt) == "1" and any(g.ifs for g in gen.generators))
+            )
+        ):
+            return None
+    return ast.unparse(ast.Tuple(terms[::-1], ast.Load()))
+
+
+def position_edits(
+    files: Files, path: str, fn: ast.FunctionDef
+) -> tuple[str, tuple[tuple[str, Files], ...]] | None:
+    """Recover a first-match loop, keeping its predicate and both argument names."""
+    args = fn.args
+    names = {p.arg for p in args.args}
+    if (
+        len(names) != 2
+        or args.posonlyargs
+        or args.kwonlyargs
+        or args.vararg
+        or args.kwarg
+        or names & {"self", "cls", "next", "enumerate", "len", "range", "_value", "_index"}
+    ):
+        return None
+    body = fn.body[int(ast.get_docstring(fn) is not None) :]
+    # Resolve only a single assignment of the form size = len(sequence).
+    lengths = {f"len({name})": name for name in names}
+    if body and isinstance(first := body[0], ast.Assign) and len(first.targets) == 1:
+        dest, length = first.targets[0], ast.unparse(first.value)
+        if not isinstance(dest, ast.Name) or dest.id in names or length not in lengths:
+            return None
+        lengths[dest.id] = lengths[length]
+        body = body[1:]
+    guard = None
+    if len(body) == 1 and isinstance(body[0], ast.If):
+        test = body[0]
+        if len(test.orelse) != 1 or ast.unparse(test.orelse[0]) not in {
+            "return None",
+            "return -1",
+            "return 0",
+        }:
+            return None
+        guard, body = ast.unparse(test.test), test.body
+    if len(body) != 2 or not isinstance(body[0], ast.For) or not isinstance(body[1], ast.Return):
+        return None
+    loop = body[0]
+    if not isinstance(loop.target, ast.Name) or loop.orelse or loop.target.id in names:
+        return None
+    iterator = loop.iter
+    if (
+        isinstance(iterator, ast.Call)
+        and ast.unparse(iterator.func) == "range"
+        and len(iterator.args) == 1
+        and not iterator.keywords
+    ):
+        iterator = iterator.args[0]
+    seq = lengths.get(ast.unparse(iterator))
+    if not seq or guard not in (None, seq):
+        return None
+    index = loop.target.id
+    other = next(iter(names - {seq}))
+    item = f"{seq}[{index}]"
+    statements = loop.body
+    if len(statements) == 2 and isinstance(alias := statements[0], ast.Assign):
+        if (
+            len(alias.targets) != 1
+            or not isinstance(alias.targets[0], ast.Name)
+            or alias.targets[0].id in names | {index}
+            or ast.unparse(alias.value) != item
+        ):
+            return None
+        item = alias.targets[0].id
+        statements = statements[1:]
+    if len(statements) != 1 or not isinstance(statements[0], ast.If):
+        return None
+    branch = statements[0]
+    cond = branch.test
+    if (
+        branch.orelse
+        or len(branch.body) != 1
+        or ast.unparse(branch.body[0]) != f"return {index}"
+        or not isinstance(cond, ast.Compare)
+        or len(cond.ops) != 1
+        or not isinstance(cond.ops[0], (ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Eq, ast.NotEq))
+        or {ast.unparse(cond.left), ast.unparse(cond.comparators[0])} != {item, other}
+    ):
+        return None
+    miss = ast.unparse(body[1])
+    if miss not in {
+        "return",
+        "return None",
+        "return -1",
+        "return 0",
+        *(
+            f"return {key}{suffix}"
+            for key, v in lengths.items()
+            if v == seq
+            for suffix in ("", " + 1", " - 1")
+        ),
+    }:
+        return None
+    predicate = deepcopy(cond)
+    if ast.unparse(cond.left) == item:
+        predicate.left = ast.Name("_value", ast.Load())
+    else:
+        predicate.comparators[0] = ast.Name("_value", ast.Load())
+    expr = f"(_index for _index, _value in enumerate({seq}) if {ast.unparse(predicate)})"
+    choices = []
+    for label, default in (("length", f"len({seq})"), ("negative", "-1")):
+        proposal = deepcopy(fn)
+        proposal.body = ast.parse(f"return next({expr}, {default})").body
+        data = replace(files[path], deepcopy(fn), ast.unparse(proposal))
+        choices.append((f"position/{label}", {**files, path: data}))
+    return f"{fn.name}: {miss}. No match? A len({seq}) B -1", tuple(choices)
+
+
 def pair_comparisons(fn: ast.FunctionDef) -> tuple[str, tuple[str, str]] | None:
     """Lower an explicit pair quantifier to a loop, leaving the relation to the model."""
     doc = " ".join((ast.get_docstring(fn) or "").lower().split())

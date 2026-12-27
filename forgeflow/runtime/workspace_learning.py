@@ -292,14 +292,23 @@ def migrate(
     ) -> dict[str, tuple[Files | None, int]]:
         from forgeflow.models.provider import OpenAICompatibleError
         from forgeflow.runtime.function_repair import propose as propose_function
+        from forgeflow.runtime.function_repair import targets
         from forgeflow.runtime.local_inference import complete
 
         if len(strategies) != 2 or set(strategies) != {"minimal", "rewrite"}:
             return {}
+        # Both strategies must have a single, small target and an identical
+        # starting point. Large rewrites can depend on a prior failed edit.
+        functions = targets(tree)
+        if len(functions) != 1 or len(tree[functions[0][0]]) > 1024:
+            return {}
         if is_run_cancelled(run_id):
             raise asyncio.CancelledError
         if active := current_budget.get():
-            if active.model_limit - active.model_calls - active.reserved_model_calls < 2:
+            if (
+                active.model_limit - active.model_calls - active.reserved_model_calls < 2
+                or active.tool_limit - active.tool_calls - active.reserved_tool_calls < 2
+            ):
                 return {}
             # Charge both on the owning thread before either worker sends a request.
             active.consume_group("model", "model")
@@ -345,8 +354,9 @@ def migrate(
                 order=tuple(order),
                 select_edits=select_edits if options else None,
                 parallel_edits=parallel_edits
-                if options
-                and not options.choices
+                if parallel
+                and enabled
+                and os.getenv("FF_WORKSPACE_PLAN") == "1"
                 and os.getenv("FF_WORKSPACE_PARALLEL_REWRITE") == "1"
                 else None,
                 prefetch=prefetch

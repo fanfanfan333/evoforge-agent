@@ -218,7 +218,10 @@ class SingleUseChecks:
             future.result()
         self.loaders.shutdown()
         # Limit background docker startup pressure on checks already running.
-        self.loaders = ThreadPoolExecutor(max_workers=1, thread_name_prefix="check-refill")
+        paired = self.refill_wait and os.getenv("FF_WORKSPACE_PARALLEL_REWRITE") == "1"
+        self.loaders = ThreadPoolExecutor(
+            max_workers=min(size, 2) if paired else 1, thread_name_prefix="check-refill"
+        )
 
     def _fill(self) -> None:
         if self.closed.is_set():
