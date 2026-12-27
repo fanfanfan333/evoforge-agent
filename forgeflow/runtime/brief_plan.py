@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from decimal import Decimal
 
 _CONTROLLED_STUDY = re.compile(
     "随机分组|对照组|干预|随机试验|实验组|控制变量|配对试验|已控制|其他条件相同|总体普查"
@@ -42,6 +43,44 @@ def _sections(labels: list[str], *parts: str) -> str:
     return "\n".join(f"【{k}】{v}" for k, v in zip(labels, parts, strict=True))
 
 
+def _counterexample(topic: str, source: str) -> str:
+    """Only compare explicit variable pairs in consistent units, never causal claims."""
+    pattern = r"([\u4e00-\u9fff]{1,12}?)(?:就)?越([高低长短大小多少宽窄])"
+    claim = re.fullmatch(pattern + pattern, topic)
+    if not claim:
+        return ""
+    left, xdir, right, ydir = claim.groups()
+    if left == right:
+        return ""
+    number = r"([+-]?[0-9]{1,18}(?:\.[0-9]{1,20})?)([\u4e00-\u9fff%％℃]{0,6})"
+    row = re.compile(re.escape(left) + number + r"[，,]\s*" + re.escape(right) + number + "。?")
+    units = None
+    pairs: list[tuple[Decimal, Decimal]] = []
+    for line in source.splitlines():
+        match = row.fullmatch(line.strip())
+        if not match:
+            return ""
+        a, first, b, second = match.groups()
+        if re.search("约|左右|上下|以上|以下|以内|以外|估计|至少|至多|未满", first + second):
+            return ""
+        if units is not None and units != (first, second):
+            return ""
+        units = first, second
+        pairs.append((Decimal(a), Decimal(b)))
+    reverse = str.maketrans("高低长短大小多少宽窄", "低高短长小大少多窄宽")
+    for i, (x, y) in enumerate(pairs):
+        for j, (a, b) in enumerate(pairs):
+            if x == a or y == b:
+                continue
+            if (x > a) == (xdir in "高长大多宽") and (y > b) != (ydir in "高长大多宽"):
+                order = "一二三四五六七八九十"
+                return (
+                    f"记录中已有反例。第{order[i]}条与第{order[j]}条相比，"
+                    f"{left}更{xdir}，{right}反而更{ydir.translate(reverse)}"
+                )
+    return ""
+
+
 def _survey(question: str, source: str, labels: list[str]) -> BriefPlan | None:
     """Choose a study design, leaving every observation unchanged."""
     if (
@@ -61,6 +100,7 @@ def _survey(question: str, source: str, labels: list[str]) -> BriefPlan | None:
     ):
         return None
     topic = claim[1]
+    counter = _counterexample(topic, source)
     relation = "因果关系" if re.search("决定|导致", topic) else "普遍规律"
     methods = (
         (
@@ -75,7 +115,7 @@ def _survey(question: str, source: str, labels: list[str]) -> BriefPlan | None:
     return BriefPlan(
         f"观察记录如{source.splitlines()[0][:40]}核实“{topic}”优先选哪项？A扩大样本 B控制因素。只答字母",
         tuple(
-            _sections(labels, source, f"仅凭这些记录不能断定“{topic}”，因为{why}。", how)
+            _sections(labels, source, f"仅凭这些记录不能断定“{topic}”，因为{counter or why}。", how)
             for why, how in methods
         ),
     )

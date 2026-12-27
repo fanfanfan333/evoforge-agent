@@ -44,6 +44,13 @@ _CUSTOM_FORMAT = re.compile(
 _MATERIAL_ONLY = re.compile(
     r"仅(?:依据|根据|使用|基于)(?:下方|以下|下列|所给)(?:材料|内容|文本|数据)"
 )
+_SUPPLIED_TEXT = re.compile(
+    r"^请?(?:依据|根据|使用|基于)(?:下方|以下|下列|所给|提供的|这份)?(?:材料|内容|文本|数据)"
+    r"[，, ]*(?:请)?(?:写|撰写|起草|编写|整理|概括|总结|生成)"
+)
+_ADDITIONAL_SOURCE = re.compile(
+    "结合|不限于|外部|常识|查询|查找|参照|其他来源|其它来源|补全|缺失|推测|估算|搜索|参考|网上"
+)
 _EXTERNAL_ACTION = re.compile(
     r"附件|联网|搜索|发送|上传|下载|生成文件|写入|执行|调用(?!次数|量|记录|数|成本)|访问|上文|上次"
 )
@@ -99,7 +106,14 @@ def contract(intent: str) -> list[str]:
         or len(title) > 300
         or not 2 <= len(labels) <= 8
         or len(set(labels)) != len(labels)
-        or not _MATERIAL_ONLY.search(title)
+        or not (
+            _MATERIAL_ONLY.search(title)
+            or (
+                HEADING.search(title)
+                and _SUPPLIED_TEXT.search(title)
+                and not _ADDITIONAL_SOURCE.search(title)
+            )
+        )
         or _EXTERNAL_ACTION.search(title)
     ):
         return []
@@ -283,7 +297,7 @@ def explicit_copy(title: str, first: str) -> bool:
         return False
     return bool(
         re.search(
-            rf"(?:^|[。，； ]){re.escape(first)}段(?:请)?(?:按原顺序)?"
+            rf"(?:^|[。，； ]){re.escape(first)}段(?:请)?(?:按原顺序|逐条|逐行|逐项)?"
             r"(?:逐字|原样|完整)(?:列出|保留|呈现|引用|抄录)(?:所有|全部|完整)?"
             r"(?:原始)?(?:记录|原文|材料|数据|内容)(?:[。；]|$)",
             title,
