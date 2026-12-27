@@ -34,6 +34,28 @@ GUIDANCE = {
 }
 
 
+_VERSION_BOUNDARY = re.compile(
+    r"[。；\n]\s*(?=加入|引入|改后|随后|新版|新方案|调整后|有历史|学习后)"
+)
+_ADDITIONS = re.compile(r"(?:增加|新增)\s*(\d{1,15})\s*(行|项|件|条|个|笔|人)")
+_REMOVALS = re.compile(r"(?:删减|删除|移除|减少)\s*(\d{1,15})\s*(行|项|件|条|个|笔|人)")
+_DURATION_READING = re.compile(
+    r"(?:^|[。；，\n])\s*([\w-]{1,15}?)\s*(响应时间|耗时|用时|延迟)\s*(?:为|是)?\s*"
+    r"(\d{1,12}(?:\.\d{1,8})?)\s*(毫秒|秒|分钟|小时|ms|s)(?=[，；。\s]|$)"
+)
+_SHARED_SAMPLE = re.compile(
+    r"(?:总共|共|样本|试验|测试|样例)\s*\d+\s*(?:条|例|题|项|个)[，。；]\s*(?:原版|旧版|之前|首轮)"
+)
+_UNSUPPORTED_CAUSE = re.compile(
+    r"(?:上限|阈值|超时|警告|异常|缺失|跳过|回归|失败|不足)[，, ]*(?:直接|从而)?(?:导致|造成|致使)"
+)
+_ROOT_CAUSE = re.compile(
+    "根源(?:在|不在)|根因(?:为|是)|(?:系统性|结构性|根本性)(?:问题|漏洞|盲区|缺陷|偏差|缺口|失效|断层)|已排除.{0,10}因素"
+    "|与.{0,14}(?:环境|逻辑|配置|版本|变更|改动).{0,8}无关|未出现.{0,8}环境依赖"
+    "|(?:表明|说明).{0,16}权限配置未覆盖|(?:达到|触发).{0,8}上限导致"
+)
+
+
 def counts(text: str) -> dict[str, set[int]]:
     values: dict[str, set[int]] = defaultdict(set)
     for m in COUNT.finditer(text):
@@ -43,9 +65,7 @@ def counts(text: str) -> dict[str, set[int]]:
 
 def paired_counts(source: str) -> dict[str, str]:
     """Each side must name the same count and unit exactly once."""
-    halves = re.split(
-        r"[。；\n]\s*(?=加入|引入|改后|随后|新版|新方案|调整后|有历史|学习后)", source
-    )
+    halves = _VERSION_BOUNDARY.split(source)
     if len(halves) != 2:
         return {}
     facts: dict[tuple[str, str], list[tuple[int, int]]] = defaultdict(list)
@@ -62,8 +82,8 @@ def paired_counts(source: str) -> dict[str, str]:
 
 def check_net_change(source: str, answer: str) -> tuple[str, bool]:
     """Remove only verified net claims from literal checking. Reject a wrong sign even for a known number."""
-    additions = re.findall(r"(?:增加|新增)\s*(\d{1,15})\s*(行|项|件|条|个|笔|人)", source)
-    removals = re.findall(r"(?:删减|删除|移除|减少)\s*(\d{1,15})\s*(行|项|件|条|个|笔|人)", source)
+    additions = _ADDITIONS.findall(source)
+    removals = _REMOVALS.findall(source)
     if len(additions) != 1 or len(removals) != 1 or additions[0][1] != removals[0][1]:
         return answer, False
     if re.search("预计|计划|假设|约|至少|至多|上限|净增|净减", source):
@@ -98,11 +118,7 @@ MILLISECONDS = {"秒": 1000, "毫秒": 1, "ms": 1, "s": 1000, "分钟": 60000, "
 
 def _durations(source: str) -> tuple[str, str, Decimal] | None:
     """Two distinct named subjects and one observation each. Do not compare mismatched metrics."""
-    readings = re.findall(
-        r"(?:^|[。；，\n])\s*([\w-]{1,15}?)\s*(响应时间|耗时|用时|延迟)\s*(?:为|是)?\s*"
-        r"(\d{1,12}(?:\.\d{1,8})?)\s*(毫秒|秒|分钟|小时|ms|s)(?=[，；。\s]|$)",
-        source,
-    )
+    readings = _DURATION_READING.findall(source)
     if len(readings) != 2 or re.search(
         "约|区间|至少|至多|不超过|估计|预计|目标|预算|如果|假设", source
     ):
@@ -208,10 +224,9 @@ def conflicts(source: str, answer: str) -> set[str]:
     answer = answer.replace(source.strip(), "") if source.strip() else answer
     expected = counts(source)
     trends = paired_counts(source)
-    shared_sample = re.search(
-        r"(?:总共|共|样本|试验|测试|样例)\s*\d+\s*(?:条|例|题|项|个)[，。；]\s*(?:原版|旧版|之前|首轮)",
-        source,
-    ) and not re.search(r"(?:原版|旧版|新版|之后|次轮)\s*(?:测试|共|有)?\s*\d+", source)
+    shared_sample = _SHARED_SAMPLE.search(source) and not re.search(
+        r"(?:原版|旧版|新版|之后|次轮)\s*(?:测试|共|有)?\s*\d+", source
+    )
     errors = set()
     if re.search("不得对外|禁止对外|仅限内部|严禁发布|不得公开", answer) and not re.search(
         "不得|禁止|内部使用|仅限|严禁|保密|机密", source
@@ -238,10 +253,7 @@ def conflicts(source: str, answer: str) -> set[str]:
     # Keep the subject and the causal assertion together even across a comma.
     # A later caveat in the same sentence need not negate that assertion.
     if not re.search("导致|造成|引起|根因|因为|因而|致使", source):
-        for match in re.finditer(
-            r"(?:上限|阈值|超时|警告|异常|缺失|跳过|回归|失败|不足)[，, ]*(?:直接|从而)?(?:导致|造成|致使)",
-            answer,
-        ):
+        for match in _UNSUPPORTED_CAUSE.finditer(answer):
             prefix = re.split(r"[，,。！？；\n]", answer[: match.start()])[-1]
             if not re.search(
                 "可能|或许|推测|假设|假如|若|排查|是否|确认|并非|不代表|不能|无法|检查|避免", prefix
@@ -309,12 +321,7 @@ def conflicts(source: str, answer: str) -> set[str]:
         if (
             not re.search("已查明|根因|证实|定位到|确认为|结构性|系统性|根本性", source)
             and not re.search("可能|推测|假说|待查|排查|待核|需要|建议|检查|或许", clause)
-            and re.search(
-                "根源(?:在|不在)|根因(?:为|是)|(?:系统性|结构性|根本性)(?:问题|漏洞|盲区|缺陷|偏差|缺口|失效|断层)|已排除.{0,10}因素"
-                "|与.{0,14}(?:环境|逻辑|配置|版本|变更|改动).{0,8}无关|未出现.{0,8}环境依赖"
-                "|(?:表明|说明).{0,16}权限配置未覆盖|(?:达到|触发).{0,8}上限导致",
-                clause,
-            )
+            and _ROOT_CAUSE.search(clause)
         ):
             errors.add("diagnosis")
         for label, values in expected.items():

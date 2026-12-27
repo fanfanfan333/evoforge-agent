@@ -152,7 +152,8 @@ async def create_workspace_task(
     request: WorkspaceTaskCreateRequest,
     user: UserContext = Depends(get_current_user),
     tenant: str = Depends(resolve_tenant),
-    http_request: Request = None,  # type: ignore[assignment]  Also called directly by local clients.
+    # FastAPI injects Request. Direct calls from local clients omit it.
+    http_request: Request = None,  # type: ignore[assignment]
 ):
     """Create a task and **dispatch it asynchronously**; return the handle now.
 
@@ -172,7 +173,7 @@ async def create_workspace_task(
                 or len(request.intent) > 12000 or user.user_id == "anonymous"
                 or request.context.keys() - {"learning_task", "continued_from_run_id", "parent_run_id"}):
             raise HTTPException(422, "请选择单项任务并输入纯文本")
-        if mode == "migration" and request.intent not in projects(user.role, request.intent):
+        if mode == "migration" and request.intent not in await asyncio.to_thread(projects, user.role, request.intent):
             raise HTTPException(403, "仅能执行已授权的项目")
         if mode == "receipt":
             try:

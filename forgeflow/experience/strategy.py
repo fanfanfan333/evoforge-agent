@@ -7,7 +7,7 @@ import sqlite3
 from collections import Counter
 from contextlib import closing
 
-from forgeflow.experience.notebook_io import write
+from forgeflow.experience.notebook_io import append_samples
 from forgeflow.experience.workspace_examples import Notebook, key
 
 
@@ -38,15 +38,8 @@ def record_many(
 ) -> None:
     """Write the independent outcomes of one task as one transaction."""
     rows = [
-        ("strategy/" + domain, key(subject), run, json.dumps(results))
+        ("strategy/" + domain, key(subject), run, json.dumps(results), 64)
         for domain, subject, results in observations
         if results
     ]
-    if not rows:
-        return
-    with write(book) as db:
-        db.executemany("INSERT OR REPLACE INTO samples VALUES(?,?,?,?)", rows)
-        db.executemany(
-            "DELETE FROM samples WHERE rowid IN (SELECT rowid FROM samples WHERE kind=? ORDER BY rowid DESC LIMIT -1 OFFSET 64)",
-            ((row[0],) for row in rows),
-        )
+    append_samples(book, rows)

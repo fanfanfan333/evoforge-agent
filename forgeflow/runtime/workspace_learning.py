@@ -6,16 +6,47 @@ import asyncio
 import json
 import os
 import re
+import threading
 import time
-from concurrent.futures import Future, ThreadPoolExecutor
+from collections.abc import Iterator
+from concurrent.futures import Future, ThreadPoolExecutor, wait
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from forgeflow.config import get_settings
 from forgeflow.experience.notebook_io import open_notebook
 from forgeflow.experience.reader_cache import indexed_reader
 from forgeflow.experience.workspace_examples import Notebook
 from forgeflow.runtime.gate import check_code_permission
+
+_workers: ThreadPoolExecutor | None = None
+
+
+@contextmanager
+def serve_candidates(concurrency: int) -> Iterator[None]:
+    """Keep a bounded pool for overlapping ranking and one-shot container checks."""
+    global _workers
+    if _workers is not None:
+        raise RuntimeError("candidate pool already running")
+    size = min(32, max(2, 2 * concurrency))
+    with ThreadPoolExecutor(max_workers=size, thread_name_prefix="check-candidate") as pool:
+        ready = threading.Barrier(size, timeout=10)
+        list(pool.map(lambda _: ready.wait(), range(size)))
+        _workers = pool
+        try:
+            yield
+        finally:
+            _workers = None
+
+
+@contextmanager
+def _candidates(size: int) -> Iterator[ThreadPoolExecutor]:
+    if _workers is not None:
+        yield _workers
+    else:
+        with ThreadPoolExecutor(max_workers=size, thread_name_prefix="check-candidate") as pool:
+            yield pool
 
 
 def notebook(tenant: str, owner: str) -> Notebook:
@@ -30,16 +61,22 @@ def projects(role: str, name: str | None = None) -> dict[str, Path]:
     root = Path(configured).resolve()
     if not root.is_dir():
         return {}
-    return {
-        p.name: p
-        for p in sorted(root.iterdir())
-        if (name is None or p.name == name)
-        and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.@-]{0,79}", p.name)
-        and p.resolve().parent == root
-        and (p / "src").is_dir()
-        and (p / "checks.json").is_file()
-        and (p / "checks.json").resolve().parent == p.resolve()
-    }
+    result = {}
+    for p in sorted(root.iterdir()):
+        if name is not None and p.name != name:
+            continue
+        if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.@-]{0,79}", p.name):
+            continue
+        resolved = p.resolve()
+        checks = p / "checks.json"
+        if (
+            resolved.parent == root
+            and (p / "src").is_dir()
+            and checks.is_file()
+            and checks.resolve().parent == resolved
+        ):
+            result[p.name] = p
+    return result
 
 
 Snapshot = tuple[dict[str, bytes], dict[str, bytes], dict[str, str], str]
@@ -62,6 +99,30 @@ def load_project(path: Path) -> Snapshot:
     checks = json.loads((path / "checks.json").read_bytes())
     image = workspace_image()
     return files, deps, checks, image
+
+
+def _open_project(role: str, name: str) -> tuple[Path, Snapshot]:
+    path = projects(role, name).get(name)
+    if not path:
+        raise ValueError("项目不可用")
+    return path, load_project(path)
+
+
+class Preparation(NamedTuple):
+    scope: tuple[str, str, str, str | None]
+    book: Future[Notebook]
+
+
+def prepare(task: Any, ctx: Any) -> Preparation | None:
+    """Open only the signed-in user's notebook. Do not read history or project files."""
+    pool = _workers
+    if pool is None:
+        return None
+    name = task.intent if task.context["_workspace_practice"] == "migration" else None
+    return Preparation(
+        (ctx.tenant_id, ctx.user_id, ctx.role, name),
+        pool.submit(notebook, ctx.tenant_id, ctx.user_id),
+    )
 
 
 def version(snapshot: Snapshot) -> str:
@@ -230,23 +291,30 @@ def migrate(
     order, count = (
         rank(book, "function", subject, ("minimal", "rewrite")) if book and enabled else ([], 0)
     )
-    with ThreadPoolExecutor(
-        max_workers=2 if options else 1, thread_name_prefix="check-candidate"
-    ) as executor:
+    with _candidates(2 if options else 1) as executor:
         decision_trace: list[dict[str, Any]] = []
-        result, updated = recover(
-            files,
-            check,
-            ask,
-            before,
-            probe,
-            suggest=suggest if enabled else None,
-            order=tuple(order),
-            select_edits=select_edits if options else None,
-            prefetch=prefetch
-            if parallel and enabled and os.getenv("FF_WORKSPACE_PIPELINE") == "1"
-            else None,
-        )
+        try:
+            result, updated = recover(
+                files,
+                check,
+                ask,
+                before,
+                probe,
+                suggest=suggest if enabled else None,
+                order=tuple(order),
+                select_edits=select_edits if options else None,
+                prefetch=prefetch
+                if parallel and enabled and os.getenv("FF_WORKSPACE_PIPELINE") == "1"
+                else None,
+            )
+        finally:
+            # A task must not outlive any work it submitted to the shared pool.
+            submitted: list[Future[Any]] = list(ahead.values())
+            if selection is not None:
+                submitted.append(selection)
+            if pending is not None:
+                submitted.append(pending)
+            wait(submitted)
     report = result.report
     if selection is not None:
         _, cost = selection.result()
@@ -280,11 +348,20 @@ def migrate(
     return answer, report, updated
 
 
-async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]], list[str]]:
+async def execute(
+    task: Any, ctx: Any, run_id: str, *, opening: Preparation | None = None
+) -> tuple[list[dict[str, Any]], list[str]]:
     from forgeflow.runtime.dispatcher import is_run_cancelled
     from forgeflow.runtime.workspace_reuse import identity, previous, remember, seconds
 
     kind = task.context["_workspace_practice"]
+    if opening and opening.scope != (
+        ctx.tenant_id,
+        ctx.user_id,
+        ctx.role,
+        task.intent if kind == "migration" else None,
+    ):
+        raise ValueError("任务输入范围已变化")
     started = time.perf_counter()
     info: dict[str, Any] = {"kind": kind}
     errors = []
@@ -292,17 +369,13 @@ async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]
     token = ""
     prior = None
     if kind == "migration":
-        project = projects(ctx.role, task.intent).get(task.intent)
-        if not project:
-            raise ValueError("项目不可用")
-        path = project
 
-        def prepare_migration() -> tuple[Snapshot, Notebook, str]:
-            snapshot = load_project(path)
-            book = notebook(ctx.tenant_id, ctx.user_id)
-            return snapshot, book, book.history()
+        def prepare_migration() -> tuple[Path, Snapshot, Notebook, str]:
+            project, snapshot = _open_project(ctx.role, task.intent)
+            book = opening.book.result() if opening else notebook(ctx.tenant_id, ctx.user_id)
+            return project, snapshot, book, book.history()
 
-        snapshot, book, before = await asyncio.to_thread(prepare_migration)
+        path, snapshot, book, before = await asyncio.to_thread(prepare_migration)
         if seconds():
             token = identity(ctx, kind, task.intent, await asyncio.to_thread(version, snapshot))
     elif kind == "brief" and seconds():
@@ -326,7 +399,10 @@ async def execute(task: Any, ctx: Any, run_id: str) -> tuple[list[dict[str, Any]
     elif kind == "brief":
         from forgeflow.runtime.grounded import write
 
-        book = await asyncio.to_thread(notebook, ctx.tenant_id, ctx.user_id)
+        if opening:
+            book = await asyncio.wrap_future(opening.book)
+        else:
+            book = await asyncio.to_thread(notebook, ctx.tenant_id, ctx.user_id)
         answer, review = await write(
             task.intent, book, run_id, task.context.setdefault("llm_usage", [])
         )

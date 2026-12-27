@@ -1,0 +1,253 @@
+"""Build and check small alternative sequence transformations from public contracts."""
+
+from __future__ import annotations
+
+import ast
+import re
+from copy import deepcopy
+
+from forgeflow.runtime.function_repair import replace
+from forgeflow.runtime.migration import Files
+
+
+def _membership(expr: ast.expr) -> tuple[str, str] | None:
+    """Identify the operands of part in whole or all(x in whole for x in part)."""
+    if (
+        isinstance(expr, ast.Compare)
+        and len(expr.ops) == 1
+        and isinstance(expr.ops[0], ast.In)
+        and isinstance(expr.left, ast.Name)
+        and isinstance(expr.comparators[0], ast.Name)
+    ):
+        return expr.left.id, expr.comparators[0].id
+    if (
+        isinstance(expr, ast.Call)
+        and isinstance(expr.func, ast.Name)
+        and expr.func.id == "all"
+        and not expr.keywords
+        and len(expr.args) == 1
+        and isinstance(expr.args[0], (ast.GeneratorExp, ast.ListComp))
+        and len(expr.args[0].generators) == 1
+    ):
+        gen = expr.args[0].generators[0]
+        if (
+            not gen.ifs
+            and not gen.is_async
+            and isinstance(gen.target, ast.Name)
+            and isinstance(gen.iter, ast.Name)
+            and isinstance(expr.args[0].elt, ast.Compare)
+            and (operands := _membership(expr.args[0].elt))
+            and gen.target.id == operands[0] != operands[1]
+        ):
+            return gen.iter.id, operands[1]
+    return None
+
+
+def sequence_shape(fn: ast.FunctionDef, value: ast.expr) -> str | None:
+    """Offer one alternative when the model's result shape conflicts with the docstring."""
+    doc = " ".join((ast.get_docstring(fn) or "").lower().split())
+    params = {a.arg for a in [*fn.args.posonlyargs, *fn.args.args, *fn.args.kwonlyargs]}
+    if re.search(r"\b(?:avoid|except|without|non[- ]?contiguous|not a|do not)\b", doc):
+        return None
+    if re.search(r"\b(?:contiguous|sublist|subarray)\b", doc) and (pair := _membership(value)):
+        part, whole = pair
+        if (
+            part != whole
+            and {part, whole} <= params
+            and not {"_i", "len", "range", "any", "all"} & params
+        ):
+            return (
+                f"any({whole}[_i:_i+len({part})] == {part} "
+                f"for _i in range(len({whole})-len({part})+1))"
+            )
+    if not isinstance(value, ast.Call) or value.keywords or len(value.args) != 1:
+        return None
+    inner = value.args[0]
+    if (
+        isinstance(value.func, ast.Attribute)
+        and value.func.attr == "join"
+        and isinstance(value.func.value, ast.Constant)
+        and value.func.value.value == ""
+        and re.search(r"\bsplit\b.*\binto (?:characters|a list|words|tokens)\b", doc)
+        and isinstance(inner, (ast.GeneratorExp, ast.ListComp))
+        and "list" not in params
+    ):
+        return (
+            ast.unparse(inner) if isinstance(inner, ast.ListComp) else f"list({ast.unparse(inner)})"
+        )
+    if (
+        isinstance(value.func, ast.Name)
+        and value.func.id in {"list", "tuple"}
+        and isinstance(inner, ast.Call)
+        and isinstance(inner.func, ast.Name)
+        and inner.func.id == "zip"
+        and not {"_row", "_item", "list", "tuple", "zip"} & params
+        and re.search(r"\bflat(?:tened)? (list|tuple|sequence)\b", doc)
+    ):
+        items = f"_item for _row in {ast.unparse(inner)} for _item in _row"
+        return f"[{items}]" if value.func.id == "list" else f"tuple({items})"
+    return None
+
+
+def pair_comparisons(fn: ast.FunctionDef) -> tuple[str, tuple[str, str]] | None:
+    """Lower an explicit pair quantifier to a loop, leaving the relation to the model."""
+    doc = " ".join((ast.get_docstring(fn) or "").lower().split())
+    args = fn.args
+    if (
+        not 1 <= len(args.args) <= 2
+        or args.vararg
+        or args.kwarg
+        or args.kwonlyargs
+        or args.posonlyargs
+        or args.defaults
+        or any(
+            a.arg.startswith("_")
+            or a.arg in {"self", "cls", "zip", "range", "all", "any", "sum", "len"}
+            for a in args.args
+        )
+        or not re.search(r"\b(?:array|list|tuple|sequence)\b", doc)
+        or re.search(
+            r"\b(?:key|indices|index|mutate|in.place|threshold|matrix|nested|absolute|modulo)\b",
+            doc,
+        )
+    ):
+        return None
+    seq = args.args[0].arg
+    if (
+        len(args.args) == 1
+        and re.search(r"\b(?:check|whether|boolean)\b", doc)
+        and re.search(r"\b(?:sorted|ascending|descending|monotonic)\b", doc)
+    ):
+        ops = ("<", ">") if re.search(r"\bstrict(?:ly)?\b", doc) else ("<=", ">=")
+        expression = f"all(_a {{}} _b for _a, _b in zip({seq}, {seq}[1:]))"
+    elif (
+        re.search(r"\bunordered pairs?\b", doc)
+        and re.search(r"\b(?:equal|unequal|different|identical|same)\b", doc)
+        and re.search(r"\b(?:counts?|number of|how many)\b", doc)
+    ):
+        length = f"len({seq})"
+        if len(args.args) == 2:
+            length = args.args[1].arg
+            if length.lower() not in {"n", "size", "length"}:
+                return None
+        ops = ("!=", "==")
+        expression = (
+            f"sum({seq}[_i] {{}} {seq}[_j] for _i in range({length}) "
+            f"for _j in range(_i + 1, {length}))"
+        )
+    else:
+        return None
+    prompt = f"{doc[:190]} Which comparison? A{ops[0]} B{ops[1]}"
+    return prompt, (expression.format(ops[0]), expression.format(ops[1]))
+
+
+def _field(fn: ast.FunctionDef, seq: str) -> int | None:
+    """Keep the projection in comparisons or a key function, not an example's data."""
+    indices: set[int] = set()
+    for parent in ast.walk(fn):
+        if not isinstance(parent, (ast.Compare, ast.Lambda)):
+            continue
+        for value in (
+            [parent.body] if isinstance(parent, ast.Lambda) else [parent.left, *parent.comparators]
+        ):
+            if (
+                isinstance(value, ast.Subscript)
+                and isinstance(value.slice, ast.Constant)
+                and type(value.slice.value) is int
+                and 0 <= value.slice.value < 16
+                and not (isinstance(value.value, ast.Name) and value.value.id == seq)
+            ):
+                indices.add(value.slice.value)
+    return next(iter(indices)) if len(indices) == 1 else None
+
+
+def _order(seq: str, key: str, cap: str, reverse: bool, manual: bool) -> str:
+    if not manual:
+        projection = f", key=lambda _x: _x{key}" if key else ""
+        return f"return sorted({seq}{projection}, reverse={reverse}){cap}"
+    # Stable insertion also works for unhashable records. No imports, helper
+    # functions, mutation of input, or built-in sorting in a restricted task.
+    op = ">" if reverse else "<"
+    return (
+        "_out = []\n"
+        f"for _x in {seq}:\n"
+        "    _i = len(_out)\n"
+        f"    while _i and _x{key} {op} _out[_i - 1]{key}:\n"
+        "        _i -= 1\n"
+        "    _out.insert(_i, _x)\n"
+        f"return _out{cap}"
+    )
+
+
+def sequence_edits(
+    files: Files, path: str, fn: ast.FunctionDef
+) -> tuple[str, tuple[tuple[str, Files], ...]] | None:
+    """Offer a bounded choice only for list-valued, side-effect-free contracts."""
+    doc = " ".join((ast.get_docstring(fn) or "").split())
+    args = fn.args
+    if (
+        not 1 <= len(args.args) <= 2
+        or args.kwonlyargs
+        or args.posonlyargs
+        or args.vararg
+        or args.kwarg
+        or args.defaults
+        or not re.search(r"\b(lists?|arrays?|sequences?)\b", doc, re.I)
+        or re.search(r"\b(in.place|mutate|modify|print|whether|boolean|infinite)\b", doc, re.I)
+        or any(
+            isinstance(n, (ast.Global, ast.Nonlocal, ast.Yield, ast.YieldFrom, ast.Await))
+            for n in ast.walk(fn)
+        )
+    ):
+        return None
+    seq = args.args[0].arg
+    if any(a.arg.startswith("_") or a.arg in {"self", "cls", "sorted", "len"} for a in args.args):
+        return None
+    cap = ""
+    if len(args.args) == 2:
+        limit = args.args[1].arg
+        if not re.search(
+            rf"\b(top|first|largest|greatest|smallest|lowest|highest|last)\s+{re.escape(limit)}\b",
+            doc,
+            re.I,
+        ):
+            return None
+        cap = f"[:{limit}]"
+    unique = re.search(r"\b(duplicates?|distinct|unique|repeated occurrences)\b", doc, re.I)
+    order = re.search(
+        r"\b(sort(?:ed|ing|s)?|ascending|descending|largest|smallest|highest|lowest)\b", doc, re.I
+    )
+    if bool(unique) == bool(order):
+        return None
+    bodies: tuple[str, ...]
+    if unique:
+        action = "multiplicity"
+        names = ("retain first", "retain singletons")
+        bodies = (
+            f"_out = []\nfor _x in {seq}:\n    if _x not in _out:\n        _out.append(_x)\nreturn _out{cap}",
+            f"return [_x for _x in {seq} if {seq}.count(_x) == 1]{cap}",
+        )
+    else:
+        if not re.search(r"\b(return\w*|order|sort\w*)\b", doc, re.I):
+            return None
+        field = _field(fn, seq)
+        key = f"[{field}]" if field is not None else ""
+        manual = bool(
+            re.search(
+                r"\b(without|forbid\w*|not|avoid|cannot|no|never|don't)\b[^.]{0,60}\bsort",
+                doc,
+                re.I,
+            )
+        )
+        action = "order"
+        names = ("descending", "ascending")
+        bodies = tuple(_order(seq, key, cap, reverse, manual) for reverse in (True, False))
+    choices = []
+    for name, body in zip(names, bodies, strict=True):
+        proposal = deepcopy(fn)
+        proposal.body = ast.parse(body).body
+        data = replace(files[path], deepcopy(fn), ast.unparse(proposal))
+        choices.append((f"sequence/{action}/{name.replace(' ', '-')}", {**files, path: data}))
+    spec = re.split(r"\b(?:for example|an example|e\.g\.)\b", doc, flags=re.I)[0]
+    prompt = f"{spec[-160:]}\nA {names[0]} B {names[1]}? 只答字母"
+    return prompt, tuple(choices)

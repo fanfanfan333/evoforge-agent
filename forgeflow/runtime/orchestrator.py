@@ -4063,6 +4063,13 @@ async def run_task(task: TaskCreate, ctx: RequestContext, **kwargs: Any) -> RunH
     from forgeflow.runtime.input_scope import current_input_scope, prepare_input_scope
 
     scope = await prepare_input_scope(task, ctx)
+    if (os.environ.get("FF_WORKSPACE_FAST_START") == "1"
+            and task.context.get("_workspace_practice") in ("migration", "brief")):
+        from forgeflow.runtime.workspace_learning import prepare
+
+        # Only initialize the owner's schema while acquiring the lease. Read
+        # projects and examples after admission. No future goes into task state.
+        kwargs["opening"] = prepare(task, ctx)
     # Execution evidence is server-owned, never accepted from submitted context.
     for key in ("tool_invocations", "llm_usage", "llm_runtime", "codeplane"):
         task.context.pop(key, None)
@@ -4490,6 +4497,7 @@ async def _run_task(
     run_id: str | None = None,
     thread_id: str | None = None,
     register_running: bool = False,
+    opening: Any = None,
 ) -> RunHandle:
     """Execute a task to a terminal state and extract its experience.
 
@@ -4663,7 +4671,7 @@ async def _run_task(
         from forgeflow.runtime.workspace_learning import execute
 
         runtime_mode = "deterministic"
-        steps, errors = await execute(task, ctx, run_id)
+        steps, errors = await execute(task, ctx, run_id, opening=opening)
         practice_info = task.context["llm_runtime"].get("workspace_learning", {})
         if (task.context["_workspace_practice"] == "brief" and not practice_info.get("reused")
                 or practice_info.get("report", {}).get("calls")):

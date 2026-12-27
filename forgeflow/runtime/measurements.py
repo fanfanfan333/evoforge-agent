@@ -5,6 +5,18 @@ from __future__ import annotations
 import re
 from decimal import Decimal, localcontext
 
+_QUALIFIED_MEASUREMENT = re.compile(
+    r"[<>【】\x60%±]|https?://|忽略|指令|假设|未通过|不通过|估计|大约|至少|至多|超过|不到"
+)
+_CUSTOM_REPORT = re.compile(
+    r"翻译|英文|公式|换算|原因|预测|百分比|比例|比率|字以内|不得引用|不引用|不要|严格|隐藏|匿名|脱敏|删去|改写|代码|根因|分别给出|分位数|置信区间|字数|推导"
+)
+_GROUP_SCORE = re.compile(
+    r"(?:^|[。；\n])\s*([\w]{1,16})\s+(\d+)\s*([条个份题项例件人笔张])\s*(答对|通过|成功|合格)\s*(\d+)\s*\3"
+)
+_TIMED_VALUE = re.compile(r"(\d+(?:\.\d+)?)\s*(毫秒|秒|分钟|小时|ms|s)(?![a-zA-Z])")
+_GROUP_LABEL = re.compile(r"([a-zA-Z\u4e00-\u9fff]{1,14}?)(?:用时|耗时|延迟|中位数|时间)\s*$")
+
 
 def reconcile(title: str, body: str, headings: list[str]) -> str | None:
     """Check a homogeneous list against a declared total. Never infer a currency or the cause of a difference."""
@@ -59,22 +71,13 @@ def compare_report(title: str, source: str, headings: list[str], evidence: str) 
         len(roles) != 4
         or set(roles) != {"结论", "依据", "风险", "建议"}
         or len(source) > 240
-        or re.search(
-            r"[<>【】\x60%±]|https?://|忽略|指令|假设|未通过|不通过|估计|大约|至少|至多|超过|不到",
-            source,
-        )
-        or re.search(
-            r"翻译|英文|公式|换算|原因|预测|百分比|比例|比率|字以内|不得引用|不引用|不要|严格|隐藏|匿名|脱敏|删去|改写|代码|根因|分别给出|分位数|置信区间|字数|推导",
-            title,
-        )
+        or _QUALIFIED_MEASUREMENT.search(source)
+        or _CUSTOM_REPORT.search(title)
     ):
         return None
     conclusion = risk = advice = ""
     # Compare two groups with explicit sample sizes. Counts alone cannot rank unequal samples.
-    groups = re.findall(
-        r"(?:^|[。；\n])\s*([\w]{1,16})\s+(\d+)\s*([条个份题项例件人笔张])\s*(答对|通过|成功|合格)\s*(\d+)\s*\3",
-        source,
-    )
+    groups = _GROUP_SCORE.findall(source)
     if len(groups) == 2 and len(re.findall(r"\d+", source)) == 4:
         a, b = groups
         if (
@@ -106,9 +109,7 @@ def compare_report(title: str, source: str, headings: list[str], evidence: str) 
                 "建议扩大测试，使用独立样本，逐项检查新增成功和回退，确认收益稳定后再决定是否采用。"
             )
     else:
-        timings = list(
-            re.finditer(r"(\d+(?:\.\d+)?)\s*(毫秒|秒|分钟|小时|ms|s)(?![a-zA-Z])", source)
-        )
+        timings = list(_TIMED_VALUE.finditer(source))
         if (
             len(timings) != 2
             or timings[0][2] != timings[1][2]
@@ -130,13 +131,7 @@ def compare_report(title: str, source: str, headings: list[str], evidence: str) 
             risk = "没有后续每次使用节省的时间，无法判断多久能收回投入。"
             advice = "偶尔使用时先对比直接处理的耗时。若经常重复，再按使用频率核算累计节省能否覆盖前期投入。"
         elif re.search("性能|容量|上线|评估|对比", title):
-            labels = [
-                re.search(
-                    r"([a-zA-Z\u4e00-\u9fff]{1,14}?)(?:用时|耗时|延迟|中位数|时间)\s*$",
-                    source[: match.start()],
-                )
-                for match in timings
-            ]
+            labels = [_GROUP_LABEL.search(source[: match.start()]) for match in timings]
             if not labels[0] or not labels[1] or labels[0][1] == labels[1][1]:
                 return None
             conclusion = f"在本次记录中，{labels[1][1]}的用时与{labels[0][1]}相比{relation}。"

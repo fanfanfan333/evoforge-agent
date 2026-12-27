@@ -15,6 +15,7 @@ import uuid
 from concurrent.futures import Future
 from contextlib import contextmanager
 from contextvars import ContextVar
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -207,6 +208,24 @@ def plan_checkpoint(
 _Row = tuple[str, str, str, str, str]
 
 
+@dataclass(frozen=True)
+class _BudgetWrite:
+    tenant: str
+    actor: str
+    run: str
+    budget: dict[str, Any]
+
+    def row(self, conn: sqlite3.Connection) -> _Row:
+        found = conn.execute(
+            "SELECT body FROM checkpoints WHERE tenant=? AND actor=? AND run=? AND status='active'",
+            (self.tenant, self.actor, self.run),
+        ).fetchone()
+        if found is None or (state := json.loads(found[0])).get("owner") != _OWNER:
+            raise RecoveryBlocked("任务不在当前执行进程中")
+        state["budget"] = self.budget
+        return RecoveryStore._row(self.tenant, self.actor, self.run, state, "active")
+
+
 def _write(conn: sqlite3.Connection, row: _Row) -> int:
     conn.execute(
         "INSERT INTO checkpoints VALUES (?,?,?,1,?,?) ON CONFLICT(tenant,actor,run) "
@@ -222,13 +241,13 @@ class _Committer:
     """Group concurrent writes, acknowledging each only after SQLite commits."""
 
     def __init__(self, path: Path) -> None:
-        self.pending: queue.Queue[tuple[_Row, Future[int]] | None] = queue.Queue()
+        self.pending: queue.Queue[tuple[_Row | _BudgetWrite, Future[int]] | None] = queue.Queue()
         self.lock = threading.Lock()
         self.closed = False
         self.worker = threading.Thread(target=self._run, args=(path,), name="checkpoint-writer")
         self.worker.start()
 
-    def submit(self, row: _Row) -> Future[int]:
+    def submit(self, row: _Row | _BudgetWrite) -> Future[int]:
         future: Future[int] = Future()
         with self.lock:
             if self.closed:
@@ -262,7 +281,19 @@ class _Committer:
                         conn = sqlite3.connect(path, timeout=10)
                         conn.execute("PRAGMA synchronous=FULL")
                     with conn:
-                        versions = [_write(conn, row) for row, _ in jobs]
+                        # Read the current state on the writer, in the same
+                        # transaction. A budget update cannot revert newer fields.
+                        conn.execute("BEGIN IMMEDIATE")
+                        versions: list[int | RecoveryBlocked] = []
+                        for row, _ in jobs:
+                            try:
+                                values = row.row(conn) if isinstance(row, _BudgetWrite) else row
+                            except RecoveryBlocked as blocked:
+                                # No statement has modified this row. A stale
+                                # caller cannot abort another owner's progress.
+                                versions.append(blocked)
+                                continue
+                            versions.append(_write(conn, values))
                 except Exception as exc:
                     if conn is not None:
                         conn.close()
@@ -271,7 +302,10 @@ class _Committer:
                         ticket.set_exception(exc)
                 else:
                     for (_, ticket), version in zip(jobs, versions, strict=True):
-                        ticket.set_result(version)
+                        if isinstance(version, RecoveryBlocked):
+                            ticket.set_exception(version)
+                        else:
+                            ticket.set_result(version)
                 if stopped:
                     return
         finally:
@@ -593,6 +627,9 @@ def persist_budget() -> None:
     budget = current_budget.get()
     if budget is None:
         raise RecoveryBlocked("Checkpoint requires an active execution budget")
+    if isinstance(store, RecoveryStore) and store._committer:
+        store._committer.submit(_BudgetWrite(tenant, actor, run, budget.snapshot())).result()
+        return
     current = store.get(tenant, actor, run)
     state = current["state"]
     state["budget"] = budget.snapshot()

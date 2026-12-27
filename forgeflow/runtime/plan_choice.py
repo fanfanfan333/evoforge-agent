@@ -15,7 +15,7 @@ def choose(
         raise ValueError("plan selection requires a local batch server and bounded alternatives")
     # A classification has a fixed width of one token. The first forward pass
     # produces the entire label. Free-form generation still requires EOS.
-    reply = model.invoke(prompt, max_tokens=1)
+    reply = model.invoke(prompt, max_tokens=1, choice_count=size)
     meta = reply.response_metadata
     label = reply.content if isinstance(reply.content, str) else ""
     timing = meta.get("inference") or {}

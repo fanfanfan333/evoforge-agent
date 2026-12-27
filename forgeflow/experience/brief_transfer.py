@@ -9,7 +9,7 @@ from contextlib import closing
 from dataclasses import dataclass
 from typing import Any
 
-from forgeflow.experience.notebook_io import write
+from forgeflow.experience.notebook_io import append_samples
 from forgeflow.experience.workspace_examples import Notebook, key
 
 KIND = "transfer/brief-v1"
@@ -65,15 +65,7 @@ def learn(book: Notebook, spec: Preservation, run: str, draft: str, valid: bool)
     data = {k: (k in missing or (invented and k == "numeric")) for k in spec.fields}
     if not valid and not any(data.values()):
         return
-    with write(book) as db:
-        db.execute(
-            "INSERT OR REPLACE INTO samples VALUES(?,?,?,?)",
-            (KIND, key(spec.source), run, json.dumps(data)),
-        )
-        db.execute(
-            "DELETE FROM samples WHERE rowid IN (SELECT rowid FROM samples WHERE kind=? ORDER BY rowid DESC LIMIT -1 OFFSET 128)",
-            (KIND,),
-        )
+    append_samples(book, [(KIND, key(spec.source), run, json.dumps(data), 128)])
 
 
 def recall(book: Notebook, spec: Preservation) -> dict[str, Any]:

@@ -7,6 +7,34 @@ import pytest
 from forgeflow.evaluation import workspace_checks as checks
 
 
+def test_empty_fast_pool_waits_for_a_fresh_worker_only_for_the_pinned_image(monkeypatch):
+    monkeypatch.setenv("FF_WORKSPACE_FAST_START", "1")
+    monkeypatch.setenv("FF_WORKSPACE_CHECK_FRAMES", "1")
+    monkeypatch.setattr(checks.SingleUseChecks, "_fill", lambda self: None)
+    image = "sha256:" + "a" * 64
+    pool = checks.SingleUseChecks(image, 1)
+    worker = ("fresh", SimpleNamespace(poll=lambda: None))
+    delays = []
+
+    def get(timeout):
+        delays.append(timeout)
+        if len(delays) == 1:
+            return worker
+        raise checks.queue.Empty
+
+    try:
+        monkeypatch.setattr(
+            pool, "ready", SimpleNamespace(get=get, get_nowait=pool.ready.get_nowait)
+        )
+        assert pool.take("other") is None and not delays
+        assert pool.take(image) is worker
+        assert pool.take(image) is None
+        assert len(delays) == 2 and all(0 < t <= 1 for t in delays)
+    finally:
+        pool.close()
+    assert pool.take(image) is None and len(delays) == 2
+
+
 @pytest.mark.parametrize(
     "response",
     [
@@ -48,3 +76,36 @@ def test_worker_reaped_even_if_frame_incomplete(monkeypatch, ended, returncode):
         with pytest.raises(ValueError):
             checks.check_sources(*args)
     assert retired == [("job", process)]
+
+
+def test_fast_workers_start_without_input_and_run_each_check_once(tmp_path, monkeypatch):
+    import subprocess
+    import sys
+
+    monkeypatch.setenv("FF_WORKSPACE_FAST_START", "1")
+    _, args = checks._command("sha256:" + "a" * 64, framed=True)
+    script = args[-1]
+    assert "subprocess.run(" not in script and "Popen(" in script
+    assert "Popen(" not in checks._command("image")[1][-1]
+    # Only this local unit fixture executes here. Untrusted workloads use Docker.
+    payload = [
+        {},
+        {
+            # Match the Linux image's LF marker on a Windows test host.
+            "first": "sys.stdout.reconfigure(newline=chr(10)); import builtins; builtins._state = 42",
+            "second": "sys.stdout.reconfigure(newline=chr(10)); import builtins; assert not hasattr(builtins, '_state')",
+            "overflow": "raise ValueError('example')",
+        },
+    ]
+    response = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", script],
+        cwd=tmp_path,
+        text=True,
+        input="abc\n" + json.dumps(payload) + "\n",
+        capture_output=True,
+        check=True,
+        timeout=15,
+    )
+    start, line, end = response.stdout.splitlines()
+    assert (start, end) == ("ready", "abc")
+    assert json.loads(line) == {"first": "", "second": "", "overflow": "ValueError: example"}

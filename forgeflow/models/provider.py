@@ -837,6 +837,22 @@ class OpenAICompatibleChatModel(BaseChatModel):
                 payload["response_format"] = {"type": "json_object"}
             elif kwargs.get("section_labels") is not None:
                 payload["grammar"] = _section_grammar(kwargs["section_labels"])
+            elif "choice_count" in kwargs:
+                choices = kwargs["choice_count"]
+                if (
+                    type(choices) is not int or not 2 <= choices <= 8
+                    or payload.get("max_tokens") != 1 or len(messages) != 1
+                    or not isinstance(messages[0], HumanMessage)
+                    or not isinstance(messages[0].content, str)
+                    or kwargs.get("tools") or stop
+                ):
+                    raise ValueError("expected one local label from two to eight options")
+                # Closed-set ranking does not need a dialogue template. Use
+                # the same server, weights and no-reuse policy as free text.
+                del payload["messages"]
+                question = messages[0].content.removesuffix("。只答字母").removesuffix("只答字母")
+                payload["prompt"] = question + "\n答："
+                payload["grammar"] = "root ::= [A-" + "ABCDEFGH"[choices - 1] + "]"
         tools = kwargs.get("tools")
         if tools:
             payload["tools"] = _openai_tools(list(tools))
@@ -863,7 +879,8 @@ class OpenAICompatibleChatModel(BaseChatModel):
         client = http.client.HTTPConnection("127.0.0.1", port, timeout=self.timeout_seconds)
         try:
             body = json.dumps(payload, ensure_ascii=False).encode()
-            client.request("POST", "/v1/chat/completions", body=body, headers=self._headers())
+            endpoint = "/v1/completions" if "prompt" in payload else "/v1/chat/completions"
+            client.request("POST", endpoint, body=body, headers=self._headers())
             with client.getresponse() as response:
                 if response.status != 200:
                     raise OpenAICompatibleError(f"local inference returned HTTP {response.status}")
@@ -872,6 +889,9 @@ class OpenAICompatibleChatModel(BaseChatModel):
             raise OpenAICompatibleError(f"local inference failed ({type(exc).__name__})") from None
         finally:
             client.close()
+        if "prompt" in payload and data.get("choices"):
+            choice = data["choices"][0]
+            choice["message"] = {"content": choice.get("text")}
         return _parse_openai_response(data)
 
     def _raise_for_status(self, status_code: int) -> None:

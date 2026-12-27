@@ -155,6 +155,11 @@ async def prepare_input_scope(task: Any, ctx: Any) -> InputScope:
     )
     if fingerprint_missing:
         ids = list(dict.fromkeys(raw_ids))
+    if not ids and not parents:
+        # All session, skill, handoff and lineage checks have already run.
+        # There is no object to dereference or document path to resolve.
+        return InputScope(ctx.tenant_id, {}, fingerprint_missing=fingerprint_missing,
+                          handoff_source=handoff_source)
     service = get_resource_service()
     records = {}
     for rid in ids:
@@ -176,7 +181,7 @@ async def prepare_input_scope(task: Any, ctx: Any) -> InputScope:
     # fingerprint inherits no parent artifacts either.
     # Continue from the most recent delivered file, rather than re-editing the
     # original upload. Only server-owned references from tenant-checked runs.
-    if not raw_ids and not fingerprint_missing:
+    if parents and not raw_ids and not fingerprint_missing:
         from forgeflow.documents.store import DocArtifactStore
 
         store = DocArtifactStore()

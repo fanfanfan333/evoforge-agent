@@ -68,9 +68,20 @@ def select(
     from forgeflow.runtime.plan_choice import choose
 
     if not options.choices:
+        from forgeflow.runtime.sequence_edits import sequence_shape
+
         answer, cost = complete(options.prompt, inference, expression=True)
         tree = _expression(files, answer)
-        return ([("expression", tree)] if tree else []), cost
+        if tree is None:
+            return [], cost
+        proposals = [("expression", tree)]
+        ((_, fn),) = targets(tree)
+        result = fn.body[-1]
+        if isinstance(result, ast.Return) and result.value is not None:
+            alternative = sequence_shape(fn, result.value)
+            if alternative and (other := _expression(files, alternative)) and other != tree:
+                proposals.insert(0, ("expression/shape", other))
+        return proposals, cost
     index, cost = choose(options.prompt, len(options.choices), inference)
     if index is None:
         return [], cost
@@ -214,6 +225,8 @@ def _changes(fn: ast.FunctionDef) -> tuple[ast.stmt | ast.expr, str, str, str] |
 
 
 def plan(files: Files) -> EditPlan | None:
+    from forgeflow.runtime.sequence_edits import pair_comparisons, sequence_edits
+
     found = targets(files)
     if len(found) != 1:
         return None
@@ -221,7 +234,14 @@ def plan(files: Files) -> EditPlan | None:
     if len(files[path]) > 4096:
         return None
     changes = _changes(fn)
+    if not changes and (sequence := sequence_edits(files, path, fn)):
+        return EditPlan(*sequence)
     if not changes and _single_result(fn):
+        if pair := pair_comparisons(fn):
+            question, (first, second) = pair
+            a, b = _expression(files, first), _expression(files, second)
+            if a and b:
+                return EditPlan(question, (("pairs/0", a), ("pairs/1", b)))
         prompt = (
             "Complete this Python function using builtins. Output ONLY one Python expression "
             "after return, on a single line. No markdown, statements or imports.\n"

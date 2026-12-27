@@ -110,13 +110,40 @@ def _results(worker: Worker, payload: str, checks: dict[str, str]) -> dict[str, 
     return errors
 
 
+_EMPTY_CHILDREN = """
+def new_child():
+    return subprocess.Popen([sys.executable,'-I','-B','-'], stdin=subprocess.PIPE,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+children=[new_child(),new_child()]
+def run_check(program):
+    child=children.pop() if children else new_child()
+    try:
+        stdout,stderr=child.communicate(program.encode(), timeout=8)
+    except subprocess.TimeoutExpired:
+        child.kill()
+        child.communicate()
+        raise
+    return subprocess.CompletedProcess(child.args,child.returncode,stdout,stderr)
+"""
+
+
 def _command(image: str, *, framed: bool = False) -> tuple[str, list[str]]:
     job = "evo-check-" + uuid.uuid4().hex
     driver = _DRIVER
+    startup = ""
     if framed:
-        # The nonce goes only to the parent. Both test subprocesses have DEVNULL
-        # stdin and captured stdout. No frame is written if a child times out.
-        driver = _DRIVER + "\nprint(tag, flush=True)\n"
+        # The nonce goes only to the parent. The children never inherit the
+        # parent's stdin. Nothing is acknowledged on timeout or driver failure.
+        if os.getenv("FF_WORKSPACE_FAST_START") == "1":
+            # Keep the pinned driver's setup, verdict and completion marker.
+            # Each isolated child reads exactly one program and then sees EOF.
+            startup = _EMPTY_CHILDREN
+            before, call, rest = driver.partition("    p=subprocess.run(")
+            _, verdict, after = rest.partition("    if p.returncode")
+            if not call or not verdict:
+                raise RuntimeError("unsupported check driver")
+            driver = before + "    p=run_check(program)\n" + verdict + after
+        driver += "\nprint(tag, flush=True)\n"
     return job, [
         "docker",
         "run",
@@ -142,7 +169,8 @@ def _command(image: str, *, framed: bool = False) -> tuple[str, list[str]]:
         "-B",
         "-c",
         "import io, sys, base64, json, subprocess, pathlib\n"
-        "print('ready',flush=True)\n"
+        + startup
+        + "print('ready',flush=True)\n"
         + ("tag=sys.stdin.buffer.readline().decode().strip()\n" if framed else "")
         + "sys.stdin=io.StringIO(sys.stdin.buffer.readline().decode())\n"
         + driver,
@@ -177,6 +205,9 @@ class SingleUseChecks:
             raise ValueError("invalid worker configuration")
         self.image = image
         self.framed = os.getenv("FF_WORKSPACE_CHECK_FRAMES") == "1"
+        # A just-retired worker is already being replaced. Give the replacement
+        # one short startup window before paying for a competing Docker launch.
+        self.refill_wait = 0.8 if self.framed and os.getenv("FF_WORKSPACE_FAST_START") == "1" else 0
         self.ready: queue.SimpleQueue[Worker] = queue.SimpleQueue()
         self.closed = threading.Event()
         self.loaders = ThreadPoolExecutor(
@@ -214,7 +245,7 @@ class SingleUseChecks:
         if image != self.image or self.closed.is_set():
             return None
         try:
-            item = self.ready.get_nowait()
+            item = self.ready.get(timeout=self.refill_wait)
         except queue.Empty:
             return None
         if item[1].poll() is not None:
@@ -225,6 +256,14 @@ class SingleUseChecks:
 
     def retire(self, worker: Worker) -> None:
         def finish() -> None:
+            if self.refill_wait:
+                # The frame already consumed this worker's only input. Docker
+                # can start its replacement while the old CLI drains and exits.
+                try:
+                    self._fill()
+                finally:
+                    _discard(worker)
+                return
             _discard(worker)
             self._fill()
 

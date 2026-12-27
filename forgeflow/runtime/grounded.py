@@ -34,12 +34,33 @@ SECRET_REQUEST = re.compile(
 )
 
 
+_AGGREGATE_REQUEST = re.compile(
+    r"(?:请)?(?:计算|求)(?:以下|下列|下面)(?:数据|数字|数列)(?:的)?(总和|和|最大值|最小值|中位数|极差|平均值)[，,。 ]*只输出(?:一个)?数字[。.]?"
+)
+_CUSTOM_FORMAT = re.compile(
+    "标题|格式|分段|段落|字以内|字以下|限字|一段|一句|不要|不需要|只输出|表格|清单|【|】|JSON|Markdown",
+    re.I,
+)
+_MATERIAL_ONLY = re.compile(
+    r"仅(?:依据|根据|使用|基于)(?:下方|以下|下列|所给)(?:材料|内容|文本|数据)"
+)
+_EXTERNAL_ACTION = re.compile(
+    r"附件|联网|搜索|发送|上传|下载|生成文件|写入|执行|调用(?!次数|量|记录|数|成本)|访问|上文|上次"
+)
+_DECISION_WORDS = re.compile(
+    "可以|不能|不宜|不应|不建议|不值得|值得|建议继续|建议暂缓|应当|暂不|可考虑|不可|不支持|不足以|无法|尚难|暂缓|不具备|尚无依据"
+)
+_MANDATORY_VERDICT = re.compile(
+    r"(?:明确是否|说明是否)(保留|回退|采用|扩大|上线|发布)|给出(保留|回退|采用|扩大|上线|发布)(?:意见|建议)"
+)
+_NO_COPY = re.compile(
+    r"限字|字以内|字以下|不要引用|不引用|不贴原文|不保留|不得列出|匿名|脱敏|隐藏|删除|不得引用|不要原文|省略|翻译|隐私|去标识"
+)
+
+
 def calculate(intent: str) -> str | None:
     title, _, body = intent.strip().partition("\n")
-    match = re.fullmatch(
-        r"(?:请)?(?:计算|求)(?:以下|下列|下面)(?:数据|数字|数列)(?:的)?(总和|和|最大值|最小值|中位数|极差|平均值)[，,。 ]*只输出(?:一个)?数字[。.]?",
-        title.strip(),
-    )
+    match = _AGGREGATE_REQUEST.fullmatch(title.strip())
     if not match or len(body) > 4096:
         return None
     tokens = body.split()
@@ -69,11 +90,7 @@ def contract(intent: str) -> list[str]:
     if (
         not labels
         and re.search("简报|复盘报告|评审报告|分析报告", title)
-        and not re.search(
-            "标题|格式|分段|段落|字以内|字以下|限字|一段|一句|不要|不需要|只输出|表格|清单|【|】|JSON|Markdown",
-            title,
-            re.I,
-        )
+        and not _CUSTOM_FORMAT.search(title)
     ):
         labels = ["概况", "分析", "建议"]
     if (
@@ -82,13 +99,8 @@ def contract(intent: str) -> list[str]:
         or len(title) > 300
         or not 2 <= len(labels) <= 8
         or len(set(labels)) != len(labels)
-        or not re.search(
-            r"仅(?:依据|根据|使用|基于)(?:下方|以下|下列|所给)(?:材料|内容|文本|数据)", title
-        )
-        or re.search(
-            r"附件|联网|搜索|发送|上传|下载|生成文件|写入|执行|调用(?!次数|量|记录|数|成本)|访问|上文|上次",
-            title,
-        )
+        or not _MATERIAL_ONLY.search(title)
+        or _EXTERNAL_ACTION.search(title)
     ):
         return []
     return labels
@@ -159,10 +171,9 @@ def missing_decision(title: str, source: str, answer: str) -> bool:
     for fragment in fragments:
         if re.search(r"(?:需|待|建议)(?:要)?(?:确认|核实|判断|验证|检查).{0,8}是否", fragment):
             continue
-        if re.search(
-            "可以|不能|不宜|不应|不建议|不值得|值得|建议继续|建议暂缓|应当|暂不|可考虑|不可|不支持|不足以|无法|尚难|暂缓|不具备|尚无依据",
-            fragment,
-        ) and ("值得继续" not in title or re.search("继续|暂停|暂缓|停止|终止", fragment)):
+        if _DECISION_WORDS.search(fragment) and (
+            "值得继续" not in title or re.search("继续|暂停|暂缓|停止|终止", fragment)
+        ):
             return False
     return True
 
@@ -209,10 +220,7 @@ def violations(intent: str, answer: str) -> list[str]:
             break
     if missing_decision(title, source, answer):
         problems.append(GUIDANCE["decision"])
-    for term in re.findall(
-        r"(?:明确是否|说明是否)(保留|回退|采用|扩大|上线|发布)|给出(保留|回退|采用|扩大|上线|发布)(?:意见|建议)",
-        title,
-    ):
+    for term in _MANDATORY_VERDICT.findall(title):
         if not any(word and word in answer for word in term):
             problems.append("明确回应用户要求的决策")
             break
@@ -320,10 +328,7 @@ async def write(
         and len(source) <= 500
         and not re.search("决策|建议|行动|结论|风险|方案|解释|意见|判断", labels[0])
         and not re.search(r"[<>【】\x60]|https?://|\]\(", source)
-        and not re.search(
-            r"限字|字以内|字以下|不要引用|不引用|不贴原文|不保留|不得列出|匿名|脱敏|隐藏|删除|不得引用|不要原文|省略|翻译|隐私|去标识",
-            intent.partition("\n")[0].replace("不得省略", ""),
-        )
+        and not _NO_COPY.search(intent.partition("\n")[0].replace("不得省略", ""))
     )
     pair = (
         detect(title, source)

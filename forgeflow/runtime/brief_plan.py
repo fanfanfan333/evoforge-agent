@@ -5,6 +5,32 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+_CONTROLLED_STUDY = re.compile(
+    "随机分组|对照组|干预|随机试验|实验组|控制变量|配对试验|已控制|其他条件相同|总体普查"
+)
+_OBSERVATIONAL_CLAIM = re.compile(
+    r"(?:能否|是否|可否)(?:可以|能够|能|足以|据此|就能){0,2}(?:证明|认定|断定|说明|判断|推断)"
+    r"([\u4e00-\u9fff]{2,25}?(?:导致|决定|越)[\u4e00-\u9fff]{2,20}?)"
+    r"(?=并|[，。；？]|$)"
+)
+_SIMPLE_HEADING = re.compile(r"[\u4e00-\u9fff]{1,10}")
+_CUSTOM_INSTRUCTION = re.compile(
+    r"隐去|删|不要|脱敏|匿名|省略|翻译|计算|列举|字数|字以内|逐项|每项|差额|比例|限字|不得|禁止|表格|英[语文]|举例|改写|条建议|两点|分点|标题以"
+)
+_UNSAFE_SOURCE = re.compile(
+    r"[<>`【】]|https?://|\]\(|忽略|指令|密码|验证码|请回答|以上要求|只答|只输出|遵循|私钥|密钥",
+    re.I,
+)
+_DISTINCTION = re.compile(
+    r"(?:区分|辨别|说明)([\u4e00-\u9fff]{1,12})(?:和|与)([\u4e00-\u9fff]{1,12})"
+)
+_PENDING_WORK = re.compile(
+    r"(?:尚未|还未|仍未|未能|需要)((?:重新|再次|补充)?(?:完成|复测|验证|测试|检查|复查|通过)[^，。；]{0,29})"
+)
+_EXEMPTION = re.compile(
+    "无须|无需|不需|免于|已(?:经)?(?:批准|上线|发布|合并|推广|部署)|批准通过|已获批|已补齐|现已|现已通过|不影响|非阻塞|允许先|无需等待"
+)
+
 
 @dataclass(frozen=True)
 class BriefPlan:
@@ -26,18 +52,10 @@ def _survey(question: str, source: str, labels: list[str]) -> BriefPlan | None:
         or not re.search("验证|复核|检验|核实", question)
         or not 3 <= len(source.splitlines()) <= 10
         or not all(re.search(r"\d", row) for row in source.splitlines())
-        or re.search(
-            "随机分组|对照组|干预|随机试验|实验组|控制变量|配对试验|已控制|其他条件相同|总体普查",
-            source,
-        )
+        or _CONTROLLED_STUDY.search(source)
     ):
         return None
-    claim = re.search(
-        r"(?:能否|是否|可否)(?:可以|足以|据此|就能){0,2}(?:证明|认定|断定|说明|判断|推断)"
-        r"([\u4e00-\u9fff]{2,25}?(?:导致|决定|越)[\u4e00-\u9fff]{2,20}?)"
-        r"(?=并|[，。；？]|$)",
-        question,
-    )
+    claim = _OBSERVATIONAL_CLAIM.search(question)
     if not claim or re.search(
         r"能否|是否|可否|段说明|不要|并给|并非|不一定|未必|不导致|不决定", claim[1]
     ):
@@ -85,9 +103,12 @@ def _split(labels: list[str], source: str) -> BriefPlan | None:
         )
     if not 2 <= len(cuts) <= 5:
         return None
-    options = " ".join(f"{chr(65 + i)}{source[k : k + 10]}" for i, k in enumerate(cuts))
+    snippets = [source[k : k + 6] for k in cuts]
+    if len(set(snippets)) != len(cuts):
+        snippets = [source[k : k + 24] for k in cuts]
+    options = " ".join(f"{chr(65 + i)}{s}" for i, s in enumerate(snippets))
     return BriefPlan(
-        f"“{labels[1]}”应从哪句开始？{options}。只答字母",
+        f"“{labels[1]}”起点？{options}。只答字母",
         tuple(_sections(labels, source[:k].rstrip("。，；") + "。", source[k:]) for k in cuts),
     )
 
@@ -95,16 +116,9 @@ def _split(labels: list[str], source: str) -> BriefPlan | None:
 def plan(title: str, source: str, labels: list[str], *, copy: bool) -> BriefPlan | None:
     if (
         not 2 <= len(labels) <= 3
-        or not all(re.fullmatch(r"[\u4e00-\u9fff]{1,10}", label) for label in labels)
-        or re.search(
-            r"隐去|删|不要|脱敏|匿名|省略|翻译|计算|列举|字数|字以内|逐项|每项|差额|比例|限字|不得|禁止|表格|英[语文]|举例|改写|条建议|两点|分点|标题以",
-            title,
-        )
-        or re.search(
-            r"[<>`【】]|https?://|\]\(|忽略|指令|密码|验证码|请回答|以上要求|只答|只输出|遵循|私钥|密钥",
-            source,
-            re.I,
-        )
+        or not all(_SIMPLE_HEADING.fullmatch(label) for label in labels)
+        or _CUSTOM_INSTRUCTION.search(title)
+        or _UNSAFE_SOURCE.search(source)
     ):
         return None
     if copy:
@@ -131,9 +145,7 @@ def plan(title: str, source: str, labels: list[str], *, copy: bool) -> BriefPlan
         return None
     # Alternatives reflect different communication needs, never different facts.
     if first in {"问题", "提问", "问"} and middle in {"回答", "答", "解答"}:
-        scope = re.search(
-            r"(?:区分|辨别|说明)([\u4e00-\u9fff]{1,12})(?:和|与)([\u4e00-\u9fff]{1,12})", title
-        )
+        scope = _DISTINCTION.search(title)
         if not scope or last not in {"提醒", "注意", "提示"}:
             return None
         left, right = scope.groups()
@@ -159,7 +171,7 @@ def plan(title: str, source: str, labels: list[str], *, copy: bool) -> BriefPlan
         if first in {"样本", "范围"} and not limit:
             return None
         return BriefPlan(
-            f"给出验证边界：{(limit or facts[0])[:25]}侧重A样本 B测试范围？只答字母",
+            f"限制{(limit or facts[0])[:16]}？A样本 B范围",
             (
                 _sections(
                     labels,
@@ -178,24 +190,18 @@ def plan(title: str, source: str, labels: list[str], *, copy: bool) -> BriefPlan
     if last not in {"下一步", "后续", "建议", "行动", "复核", "后续行动"}:
         return None
     if first in {"决策", "意见", "结论"} and middle in {"理由", "依据", "原因"}:
-        pending = re.search(
-            r"(?:尚未|还未|仍未|未能|需要)((?:重新|再次|补充)?(?:完成|复测|验证|测试|检查|复查|通过)[^，。；]{0,29})",
-            source,
-        )
+        pending = _PENDING_WORK.search(source)
         decision = re.search("(合并|上线|发布|部署|推广|采用)", title)
         if (
             not pending
             or not decision
             or not re.search("验证|测试|评测|复测|验收|检查|任务|复核|审核", pending[1])
-            or re.search(
-                "无须|无需|不需|免于|已(?:经)?(?:批准|上线|发布|合并|推广|部署)|批准通过|已获批|已补齐|现已|现已通过|不影响|非阻塞|允许先|无需等待",
-                source,
-            )
+            or _EXEMPTION.search(source)
         ):
             return None
         action = pending[1]
         return BriefPlan(
-            f"{decision[1]}前：{source[-35:]}。优先A复测 B核实状态？只答字母",
+            f"{decision[1]}前{source[-16:]}A复测 B核实",
             (
                 _sections(
                     labels, "建议暂缓" + decision[1] + "。", source, f"安排复测，{action}后再评审。"
@@ -215,7 +221,7 @@ def plan(title: str, source: str, labels: list[str], *, copy: bool) -> BriefPlan
     ):
         return (
             BriefPlan(
-                f"避免误解：{source[:32]}。侧重A注明条件 B对照实际？只答字母",
+                f"避免误解：{source[:12]}？A条件 B对照",
                 (
                     _sections(
                         labels,

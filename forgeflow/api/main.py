@@ -61,7 +61,34 @@ async def lifespan(app: FastAPI):
             from forgeflow.experience.notebook_io import serve_notebooks
 
             stack.enter_context(serve_notebooks())
+        if os.environ.get("FF_WORKSPACE_FAST_START") == "1":
+            import asyncio
+            import sys
+            import threading
+
+            from forgeflow.runtime.workspace_learning import serve_candidates
+
+            concurrency = get_settings().workspace_max_concurrent_runs
+            stack.enter_context(serve_candidates(concurrency))
+            stack.callback(sys.setswitchinterval, sys.getswitchinterval())
+            sys.setswitchinterval(0.002)
+            # Allocate the API's worker threads before accepting concurrent IO.
+            # No user task, database, model or project is touched by this barrier.
+            ready = threading.Event()
+            loop = asyncio.get_running_loop()
+            workers = []
+            try:
+                for _ in range(min(16, max(2, concurrency + 4))):
+                    workers.append(loop.run_in_executor(None, ready.wait, 5))
+            finally:
+                ready.set()
+                await asyncio.gather(*workers)
         async with _application_lifespan(app):
+            if os.environ.get("FF_WORKSPACE_FAST_START") == "1":
+                # Reclaim startup objects before the first wave of requests.
+                import gc
+
+                gc.collect()
             yield
 
 
@@ -314,8 +341,10 @@ async def _application_lifespan(app: FastAPI):
             "forgeflow.experience.brief_transfer",
             "forgeflow.experience.record_pairs",
             "forgeflow.runtime.edit_plan",
+            "forgeflow.runtime.sequence_edits",
             "forgeflow.runtime.plan_choice",
             "forgeflow.runtime.brief_plan",
+            "forgeflow.runtime.local_inference",
             "langchain_core.tracers.context",
             "langchain_core.tracers.stdout",
         ):

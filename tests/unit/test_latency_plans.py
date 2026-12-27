@@ -30,7 +30,7 @@ def test_two_clause_summary_can_abstain_and_preserves_both_clauses():
 
 def model(answer, *, ended="length", tokens=1, cached=0):
     def invoke(prompt, **kwargs):
-        assert kwargs == {"max_tokens": 1}
+        assert kwargs["max_tokens"] == 1 and 2 <= kwargs["choice_count"] <= 8
         return SimpleNamespace(
             response_metadata=dict(
                 finish_reason=ended, inference=dict(predicted_n=tokens, prompt_n=61, cache_n=cached)
