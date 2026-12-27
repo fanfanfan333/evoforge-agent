@@ -43,6 +43,86 @@ def _membership(expr: ast.expr) -> tuple[str, str] | None:
     return None
 
 
+def column_projection(fn: ast.FunctionDef, value: ast.expr) -> str | None:
+    """Recognize an unrolled transpose, retaining the fixed-width proposal first."""
+    if not isinstance(value, ast.List) or not 2 <= len(value.elts) <= 8:
+        return None
+    args = [a.arg for a in (*fn.args.posonlyargs, *fn.args.args, *fn.args.kwonlyargs)]
+    if len(args) != 1 or args[0] in {"list", "map", "zip"}:
+        return None
+    for index, column in enumerate(value.elts):
+        if not isinstance(column, ast.ListComp) or len(column.generators) != 1:
+            return None
+        gen = column.generators[0]
+        if gen.ifs or gen.is_async or not isinstance(gen.iter, ast.Name) or gen.iter.id != args[0]:
+            return None
+        if isinstance(gen.target, ast.Name):
+            if ast.unparse(column.elt) != f"{gen.target.id}[{index}]":
+                return None
+        elif isinstance(gen.target, (ast.Tuple, ast.List)):
+            names = [v.id for v in gen.target.elts if isinstance(v, ast.Name)]
+            if (
+                len(names) != len(gen.target.elts)
+                or len(names) != len(value.elts)
+                or names.count(names[index]) != 1
+                or ast.unparse(column.elt) != names[index]
+            ):
+                return None
+        else:
+            return None
+    return f"list(map(list, zip(*{args[0]})))"
+
+
+def component_guard(fn: ast.FunctionDef, value: ast.expr) -> str | None:
+    """Complete a partial two-field digit check using its own input and separator."""
+    if not isinstance(value, ast.BoolOp) or not isinstance(value.op, ast.And):
+        return None
+    doc = (ast.get_docstring(fn) or "").lower()
+    if not re.search(r"\b(numeric|numbers?|digits?|decimals?|integers?)\b", doc):
+        return None
+    if len(fn.args.args) != 1 or any(
+        isinstance(node, (ast.Lambda, ast.comprehension)) for node in ast.walk(value)
+    ):
+        return None
+    arg = fn.args.args[0].arg
+    for term in value.values:
+        if not (
+            isinstance(term, ast.Compare)
+            and len(term.ops) == 1
+            and isinstance(term.ops[0], ast.Eq)
+            and isinstance(term.left, ast.Call)
+            and isinstance(term.left.func, ast.Attribute)
+            and term.left.func.attr == "count"
+            and isinstance(term.left.func.value, ast.Name)
+            and term.left.func.value.id == arg
+            and len(term.left.args) == 1
+            and not term.left.keywords
+            and isinstance(term.left.args[0], ast.Constant)
+            and isinstance(term.left.args[0].value, str)
+            and len(term.left.args[0].value) == 1
+            and ast.unparse(term.comparators[0]) == "1"
+        ):
+            continue
+        split = f"{arg}.split({ast.unparse(term.left.args[0])})"
+        tests = [ast.unparse(test) for test in value.values]
+        if f"{split}[1].isdigit()" not in tests or any(f"{split}[0]" in s for s in tests):
+            continue
+        head = f"{split}[0]"
+        valid = f"{head}.isdigit()"
+        if not re.search(r"\b(unsigned|positive|nonnegative|without signs?)\b", doc):
+            valid = f"({valid} or ({head}[:1] in ('+', '-') and {head}[1:].isdigit()))"
+        if re.search(r"\b(up to|at most|precision|maximum)\b", doc) and "exact" not in doc:
+            prefix = f"len({split}[1]) == "
+            tests = [
+                s.replace(" == ", " <= ")
+                if s.startswith(prefix) and s[len(prefix) :].isdigit()
+                else s
+                for s in tests
+            ]
+        return " and ".join(f"({s})" for s in [*tests, valid])
+    return None
+
+
 def sequence_shape(fn: ast.FunctionDef, value: ast.expr) -> str | None:
     """Offer one alternative when the model's result shape conflicts with the docstring."""
     doc = " ".join((ast.get_docstring(fn) or "").lower().split())
@@ -179,6 +259,44 @@ def _order(seq: str, key: str, cap: str, reverse: bool, manual: bool) -> str:
     )
 
 
+def reductions(fn: ast.FunctionDef) -> tuple[str, tuple[str, str]] | None:
+    """When a nested input has one reduction, distinguish scalar and row results."""
+    doc = " ".join((ast.get_docstring(fn) or "").lower().split())
+    args = fn.args
+    if (
+        len(args.args) != 1
+        or args.posonlyargs
+        or args.kwonlyargs
+        or args.vararg
+        or args.kwarg
+        or args.defaults
+        or args.args[0].arg.startswith("_")
+        or args.args[0].arg in {"min", "max", "sum", "self", "cls"}
+        or not re.search(
+            r"\b(matrix|nested (?:list|array|tuple)|(?:list|tuple) of (?:lists|tuples)|tuple list)\b",
+            doc,
+        )
+        or re.search(
+            r"\b(?:ignor\w*|except|unless|without|sort\w*|index|indices|subset|running|prefix|positive|negative|distinct|unique|column\w*)\b",
+            doc,
+        )
+    ):
+        return None
+    actions = {
+        "min": r"\bmin(?:imum)?\b",
+        "max": r"\bmax(?:imum)?\b",
+        "sum": r"\b(?:sum|total)\b",
+    }
+    matches = [op for op, pattern in actions.items() if re.search(pattern, doc)]
+    if len(matches) != 1 or not re.search(r"\b(?:all|each|every|rows?)\b", doc):
+        return None
+    op, seq = matches[0], args.args[0].arg
+    return f"{doc[:170]} A one {op} B {op} per row?", (
+        f"{op}(_item for _row in {seq} for _item in _row)",
+        f"[{op}(_row) for _row in {seq}]",
+    )
+
+
 def sequence_edits(
     files: Files, path: str, fn: ast.FunctionDef
 ) -> tuple[str, tuple[tuple[str, Files], ...]] | None:
@@ -239,9 +357,27 @@ def sequence_edits(
                 re.I,
             )
         )
-        action = "order"
-        names = ("descending", "ascending")
-        bodies = tuple(_order(seq, key, cap, reverse, manual) for reverse in (True, False))
+        if (
+            not manual
+            and not key
+            and not cap
+            and seq not in {"map", "int", "float"}
+            and re.search(r"\bstrings?\b", doc, re.I)
+            and re.search(r"\b(?:numeric\w*|numbers?|integers?|decimals?|floats?)\b", doc, re.I)
+            and not re.search(r"\b(?:by length|lexicograph\w*|leading zero\w*|mixed)\b", doc, re.I)
+        ):
+            action = "numeric"
+            names = ("keep strings", "return numbers")
+            cast = "float" if re.search(r"\b(?:decimals?|floats?)\b", doc, re.I) else "int"
+            reverse = bool(re.search(r"\b(?:descending|decreasing|reverse)\b", doc, re.I))
+            bodies = (
+                f"return sorted({seq}, key={cast}, reverse={reverse})",
+                f"return sorted(map({cast}, {seq}), reverse={reverse})",
+            )
+        else:
+            action = "order"
+            names = ("descending", "ascending")
+            bodies = tuple(_order(seq, key, cap, reverse, manual) for reverse in (True, False))
     choices = []
     for name, body in zip(names, bodies, strict=True):
         proposal = deepcopy(fn)

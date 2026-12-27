@@ -11,6 +11,10 @@ from forgeflow.runtime.function_repair import Suggest, local_hypothesis, propose
 from forgeflow.runtime.migration import Check, Files, Probe, Propose, Result, fingerprint, solve
 from forgeflow.skills.import_migration import Library
 
+ParallelEdits = Callable[
+    [Files, dict[str, str], tuple[str, ...]], dict[str, tuple[Files | None, int]]
+]
+
 
 def recover(
     files: Files,
@@ -23,6 +27,7 @@ def recover(
     order: tuple[str, ...] = ("minimal", "rewrite"),
     prefetch: Callable[[list[Files]], None] | None = None,
     select_edits: Callable[[], list[tuple[str, Files]]] | None = None,
+    parallel_edits: ParallelEdits | None = None,
 ) -> tuple[Result, str]:
     library = Library.from_json(before)
     history: History = json.loads(before).get("edits", {})
@@ -124,6 +129,13 @@ def recover(
                     break
             changed_tree: Files | None
             fallback = None
+            # Only start independent rewrites after the smaller edits have failed.
+            # Both see the original failure, never the other branch's response.
+            pending = (
+                parallel_edits(current, errors, order)
+                if parallel_edits and not lookup and current == files
+                else {}
+            )
             for strategy in (lookup[0], *order) if lookup else order:
                 local = lookup is not None and strategy == lookup[0]
                 if local and lookup:
@@ -135,9 +147,12 @@ def recover(
                         )
                         trees = [{**current, e.path: e.data} for e in fallback]
                         prefetch([tree for tree in trees if fingerprint(tree) not in attempted])
-                    changed_tree, cost = propose(current, errors, strategy, suggest)
-                    if not cost:
-                        break
+                    if strategy in pending:
+                        changed_tree, cost = pending.pop(strategy)
+                    else:
+                        changed_tree, cost = propose(current, errors, strategy, suggest)
+                        if not cost:
+                            break
                     calls += 1
                     tokens += cost
                 trials[strategy] = False
@@ -163,6 +178,10 @@ def recover(
                     trials[strategy] = True
                     current = changed_tree
                     break
+            # A verified earlier edit can make the other proposal unnecessary.
+            # Bill its actual inference without treating it as a tested edit.
+            calls += len(pending)
+            tokens += sum(cost for _, cost in pending.values())
             if outcome == "verified":
                 break
             edits = fallback if fallback is not None else candidates(current, history)

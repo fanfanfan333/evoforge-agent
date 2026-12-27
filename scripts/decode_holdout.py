@@ -88,9 +88,9 @@ def encode(supplement: bool = False) -> bytes:
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
     if mode in STREAM:
-        from scripts.stream_inputs import jobs
+        from scripts.stream_inputs import jobs as stream_jobs
 
-        return jobs(mode)
+        return stream_jobs(mode)
     if mode in LATENCY:
         from scripts.latency_inputs import jobs as latency_jobs
 

@@ -75,7 +75,7 @@ def generate() -> bytes:
         rng.shuffle(rows)
     batches = []
     for skip, stem in zip(submissions, ("prior", "run", "common", "tuned"), strict=True):
-        batch = []
+        batch: list[Job] = []
         assignments = [q for q in submissions if q != skip]
         for i, (domain, question) in enumerate(zip(frames, assignments, strict=True), 1):
             measured = json.loads((previous.ROOT / f"{stem}{i}.json").read_bytes())
@@ -87,7 +87,7 @@ def generate() -> bytes:
                 ]
                 sample = [values.pop() for _ in range(9)]
                 text = f"求下列数字的{label}，只输出数字。\n" + " ".join(map(str, sample))
-                answer = format(op(sample).normalize(), "f")
+                answer = format(Decimal(op(sample)).normalize(), "f")
                 batch.extend(
                     [
                         writing,

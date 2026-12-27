@@ -68,7 +68,11 @@ def select(
     from forgeflow.runtime.plan_choice import choose
 
     if not options.choices:
-        from forgeflow.runtime.sequence_edits import sequence_shape
+        from forgeflow.runtime.sequence_edits import (
+            column_projection,
+            component_guard,
+            sequence_shape,
+        )
 
         answer, cost = complete(options.prompt, inference, expression=True)
         tree = _expression(files, answer)
@@ -81,6 +85,10 @@ def select(
             alternative = sequence_shape(fn, result.value)
             if alternative and (other := _expression(files, alternative)) and other != tree:
                 proposals.insert(0, ("expression/shape", other))
+            else:
+                fallback = column_projection(fn, result.value) or component_guard(fn, result.value)
+                if fallback and (other := _expression(files, fallback)) and other != tree:
+                    proposals.append(("expression/alternative", other))
         return proposals, cost
     index, cost = choose(options.prompt, len(options.choices), inference)
     if index is None:
@@ -225,7 +233,7 @@ def _changes(fn: ast.FunctionDef) -> tuple[ast.stmt | ast.expr, str, str, str] |
 
 
 def plan(files: Files) -> EditPlan | None:
-    from forgeflow.runtime.sequence_edits import pair_comparisons, sequence_edits
+    from forgeflow.runtime.sequence_edits import pair_comparisons, reductions, sequence_edits
 
     found = targets(files)
     if len(found) != 1:
@@ -237,11 +245,15 @@ def plan(files: Files) -> EditPlan | None:
     if not changes and (sequence := sequence_edits(files, path, fn)):
         return EditPlan(*sequence)
     if not changes and _single_result(fn):
-        if pair := pair_comparisons(fn):
+        pair = pair_comparisons(fn)
+        label = "pairs"
+        if not pair:
+            pair, label = reductions(fn), "reduction"
+        if pair:
             question, (first, second) = pair
             a, b = _expression(files, first), _expression(files, second)
             if a and b:
-                return EditPlan(question, (("pairs/0", a), ("pairs/1", b)))
+                return EditPlan(question, ((f"{label}/0", a), (f"{label}/1", b)))
         prompt = (
             "Complete this Python function using builtins. Output ONLY one Python expression "
             "after return, on a single line. No markdown, statements or imports.\n"

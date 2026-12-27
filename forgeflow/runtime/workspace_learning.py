@@ -287,6 +287,47 @@ def migrate(
     def select_edits() -> list[tuple[str, Files]]:
         return selection.result()[0] if selection else []
 
+    def parallel_edits(
+        tree: Files, errors: dict[str, str], strategies: tuple[str, ...]
+    ) -> dict[str, tuple[Files | None, int]]:
+        from forgeflow.models.provider import OpenAICompatibleError
+        from forgeflow.runtime.function_repair import propose as propose_function
+        from forgeflow.runtime.local_inference import complete
+
+        if len(strategies) != 2 or set(strategies) != {"minimal", "rewrite"}:
+            return {}
+        if is_run_cancelled(run_id):
+            raise asyncio.CancelledError
+        if active := current_budget.get():
+            if active.model_limit - active.model_calls - active.reserved_model_calls < 2:
+                return {}
+            # Charge both on the owning thread before either worker sends a request.
+            active.consume_group("model", "model")
+
+        def draft(action: str) -> tuple[tuple[Files | None, int], list[dict[str, Any]]]:
+            trace: list[dict[str, Any]] = []
+            if is_run_cancelled(run_id):
+                raise asyncio.CancelledError
+            try:
+                return propose_function(tree, errors, action, lambda p: complete(p, trace)), trace
+            except OpenAICompatibleError:
+                # Keep the sibling's verified edit usable. Missing telemetry stays
+                # missing so the measurement gate rejects this batch.
+                return (None, 0), trace
+
+        first, second = strategies
+        other = executor.submit(draft, second)
+        try:
+            left, first_trace = draft(first)
+        finally:
+            wait([other])
+        right, second_trace = other.result()
+        if is_run_cancelled(run_id):
+            raise asyncio.CancelledError
+        inference.extend(first_trace)
+        inference.extend(second_trace)
+        return {first: left, second: right}
+
     subject = fingerprint(files)
     order, count = (
         rank(book, "function", subject, ("minimal", "rewrite")) if book and enabled else ([], 0)
@@ -303,6 +344,11 @@ def migrate(
                 suggest=suggest if enabled else None,
                 order=tuple(order),
                 select_edits=select_edits if options else None,
+                parallel_edits=parallel_edits
+                if options
+                and not options.choices
+                and os.getenv("FF_WORKSPACE_PARALLEL_REWRITE") == "1"
+                else None,
                 prefetch=prefetch
                 if parallel and enabled and os.getenv("FF_WORKSPACE_PIPELINE") == "1"
                 else None,
