@@ -12,6 +12,44 @@ from forgeflow.security.pii_redactor import redact
 
 TITLE = "请计算下面数列的最大值，只输出数字。\n"
 LIST = "301 367 2014 1604 420 813 205 312"
+DECIMALS = "3.14 11.1 5.20 2.12345678901237 42.7 9.30 4.0"
+
+
+@pytest.mark.parametrize(
+    ("op", "result"),
+    [
+        ("最大值", "42.7"),
+        ("中位数", "5.2"),
+        ("最小值", ""),
+        ("总和", ""),
+        ("极差", ""),
+        ("平均值", ""),
+    ],
+)
+def test_masked_fractions_must_not_affect_the_result(op, result):
+    assert "[REDACTED:credit_card]" in redact(DECIMALS)[0]
+    intent = TITLE.replace("最大值", op) + DECIMALS
+    assert _numeric_aggregate({"intent": intent}) == result
+
+
+def test_underdetermined_fractions_never_reveal_the_masked_digits():
+    for suffix in ("12345678901237", "4111111111111111"):
+        values = "0.1 1.3 4.8 2." + suffix + " 7.1 8.0 0.2"
+        assert "[REDACTED:credit_card]" in redact(values)[0]
+        middle = TITLE.replace("最大值", "中位数") + values
+        assert _numeric_aggregate({"intent": middle}) == ""
+        assert _numeric_aggregate({"intent": TITLE + values}) == "8"
+        assert _numeric_aggregate({"intent": TITLE + values + " 4111111111111111"}) is None
+        assert _numeric_aggregate({"intent": TITLE + values + " 4111 1111 1111 1111"}) is None
+        assert _numeric_aggregate({"intent": TITLE + values + " a@b.net"}) is None
+        assert _numeric_aggregate({"intent": TITLE + values, "session_id": "s"}) is None
+        assert _numeric_aggregate({"intent": "请写分析\n" + values}) is None
+
+
+def test_fraction_interval_handles_mixed_signs_and_multiple_masks():
+    values = "1.0 1.1 2.12345678901237 -2.12345678901237 2.4 2.9 4.9"
+    assert _numeric_aggregate({"intent": TITLE + values}) == "4.9"
+    assert _numeric_aggregate({"intent": TITLE.replace("最大值", "中位数") + values}) == ""
 
 
 @pytest.mark.parametrize(
@@ -92,6 +130,14 @@ def test_only_the_aggregate_crosses_the_redaction_boundary(monkeypatch, inline):
         assert task.intent == redact(intent)[0] and "[REDACTED:phone]" in task.intent
         assert "301 367 2014" not in repr(task)
         assert task.context["llm_runtime"]["final_answer"]["text"] == "2014"
+        for op, output in (("最大值", "42.7"), ("最小值", "无法核算")):
+            text = TITLE.replace("最大值", op) + DECIMALS
+            assert client.post("/workspace/tasks", json={"intent": text}).status_code == 200
+            masked = received[-1]
+            assert masked.intent == redact(text)[0]
+            assert masked.context["_workspace_practice"] == "statistics"
+            assert "12345678901237" not in repr(masked)
+            assert output in masked.context["llm_runtime"]["final_answer"]["text"]
         forged = {"_workspace_practice": "statistics", "_workspace_aggregate": "901"}
         for raw in ("415 555 0123", "4111 1111 1111 1111"):
             assert (

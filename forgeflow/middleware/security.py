@@ -125,7 +125,7 @@ class SecurityMiddleware(BaseHTTPMiddleware):
 
 
 def _numeric_aggregate(payload: Any) -> str | None:
-    """A long list of short observations can contain e.g. a 3-3-4 phone span."""
+    """Return a safe scalar, an empty string for an indeterminate result, or None."""
     if (
         not isinstance(payload, dict)
         or payload.keys() - {"intent", "context", "workflow_type"}
@@ -138,14 +138,38 @@ def _numeric_aggregate(payload: Any) -> str | None:
     values = intent.partition("\n")[2].split()
     # Exclude individual identifiers, common grouped phone/card layouts, and
     # sequences of digits short enough to form a single payment card number.
-    if (
-        len(values) < 6 or sum(map(len, values)) <= 19
-        or not all(re.fullmatch(r"0|[1-9][0-9]{0,3}", v) for v in values)
-    ):
+    if len(values) < 6 or sum(map(len, values)) <= 19:
         return None
     from forgeflow.runtime.grounded import calculate
 
-    return calculate(intent)
+    if all(re.fullmatch(r"0|[1-9][0-9]{0,3}", v) for v in values):
+        return calculate(intent)
+    # A long decimal fraction can look like a card number. Only compute on
+    # the masked text. Neither its actual digits nor their length are needed.
+    if not all(re.fullmatch(r"[+-]?(?:0|[1-9][0-9]{0,3})\.[0-9]{1,20}", v) for v in values):
+        return None
+    masked, matches = redact(intent)
+    if not matches or any(m.category != "credit_card" for m in matches):
+        return None
+    title, _, body = masked.partition("\n")
+    if len(body.split()) != len(values) or calculate(title + "\n0") is None:
+        return None
+    # These statistics are monotone in every observation. Range is not.
+    if not re.search("最大值|最小值|中位数", title):
+        return ""
+    lower, upper = [], []
+    for token in body.split():
+        whole, _, fraction = token.partition(".")
+        if fraction == "[REDACTED:credit_card]":
+            low, high = ("9", "0") if whole.startswith("-") else ("0", "9")
+            lower.append(whole + "." + low * 20)
+            upper.append(whole + "." + high * 20)
+        else:
+            lower.append(token)
+            upper.append(token)
+    first = calculate(title + "\n" + " ".join(lower))
+    last = calculate(title + "\n" + " ".join(upper))
+    return first if first is not None and first == last and not redact(first)[1] else ""
 
 
 def _walk(value: Any, *, field: str | None = None) -> tuple[Any, list[str], list[str]]:

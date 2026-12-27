@@ -438,10 +438,16 @@ async def execute(
     elif kind == "statistics":
         from forgeflow.runtime.grounded import calculate
 
-        value = task.context.get("_workspace_aggregate") or calculate(task.intent)
+        value = task.context.get("_workspace_aggregate")
+        if value is None:
+            value = calculate(task.intent)
         if value is None:
             raise ValueError("无法核算")
-        answer = value
+        if value == "":
+            answer = "部分数字已脱敏，无法核算唯一结果。请仅提交不含敏感信息的数值。"
+            errors.append(answer)
+        else:
+            answer = value
     elif kind == "brief":
         from forgeflow.runtime.grounded import write
 
