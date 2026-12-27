@@ -13,11 +13,12 @@ from typing import Any
 
 from scripts import latency_inputs as previous
 from scripts import stream_inputs as stream
-from scripts.decode_holdout import SEALED, STREAM
+from scripts.decode_holdout import DISPATCH, GENERATION, SEALED, STREAM
 from scripts.latency_inputs import Job, Project
 
 ROOT = stream.ROOT.parent / "dispatch"
 MANIFEST = ROOT / "inputs.json"
+NEXT_MANIFEST = ROOT.parent / "generation" / "inputs.json"
 RAW_SHA = "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f"
 SEED = 0x6756D70
 
@@ -123,35 +124,44 @@ def review(domain: str, rows: list[dict[str, Any]]) -> Job:
     return "writing", "\n".join([title, *lines]), pattern, "record-review"
 
 
-def generate() -> bytes:
+def generate(*, generation: bool = False) -> bytes:
     import plotly.express as px
 
     from scripts.concurrent_study import cases
 
-    used = {r[1] for m in (*SEALED, *STREAM, "mixed", "extra", "extended") for r in cases(m)}
+    modes = SEALED + STREAM + (DISPATCH if generation else ())
+    used = {r[1] for m in (*modes, "mixed", "extra", "extended") for r in cases(m)}
     pool = projects()
     functions, programs = shuffled()
-    functions = functions[:12]
-    programs = {q: values[:3] for q, values in programs.items()}
-    rng = random.Random(SEED)
-    frames = {
-        name: getattr(px.data, name)().to_dict("records")
-        for name in ("iris", "gapminder", "carshare")
-    }
+    # The order is fixed before either evaluation. Do not reshuffle or retry a hard example.
+    start = 3 if generation else 0
+    functions = functions[4 * start : 4 * start + 12]
+    programs = {q: values[start : start + 3] for q, values in programs.items()}
+    rng = random.Random(0x10CB9D4 if generation else SEED)
+    domains = ("stocks", "experiment", "tips") if generation else ("iris", "gapminder", "carshare")
+    frames = {name: getattr(px.data, name)().to_dict("records") for name in domains}
     for table in frames.values():
         rng.shuffle(table)
-    values = [Decimal(str(x)) for x in px.data.tips()["total_bill"]]
+    if generation:
+        values = [Decimal(f"{x:.2f}") for x in px.data.carshare()["car_hours"]]
+        records, prefix = ROOT, "dispatch"
+        stems = ("previous", "candidate", "matched", "routed")
+        analyze = stream.review
+    else:
+        values = [Decimal(str(x)) for x in px.data.tips()["total_bill"]]
+        records, prefix = stream.ROOT / "aligned", "stream"
+        stems = ("previous", "candidate", "common", "tuned")
+        analyze = review
     rng.shuffle(values)
     batches = []
-    stems = ("previous", "candidate", "common", "tuned")
     for skip, stem in zip(programs, stems, strict=True):
         batch: list[Job] = []
         for i, (domain, idx) in enumerate(
             zip(frames, [q for q in programs if q != skip], strict=True), 1
         ):
-            record = json.loads((stream.ROOT / "aligned" / f"{stem}{i}.json").read_bytes())
-            note = previous.make_note(f"stream-{stem}", i, record)
-            survey = review(domain, [frames[domain].pop() for _ in range(5)])
+            record = json.loads((records / f"{stem}{i}.json").read_bytes())
+            note = previous.make_note(f"{prefix}-{stem}", i, record)
+            survey = analyze(domain, [frames[domain].pop() for _ in range(5)])
             for writing, name in ((note, functions.pop(0)), (survey, programs[idx].pop(0))):
                 op, fn = (("中位数", statistics.median), ("总和", sum), ("最小值", min))[
                     len(batch) // 3 % 3
@@ -175,8 +185,8 @@ def generate() -> bytes:
 
 
 def jobs(mode: str) -> list[Job]:
-    from scripts.decode_holdout import DISPATCH
-
+    if mode in GENERATION:
+        return previous.read_jobs(NEXT_MANIFEST, GENERATION.index(mode))
     return previous.read_jobs(MANIFEST, DISPATCH.index(mode))
 
 
@@ -185,8 +195,10 @@ def prepare_projects(path: Path, mode: str) -> None:
 
 
 if __name__ == "__main__":
-    from scripts.decode_holdout import DISPATCH
-
-    if generate() != MANIFEST.read_bytes() or sum(len(jobs(m)) for m in DISPATCH) != 72:
-        raise ValueError("changed data")
-    print("72 new requests verified")
+    for modes, path in ((DISPATCH, MANIFEST), (GENERATION, NEXT_MANIFEST)):
+        if (
+            generate(generation=modes == GENERATION) != path.read_bytes()
+            or sum(len(jobs(m)) for m in modes) != 72
+        ):
+            raise ValueError("changed data")
+    print("Two panels of 72 requests verified")
