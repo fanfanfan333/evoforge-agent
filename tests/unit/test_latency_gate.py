@@ -1,6 +1,6 @@
 import pytest
 
-from scripts.latency_gate import LATENCY, ROOT, decoder_pair, paired, read, trace
+from scripts.latency_gate import LATENCY, ROOT, decoder_pair, evaluate, paired, read, trace
 from scripts.serve_parallel import command
 
 
@@ -10,6 +10,30 @@ def test_equal_generation_probes_require_distinct_modes():
     assert result["candidate"]["median_seconds"] == 4.6893
     with pytest.raises(ValueError, match="decoder mismatch"):
         decoder_pair(ROOT, "prior", "prior")
+
+
+def test_archived_first_use_counts_each_confirmation_task_once():
+    report = evaluate()
+    assert report["fixed"]["limit_seconds"] == 0.4375
+    assert len(report["fixed"]["rounds_seconds"]) == 3
+    assert report["initial"]["speedups"] == [None] * 4
+    assert not report["speed_passed"] and not report["passed"]
+    assert report["confirm"]["candidate"] == report["matched"]["candidate"]
+    assert report["confirm"]["speedups"] == [None, None]
+    assert report["matched_quality_passed"] and not report["historical"]["losses"]
+    assert report["matched"]["by_task"]["ref"] == [4, 6, 6]
+    assert report["matched"]["by_task"]["record-review"] == [4, 6, 6]
+    prompts = set()
+    for key, stem, batches in (("retest", "tuned", 4), ("matched", "confirm-candidate", 2)):
+        comparison = report[key]
+        assert sum(row[2] for row in comparison["by_task"].values()) == 18 * batches
+        assert not comparison["candidate"]["nonzero_cache"]
+        assert not comparison["candidate"]["incomplete_phases"]
+        for index in range(1, batches + 1):
+            run = read(ROOT, f"{stem}{index}")
+            assert all(row["reused"] is False for row in run["rows"])
+            prompts.update(row["prompt"] for row in run["rows"])
+    assert len(prompts) == 108
 
 
 def test_low_latency_keeps_the_same_pool_and_disables_prompt_reuse(tmp_path):
