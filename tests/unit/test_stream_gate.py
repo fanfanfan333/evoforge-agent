@@ -58,3 +58,30 @@ def test_archived_first_use_panel_counts_the_same_72_requests_once():
         assert len(pair["incomplete"]) == 4
         assert pair["speedups"] == [None] * 4
         assert pair["combined_speedup"] is None
+
+
+def test_aligned_replay_never_replaces_first_results():
+    from scripts.stream_gate import ROOT, STREAM, evaluate, read
+
+    folder = ROOT / "aligned"
+    evidence = evaluate(folder)
+    assert evidence["historical"]["passed"]
+    assert evidence["fixed"]["passed"]
+    for pair in ("common", "previous"):
+        assert not evidence[pair]["incomplete"]
+    for i, mode in enumerate(STREAM, 1):
+        original = read(ROOT, f"candidate{i}")
+        replay = read(folder, f"candidate{i}")
+        assert original["mode"] == replay["mode"] == mode
+        for a, b in zip(original["rows"], replay["rows"], strict=True):
+            assert a["prompt"] == b["prompt"]
+            if a["ok"]:
+                assert b["ok"]
+            if b["kind"] == "stats":
+                assert b["calls"] == 0 and b["phases_ms"]["execute"] is not None
+                if not b["ok"]:
+                    assert b["status"] == "failed" and "无法核算" in b["answer"]
+    assert evidence["common"]["by_task"]["stats"] == [22, 22, 24]
+    assert evidence["common"]["combined_speedup"] == 1.709
+    assert evidence["previous"]["combined_speedup"] == 1.134
+    assert evidence["quality_passed"] and not evidence["passed"]
