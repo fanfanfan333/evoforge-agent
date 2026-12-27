@@ -34,6 +34,19 @@
 
 历史回归维持 258/270，逐题无退步。前 198 题 193 道通过，上轮 72 道中 65 道通过。41 批合计 738 次工作区请求，含对照和重测。对照本地服务日志，658 次模型请求中 48 次超上下文，其余 610 次的提示长度与逐批计量一致，共 50403 个输入 token。已计量调用的 `cache_n` 均为零，各行 `reused` 均为假。原始服务日志留在本机。
 
+## 同一张卡上同时生成八份等长文本
+
+每次 8 个不同请求，各输出 256 个 token。直接解码与小模型起草、主模型验证按先后、后先、先后的顺序交替，新进程逐轮运行。回答只存摘要。六份记录均通过 `scripts.long_gate.probe` 的输入、计数、时间与零提示复用检查。
+
+| 方案 | 第一轮（秒） | 第二轮（秒） | 第三轮（秒） | 中位吞吐（token/s） |
+| --- | ---: | ---: | ---: | ---: |
+| 主模型直接解码 | [18.2501](probe-direct1.json) | [17.9813](probe-direct2.json) | [18.2875](probe-direct3.json) | 112.22 |
+| 草稿模型每步最多提 3 个 token | [56.8304](probe-draft1.json) | [68.6254](probe-draft2.json) | [61.9049](probe-draft3.json) | 33.08 |
+
+主模型采纳了 9114 个草稿 token 中的 3055 个，保留直接解码。当前机器上直接解码也比[历史运行](../latency/README.md)慢得多，避免跨时段拼接速度。该测试不评任务质量，也不参与工作区倍数计算。
+
+直接解码沿用 C 的服务参数。草稿组将 `--spec-type none` 改为 `--spec-type draft-simple`，增加 `--spec-draft-model 路径 --spec-draft-ngl all --spec-draft-n-max 3 --spec-draft-type-k q8_0 --spec-draft-type-v q8_0 --spec-draft-n-ubatch 256 --spec-draft-threads 1`。草稿文件为 [Qwen3-0.6B Q8_0](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/tree/23749fefcc72300e3a2ad315e1317431b06b590a)，SHA-256 为 `9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031`。服务就绪后运行 `python -m scripts.inference_probe --long --out 新文件.json`。
+
 ## 如何复核
 
 运行 `python -m scripts.dispatch_gate` 读取此目录。退出码 1 表示未达约定，2 表示数据损坏或不完整。逐题比较、原始对照和额外对照均保留否决权。运行 `python -m pytest -q tests/unit/test_dispatch_study.py tests/unit/test_dispatch_gate.py` 核对题单与记录。

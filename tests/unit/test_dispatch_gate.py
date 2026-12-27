@@ -60,3 +60,16 @@ def test_each_frozen_task_has_one_result_per_arm_and_no_loss():
     assert report["matched"]["quality_passed"]
     assert report["matched"]["by_task"]["record-review"] == [4, 12, 12]
     assert not report["original_passed"] and not report["matched_passed"]
+
+
+def test_equal_length_probes_keep_all_draft_costs():
+    from scripts.dispatch_gate import ROOT
+    from scripts.first_request_gate import load
+    from scripts.long_gate import probe
+
+    direct = probe(load(ROOT, "probe-direct"))
+    draft = probe(load(ROOT, "probe-draft"))
+    assert direct["proposed"] == 0
+    assert (draft["proposed"], draft["accepted"]) == (9114, 3055)
+    assert direct["median_seconds"] == 18.2501
+    assert draft["median_seconds"] == 61.9049
