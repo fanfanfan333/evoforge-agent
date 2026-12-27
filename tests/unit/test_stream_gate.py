@@ -30,3 +30,31 @@ def test_each_gate_can_veto_an_otherwise_fast_run(issue):
     else:
         common["quality_passed"] = False
     assert not accepted_panel(fast, fast, common, previous, history)["passed"]
+
+
+def test_archived_first_use_panel_counts_the_same_72_requests_once():
+    from scripts.stream_gate import ROOT, STREAM, evaluate, read
+
+    result = evaluate()
+    common, previous = result["common"], result["previous"]
+    assert common["candidate"] == previous["candidate"]
+    assert len(STREAM) == len(common["speedups"]) == len(previous["speedups"]) == 4
+    assert sum(v[2] for v in common["by_task"].values()) == 72
+    assert result["fixed"]["limit_seconds"] == 0.4375
+    assert result["fixed"]["rounds_seconds"] == [0.368, 0.382, 0.401]
+    assert result["fixed"]["accepted"] == result["prior"]["accepted"] == 54
+    assert result["fixed"]["passed"]
+    for name in ("common", "previous", "candidate"):
+        batches = [read(ROOT, f"{name}{i + 1}") for i in range(len(STREAM))]
+        assert [b["mode"] for b in batches] == list(STREAM)
+        assert len({r["prompt"] for b in batches for r in b["rows"]}) == 72
+        assert all(r["reused"] is False for b in batches for r in b["rows"])
+    assert not result["historical"]["losses"]
+    assert not result["passed"] and not result["speed_passed"]
+    assert not common["regressed"] and not previous["regressed"]
+    assert common["by_task"]["ref"] == [8, 11, 12]
+    assert common["by_task"]["stats"] == [19, 19, 24]
+    for pair in (common, previous):
+        assert len(pair["incomplete"]) == 4
+        assert pair["speedups"] == [None] * 4
+        assert pair["combined_speedup"] is None
