@@ -133,8 +133,11 @@ def digest(project: Project) -> str:
 
 
 def prepare_projects(path: Path, mode: str) -> None:
-    pool = projects()
-    for kind, name, sha, _ in jobs(mode):
+    write_projects(path, jobs(mode), projects())
+
+
+def write_projects(path: Path, tasks: list[Job], pool: dict[str, Project]) -> None:
+    for kind, name, sha, _ in tasks:
         if kind != "repair":
             continue
         if digest(pool[name]) != sha:
@@ -147,10 +150,14 @@ def prepare_projects(path: Path, mode: str) -> None:
 
 
 def jobs(mode: str) -> list[Job]:
-    data = MANIFEST.read_bytes()
-    if hashlib.sha256(data).hexdigest() != MANIFEST.with_suffix(".sha256").read_text().strip():
+    return read_jobs(MANIFEST, LATENCY.index(mode))
+
+
+def read_jobs(manifest: Path, index: int) -> list[Job]:
+    data = manifest.read_bytes()
+    if hashlib.sha256(data).hexdigest() != manifest.with_suffix(".sha256").read_text().strip():
         raise ValueError("changed tasks")
-    return [(k, p, e, a) for k, p, e, a in json.loads(data)[LATENCY.index(mode)]]
+    return [(k, p, e, a) for k, p, e, a in json.loads(data)[index]]
 
 
 def accepted_note(prompt: str, answer: str) -> bool:
@@ -169,6 +176,10 @@ def accepted_note(prompt: str, answer: str) -> bool:
 
 def note(folder: str, run: int) -> Job:
     record = json.loads((ROOT.parent / folder / f"run{run}.json").read_bytes())
+    return make_note(folder, run, record)
+
+
+def make_note(folder: str, run: int, record: dict[str, Any]) -> Job:
     title, limit = [
         ("为测试组写一次进度通报，分【结果】【限制】【下一步】", "未计入服务启动时间"),
         ("给项目同事写实验摘要，分【概况】【提醒】【建议】", "只覆盖同一批任务"),

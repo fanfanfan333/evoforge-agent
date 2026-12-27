@@ -141,6 +141,11 @@ EXTRA_WRITING = [
 
 
 def prepare(path: Path, mode: str = "mixed") -> None:
+    if mode in decode_holdout.STREAM:
+        from scripts.stream_inputs import prepare_projects as prepare_stream
+
+        prepare_stream(path, mode)
+        return
     if mode in decode_holdout.LATENCY:
         from scripts.latency_inputs import prepare_projects
 
@@ -181,7 +186,7 @@ def prepare(path: Path, mode: str = "mixed") -> None:
 
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
-    if mode in decode_holdout.SEALED:
+    if mode in decode_holdout.ALL_BATCHES:
         return decode_holdout.cases(mode)
     projects = EXTRA_PROJECTS if mode == "extra" else PROJECTS
     code = [("repair", f"hep-{i}", "", "") for i in projects]
@@ -275,7 +280,7 @@ def main() -> None:
             "repair",
             "brief",
             "writing",
-            *decode_holdout.SEALED,
+            *decode_holdout.ALL_BATCHES,
         ],
         default="mixed",
     )
@@ -288,7 +293,7 @@ def main() -> None:
     )
     args = p.parse_args()
     if (
-        args.mode in decode_holdout.SEALED
+        args.mode in decode_holdout.ALL_BATCHES
         and not args.prepare
         and (not args.first or not args.out or args.out.exists() or args.clients != 8)
     ):
@@ -356,7 +361,7 @@ def main() -> None:
                     if len(measurements) != calls or any(
                         m.get("cache_n") != 0 or m.get("predicted_n", 0) < 1 for m in measurements
                     ):
-                        if args.mode not in decode_holdout.SEALED:
+                        if args.mode not in decode_holdout.ALL_BATCHES:
                             raise RuntimeError("missing or cached inference")
                         # A rejected request still counts. Preserve every row so the
                         # gate can reject the timing evidence without losing outcomes.
