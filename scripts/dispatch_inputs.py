@@ -13,12 +13,13 @@ from typing import Any
 
 from scripts import latency_inputs as previous
 from scripts import stream_inputs as stream
-from scripts.decode_holdout import DISPATCH, GENERATION, SEALED, STREAM
+from scripts.decode_holdout import CHECKPOINT, DISPATCH, GENERATION, SEALED, STREAM
 from scripts.latency_inputs import Job, Project
 
 ROOT = stream.ROOT.parent / "dispatch"
 MANIFEST = ROOT / "inputs.json"
 NEXT_MANIFEST = ROOT.parent / "generation" / "inputs.json"
+CHECKPOINT_MANIFEST = ROOT.parent / "checkpoint" / "inputs.json"
 RAW_SHA = "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f"
 SEED = 0x6756D70
 
@@ -124,25 +125,41 @@ def review(domain: str, rows: list[dict[str, Any]]) -> Job:
     return "writing", "\n".join([title, *lines]), pattern, "record-review"
 
 
-def generate(*, generation: bool = False) -> bytes:
+def generate(*, generation: bool = False, checkpoint: bool = False) -> bytes:
     import plotly.express as px
 
     from scripts.concurrent_study import cases
 
-    modes = SEALED + STREAM + (DISPATCH if generation else ())
+    if generation and checkpoint:
+        raise ValueError("select one panel")
+    modes = SEALED + STREAM
+    if generation or checkpoint:
+        modes += DISPATCH
+    if checkpoint:
+        modes += GENERATION
     used = {r[1] for m in (*modes, "mixed", "extra", "extended") for r in cases(m)}
     pool = projects()
     functions, programs = shuffled()
     # The order is fixed before either evaluation. Do not reshuffle or retry a hard example.
-    start = 3 if generation else 0
+    start = 6 if checkpoint else 3 if generation else 0
     functions = functions[4 * start : 4 * start + 12]
-    programs = {q: values[start : start + 3] for q, values in programs.items()}
-    rng = random.Random(0x10CB9D4 if generation else SEED)
-    domains = ("stocks", "experiment", "tips") if generation else ("iris", "gapminder", "carshare")
+    width = 4 if checkpoint else 3
+    programs = {q: values[start : start + width] for q, values in programs.items()}
+    rng = random.Random(0x7A779AE if checkpoint else 0x10CB9D4 if generation else SEED)
+    domains = (
+        ("stocks", "experiment", "tips")
+        if generation or checkpoint
+        else ("iris", "gapminder", "carshare")
+    )
     frames = {name: getattr(px.data, name)().to_dict("records") for name in domains}
     for table in frames.values():
         rng.shuffle(table)
-    if generation:
+    if checkpoint:
+        values = [Decimal(f"{x:.3f}") for x in px.data.gapminder()["lifeExp"]]
+        records, prefix = NEXT_MANIFEST.parent, "generation"
+        stems = ("previous", "candidate", "common", "retained")
+        analyze = stream.review
+    elif generation:
         values = [Decimal(f"{x:.2f}") for x in px.data.carshare()["car_hours"]]
         records, prefix = ROOT, "dispatch"
         stems = ("previous", "candidate", "matched", "routed")
@@ -154,7 +171,9 @@ def generate(*, generation: bool = False) -> bytes:
         analyze = review
     rng.shuffle(values)
     batches = []
-    for skip, stem in zip(programs, stems, strict=True):
+    # The fourth assignment has only six held-out submissions, all already used.
+    skips = [5] * 4 if checkpoint else list(programs)
+    for skip, stem in zip(skips, stems, strict=True):
         batch: list[Job] = []
         for i, (domain, idx) in enumerate(
             zip(frames, [q for q in programs if q != skip], strict=True), 1
@@ -185,6 +204,8 @@ def generate(*, generation: bool = False) -> bytes:
 
 
 def jobs(mode: str) -> list[Job]:
+    if mode in CHECKPOINT:
+        return previous.read_jobs(CHECKPOINT_MANIFEST, CHECKPOINT.index(mode))
     if mode in GENERATION:
         return previous.read_jobs(NEXT_MANIFEST, GENERATION.index(mode))
     return previous.read_jobs(MANIFEST, DISPATCH.index(mode))
@@ -195,10 +216,15 @@ def prepare_projects(path: Path, mode: str) -> None:
 
 
 if __name__ == "__main__":
-    for modes, path in ((DISPATCH, MANIFEST), (GENERATION, NEXT_MANIFEST)):
+    for modes, path in (
+        (DISPATCH, MANIFEST),
+        (GENERATION, NEXT_MANIFEST),
+        (CHECKPOINT, CHECKPOINT_MANIFEST),
+    ):
         if (
-            generate(generation=modes == GENERATION) != path.read_bytes()
+            generate(generation=modes == GENERATION, checkpoint=modes == CHECKPOINT)
+            != path.read_bytes()
             or sum(len(jobs(m)) for m in modes) != 72
         ):
             raise ValueError("changed data")
-    print("Two panels of 72 requests verified")
+    print("Three panels of 72 requests verified")

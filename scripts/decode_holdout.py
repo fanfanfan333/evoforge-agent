@@ -31,7 +31,9 @@ SEALED = MODES + MORE + PIPELINE + FUNCTION_BATCHES + LATENCY
 STREAM = ("stream1", "stream2", "stream3", "stream4")
 DISPATCH = tuple(f"dispatch{i}" for i in range(1, 5))
 GENERATION = tuple(f"generation{i}" for i in range(1, 5))
-ALL_BATCHES = SEALED + STREAM + DISPATCH + GENERATION
+CHECKPOINT = tuple(f"checkpoint{i}" for i in range(1, 5))
+PROJECT_BATCHES = DISPATCH + GENERATION + CHECKPOINT
+ALL_BATCHES = SEALED + STREAM + PROJECT_BATCHES
 
 
 def sample(supplement: bool = False) -> list[dict[str, Any]]:
@@ -89,7 +91,7 @@ def encode(supplement: bool = False) -> bytes:
 
 
 def cases(mode: str) -> list[tuple[str, str, str, str]]:
-    if mode in DISPATCH + GENERATION:
+    if mode in PROJECT_BATCHES:
         from scripts.dispatch_inputs import jobs as dispatch_jobs
 
         return dispatch_jobs(mode)

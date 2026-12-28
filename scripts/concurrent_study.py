@@ -141,7 +141,7 @@ EXTRA_WRITING = [
 
 
 def prepare(path: Path, mode: str = "mixed") -> None:
-    if mode in decode_holdout.DISPATCH + decode_holdout.GENERATION:
+    if mode in decode_holdout.PROJECT_BATCHES:
         from scripts.dispatch_inputs import prepare_projects as prepare_dispatch
 
         prepare_dispatch(path, mode)

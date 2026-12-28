@@ -38,15 +38,17 @@ def test_dispatch_manifest_rejects_byte_changes(tmp_path, monkeypatch):
         concurrent_study.cases(decode_holdout.DISPATCH[0])
 
 
-def test_generation_panel_excludes_every_previously_used_request_and_task():
+@pytest.mark.parametrize("group", ["GENERATION", "CHECKPOINT"])
+def test_generation_panel_excludes_every_previously_used_request_and_task(group):
+    modes = getattr(decode_holdout, group)
     old = {
         r[1]
         for mode in decode_holdout.ALL_BATCHES + ("mixed", "extra", "extended")
-        if mode not in decode_holdout.GENERATION
+        if mode not in modes
         for r in concurrent_study.cases(mode)
     }
-    new = [r for m in decode_holdout.GENERATION for r in concurrent_study.cases(m)]
-    assert set(decode_holdout.GENERATION) <= set(decode_holdout.ALL_BATCHES)
+    new = [r for m in modes for r in concurrent_study.cases(m)]
+    assert set(modes) <= set(decode_holdout.ALL_BATCHES)
     assert {r[1] for r in new}.isdisjoint(old)
     assert len({r[1] for r in new}) == 72
     assert Counter(r[0] for r in new) == {"writing": 24, "stats": 24, "repair": 24}
@@ -54,3 +56,11 @@ def test_generation_panel_excludes_every_previously_used_request_and_task():
     assert len(function_ids) == 12 and all(11 <= i <= 510 for i in function_ids)
     assert sum(r[1].startswith("ref-wrong_") for r in new) == 12
     assert len({r[2] for r in new if r[0] == "repair"}) == 24
+    previous = {
+        r[2]
+        for mode in decode_holdout.DISPATCH + decode_holdout.GENERATION
+        if mode not in modes
+        for r in concurrent_study.cases(mode)
+        if r[0] == "repair"
+    }
+    assert previous.isdisjoint({r[2] for r in new if r[0] == "repair"})
