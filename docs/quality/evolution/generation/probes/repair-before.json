@@ -1,0 +1,96 @@
+{
+  "kind": "repair",
+  "prompt": "ref-wrong_1_348",
+  "expected": "1eea4531683c0122ab75308027b42949d5e8505c7f196fb059b79b60e817d6d5",
+  "action": "",
+  "ok": false,
+  "phases_ms": {
+    "submit": 56.689,
+    "events": 3736.251,
+    "read": 27.929,
+    "queue": 0.022,
+    "execute": 3702.141
+  },
+  "status": "failed",
+  "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数 → 尝试局部修复",
+  "report": {
+    "source": "36d7f2be46ed241bf81ea6b1108be66e632dc938c6076e091e9953c5880c976d",
+    "original": {
+      "example_test": "failed",
+      "test": "failed"
+    },
+    "calls": 2,
+    "tokens": 265,
+    "probes": 0,
+    "outcome": "failed",
+    "attempts": [
+      {
+        "origin": "function",
+        "action": "minimal",
+        "candidate": "990329e3e4500836210f0bfd19a3a6cf4184717fd45801e12a57a5f7d9847006",
+        "outcome": "failed",
+        "result": {
+          "example_test": "passed",
+          "test": "failed"
+        }
+      },
+      {
+        "origin": "function",
+        "action": "rewrite",
+        "candidate": "4eec39126ca05ca3335f71185d5ac7e3ae61d7adb11f45e774ec9ccbc03742f7",
+        "outcome": "failed",
+        "result": {
+          "example_test": "passed",
+          "test": "failed"
+        }
+      },
+      {
+        "origin": "search",
+        "action": "Lt>LtE",
+        "candidate": "c7a5f8fefbff5e5a9b64d316a80ac0ec74051c0badd658ec4843ed727a62d393",
+        "outcome": "failed",
+        "result": {
+          "example_test": "failed",
+          "test": "failed"
+        }
+      }
+    ],
+    "candidate": "36d7f2be46ed241bf81ea6b1108be66e632dc938c6076e091e9953c5880c976d",
+    "learned_edits": 0,
+    "strategies": {
+      "minimal": false,
+      "rewrite": false
+    },
+    "checks_ms": [
+      22.765,
+      13.708,
+      11.274,
+      0.018
+    ],
+    "checks_ahead": 1,
+    "parallel_candidate": false,
+    "prior_tasks": 0,
+    "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "inference": [
+      {
+        "prompt_n": 111,
+        "prompt_ms": 772.443,
+        "predicted_n": 38,
+        "predicted_ms": 2699.725,
+        "cache_n": 0
+      },
+      {
+        "prompt_n": 85,
+        "prompt_ms": 772.452,
+        "predicted_n": 31,
+        "predicted_ms": 2204.783,
+        "cache_n": 0
+      }
+    ]
+  },
+  "review": null,
+  "reused": false,
+  "calls": 2,
+  "ms": 3820.97
+}

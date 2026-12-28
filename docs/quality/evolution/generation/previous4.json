@@ -1,0 +1,1012 @@
+{
+  "first": true,
+  "mode": "generation4",
+  "clients": 8,
+  "total": 18,
+  "ok": 14,
+  "seconds": 2.932,
+  "requests_s": 6.1382,
+  "verified_s": 4.7741,
+  "median_ms": 221.89999999999998,
+  "p95_ms": 2537.05,
+  "rows": [
+    {
+      "kind": "writing",
+      "prompt": "为测试组写一次进度通报，分【结果】【限制】【下一步】，保留全部数字并说明如何复核。仅根据以下材料，简洁作答。\ndispatch-routed 第 1 轮共 18 个任务，成功通过 16 个，耗时 2.619 秒。未计入服务启动时间。更换环境后需要重新测试。",
+      "expected": "",
+      "action": "release-note",
+      "ok": true,
+      "phases_ms": {
+        "submit": 13.853,
+        "events": 404.034,
+        "read": 14.308,
+        "queue": 0.027,
+        "execute": 372.659
+      },
+      "status": "completed",
+      "answer": "【结果】dispatch-routed 第 1 轮共 18 个任务，成功通过 16 个，耗时 2.619 秒。\n【限制】未计入服务启动时间。\n【下一步】更换环境后需要重新测试。核对结果是否一致。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              0,
+              0
+            ]
+          },
+          "selected": [],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 24,
+            "prompt_ms": 214.044,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "A",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 432.22
+    },
+    {
+      "kind": "stats",
+      "prompt": "请计算以下数据的中位数，只输出一个数字。\n1337.42 1658.00 681.50 1357.33 2077.17 951.42 1428.50 737.08 235.42",
+      "expected": "1337.42",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 14.513,
+        "events": 49.268,
+        "read": 17.973,
+        "queue": 0.017,
+        "execute": 0.041
+      },
+      "status": "completed",
+      "answer": "1337.42",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 81.77
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-368",
+      "expected": "dd1b88653776e0ca90af61340276a5cb7db27917fcce60d62cb4fa6259cbaa53",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 48.619,
+        "events": 1268.986,
+        "read": 5.568,
+        "queue": 0.012,
+        "execute": 1250.395
+      },
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "69e0db2c8cca736fa3e827c111971910dfdd8942dbd88c6b5f4e74ab3f308d69",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 3,
+        "tokens": 318,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "expression",
+            "candidate": "eb94b8b7f093924e53a32f710431650c295ee9907b2c64702e6b114c925daf91",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "bb6ef4c18e231a9ed50d35c0140996a3aa179e5ce04836164fa8d636cec1bcbd",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "2234e8e40312ef20d240e27139256c76927168c9c86a3b9a55387f469dcbde72",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "69e0db2c8cca736fa3e827c111971910dfdd8942dbd88c6b5f4e74ab3f308d69",
+        "learned_edits": 0,
+        "strategies": {
+          "expression": false,
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          19.471,
+          12.985,
+          14.394,
+          13.361
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 61,
+            "prompt_ms": 215.602,
+            "predicted_n": 16,
+            "predicted_ms": 385.999,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 98,
+            "prompt_ms": 77.551,
+            "predicted_n": 17,
+            "predicted_ms": 250.147,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 99,
+            "prompt_ms": 77.537,
+            "predicted_n": 27,
+            "predicted_ms": 399.629,
+            "cache_n": 0
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 3,
+      "ms": 1323.19
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下材料写分析简报，分【记录】【判断】【建议】。记录段完整列出所有记录。判断段说明能否断定甲指标越高乙指标就越高并解释理由。建议段给出可操作的验证方法。\n甲指标0.9738，乙指标1.2271。\n甲指标0.8702，乙指标1.1657。\n甲指标1.2500，乙指标1.5571。\n甲指标0.9884，乙指标1.2583。\n甲指标1.6560，乙指标1.8025。",
+      "expected": "指标|甲|乙",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 21.175,
+        "events": 182.27,
+        "read": 16.654,
+        "queue": 0.021,
+        "execute": 155.812
+      },
+      "status": "completed",
+      "answer": "【记录】甲指标0.9738，乙指标1.2271。\n甲指标0.8702，乙指标1.1657。\n甲指标1.2500，乙指标1.5571。\n甲指标0.9884，乙指标1.2583。\n甲指标1.6560，乙指标1.8025。\n【判断】仅凭这些记录不能断定“甲指标越高乙指标就越高”，因为记录只涵盖所列样本，无法据此确认普遍规律。\n【建议】从其他来源独立抽样，按同一标准记录各项指标，再比较这种关系能否重复出现。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 45,
+            "prompt_ms": 99.82,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "A",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 220.13
+    },
+    {
+      "kind": "stats",
+      "prompt": "请计算以下数据的总和，只输出一个数字。\n1302.75 2292.00 835.75 292.50 814.17 847.00 1029.92 867.33 967.83",
+      "expected": "9249.25",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 35.075,
+        "events": 35.717,
+        "read": 12.27,
+        "queue": 0.021,
+        "execute": 0.07
+      },
+      "status": "completed",
+      "answer": "9249.25",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 83.09
+    },
+    {
+      "kind": "repair",
+      "prompt": "ref-wrong_1_471",
+      "expected": "eb44f929dc89ab5b1a30d9942c149a1a7a07b46d724bc27f3406c22403a6a12b",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 45.89,
+        "events": 2474.682,
+        "read": 16.461,
+        "queue": 0.009,
+        "execute": 2455.064
+      },
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复 → 尝试局部修复",
+      "report": {
+        "source": "c4e5fd888a8a4b5436a1b6506ee49b6ec492667d8533033d0a216bed3f901068",
+        "original": {
+          "example_test": "passed",
+          "test": "failed"
+        },
+        "calls": 2,
+        "tokens": 343,
+        "probes": 0,
+        "outcome": "regression",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "minimal",
+            "outcome": "rejected"
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "2dacf8fc61381a9224705c8571f356bb052b4c08b9d93a51d7614614993d1907",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Eq>NotEq",
+            "candidate": "2d1c61eb2d113ed949f7cdc1ea8c72ba21063939a7d6830c44324299a3da03cd",
+            "outcome": "regression",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "Gt>GtE",
+            "candidate": "4f7dbbf9c118535accedb257308dd40a4b9dfecf5bb9b5ccea46acd3b930b6af",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "5ee1e514a15b83301aee9c377878d61082dfd40024a25e2efd3dc4a74990ced1",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "0d4aa3b97cde46278e41c944c55ae27323088ce5606b5a1643f49d82f0f0084f",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer1",
+            "candidate": "9c721c000a1f38b9d94c41176cff315a1a332bb04adf3e67dfcf3f60b3bcc99f",
+            "outcome": "regression",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "search",
+            "action": "integer-1",
+            "candidate": "67ff7818a1f81a67b3fe9626975b8763051faebb947968b100408cf36ba48f8f",
+            "outcome": "regression",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "c4e5fd888a8a4b5436a1b6506ee49b6ec492667d8533033d0a216bed3f901068",
+        "learned_edits": 0,
+        "strategies": {
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          20.273,
+          12.486,
+          5.345,
+          0.023,
+          94.912,
+          435.575,
+          420.082,
+          19.729
+        ],
+        "checks_ahead": 2,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 128,
+            "prompt_ms": 215.587,
+            "predicted_n": 55,
+            "predicted_ms": 1127.476,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 129,
+            "prompt_ms": 215.602,
+            "predicted_n": 31,
+            "predicted_ms": 682.133,
+            "cache_n": 0
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 2,
+      "ms": 2537.05
+    },
+    {
+      "kind": "writing",
+      "prompt": "给项目同事写实验摘要，分【概况】【提醒】【建议】，保留全部数字并说明如何复核。仅根据以下材料，简洁作答。\ndispatch-routed 第 2 轮共 18 个任务，成功通过 17 个，耗时 3.232 秒。只覆盖同一批任务。更换环境后需要重新测试。",
+      "expected": "",
+      "action": "release-note",
+      "ok": true,
+      "phases_ms": {
+        "submit": 44.884,
+        "events": 378.621,
+        "read": 8.904,
+        "queue": 0.015,
+        "execute": 355.247
+      },
+      "status": "completed",
+      "answer": "【概况】dispatch-routed 第 2 轮共 18 个任务，成功通过 17 个，耗时 3.232 秒。\n【提醒】只覆盖同一批任务。\n【建议】更换环境后需要重新测试。核对结果是否一致。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              0,
+              0
+            ]
+          },
+          "selected": [],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 24,
+            "prompt_ms": 214.77,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "A",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 432.43
+    },
+    {
+      "kind": "stats",
+      "prompt": "请计算以下数据的最小值，只输出一个数字。\n2773.25 422.50 1167.17 997.75 759.42 1394.42 679.67 538.75 1370.92",
+      "expected": "422.5",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 43.197,
+        "events": 29.912,
+        "read": 9.82,
+        "queue": 0.015,
+        "execute": 0.047
+      },
+      "status": "completed",
+      "answer": "422.5",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 82.95
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-500",
+      "expected": "b4f09706fef577e8d4d5af7179fd48228cb5221a82ed25672e5a2f52fbd780eb",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 21.574,
+        "events": 1982.271,
+        "read": 5.559,
+        "queue": 0.017,
+        "execute": 1973.946
+      },
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "805eca3a5f0c867375e0bdfb95872a67cb381716e5f9760c8bc6e50011c3a90e",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 3,
+        "tokens": 352,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "expression",
+            "candidate": "5d42b9a7270ce89483397e3a852d4b6135f3a77b156efcfee2e31600252d9e59",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "fd0f1ae201963ebc7ddcb9426f6e22dfab28b62e4235bbef7d3e2ecac1190a58",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "a0349341ac53a99693c95c96e66c1d3d2f9593bec31c86f469637efafc7ec513",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "805eca3a5f0c867375e0bdfb95872a67cb381716e5f9760c8bc6e50011c3a90e",
+        "learned_edits": 0,
+        "strategies": {
+          "expression": false,
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          25.466,
+          14.626,
+          28.171,
+          436.206
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 61,
+            "prompt_ms": 215.57,
+            "predicted_n": 11,
+            "predicted_ms": 228.572,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 98,
+            "prompt_ms": 79.347,
+            "predicted_n": 35,
+            "predicted_ms": 671.901,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 99,
+            "prompt_ms": 79.341,
+            "predicted_n": 48,
+            "predicted_ms": 867.288,
+            "cache_n": 0
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 3,
+      "ms": 2009.42
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下材料写分析简报，分【记录】【判断】【建议】。记录段完整列出所有记录。判断段说明能否断定首次测量结果决定后一次测量结果并解释理由。建议段给出可操作的验证方法。\n首次测量100.28，后一次测量99.54。\n首次测量79.63，后一次测量126.40。\n首次测量116.58，后一次测量106.19。\n首次测量102.15，后一次测量112.10。\n首次测量106.65，后一次测量94.02。",
+      "expected": "测量|结果",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 7.039,
+        "events": 318.007,
+        "read": 23.825,
+        "queue": 0.019,
+        "execute": 306.866
+      },
+      "status": "completed",
+      "answer": "【记录】首次测量100.28，后一次测量99.54。\n首次测量79.63，后一次测量126.40。\n首次测量116.58，后一次测量106.19。\n首次测量102.15，后一次测量112.10。\n首次测量106.65，后一次测量94.02。\n【判断】仅凭这些记录不能断定“首次测量结果决定后一次测量结果”，因为记录只涵盖所列样本，无法据此确认因果关系。\n【建议】从其他来源独立抽样，按同一标准记录各项指标，再比较这种关系能否重复出现。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 46,
+            "prompt_ms": 215.535,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "A",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 348.89
+    },
+    {
+      "kind": "stats",
+      "prompt": "请计算以下数据的中位数，只输出一个数字。\n1598.75 194.08 2298.58 1069.08 1489.17 601.75 966.25 1264.42 863.75",
+      "expected": "1069.08",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 9.506,
+        "events": 10.072,
+        "read": 5.106,
+        "queue": 0.017,
+        "execute": 0.045
+      },
+      "status": "completed",
+      "answer": "1069.08",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 24.7
+    },
+    {
+      "kind": "repair",
+      "prompt": "ref-wrong_3_244",
+      "expected": "e5e8126c6ef520441563fd57949b24982f7401251caca7acc422a484ca4360c1",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 27.304,
+        "events": 263.049,
+        "read": 24.492,
+        "queue": 0.034,
+        "execute": 256.478
+      },
+      "status": "completed",
+      "answer": "ref-wrong_3_244 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -1,10 +1,8 @@\n def remove_extras(lst):\n     \"\"\"Task: Duplicate elimination\n Write a function remove_extras(lst) that takes in a list and returns a new list with all repeated occurrences of any element removed. For example, remove_extras([5, 2, 1, 2, 3]) returns the list [5, 2, 1, 3].\"\"\"\n-    new_list = [lst[0]]\n-    for i in lst:\n-        if i in new_list:\n-            continue\n-        else:\n-            new_list.append(i)\n-    return new_list\n+    _out = []\n+    for _x in lst:\n+        if _x not in _out:\n+            _out.append(_x)\n+    return _out\n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "ec81736653b2a40b95c9272d65794de7b3117370cf44f1132dd67991dd504664",
+        "original": {
+          "example_test": "passed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 44,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "sequence/multiplicity/retain-first",
+            "candidate": "e92f9667da810cbdf8bb895557efb496f899897188975952c271f70bccb063c6",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "e92f9667da810cbdf8bb895557efb496f899897188975952c271f70bccb063c6",
+        "learned_edits": 0,
+        "strategies": {
+          "sequence/multiplicity/retain-first": true
+        },
+        "checks_ms": [
+          19.448,
+          0.018
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": true,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 43,
+            "prompt_ms": 213.24,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "A"
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 314.87
+    },
+    {
+      "kind": "writing",
+      "prompt": "为维护者起草一条交接说明，分【现象】【范围】【后续】，保留全部数字并说明如何复核。仅根据以下材料，简洁作答。\ndispatch-routed 第 3 轮共 18 个任务，成功通过 18 个，耗时 3.508 秒。不包括真实用户流量。更换环境后需要重新测试。",
+      "expected": "",
+      "action": "release-note",
+      "ok": true,
+      "phases_ms": {
+        "submit": 5.755,
+        "events": 213.12,
+        "read": 4.778,
+        "queue": 0.038,
+        "execute": 207.257
+      },
+      "status": "completed",
+      "answer": "【现象】dispatch-routed 第 3 轮共 18 个任务，成功通过 18 个，耗时 3.508 秒。\n【范围】不包括真实用户流量。\n【后续】更换环境后需要重新测试。核对结果是否一致。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {
+          "support": {
+            "numeric": [
+              0,
+              0
+            ]
+          },
+          "selected": [],
+          "applied": false
+        },
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 24,
+            "prompt_ms": 28.49,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "A",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 223.67
+    },
+    {
+      "kind": "stats",
+      "prompt": "请计算以下数据的总和，只输出一个数字。\n1707.00 1929.08 1590.42 673.08 1261.92 2022.92 2413.50 2836.67 1522.75",
+      "expected": "15957.34",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 32.686,
+        "events": 15.757,
+        "read": 14.244,
+        "queue": 0.035,
+        "execute": 0.052
+      },
+      "status": "completed",
+      "answer": "15957.34",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 62.71
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-188",
+      "expected": "3acb2c0e3461794c13624bf4f9eaa71bf930d14735da855322bf10ce2a68150c",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 44.934,
+        "events": 2448.673,
+        "read": 5.088,
+        "queue": 0.022,
+        "execute": 2436.919
+      },
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "4cc7f655a8c5187f73a28302a6f6e47814cea366ff5d893f6eab337344e0108f",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 3,
+        "tokens": 521,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "expression",
+            "candidate": "bd906555bcc5f02a24bfd9312f6771582c05d3608bbfd3e455e38ad779e66750",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "fdb8f0b466fd9fb78cdab355d7c97aae5d779e2e6edd9c65680c7823aa44a667",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "candidate": "177c6614c2ce0131a5becc36aa7701fbdb729240ee39726ce4a312afbfdd165c",
+            "outcome": "failed",
+            "result": {
+              "example_test": "passed",
+              "test": "failed"
+            }
+          }
+        ],
+        "candidate": "4cc7f655a8c5187f73a28302a6f6e47814cea366ff5d893f6eab337344e0108f",
+        "learned_edits": 0,
+        "strategies": {
+          "expression": false,
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          16.271,
+          17.679,
+          174.4,
+          12.101
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 68,
+            "prompt_ms": 53.966,
+            "predicted_n": 36,
+            "predicted_ms": 694.21,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 105,
+            "prompt_ms": 79.237,
+            "predicted_n": 109,
+            "predicted_ms": 1334.201,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 106,
+            "prompt_ms": 79.28,
+            "predicted_n": 97,
+            "predicted_ms": 1189.044,
+            "cache_n": 0
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 3,
+      "ms": 2498.71
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下材料写分析简报，分【记录】【判断】【建议】。记录段完整列出所有记录。判断段说明能否断定账单金额越大小费就越多并解释理由。建议段给出可操作的验证方法。\n账单金额15.81，小费3.16。\n账单金额22.12，小费2.88。\n账单金额15.95，小费2.00。\n账单金额22.67，小费2.00。\n账单金额20.29，小费2.75。",
+      "expected": "金额|小费",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 27.286,
+        "events": 77.962,
+        "read": 22.127,
+        "queue": 0.011,
+        "execute": 62.332
+      },
+      "status": "completed",
+      "answer": "【记录】账单金额15.81，小费3.16。\n账单金额22.12，小费2.88。\n账单金额15.95，小费2.00。\n账单金额22.67，小费2.00。\n账单金额20.29，小费2.75。\n【判断】仅凭这些记录不能断定“账单金额越大小费就越多”，因为记录中已有反例。第二条与第一条相比，账单金额更大，小费反而更少。\n【建议】补录可能影响结果的其他因素，按相近条件分组，在各组内分别核对这种关系是否成立。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 44,
+            "prompt_ms": 32.233,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "B",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 127.4
+    },
+    {
+      "kind": "stats",
+      "prompt": "请计算以下数据的最小值，只输出一个数字。\n309.75 665.08 494.50 1167.83 345.83 1879.75 273.58 560.50 1609.17",
+      "expected": "273.58",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 25.241,
+        "events": 16.805,
+        "read": 22.272,
+        "queue": 0.018,
+        "execute": 0.165
+      },
+      "status": "completed",
+      "answer": "273.58",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 64.34
+    },
+    {
+      "kind": "repair",
+      "prompt": "ref-wrong_4_228",
+      "expected": "de6695f33e143d50460686a04044450e69232d624fd39ebea88f1c87a8f18e41",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 25.497,
+        "events": 123.204,
+        "read": 4.536,
+        "queue": 0.017,
+        "execute": 114.182
+      },
+      "status": "completed",
+      "answer": "ref-wrong_4_228 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -1,10 +1,4 @@\n def sort_age(lst):\n     \"\"\"Task: Sorting Tuples\n Can we sort items other than integers? For this question, you will be sorting tuples! We represent a person using a tuple (<gender>, <age>). Given a list of people, write a function sort_age that sorts the people and return a list in an order such that the older people are at the front of the list. An example of the list of people is [(\"M\", 23), (\"F\", 19), (\"M\", 30)]. The sorted list would look like [(\"M\", 30), (\"M\", 23), (\"F\", 19)]. You may assume that no two members in the list of people are of the same age.\"\"\"\n-    youngest = lst[0][1]\n-    for item in lst:\n-        if item[1] < youngest:\n-            youngest = item[1]\n-            lst.remove(item)\n-            lst = item + lst\n-    return lst\n+    return sorted(lst, key=lambda _x: _x[1], reverse=True)\n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "db50693824289e2099727e2901bdb6ee60c24c53fba9bbe20ff9e92ba613b603",
+        "original": {
+          "example_test": "passed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 45,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "sequence/order/descending",
+            "candidate": "bdc84969ca7a3ebddfa1b7f4690751144b1728315f4d86efb5951f5b824c7771",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "bdc84969ca7a3ebddfa1b7f4690751144b1728315f4d86efb5951f5b824c7771",
+        "learned_edits": 0,
+        "strategies": {
+          "sequence/order/descending": true
+        },
+        "checks_ms": [
+          17.249,
+          0.021
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": true,
+        "prior_tasks": 1,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 44,
+            "prompt_ms": 53.883,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "A"
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 153.26
+    }
+  ]
+}

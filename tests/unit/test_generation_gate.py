@@ -31,3 +31,69 @@ def test_replay_evidence_cannot_be_reused_or_incomplete(tamper):
         row["prompt"] = "another"
     with pytest.raises(ValueError):
         compare_known("dispatch1", after, (before,))
+
+
+def test_archived_measurements_account_for_every_inference_and_single_use_request():
+    import json
+    from collections import Counter
+
+    from scripts.generation_gate import ROOT, evaluate
+
+    result = evaluate()
+    gpu = json.loads((ROOT / "gpu.json").read_bytes())["runs"]
+    assert len(gpu) == 37
+    for name, samples in gpu.items():
+        group = read(ROOT, name)
+        traces = [
+            entry
+            for row in group["rows"]
+            for entry in (row["report"] or row["review"] or {}).get("inference", [])
+        ]
+        assert len(group["rows"]) == 18 and group["first"] and group["clients"] == 8
+        assert not any(row["reused"] for row in group["rows"])
+        assert not any(e["cache_n"] for e in traces)
+        assert samples["shared"] == samples["context_rejections"] == 0
+        assert samples["launched"] == len(traces)
+        assert Counter(samples["server_prompt_lengths"]) == Counter(e["prompt_n"] for e in traces)
+        assert samples["client_ms"] + 1 >= group["seconds"] * 1000
+        assert samples["samples"] and all(
+            0 <= frame[0] <= samples["client_ms"] for frame in samples["samples"]
+        )
+    assert result["fixed"]["passed"] and result["fixed"]["accepted"] == 54
+    assert result["fixed"]["rounds_seconds"] == [0.435, 0.414, 0.382]
+    assert not result["passed"] and not result["quality_passed"] and not result["speed_passed"]
+    assert len(result["historical"]["scores"]) == 19
+    assert result["historical"]["losses"] == [
+        "latency5/9",
+        "latency6/3",
+        "stream3/12",
+        "stream4/6",
+    ]
+    assert result["common"]["regressed"] == ["generation4/6"]
+    assert result["common"]["gained"] == ["generation1/18", "generation2/10"]
+    assert not result["previous"]["regressed"] and not result["previous"]["gained"]
+    assert result["common"]["candidate"]["successes"] == 61
+    assert result["common"]["candidate"]["seconds"] == 10.272
+    assert result["common"]["candidate"] == result["previous"]["candidate"]
+
+
+def test_equal_length_probes_and_development_repair_are_separate():
+    from scripts.first_request_gate import load
+    from scripts.generation_gate import ROOT
+    from scripts.long_gate import probe
+
+    folder = ROOT / "probes"
+    direct = probe(load(folder, "direct"))
+    loading = probe(load(folder, "loading"))
+    assert direct["proposed"] == loading["proposed"] == 0
+    assert direct["median_seconds"] == 4.4333
+    assert loading["median_seconds"] == 4.4724
+    before = read(folder, "repair-before")
+    after = read(folder, "repair-after")
+    assert before["expected"] == after["expected"]
+    assert not before["ok"] and after["ok"]
+    assert before["calls"] == after["calls"] == 2
+    assert before["report"]["attempts"] == after["report"]["attempts"][:-1]
+    final = after["report"]["attempts"][-1]
+    assert final["action"] == "Lt>LtE"
+    assert final["result"] == {"example_test": "passed", "test": "passed"}

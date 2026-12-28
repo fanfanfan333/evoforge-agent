@@ -1,0 +1,862 @@
+{
+  "first": true,
+  "mode": "block3",
+  "clients": 8,
+  "total": 18,
+  "ok": 17,
+  "seconds": 1.405,
+  "requests_s": 12.8118,
+  "verified_s": 12.1,
+  "median_ms": 198.235,
+  "p95_ms": 1401.74,
+  "rows": [
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明能否据此证明降水导致最高气温降低并给出理由。建议段写出可行的验证方法。\n2012-11-18，降水量7.9毫米，最高气温10.0摄氏度。\n2014-12-02，降水量0.0毫米，最高气温5.6摄氏度。\n2015-10-10，降水量28.7毫米，最高气温21.1摄氏度。\n2015-03-05，降水量0.0毫米，最高气温13.3摄氏度。\n2013-02-16，降水量0.0毫米，最高气温11.1摄氏度。\n2014-05-07，降水量0.0毫米，最高气温18.3摄氏度。",
+      "expected": "降水|气温|温度",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 17.043,
+        "events": 149.83,
+        "read": 16.354,
+        "queue": 0.021,
+        "execute": 110.171
+      },
+      "status": "completed",
+      "answer": "【记录】2012-11-18，降水量7.9毫米，最高气温10.0摄氏度。\n2014-12-02，降水量0.0毫米，最高气温5.6摄氏度。\n2015-10-10，降水量28.7毫米，最高气温21.1摄氏度。\n2015-03-05，降水量0.0毫米，最高气温13.3摄氏度。\n2013-02-16，降水量0.0毫米，最高气温11.1摄氏度。\n2014-05-07，降水量0.0毫米，最高气温18.3摄氏度。\n【判断】仅凭这些记录不能断定“降水导致最高气温降低”，因为未说明其他影响因素是否一致。\n【建议】补录可能影响结果的其他因素，按相近条件分组，在各组内分别核对这种关系是否成立。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 53,
+            "prompt_ms": 55.511,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "B",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 183.27
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n2.9 4.2 2.6 3.0 3.9 1.9 2.1",
+      "expected": "20.6",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 14.508,
+        "events": 47.293,
+        "read": 29.189,
+        "queue": 0.064,
+        "execute": 0.071
+      },
+      "status": "completed",
+      "answer": "20.6",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 91.01
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-259",
+      "expected": "",
+      "action": "",
+      "ok": false,
+      "phases_ms": {
+        "submit": 51.642,
+        "events": 1345.071,
+        "read": 4.994,
+        "queue": 0.014,
+        "execute": 1322.433
+      },
+      "status": "failed",
+      "answer": "未找到通过检查的补丁，保留原文件。\n\n尝试顺序：模型修复函数 → 模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "41feae455012f4e49c21bb490c5ea3d23e4d5c8e81c65969c477d5ca8f0a7176",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 3,
+        "tokens": 328,
+        "probes": 0,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "expression",
+            "candidate": "c1265ba404b98cd3b05fc34413204f81ca4d864aa57ef071a3ba04c3217f62bc",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "32e589c950cc82b0bf8c96a6e4030fc93be402dd1f1132b94b92ed2baf0efdff",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "rewrite",
+            "outcome": "rejected"
+          }
+        ],
+        "candidate": "41feae455012f4e49c21bb490c5ea3d23e4d5c8e81c65969c477d5ca8f0a7176",
+        "learned_edits": 0,
+        "strategies": {
+          "expression": false,
+          "minimal": false,
+          "rewrite": false
+        },
+        "checks_ms": [
+          22.013,
+          16.862,
+          11.558
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 64,
+            "prompt_ms": 79.393,
+            "predicted_n": 12,
+            "predicted_ms": 395.491,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 101,
+            "prompt_ms": 51.382,
+            "predicted_n": 38,
+            "predicted_ms": 642.125,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 75,
+            "prompt_ms": 46.938,
+            "predicted_n": 38,
+            "predicted_ms": 672.141,
+            "cache_n": 0
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 3,
+      "ms": 1401.74
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明能否认定马力越大就一定越耗油并给出理由。建议段写出可行的验证方法。\npeugeot 304，马力70，每加仑行驶30英里。\nchevrolet nova，马力105，每加仑行驶18英里。\ndodge rampage，马力84，每加仑行驶32英里。\ntoyota corolla liftback，马力75，每加仑行驶26英里。\nbuick opel isuzu deluxe，马力80，每加仑行驶30英里。\namc matador，马力150，每加仑行驶14英里。",
+      "expected": "马力|耗油|油耗|燃油",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 20.091,
+        "events": 214.506,
+        "read": 12.615,
+        "queue": 0.024,
+        "execute": 181.054
+      },
+      "status": "completed",
+      "answer": "【记录】peugeot 304，马力70，每加仑行驶30英里。\nchevrolet nova，马力105，每加仑行驶18英里。\ndodge rampage，马力84，每加仑行驶32英里。\ntoyota corolla liftback，马力75，每加仑行驶26英里。\nbuick opel isuzu deluxe，马力80，每加仑行驶30英里。\namc matador，马力150，每加仑行驶14英里。\n【判断】仅凭这些记录不能断定“马力越大就一定越耗油”，因为未说明其他影响因素是否一致。\n【建议】补录可能影响结果的其他因素，按相近条件分组，在各组内分别核对这种关系是否成立。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 47,
+            "prompt_ms": 78.38,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "B",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 247.24
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n4.3 4.3 2.5 2.5 7.9 3.5 3.0",
+      "expected": "3.5",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 60.845,
+        "events": 19.705,
+        "read": 26.01,
+        "queue": 0.022,
+        "execute": 0.052
+      },
+      "status": "completed",
+      "answer": "3.5",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 106.58
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-104",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 49.863,
+        "events": 919.369,
+        "read": 4.486,
+        "queue": 0.009,
+        "execute": 897.468
+      },
+      "status": "completed",
+      "answer": "mbpp-104 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -1,3 +1,3 @@\n def sort_sublists(input_list):\n     \"\"\"Write a function to sort each sublist of strings in a given list of lists.\"\"\"\n-    pass\n+    return [sorted(sublist) for sublist in input_list]\n\n```\n\n尝试顺序：模型修复函数 → 模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "acbb82255a925214b1c938302d35fb083e75c9f0a41b998823bc4feaf943c583",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 3,
+        "tokens": 243,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "sequence/order/descending",
+            "candidate": "244697e7906d17896582a3039514b5a798101e0aa564957713f75d96d4efebae",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "sequence/order/ascending",
+            "candidate": "c8010bd4848a9493a613d40d3d0230860b43a447d397e7f108fa3b1df0593747",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "c5bdbad8fb4443a99446e49e3a3555a6282d79aeaba445602f1b4565f557f86c",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "c5bdbad8fb4443a99446e49e3a3555a6282d79aeaba445602f1b4565f557f86c",
+        "learned_edits": 0,
+        "strategies": {
+          "sequence/order/descending": false,
+          "sequence/order/ascending": false,
+          "minimal": true
+        },
+        "checks_ms": [
+          16.068,
+          0.013,
+          19.633,
+          11.778
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": true,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 24,
+            "prompt_ms": 79.336,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "A"
+          },
+          {
+            "prompt_n": 101,
+            "prompt_ms": 90.085,
+            "predicted_n": 21,
+            "predicted_ms": 573.771,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 75,
+            "prompt_ms": 90.068,
+            "predicted_n": 21,
+            "predicted_ms": 573.879,
+            "cache_n": 0
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 3,
+      "ms": 973.74
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明是否足以断定鳍肢长度决定企鹅体重并给出理由。建议段写出可行的验证方法。\nChinstrap，鳍肢长195毫米，体重4400克。\nGentoo，鳍肢长215毫米，体重4750克。\nChinstrap，鳍肢长196毫米，体重3900克。\nAdelie，鳍肢长187毫米，体重3300克。\nGentoo，鳍肢长231毫米，体重5650克。\nGentoo，鳍肢长216毫米，体重4700克。",
+      "expected": "鳍肢|体重",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 40.497,
+        "events": 182.729,
+        "read": 12.176,
+        "queue": 0.023,
+        "execute": 161.791
+      },
+      "status": "completed",
+      "answer": "【记录】Chinstrap，鳍肢长195毫米，体重4400克。\nGentoo，鳍肢长215毫米，体重4750克。\nChinstrap，鳍肢长196毫米，体重3900克。\nAdelie，鳍肢长187毫米，体重3300克。\nGentoo，鳍肢长231毫米，体重5650克。\nGentoo，鳍肢长216毫米，体重4700克。\n【判断】仅凭这些记录不能断定“鳍肢长度决定企鹅体重”，因为未说明其他影响因素是否一致。\n【建议】补录可能影响结果的其他因素，按相近条件分组，在各组内分别核对这种关系是否成立。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 46,
+            "prompt_ms": 77.285,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "B",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 235.44
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n3.0 1.8 4.0 2.3 6.0 4.4 2.5",
+      "expected": "6",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 47.194,
+        "events": 25.253,
+        "read": 10.531,
+        "queue": 0.019,
+        "execute": 0.061
+      },
+      "status": "completed",
+      "answer": "6",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 83.0
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-105",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 11.331,
+        "events": 517.606,
+        "read": 5.381,
+        "queue": 0.03,
+        "execute": 504.024
+      },
+      "status": "completed",
+      "answer": "mbpp-105 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -1,3 +1,3 @@\n def count(lst):\n     \"\"\"Write a python function to count true booleans in the given list.\"\"\"\n-    pass\n+    return sum((x for x in lst if x))\n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "3a7560eb36cd4213279dcb9304228c67ef328bf2632b7896d8ed624a40e1d365",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 69,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "expression",
+            "candidate": "4f6e784cff4204fa406c078ef951925aadae849b1c04e935cd9772d3ddad5ae5",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "4f6e784cff4204fa406c078ef951925aadae849b1c04e935cd9772d3ddad5ae5",
+        "learned_edits": 0,
+        "strategies": {
+          "expression": true
+        },
+        "checks_ms": [
+          24.877,
+          20.324
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 59,
+            "prompt_ms": 72.303,
+            "predicted_n": 10,
+            "predicted_ms": 296.98,
+            "cache_n": 0
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 534.35
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明能否据此证明降水导致最高气温降低并给出理由。建议段写出可行的验证方法。\n2014-03-12，降水量0.0毫米，最高气温16.1摄氏度。\n2014-07-29，降水量0.0毫米，最高气温30.0摄氏度。\n2014-08-30，降水量8.4毫米，最高气温17.8摄氏度。\n2014-01-08，降水量9.7毫米，最高气温10.0摄氏度。\n2014-07-17，降水量0.0毫米，最高气温26.7摄氏度。\n2012-04-22，降水量0.0毫米，最高气温23.3摄氏度。",
+      "expected": "降水|气温|温度",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 18.057,
+        "events": 194.914,
+        "read": 20.511,
+        "queue": 0.018,
+        "execute": 186.154
+      },
+      "status": "completed",
+      "answer": "【记录】2014-03-12，降水量0.0毫米，最高气温16.1摄氏度。\n2014-07-29，降水量0.0毫米，最高气温30.0摄氏度。\n2014-08-30，降水量8.4毫米，最高气温17.8摄氏度。\n2014-01-08，降水量9.7毫米，最高气温10.0摄氏度。\n2014-07-17，降水量0.0毫米，最高气温26.7摄氏度。\n2012-04-22，降水量0.0毫米，最高气温23.3摄氏度。\n【判断】仅凭这些记录不能断定“降水导致最高气温降低”，因为未说明其他影响因素是否一致。\n【建议】补录可能影响结果的其他因素，按相近条件分组，在各组内分别核对这种关系是否成立。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 53,
+            "prompt_ms": 72.166,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "B",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 233.5
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的总和，只输出数字。\n2.5 6.7 4.3 2.2 4.2 3.7 3.0",
+      "expected": "26.6",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 29.497,
+        "events": 18.372,
+        "read": 10.549,
+        "queue": 0.029,
+        "execute": 0.183
+      },
+      "status": "completed",
+      "answer": "26.6",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 58.45
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-251",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 17.734,
+        "events": 1140.926,
+        "read": 26.845,
+        "queue": 0.033,
+        "execute": 1124.2
+      },
+      "status": "completed",
+      "answer": "mbpp-251 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -1,3 +1,7 @@\n def insert_element(list, element):\n     \"\"\"Write a function that takes in a list and an element and inserts the element before each element in the list, and returns the resulting list.\"\"\"\n-    pass\n+    result = []\n+    for item in list:\n+        result.append(element)\n+        result.append(item)\n+    return result\n\n```\n\n尝试顺序：模型修复函数 → 模型修复函数",
+      "report": {
+        "source": "da498d2d3626930e29258da1638d7d24d867cfd1ad7b92fe9146cae593037b2d",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 3,
+        "tokens": 340,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "expression",
+            "candidate": "893a1861ce4b52e883dc9087319d5632e82e234ce008e586c13bfdc81ff61a94",
+            "outcome": "failed",
+            "result": {
+              "example_test": "failed",
+              "test": "failed"
+            }
+          },
+          {
+            "origin": "function",
+            "action": "minimal",
+            "candidate": "0014043a5a786edbc57ec5e58aa33709c579f5dbda64a2bd8c7f2f4fcbcd5c86",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "0014043a5a786edbc57ec5e58aa33709c579f5dbda64a2bd8c7f2f4fcbcd5c86",
+        "learned_edits": 0,
+        "strategies": {
+          "expression": false,
+          "minimal": true
+        },
+        "checks_ms": [
+          24.392,
+          14.462,
+          14.409
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 76,
+            "prompt_ms": 90.099,
+            "predicted_n": 14,
+            "predicted_ms": 376.739,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 113,
+            "prompt_ms": 78.483,
+            "predicted_n": 31,
+            "predicted_ms": 444.411,
+            "cache_n": 0
+          },
+          {
+            "prompt_n": 87,
+            "prompt_ms": 78.525,
+            "predicted_n": 19,
+            "predicted_ms": 275.97,
+            "cache_n": 0
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 3,
+      "ms": 1185.52
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明能否认定马力越大就一定越耗油并给出理由。建议段写出可行的验证方法。\ntoyota corolla，马力75，每加仑行驶29英里。\nmercury zephyr 6，马力85，每加仑行驶19.8英里。\ndodge monaco (sw)，马力180，每加仑行驶12英里。\namc hornet，马力100，每加仑行驶18英里。\npontiac phoenix，马力90，每加仑行驶33.5英里。\nford country squire (sw)，马力142，每加仑行驶15.5英里。",
+      "expected": "马力|耗油|油耗|燃油",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 15.051,
+        "events": 108.311,
+        "read": 18.946,
+        "queue": 0.099,
+        "execute": 99.721
+      },
+      "status": "completed",
+      "answer": "【记录】toyota corolla，马力75，每加仑行驶29英里。\nmercury zephyr 6，马力85，每加仑行驶19.8英里。\ndodge monaco (sw)，马力180，每加仑行驶12英里。\namc hornet，马力100，每加仑行驶18英里。\npontiac phoenix，马力90，每加仑行驶33.5英里。\nford country squire (sw)，马力142，每加仑行驶15.5英里。\n【判断】仅凭这些记录不能断定“马力越大就一定越耗油”，因为未说明其他影响因素是否一致。\n【建议】补录可能影响结果的其他因素，按相近条件分组，在各组内分别核对这种关系是否成立。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 45,
+            "prompt_ms": 73.523,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "B",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 142.33
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的中位数，只输出数字。\n2.2 5.7 1.9 2.4 1.6 4.2 2.9",
+      "expected": "2.4",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 12.932,
+        "events": 5.608,
+        "read": 3.677,
+        "queue": 0.032,
+        "execute": 0.088
+      },
+      "status": "completed",
+      "answer": "2.4",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 22.24
+    },
+    {
+      "kind": "repair",
+      "prompt": "mbpp-62",
+      "expected": "",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 30.139,
+        "events": 257.573,
+        "read": 6.144,
+        "queue": 0.024,
+        "execute": 252.067
+      },
+      "status": "completed",
+      "answer": "mbpp-62 的补丁通过了 2 项检查。原文件未改动。\n\n```diff\n--- a/subject.py\n+++ b/subject.py\n@@ -1,3 +1,3 @@\n def smallest_num(xs):\n     \"\"\"Write a python function to find smallest number in a list.\"\"\"\n-    pass\n+    return min(xs)\n\n```\n\n尝试顺序：模型修复函数",
+      "report": {
+        "source": "387b08d1204c755015bb918ff315225c4ab1ab5acff46d29051410bb1f9dcc27",
+        "original": {
+          "example_test": "failed",
+          "test": "failed"
+        },
+        "calls": 1,
+        "tokens": 62,
+        "probes": 0,
+        "outcome": "verified",
+        "attempts": [
+          {
+            "origin": "function",
+            "action": "expression",
+            "candidate": "fd4d013fdc754c2611d6aa8560cce0c3da32b70ae278118064076c1dc8a562e5",
+            "outcome": "verified",
+            "result": {
+              "example_test": "passed",
+              "test": "passed"
+            }
+          }
+        ],
+        "candidate": "fd4d013fdc754c2611d6aa8560cce0c3da32b70ae278118064076c1dc8a562e5",
+        "learned_edits": 0,
+        "strategies": {
+          "expression": true
+        },
+        "checks_ms": [
+          21.821,
+          14.625
+        ],
+        "checks_ahead": 0,
+        "parallel_candidate": false,
+        "prior_tasks": 0,
+        "image": "sha256:1285061c48e86d9fcd9b4c63e07e5fbd398884fd84658f96c96112a28086d4ea",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "inference": [
+          {
+            "prompt_n": 58,
+            "prompt_ms": 74.925,
+            "predicted_n": 4,
+            "predicted_ms": 59.695,
+            "cache_n": 0
+          }
+        ]
+      },
+      "review": null,
+      "reused": false,
+      "calls": 1,
+      "ms": 293.88
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明是否足以断定鳍肢长度决定企鹅体重并给出理由。建议段写出可行的验证方法。\nAdelie，鳍肢长192毫米，体重4050克。\nGentoo，鳍肢长222毫米，体重5350克。\nGentoo，鳍肢长216毫米，体重4750克。\nGentoo，鳍肢长218毫米，体重4600克。\nAdelie，鳍肢长193毫米，体重3800克。\nAdelie，鳍肢长184毫米，体重3325克。",
+      "expected": "鳍肢|体重",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 36.269,
+        "events": 169.79,
+        "read": 7.11,
+        "queue": 0.035,
+        "execute": 162.32
+      },
+      "status": "completed",
+      "answer": "【记录】Adelie，鳍肢长192毫米，体重4050克。\nGentoo，鳍肢长222毫米，体重5350克。\nGentoo，鳍肢长216毫米，体重4750克。\nGentoo，鳍肢长218毫米，体重4600克。\nAdelie，鳍肢长193毫米，体重3800克。\nAdelie，鳍肢长184毫米，体重3325克。\n【判断】仅凭这些记录不能断定“鳍肢长度决定企鹅体重”，因为未说明其他影响因素是否一致。\n【建议】补录可能影响结果的其他因素，按相近条件分组，在各组内分别核对这种关系是否成立。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 46,
+            "prompt_ms": 76.074,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "B",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 213.2
+    },
+    {
+      "kind": "stats",
+      "prompt": "计算以下数据的最大值，只输出数字。\n3.9 3.3 3.4 1.4 2.1 3.2 3.0",
+      "expected": "3.9",
+      "action": "",
+      "ok": true,
+      "phases_ms": {
+        "submit": 10.105,
+        "events": 10.5,
+        "read": 5.439,
+        "queue": 0.022,
+        "execute": 0.064
+      },
+      "status": "completed",
+      "answer": "3.9",
+      "report": {},
+      "review": null,
+      "reused": false,
+      "calls": 0,
+      "ms": 26.07
+    },
+    {
+      "kind": "writing",
+      "prompt": "仅根据以下数据写调查简报，分【记录】【判断】【建议】。记录段原样保留全部数据。判断段说明能否据此证明降水导致最高气温降低并给出理由。建议段写出可行的验证方法。\n2013-03-16，降水量4.3毫米，最高气温10.6摄氏度。\n2015-11-13，降水量33.5毫米，最高气温13.3摄氏度。\n2012-07-24，降水量0.0毫米，最高气温23.3摄氏度。\n2013-03-22，降水量0.0毫米，最高气温9.4摄氏度。\n2015-10-26，降水量6.9毫米，最高气温12.2摄氏度。\n2014-09-13，降水量0.0毫米，最高气温28.3摄氏度。",
+      "expected": "降水|气温|温度",
+      "action": "record-review",
+      "ok": true,
+      "phases_ms": {
+        "submit": 8.574,
+        "events": 138.972,
+        "read": 16.209,
+        "queue": 0.021,
+        "execute": 128.794
+      },
+      "status": "completed",
+      "answer": "【记录】2013-03-16，降水量4.3毫米，最高气温10.6摄氏度。\n2015-11-13，降水量33.5毫米，最高气温13.3摄氏度。\n2012-07-24，降水量0.0毫米，最高气温23.3摄氏度。\n2013-03-22，降水量0.0毫米，最高气温9.4摄氏度。\n2015-10-26，降水量6.9毫米，最高气温12.2摄氏度。\n2014-09-13，降水量0.0毫米，最高气温28.3摄氏度。\n【判断】仅凭这些记录不能断定“降水导致最高气温降低”，因为未说明其他影响因素是否一致。\n【建议】补录可能影响结果的其他因素，按相近条件分组，在各组内分别核对这种关系是否成立。",
+      "report": {},
+      "review": {
+        "strategies": {
+          "plan": true
+        },
+        "compared": false,
+        "prior_tasks": 0,
+        "issues": [],
+        "transfer": {},
+        "safeguards": {},
+        "inference": [
+          {
+            "prompt_n": 53,
+            "prompt_ms": 77.553,
+            "predicted_n": 1,
+            "predicted_ms": 0.001,
+            "cache_n": 0,
+            "options": 2,
+            "selection": "B",
+            "applied": true
+          }
+        ]
+      },
+      "reused": false,
+      "calls": 1,
+      "ms": 163.78
+    }
+  ]
+}
