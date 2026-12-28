@@ -239,6 +239,7 @@ def _changes(fn: ast.FunctionDef) -> tuple[ast.stmt | ast.expr, str, str, str] |
 
 def plan(files: Files) -> EditPlan | None:
     from forgeflow.runtime.sequence_edits import (
+        collection_pair,
         pair_comparisons,
         position_edits,
         reductions,
@@ -254,11 +255,14 @@ def plan(files: Files) -> EditPlan | None:
     if positions := position_edits(files, path, fn):
         return EditPlan(*positions)
     changes = _changes(fn)
-    if not changes and (sequence := sequence_edits(files, path, fn)):
+    # A range endpoint is only a guess. Prefer an explicit output contract.
+    if (not changes or changes[1] == "endpoint") and (sequence := sequence_edits(files, path, fn)):
         return EditPlan(*sequence)
     if not changes and _single_result(fn):
-        pair = pair_comparisons(fn)
-        label = "pairs"
+        pair = collection_pair(fn)
+        label = "collection"
+        if not pair:
+            pair, label = pair_comparisons(fn), "pairs"
         if not pair:
             pair, label = reductions(fn), "reduction"
         if pair:

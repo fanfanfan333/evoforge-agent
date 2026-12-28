@@ -211,6 +211,157 @@ def result_shape(fn: ast.FunctionDef, expr: ast.expr) -> str | None:
     return ast.unparse(ast.Tuple(terms[::-1], ast.Load()))
 
 
+def collection_pair(fn: ast.FunctionDef) -> tuple[str, tuple[str, str]] | None:
+    """Two plausible return containers for an unambiguous binary set operation."""
+    args = fn.args
+    names = [p.arg for p in args.args]
+    if (
+        len(set(names)) != 2
+        or args.defaults
+        or args.kwonlyargs
+        or args.posonlyargs
+        or args.vararg
+        or args.kwarg
+        or set(names) & {"self", "cls", "list", "tuple", "set", "sorted"}
+        or fn.returns is not None
+    ):
+        return None
+    doc = " ".join((ast.get_docstring(fn) or "").lower().split())
+    kinds = set(re.findall(r"\b(tuple|list|set)s?\b", doc))
+    operators = {
+        "union": "|",
+        "intersection": "&",
+        "symmetric difference": "^",
+        "dissimilar elements": "^",
+        "difference": "-",
+    }
+    hits = re.findall(r"\b(?:" + "|".join(operators) + r")\b", doc)
+    if (
+        len(kinds) != 1
+        or len(hits) != 1
+        or re.search(
+            r"\b(?:not|no|without|avoid|don't|whether|check|bool\w*|in.place|mutat\w*|modify|"
+            r"length|count|size|number|total|sum|print|dict\w*|strings?|duplicates?|multiset|"
+            r"original|first|stable|preserv\w*|descending|revers\w*|each|pairs?|consecutive)\b",
+            doc,
+        )
+        or ("order" in doc and not re.search(r"\b(?:sorted|ascending)\b", doc))
+    ):
+        return None
+    kind = kinds.pop()
+    expr = f"set({names[0]}) {operators[hits[0]]} set({names[1]})"
+    ordered = f"sorted({expr})"
+    if re.search(r"\b(?:sorted|ascending)\b", doc):
+        if kind == "set":
+            return None
+        values = (f"tuple({ordered})", ordered)
+        if kind == "list":
+            values = values[::-1]
+    elif kind == "set":
+        values = (expr, ordered)
+    else:
+        values = (f"{kind}({expr})", f"{kind}({ordered})")
+    return f"{doc[:150]}\nA {values[0]} B {values[1]}?", values
+
+
+def _interval(loop: ast.For, seq: str, other: str, size: str) -> str | None:
+    """Only replace pure range searches that already return both endpoints."""
+    index = ast.unparse(loop.target)
+    if index in {seq, other} or any(
+        isinstance(n, ast.stmt) and n is not loop and not isinstance(n, (ast.If, ast.Return))
+        for n in ast.walk(loop)
+    ):
+        return None
+    returns = {ast.unparse(n) for n in ast.walk(loop) if isinstance(n, ast.Return)}
+    ends = {"return 0", f"return {size}"}
+    if not ends <= returns:
+        return None
+    for branch in ast.walk(loop):
+        if not isinstance(branch, ast.If) or len(branch.body) != 1:
+            continue
+        result = ast.unparse(branch.body[0])
+        if not returns <= ends | {result, "return None"}:
+            continue
+        condition = ast.unparse(branch.test)
+        for sign, flip in (("<", ">"), (">", "<")):
+            if (
+                result == f"return {index} + 1"
+                and condition == f"{seq}[{index}] {sign} {other} {sign}= {seq}[{index} + 1]"
+            ):
+                return sign
+            if (
+                result == f"return {index}"
+                and condition
+                == f"{other} {sign}= {seq}[{index}] and {other} {flip}= {seq}[{index} - 1]"
+            ):
+                return sign
+    return None
+
+
+def _boundary(
+    body: list[ast.stmt], names: set[str], lengths: dict[str, str]
+) -> tuple[str, str, str] | None:
+    """Recover insertion rank from adjacent bounds or a shadowed counting loop."""
+    if len(body) != 1 or not isinstance(loop := body[0], ast.For) or loop.orelse:
+        return None
+    if any(
+        isinstance(n, (ast.NamedExpr, ast.Yield, ast.YieldFrom, ast.Lambda))
+        or isinstance(n, ast.Call)
+        and ast.unparse(n.func) not in {"enumerate", "range", "len"}
+        for n in ast.walk(loop)
+    ):
+        return None
+    iterator = ast.unparse(loop.iter)
+    for size, seq in lengths.items():
+        other = next(iter(names - {seq}))
+        if isinstance(loop.target, ast.Name) and iterator in {
+            f"range({start}{size}{stop})" for start in ("", "0, ") for stop in ("", " + 1", " - 1")
+        }:
+            if sign := _interval(loop, seq, other, size):
+                return seq, other, sign
+        elif (
+            iterator == f"enumerate({seq})"
+            and isinstance(loop.target, ast.Tuple)
+            and len(loop.target.elts) == 2
+            and len(loop.body) == 2
+            and isinstance(inner := loop.body[0], ast.For)
+            and not inner.orelse
+            and ast.unparse(inner.iter) == seq
+        ):
+            offset, element = map(ast.unparse, loop.target.elts)
+            if (
+                not all(isinstance(n, ast.Name) for n in loop.target.elts)
+                or {offset, element} & names
+                or offset == element
+                or ast.unparse(inner.target) != element
+                or ast.unparse(loop.body[1]) != f"return {offset}"
+                or len(inner.body) != 1
+                or not isinstance(test := inner.body[0], ast.If)
+            ):
+                continue
+            if ast.unparse(test.test) in {f"{seq} == ()", f"{seq} == []", f"not {seq}"}:
+                if (
+                    len(test.body) != 1
+                    or ast.unparse(test.body[0]) != "return 0"
+                    or len(test.orelse) != 1
+                    or not isinstance(test.orelse[0], ast.If)
+                ):
+                    continue
+                test = test.orelse[0]
+            if (
+                not test.orelse
+                and len(test.body) == 1
+                and ast.unparse(test.body[0]) == f"{offset} += 1"
+            ):
+                for sign, flip in (("<", ">"), (">", "<")):
+                    if ast.unparse(test.test) in {
+                        f"{other} {flip} {element}",
+                        f"{element} {sign} {other}",
+                    }:
+                        return seq, other, sign
+    return None
+
+
 def position_edits(
     files: Files, path: str, fn: ast.FunctionDef
 ) -> tuple[str, tuple[tuple[str, Files], ...]] | None:
@@ -235,6 +386,18 @@ def position_edits(
             return None
         lengths[dest.id] = lengths[length]
         body = body[1:]
+    if not args.defaults and (boundary := _boundary(body, names, lengths)):
+        values, other, sign = boundary
+        choices = []
+        for label, cmp in (("first", sign + "="), ("after", sign)):
+            expression = f"(_index for _index, _value in enumerate({values}) if {other} {cmp} _value)"
+            proposal = deepcopy(fn)
+            proposal.body = ast.parse(f"return next({expression}, len({values}))").body
+            data = replace(files[path], deepcopy(fn), ast.unparse(proposal))
+            choices.append((f"boundary/{label}", {**files, path: data}))
+        return f"{fn.name}: {other} equals the current item. A first equal B after equals?", tuple(
+            choices
+        )
     guard = None
     if len(body) == 1 and isinstance(body[0], ast.If):
         test = body[0]
