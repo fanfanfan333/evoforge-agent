@@ -22,6 +22,7 @@ def command(
     long_generation: bool = False,
     direct_decode: bool = False,
     low_latency: bool = False,
+    gpu_fp16_kv: bool = False,
 ) -> list[str]:
     if not 1 <= slots <= 64 or not 1024 <= port <= 65535 or context < 1024:
         raise ValueError("invalid slot count, port or context")
@@ -37,6 +38,7 @@ def command(
         if prompt_draft:
             raise ValueError("direct decoding cannot enable speculative proposals")
         gpu_greedy = True
+    precision = "f16" if gpu_fp16_kv else "q8_0"
     args = [
         str(server.resolve()),
         "--model",
@@ -62,14 +64,18 @@ def command(
         "--flash-attn",
         "on",
         "--cache-type-k",
-        "q8_0",
+        precision,
         "--cache-type-v",
-        "q8_0",
+        precision,
         "--reasoning",
         "off",
         "--log-verbosity",
         "3",
     ]
+    if gpu_fp16_kv:
+        # Keep the model fully on the GPU when the larger live KV allocation
+        # would make the server's automatic fitting move layers onto the CPU.
+        args.extend(["--gpu-layers", "all"])
     if pool is not None:
         args.extend(
             [
@@ -157,6 +163,11 @@ def main() -> None:
         help="Use one host thread for GPU decoding and prefill on a shared workstation",
     )
     p.add_argument(
+        "--gpu-fp16-kv",
+        action="store_true",
+        help="Use FP16 for live attention keys and values and offload all model layers to GPU (needs more VRAM)",
+    )
+    p.add_argument(
         "--long-generation",
         action="store_true",
         help="Experimental four-thread GPU greedy and same-sequence draft settings for reports",
@@ -192,6 +203,7 @@ def main() -> None:
         long_generation=args.long_generation,
         direct_decode=args.direct_decode,
         low_latency=args.low_latency,
+        gpu_fp16_kv=args.gpu_fp16_kv,
     )
     subprocess.run(cmd, env=environment(args.backend), check=True)
 

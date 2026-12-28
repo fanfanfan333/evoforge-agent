@@ -57,6 +57,25 @@ def test_low_latency_keeps_the_same_pool_and_disables_prompt_reuse(tmp_path):
         assert cmd.count(key) == 1 and cmd[cmd.index(key) + 1] == value
 
 
+def test_full_gpu_fp16_only_changes_active_attention_storage_and_offload(tmp_path):
+    server, model = tmp_path / "server", tmp_path / "model"
+    server.touch()
+    model.touch()
+    settings = dict(pool=16384, low_latency=True, direct_decode=True)
+    args = (server, model, 11517, 8, 4096, "local")
+    base = command(*args, **settings)
+    changed = command(*args, **settings, gpu_fp16_kv=True)
+    for option in ("--cache-type-k", "--cache-type-v"):
+        assert changed.count(option) == 1
+        idx = changed.index(option) + 1
+        assert changed[idx] == "f16"
+        assert base[idx] == "q8_0"
+        changed[idx] = "q8_0"
+    idx = changed.index("--gpu-layers")
+    assert changed.pop(idx) == "--gpu-layers" and changed.pop(idx) == "all"
+    assert changed == base
+
+
 def test_original_rejections_remain_unmeasured_and_in_the_denominator():
     original = paired(ROOT, LATENCY[:4], ("control", "candidate"))
     assert original["by_task"]["stats"] == [7, 7, 24]

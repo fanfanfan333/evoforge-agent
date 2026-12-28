@@ -16,6 +16,28 @@ def test_both_previous_versions_can_veto_a_regression():
     assert compare_known("dispatch3", other, (before, other)) == []
 
 
+def test_early_draft_decoder_can_veto_a_regression_but_cannot_replace_direct_replay():
+    from scripts.generation_gate import ROOT, compare_known
+
+    original = read(ROOT, "common4")
+    latest = read(ROOT, "candidate4")
+    controls = (latest, read(ROOT, "previous4"))
+    assert compare_known("generation4", latest, controls, early=original) == ["generation4/6"]
+    with pytest.raises(ValueError, match="unexpected cache or draft"):
+        compare_known("generation4", original, controls, early=original)
+    with pytest.raises(ValueError, match="unexpected cache or draft"):
+        compare_known("generation4", latest, (*controls, original))
+    for what in ("nonzero_cache", "missing_trace"):
+        invalid = copy.deepcopy(original)
+        row = next(r for r in invalid["rows"] if r["kind"] == "repair")
+        if what == "nonzero_cache":
+            row["report"]["inference"][0]["cache_n"] = 1
+        else:
+            row["report"]["inference"].clear()
+        with pytest.raises(ValueError):
+            compare_known("generation4", latest, controls, early=invalid)
+
+
 @pytest.mark.parametrize("tamper", ["cached", "lost-test", "changed-input"])
 def test_replay_evidence_cannot_be_reused_or_incomplete(tamper):
     from scripts.generation_gate import compare_known
@@ -97,3 +119,17 @@ def test_equal_length_probes_and_development_repair_are_separate():
     final = after["report"]["attempts"][-1]
     assert final["action"] == "Lt>LtE"
     assert final["result"] == {"example_test": "passed", "test": "passed"}
+
+
+def test_precision_and_physical_batch_size_comparisons_have_equal_work():
+    from scripts.dispatch_inputs import CHECKPOINT_MANIFEST
+    from scripts.first_request_gate import load
+    from scripts.long_gate import probe
+
+    folder = CHECKPOINT_MANIFEST.parent / "probes"
+    rates = {}
+    for arm in ("q8", "value", "key", "half", "width", "medium", "small", "plain"):
+        result = probe(load(folder, arm))
+        assert result["accepted"] == result["proposed"] == 0
+        rates[arm] = result["tokens_per_second"]
+    assert list(rates.values()) == [443.26, 488.14, 485.48, 523.70, 537.53, 528.63, 516.12, 452.55]
