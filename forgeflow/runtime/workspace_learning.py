@@ -338,6 +338,11 @@ def migrate(
         return {first: left, second: right}
 
     subject = fingerprint(files)
+
+    def can_refine() -> bool:
+        active = current_budget.get()
+        return not active or active.tool_calls + active.reserved_tool_calls < active.tool_limit
+
     order, count = (
         rank(book, "function", subject, ("minimal", "rewrite")) if book and enabled else ([], 0)
     )
@@ -353,6 +358,9 @@ def migrate(
                 suggest=suggest if enabled else None,
                 order=tuple(order),
                 select_edits=select_edits if options else None,
+                can_refine=can_refine
+                if parallel and enabled and os.getenv("FF_WORKSPACE_COMPACT_REPAIR") == "1"
+                else None,
                 parallel_edits=parallel_edits
                 if parallel
                 and enabled

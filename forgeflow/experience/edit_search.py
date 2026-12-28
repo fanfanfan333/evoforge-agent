@@ -115,6 +115,16 @@ def candidates(
             tree = ast.parse(data.decode("utf8"))
         except (UnicodeError, SyntaxError, RecursionError):
             continue
+        # A passing body must not depend on silently changing its public signature.
+        protected: set[ast.AST] = set()
+        for definition in ast.walk(tree):
+            if isinstance(definition, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+                protected.update(ast.walk(definition.args))
+                if not isinstance(definition, ast.Lambda):
+                    for deco in definition.decorator_list:
+                        protected.update(ast.walk(deco))
+                    if definition.returns:
+                        protected.update(ast.walk(definition.returns))
         lines = data.splitlines(keepends=True)
         start = 0
         offsets = []
@@ -122,7 +132,7 @@ def candidates(
             offsets.append(start)
             start += len(line)
         for node, value, action in _idioms(tree) if idioms else _alternatives(tree):
-            if node.lineno != node.end_lineno or node.end_col_offset is None:
+            if node in protected or node.lineno != node.end_lineno or node.end_col_offset is None:
                 continue
             offset = offsets[node.lineno - 1]
             left, right = offset + node.col_offset, offset + node.end_col_offset

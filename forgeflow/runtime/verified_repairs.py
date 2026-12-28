@@ -2,18 +2,79 @@
 
 from __future__ import annotations
 
+import ast
 import json
 from collections.abc import Callable
+from copy import deepcopy
 from typing import Any
 
-from forgeflow.experience.edit_search import History, candidates, optional_import
-from forgeflow.runtime.function_repair import Suggest, local_hypothesis, propose
+from forgeflow.experience.edit_search import Edit, History, candidates, optional_import
+from forgeflow.experience.operator_learning import INVERSE
+from forgeflow.runtime.function_repair import Suggest, local_hypothesis, propose, replace, targets
 from forgeflow.runtime.migration import Check, Files, Probe, Propose, Result, fingerprint, solve
 from forgeflow.skills.import_migration import Library
 
 ParallelEdits = Callable[
     [Files, dict[str, str], tuple[str, ...]], dict[str, tuple[Files | None, int]]
 ]
+
+
+def _offset_edits(repeated: Files, history: History) -> list[Edit]:
+    """When two drafts agree on a failed formula, try its other literal as the offset."""
+    found = targets(repeated)
+    if len(found) != 1:
+        return []
+    path, fn = found[0]
+    body = fn.body[int(ast.get_docstring(fn) is not None) :]
+    if (
+        len(repeated[path]) > 4096
+        or len(body) != 1
+        or not isinstance(body[0], ast.Return)
+        or not isinstance(expr := body[0].value, ast.BinOp)
+        or not isinstance(expr.op, (ast.Add, ast.Sub))
+        or not isinstance(expr.right, ast.Constant)
+        or type(expr.right.value) is not int
+        or not isinstance(expr.left, ast.BinOp)
+    ):
+        return []
+    literals = {
+        node.value
+        for node in ast.walk(expr.left)
+        if isinstance(node, ast.Constant) and type(node.value) is int and node.value > 0
+    }
+    literals.discard(expr.right.value)
+    if len(literals) != 1:
+        return []
+    expr.right.value = literals.pop()
+    result = []
+    for op in (ast.Sub(), ast.Add()):
+        expr.op = op
+        data = replace(repeated[path], deepcopy(fn), ast.unparse(fn))
+        result.append(Edit(path, data, "offset/" + type(op).__name__))
+    return sorted(result, key=lambda e: -list(history.values()).count(e.action))
+
+
+def _nearby(partial: Files, history: History) -> list[Edit]:
+    """Apply learned operator corrections to just one model-proposed body."""
+    found = targets(partial)
+    if len(found) != 1:
+        return []
+    path, fn = found[0]
+    if len(partial[path]) > 4096:
+        return []
+    edits = []
+    for edit in candidates({path: ast.unparse(fn).encode()}, history, limit=12):
+        before, _, after = edit.action.partition(">")
+        if INVERSE.get(before) != after:
+            continue
+        try:
+            data = replace(partial[path], deepcopy(fn), edit.data.decode())
+        except (SyntaxError, ValueError, RecursionError):
+            continue
+        edits.append(Edit(path, data, edit.action))
+        if len(edits) == 2:
+            break
+    return edits
 
 
 def recover(
@@ -28,6 +89,7 @@ def recover(
     prefetch: Callable[[list[Files]], None] | None = None,
     select_edits: Callable[[], list[tuple[str, Files]]] | None = None,
     parallel_edits: ParallelEdits | None = None,
+    can_refine: Callable[[], bool] | None = None,
 ) -> tuple[Result, str]:
     library = Library.from_json(before)
     history: History = json.loads(before).get("edits", {})
@@ -45,8 +107,12 @@ def recover(
     calls = tokens = probes = 0
     current = files
     outcome = "unsupported" if any(errors.values()) else "already_passed"
+    partial: Files | None = None
+    repeated: Files | None = None
+    fewest = sum(bool(v) for v in original.values())
 
-    def evaluate(tree: Files) -> dict[str, str]:
+    def evaluate(tree: Files, *, generated: bool = False) -> dict[str, str]:
+        nonlocal partial, fewest
         result = check(tree)
         if (
             not original
@@ -55,6 +121,12 @@ def recover(
         ):
             raise ValueError("incomplete verification")
         attempted.add(fingerprint(tree))
+        if generated and can_refine and not regression(result):
+            failures = [v for v in result.values() if v]
+            if 0 < len(failures) < fewest and all(
+                v.split(":", 1)[0] == "AssertionError" for v in failures
+            ):
+                partial, fewest = tree, len(failures)
         return result
 
     def regression(result: dict[str, str]) -> bool:
@@ -106,7 +178,7 @@ def recover(
                 for action, tree in select_edits():
                     if fingerprint(tree) in attempted:
                         continue
-                    checked = evaluate(tree)
+                    checked = evaluate(tree, generated=True)
                     valid = not any(checked.values())
                     trials[action] = valid
                     trace.append(
@@ -136,6 +208,7 @@ def recover(
                 if parallel_edits and not lookup and current == files
                 else {}
             )
+            previous_draft: Files | None = None
             for strategy in (lookup[0], *order) if lookup else order:
                 local = lookup is not None and strategy == lookup[0]
                 if local and lookup:
@@ -156,10 +229,14 @@ def recover(
                     calls += 1
                     tokens += cost
                 trials[strategy] = False
+                if not local and changed_tree and changed_tree != current:
+                    if previous_draft == changed_tree:
+                        repeated = changed_tree
+                    previous_draft = changed_tree
                 if not changed_tree or fingerprint(changed_tree) in attempted:
                     trace.append(dict(origin="function", action=strategy, outcome="rejected"))
                     continue
-                checked = evaluate(changed_tree)
+                checked = evaluate(changed_tree, generated=not local)
                 outcome = (
                     "regression"
                     if regression(checked)
@@ -194,7 +271,13 @@ def recover(
             edits = candidates(current, history)
         else:
             break
-        for edit in edits:
+        original_count = len(edits)
+        if partial and not guard and can_refine and can_refine():
+            extra = _offset_edits(repeated, history) if repeated else []
+            edits = [*edits, *(extra or _nearby(partial, history))]
+        for index, edit in enumerate(edits):
+            if index >= original_count and (not can_refine or not can_refine()):
+                break
             changed = {**current, edit.path: edit.data}
             if fingerprint(changed) in attempted:
                 continue
