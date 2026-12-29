@@ -55,17 +55,22 @@ def test_replay_evidence_cannot_be_reused_or_incomplete(tamper):
         compare_known("dispatch1", after, (before,))
 
 
-def test_archived_measurements_account_for_every_inference_and_single_use_request():
+@pytest.mark.parametrize("checkpoint,count", [(False, 37), (True, 41)])
+def test_archived_measurements_account_for_every_inference_and_single_use_request(
+    checkpoint, count
+):
     import json
     from collections import Counter
 
-    from scripts.generation_gate import ROOT, evaluate
+    from scripts.dispatch_inputs import CHECKPOINT_MANIFEST
+    from scripts.generation_gate import ROOT
 
-    result = evaluate()
-    gpu = json.loads((ROOT / "gpu.json").read_bytes())["runs"]
-    assert len(gpu) == 37
+    folder = CHECKPOINT_MANIFEST.parent if checkpoint else ROOT
+    gpu = json.loads((folder / "gpu.json").read_bytes())["runs"]
+    assert len(gpu) == count
+    assert set(gpu) == {p.stem for p in folder.glob("*.json")} - {"gpu", "inputs"}
     for name, samples in gpu.items():
-        group = read(ROOT, name)
+        group = read(folder, name)
         traces = [
             entry
             for row in group["rows"]
@@ -81,6 +86,39 @@ def test_archived_measurements_account_for_every_inference_and_single_use_reques
         assert samples["samples"] and all(
             0 <= frame[0] <= samples["client_ms"] for frame in samples["samples"]
         )
+
+
+def test_checkpoint_preserves_history_but_does_not_meet_the_new_workload_target():
+    from scripts.generation_gate import evaluate
+
+    result = evaluate(checkpoint=True)
+    assert not result["passed"] and not result["quality_passed"] and not result["speed_passed"]
+    assert result["fixed"]["rounds_seconds"] == [0.552, 0.553, 0.531]
+    assert result["fixed"]["accepted"] == 54
+    assert result["historical"]["passed"] and not result["historical"]["losses"]
+    scores = result["historical"]["scores"]
+    assert len(scores) == 23
+    assert [sum(values) for values in zip(*scores.values(), strict=True)] == [387, 388]
+    assert result["common"]["regressed"] == ["checkpoint1/3"]
+    assert result["common"]["gained"] == [
+        "checkpoint2/12",
+        "checkpoint2/18",
+        "checkpoint3/12",
+        "checkpoint4/18",
+    ]
+    assert not result["previous"]["regressed"]
+    assert result["previous"]["gained"] == ["checkpoint3/9"]
+    assert result["common"]["candidate"] == result["previous"]["candidate"]
+    assert result["common"]["candidate"]["successes"] == 63
+    assert result["common"]["candidate"]["seconds"] == 8.095
+    assert result["common"]["speedups"] == [2.1499, 3.8215, 2.6893, 2.6806]
+    assert result["common"]["combined_speedup"] == 2.7358
+
+
+def test_short_rewrite_results_include_every_known_regression():
+    from scripts.generation_gate import evaluate
+
+    result = evaluate()
     assert result["fixed"]["passed"] and result["fixed"]["accepted"] == 54
     assert result["fixed"]["rounds_seconds"] == [0.435, 0.414, 0.382]
     assert not result["passed"] and not result["quality_passed"] and not result["speed_passed"]
