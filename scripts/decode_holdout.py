@@ -32,7 +32,8 @@ STREAM = ("stream1", "stream2", "stream3", "stream4")
 DISPATCH = tuple(f"dispatch{i}" for i in range(1, 5))
 GENERATION = tuple(f"generation{i}" for i in range(1, 5))
 CHECKPOINT = tuple(f"checkpoint{i}" for i in range(1, 5))
-PROJECT_BATCHES = DISPATCH + GENERATION + CHECKPOINT
+FLEX = tuple(f"flex{i}" for i in range(1, 5))
+PROJECT_BATCHES = DISPATCH + GENERATION + CHECKPOINT + FLEX
 ALL_BATCHES = SEALED + STREAM + PROJECT_BATCHES
 
 

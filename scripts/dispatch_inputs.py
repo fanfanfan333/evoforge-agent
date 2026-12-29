@@ -13,13 +13,14 @@ from typing import Any
 
 from scripts import latency_inputs as previous
 from scripts import stream_inputs as stream
-from scripts.decode_holdout import CHECKPOINT, DISPATCH, GENERATION, SEALED, STREAM
+from scripts.decode_holdout import CHECKPOINT, DISPATCH, FLEX, GENERATION, SEALED, STREAM
 from scripts.latency_inputs import Job, Project
 
 ROOT = stream.ROOT.parent / "dispatch"
 MANIFEST = ROOT / "inputs.json"
 NEXT_MANIFEST = ROOT.parent / "generation" / "inputs.json"
 CHECKPOINT_MANIFEST = ROOT.parent / "checkpoint" / "inputs.json"
+FLEX_MANIFEST = ROOT.parent / "flex" / "inputs.json"
 RAW_SHA = "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f"
 SEED = 0x6756D70
 
@@ -125,36 +126,57 @@ def review(domain: str, rows: list[dict[str, Any]]) -> Job:
     return "writing", "\n".join([title, *lines]), pattern, "record-review"
 
 
-def generate(*, generation: bool = False, checkpoint: bool = False) -> bytes:
+def field_review(domain: str, rows: list[dict[str, Any]]) -> Job:
+    if domain == "iris":
+        claim, keywords = "花萼越长花瓣就越宽", "花萼|花瓣"
+        lines = [f"花萼长度{r['sepal_length']:.1f}，花瓣宽度{r['petal_width']:.1f}。" for r in rows]
+    elif domain == "tips":
+        claim, keywords = "用餐人数决定账单金额", "用餐|账单"
+        lines = [f"用餐人数{r['size']}，账单金额{r['total_bill']:.2f}。" for r in rows]
+    else:
+        claim, keywords = "平均寿命越长人均产出就越高", "寿命|产出"
+        lines = [f"平均寿命{r['lifeExp']:.3f}，人均产出{r['gdpPercap']:.2f}。" for r in rows]
+    title = (
+        "仅根据以下材料写分析简报，分【记录】【判断】【建议】。记录段完整列出所有记录。"
+        f"判断段说明能否断定{claim}并解释理由。建议段给出可操作的验证方法。"
+    )
+    return "writing", "\n".join([title, *lines]), keywords, "record-review"
+
+
+def generate(*, generation: bool = False, checkpoint: bool = False, flex: bool = False) -> bytes:
     import plotly.express as px
 
     from scripts.concurrent_study import cases
 
-    if generation and checkpoint:
+    if sum((generation, checkpoint, flex)) > 1:
         raise ValueError("select one panel")
-    modes = SEALED + STREAM
-    if generation or checkpoint:
-        modes += DISPATCH
-    if checkpoint:
-        modes += GENERATION
+    index = 3 if flex else 2 if checkpoint else 1 if generation else 0
+    modes = SEALED + STREAM + (DISPATCH + GENERATION + CHECKPOINT)[: 4 * index]
     used = {r[1] for m in (*modes, "mixed", "extra", "extended") for r in cases(m)}
     pool = projects()
     functions, programs = shuffled()
     # The order is fixed before either evaluation. Do not reshuffle or retry a hard example.
-    start = 6 if checkpoint else 3 if generation else 0
-    functions = functions[4 * start : 4 * start + 12]
-    width = 4 if checkpoint else 3
+    start = (0, 3, 6, 10)[index]
+    functions = functions[12 * index : 12 * (index + 1)]
+    width = 4 if index >= 2 else 3
     programs = {q: values[start : start + width] for q, values in programs.items()}
-    rng = random.Random(0x7A779AE if checkpoint else 0x10CB9D4 if generation else SEED)
+    rng = random.Random((SEED, 0x10CB9D4, 0x7A779AE, 0x6A54022)[index])
     domains = (
         ("stocks", "experiment", "tips")
         if generation or checkpoint
         else ("iris", "gapminder", "carshare")
     )
+    if flex:
+        domains = ("iris", "tips", "gapminder")
     frames = {name: getattr(px.data, name)().to_dict("records") for name in domains}
     for table in frames.values():
         rng.shuffle(table)
-    if checkpoint:
+    if flex:
+        values = [Decimal(f"{x:.2f}") for x in px.data.tips()["tip"]]
+        records, prefix = CHECKPOINT_MANIFEST.parent, "checkpoint"
+        stems = ("previous", "candidate", "common", "regression")
+        analyze = field_review
+    elif checkpoint:
         values = [Decimal(f"{x:.3f}") for x in px.data.gapminder()["lifeExp"]]
         records, prefix = NEXT_MANIFEST.parent, "generation"
         stems = ("previous", "candidate", "common", "retained")
@@ -172,7 +194,7 @@ def generate(*, generation: bool = False, checkpoint: bool = False) -> bytes:
     rng.shuffle(values)
     batches = []
     # The fourth assignment has only six held-out submissions, all already used.
-    skips = [5] * 4 if checkpoint else list(programs)
+    skips = [5] * 4 if index >= 2 else list(programs)
     for skip, stem in zip(skips, stems, strict=True):
         batch: list[Job] = []
         for i, (domain, idx) in enumerate(
@@ -204,6 +226,8 @@ def generate(*, generation: bool = False, checkpoint: bool = False) -> bytes:
 
 
 def jobs(mode: str) -> list[Job]:
+    if mode in FLEX:
+        return previous.read_jobs(FLEX_MANIFEST, FLEX.index(mode))
     if mode in CHECKPOINT:
         return previous.read_jobs(CHECKPOINT_MANIFEST, CHECKPOINT.index(mode))
     if mode in GENERATION:
@@ -220,11 +244,14 @@ if __name__ == "__main__":
         (DISPATCH, MANIFEST),
         (GENERATION, NEXT_MANIFEST),
         (CHECKPOINT, CHECKPOINT_MANIFEST),
+        (FLEX, FLEX_MANIFEST),
     ):
         if (
-            generate(generation=modes == GENERATION, checkpoint=modes == CHECKPOINT)
+            generate(
+                generation=modes == GENERATION, checkpoint=modes == CHECKPOINT, flex=modes == FLEX
+            )
             != path.read_bytes()
             or sum(len(jobs(m)) for m in modes) != 72
         ):
             raise ValueError("changed data")
-    print("Three panels of 72 requests verified")
+    print("Four panels of 72 requests verified")

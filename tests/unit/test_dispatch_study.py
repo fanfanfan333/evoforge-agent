@@ -38,7 +38,7 @@ def test_dispatch_manifest_rejects_byte_changes(tmp_path, monkeypatch):
         concurrent_study.cases(decode_holdout.DISPATCH[0])
 
 
-@pytest.mark.parametrize("group", ["GENERATION", "CHECKPOINT"])
+@pytest.mark.parametrize("group", ["GENERATION", "CHECKPOINT", "FLEX"])
 def test_generation_panel_excludes_every_previously_used_request_and_task(group):
     modes = getattr(decode_holdout, group)
     old = {
@@ -58,7 +58,7 @@ def test_generation_panel_excludes_every_previously_used_request_and_task(group)
     assert len({r[2] for r in new if r[0] == "repair"}) == 24
     previous = {
         r[2]
-        for mode in decode_holdout.DISPATCH + decode_holdout.GENERATION
+        for mode in decode_holdout.PROJECT_BATCHES
         if mode not in modes
         for r in concurrent_study.cases(mode)
         if r[0] == "repair"
